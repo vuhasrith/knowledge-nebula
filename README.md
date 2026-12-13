@@ -1,0 +1,28 @@
+# The Knowledge Nebula
+
+Independent, sourced study guides, each shown as its own galaxy: an interactive 3D map with Explore, Process, Learn and Interview practice modes, a flat-map fallback and a printable PDF. The Nebula home page will join the galaxies in one 3D space, with bridges only where a source confirms a real link between subjects.
+
+**Open it:** https://vuhasrith.github.io/knowledge-nebula/
+
+| Galaxy | Status | Folder |
+|---|---|---|
+| SAP | Live (app 4.2.0, content 3.7.1) | [guides/sap](guides/sap/) |
+| Python | Being built | guides/python |
+
+## Accuracy rules (every guide)
+
+- Every fact, T-code, configuration step, table and question has a numbered source, a validity tag and a confidence level. Text is paraphrased, never copied.
+- Nothing is invented: if something can't be verified it is left out or shown as a placeholder and listed in the guide's `GAP-REPORT.md`.
+- `python3 tools/build.py` stops if anything lacks a source, uses an unknown source or validity tag, or has a connection without a type.
+
+## Layout
+
+- `index.html` — the Nebula home page
+- `engine/template.html` — the shared 3D engine; each guide sets its labels, colours and layout in its data (`meta.ui`, `meta.centre`, cluster `color`, `pos`, `hub`)
+- `guides/<name>/data/*.json` — a guide's content; `guides/<name>/index.html` is generated
+- `tools/build.py` — builds and checks every guide (`--guide sap` for one, `--check` to verify)
+- `tools/pdf_html.py` + `tools/make_pdf.cjs` — PDF export: `python3 tools/pdf_html.py guides/sap/data/sap-knowledge-graph.json build/sap.html && node tools/make_pdf.cjs build/sap.html guides/sap/sap-knowledge-graph.pdf`
+
+## Licences
+
+Content: CC BY 4.0 (`LICENSE`). Code: MIT (`LICENSE-CODE`). Not official SAP or Python documentation; not affiliated with SAP SE or the Python Software Foundation. Product names are trademarks of their owners.

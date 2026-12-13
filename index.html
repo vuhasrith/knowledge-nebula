@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Knowledge Nebula</title>
+<meta name="claude:search" content="The home page of The Knowledge Nebula, a set of independent, sourced study guides shown as galaxies: SAP is live and Python is being built. Each card opens an interactive 3D map guide. Deep navy page with glowing coloured cards, like a star chart index.">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100dvh;background:radial-gradient(1200px 700px at 70% 10%,#1b2f5a 0%,#0b1424 60%);color:#eef1f4;font:16px/1.55 Manrope,system-ui,sans-serif;padding:max(32px,env(safe-area-inset-top)) 20px 48px}
+main{max-width:1000px;margin:0 auto}
+h1{font-size:clamp(36px,6vw,56px);line-height:1.05;margin:24px 0 12px;font-weight:800;letter-spacing:-.02em}
+p.lead{font-size:18px;color:#b9c4d3;max-width:640px}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:32px}
+a.card,div.card{display:block;border-radius:20px;padding:22px;text-decoration:none;color:inherit;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);min-height:170px}
+a.card:hover,a.card:focus-visible{border-color:var(--c);box-shadow:0 0 0 1px var(--c),0 0 40px -10px var(--c);outline:none}
+.card i{display:block;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff 0,var(--c) 45%,transparent 72%);margin-bottom:14px}
+.card b{font-size:22px;display:block}.card span{color:#b9c4d3;font-size:15px}.card small{display:block;margin-top:10px;font-weight:700;color:var(--c)}
+.soon{opacity:.6}
+footer{margin-top:48px;font-size:13px;color:#8d99ab}
+footer a{color:#cfd8e3}
+</style>
+</head>
+<body>
+<main>
+<h1>The Knowledge Nebula</h1>
+<p class="lead">Independent study guides, each its own galaxy: an interactive 3D map where every fact carries a source, a validity tag and a confidence level. The full 3D Nebula that joins them is coming next.</p>
+<div class="g">
+ <a class="card" href="guides/sap/" style="--c:#6aa1ff"><i></i><b>SAP</b><span>73 topics across finance, logistics, technology and the move to S/4HANA, with configuration paths, journeys and interview practice.</span><small>Open the SAP guide →</small></a>
+ <div class="card soon" style="--c:#7bd389"><i></i><b>Python</b><span>From strings and lists to object-oriented programming.</span><small>Being built</small></div>
+</div>
+<footer>Not affiliated with or endorsed by SAP SE or the Python Software Foundation. Content CC BY 4.0, code MIT. <a href="https://github.com/vuhasrith/knowledge-nebula">Source on GitHub</a>.</footer>
+</main>
+</body>
+</html>

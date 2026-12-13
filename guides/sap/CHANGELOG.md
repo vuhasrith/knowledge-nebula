@@ -1,0 +1,206 @@
+# Change log
+
+Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
+
+## 4.2.0 (2026-12-13)
+
+- Engine made subject-neutral for the coming Knowledge Nebula: labels, colours, layout and hub topics now come from the data (meta.ui, meta.centre, cluster color/pos/hub). The SAP guide looks and works the same. Content is unchanged (content version 3.7.1).
+
+## 4.1.0 (2026-12-13)
+
+- New Learn mode: pick an area and go through its topics in the suggested order, with Back and Next on each topic, then finish with that area's questions.
+- New Interview practice mode: 121 explain-it questions with model answers and sources, plus about 220 T-code questions built only from sourced rows (activities with exactly one T-code; wrong options come from the same area). Spaced repetition in five boxes (1, 3, 7 and 14 days), up to 20 due and 10 new questions per session, missed questions come back after about four cards.
+- Progress stays in your browser; Copy and paste moves it to another device (import merges and keeps the better result). Link: #mode-interview.
+- PDF: new appendix with the interview T-code question bank. Content is unchanged (content version 3.7.1).
+
+## 4.0.0 (2026-12-13)
+
+- New 3D map: the 12 areas sit on the points of an icosahedron around SAP S/4HANA. Drag to turn, pinch or scroll to zoom, tap a topic to fly to it and open it. Shapes show the topic type (sphere module, diamond platform or technology, cube concept) and line styles show the connection type.
+- New modes: Explore (the map) and Process (pick one of 16 journeys; the camera travels step by step along a highlighted path, with Play, Pause and speed).
+- New Settings: map view (3D or flat), 3D quality (auto lowers detail when slow), motion, and topic names. The flat map stays available and is used automatically when 3D can't run.
+- Links to a topic or journey now look like #topic-gl or #journey-o2c (old #gl links still work). Screen readers hear topic and journey step changes.
+- Content is unchanged (content version 3.7.1).
+
+## 3.7.1 (2026-12-13)
+
+- Data schema for the coming 3D version: every connection now has a type (process flow, configuration dependency, structure, platform), each source has a 'last checked' date, topics have a status, and a staging list holds unverified items.
+- Content and app now have separate version numbers; the build checks sources, validity tags and connection types and writes a gap report.
+
+## 3.7.0 (2026-12-13)
+
+- Configuration steps from a contributed FI/CO configuration document (client withheld; standard IMG activities only): posting keys OB41, fiscal year variant assignment OB37, posting period variants, chart of accounts OB13/OB62, financial statement versions OB58, classifying document types for document splitting.
+- Customer account groups OBD2 and number ranges XDN1 on Business partner; a cash journal set-up group (FBCJC1, FBCJC0, FBCJC2) on Bank accounting.
+- Asset Accounting: screen layout rules, declining-balance, multi-level (AFAMS) and period control (AFAMP) methods, input tax indicator OBCL.
+- Tax: tax processing settings OBCN and a 10-step extended withholding tax (India TDS) set-up group.
+- Filled missing transaction codes: OBA7, OB29, OBD4, OB53.
+
+## 3.6.0 (2026-12-13)
+
+- General Ledger: new blocks on cross-company postings, interest calculation and validations/substitutions, 9 configuration steps (interest OB46 to OBV2, OB28, OBBH, and the Cloud rules app), 3 Run rows (F.52, FBU8, RFBVOR00) and 3 quiz questions.
+- Period-end close: exchange rates and valuation in practice (rate types M/B/G, translation ratios, KDF/KDB, reversal vs delta logic), 3 more configuration steps (OBBS, OBA7, valuation accounts), OB08 and a quiz question.
+- Sources: the contributed course notes, checked against SAP Learning, SAP Help and SAP Knowledge Base Articles.
+
+## 3.5.0 (2026-12-13)
+
+- India GST for everyday invoices: 2 new Tax blocks (building blocks: TAXINN, input and output condition types, GSTIN on business place and partner, HSN/SAC; e-invoicing and e-way bills), 5 configuration steps, an architect's note and 2 quiz questions.
+- New journey 'GST on a sales invoice (India)': sales order, billing, output tax posting, e-invoice, returns.
+- Sources: 9 SAP Knowledge Base Articles and SAP's India e-invoicing deck. The SAP Help GST topic will be added when it's available.
+
+## 3.4.0 (2026-12-13)
+
+- ABAP platform: 4 new blocks for classic ABAP (RICEFW object types, reports and ALV events, internal tables, more Dictionary objects), 10 transactions on a new Run tab (SE11, SE16, SE38, SE37, SE24, SE80, SM30, SE71, SMARTFORMS, SFP), an architect's note on classic ABAP vs ABAP Cloud, and 2 quiz questions.
+- Source: contributed class slides and SAP GUI screenshots (about 220 screens), with SAP and reference checks.
+- Corrected from the slides: BKPF, ACDOCA and MATDOC aren't cluster tables (BSEG was in ECC, but it's transparent on HANA), and LSMW is discouraged on S/4HANA. Old ERP market claims (Baan, Ramco, PeopleSoft) weren't used.
+
+## 3.3.9 (2026-12-13)
+
+- New 'Key tables' blocks on Universal Journal, Payables, Receivables, General Ledger, Asset Accounting, Purchasing, Cost centers and Profit centers, each saying what changed in S/4HANA (BSIK/BSAK/BSID/BSAD are now views; material documents are in MATDOC).
+- Corrections to the contributed revision notes: ANLZ holds time-dependent asset assignments, not depreciation data, and MKPF/MSEG no longer store material documents in S/4HANA. Their CO totals table descriptions and speed claims weren't used.
+- 1 quiz question.
+
+## 3.3.8 (2026-12-13)
+
+- 5 SAP GUI Run rows confirmed from training-system screenshots: cash journal (FBCJ, also an SAP Knowledge Base Article), electronic bank statement import (FF.5), clearing customers and vendors (F-32, F-44), scheduling the payment program (F110S).
+- ABAP platform: new block on ABAP Dictionary tables (data element vs domain, keys, client field, data class and size category, table vs structure), checked against SAP Learning, plus a quiz question.
+- System landscape: new block on workbench vs customizing transport requests.
+- Not used: an ECC 6.0 training manual from 2009 (VAT/CST/CIN and classic G/L are out of date for S/4HANA; it mostly repeats notes already used), a course mind map (nothing new, and its client numbers are one training system's setup), and two files that weren't about SAP.
+
+## 3.3.7 (2026-12-12)
+
+- New 'About' panel (button next to the change log): what the guide is, that it isn't official SAP, how sources and confidence work, and why to check SAP Help for your release.
+- Pre-share check: no client, people or email details on the page, and no passages copied from course notes or project documents (only SAP's own menu and activity names match).
+- Source labels and wording made neutral for public readers.
+
+## 3.3.6 (2026-12-12)
+
+- Tax: 'What changed in 2025–26' now lists the new rate structure (nil, 5%, 18%, special 40%) with examples confirmed by the GST Council and PIB, and explains how a rate change is handled in SAP. Plus 1 quiz question.
+- From the contributed slab table, only rows confirmed by an official source were used. The full item-by-item list isn't on the page, because rates are master data per HSN code and change by notification.
+
+## 3.3.5 (2026-12-12)
+
+- Tax: new block 'India GST: the law behind it' (the five Acts plus rules and notifications, and how they map to CGST, SGST, UTGST, IGST and CESS), from a contributor's note.
+- Tax: new block 'What changed in 2025–26' (rate rationalisation from 22 Sept 2025, compensation cess ended, tobacco moved to excise and the new cess from 1 Feb 2026), checked against the GST Council FAQ and All India Radio News.
+- 1 architect's note and 1 quiz question.
+
+## 3.3.4 (2026-12-12)
+
+- Tax: new block on how India GST picks IGST vs CGST+SGST vs CGST+UTGST from business place and business partner regions, 7 configuration steps for GST and withholding tax in Treasury (S/4HANA 2025 FPS02), 1 note and a quiz question.
+- Bank & cash: 2 treasury Run rows (FTR_CREATE/FTR_EDIT, TBB1).
+- Source: the SAP Help 'Treasury and Risk Management - India' document contributed.
+- Not used: the two 'How to Work with GST' guides, because they're for SAP Business One, a different product from S/4HANA.
+
+## 3.3.3 (2026-12-12)
+
+- Added 35 SAP GUI Run rows for S/4HANA Private / on-premise: parking and credit notes in AP/AR, logistics invoice park/display/reverse, bank statement and cheque management, asset scrapping, transfer, sub-assets and legacy values, cost and profit center maintenance, stock reports.
+- Tax gains the India TDS/TCS cycle (challan, bank challan, reversal, journal voucher, report) with 1 block, 1 note and a quiz question, checked against SAP Knowledge Base Articles.
+- Source: the contributed FI business blueprints, standard SAP parts only. No client, project or people names, and none of the client's own design.
+- Not used because they didn't match SAP sources or need checking: the GST transaction list (codes shown are older excise transactions), FF7A/FF7B (replaced by SAP Cash Management in S/4HANA), and FI-CA invoice codes.
+
+## 3.3.2 (2026-12-12)
+
+- New journey 'Quality inspection in procurement (SAP Best Practice 1FM)': purchase order, goods receipt into quality stock, results, usage decision. Quality Management gains 8 confirmed apps, roles, 2 notes and a quiz question.
+- Asset Accounting gains 10 Cloud Run rows (acquisition, retirement, transfer, depreciation jobs, reports, India tax depreciation), 2 configuration steps (legacy data transfer, direct posting to assets), 3 notes and a quiz question (from the contributed J62 test script).
+- Not used: the J59 set-up guide, because it only covers China.
+
+## 3.3.1 (2026-12-12)
+
+- Every connection on the map now explains how it works (129 of 129). The last 16 cover the platform layer (S/4HANA, HANA, ABAP, Fiori, BTP, Joule, cloud offers, clean core), material master to sales, IBP to production and purchasing, and TM to EWM.
+- 3 new SAP Learning sources.
+
+## 3.3.0 (2026-12-12)
+
+- New cluster 'Moving to S/4HANA' (it was a 'coming next' placeholder): 9 topics covering the three transition paths, Readiness Check and simplification items, custom code migration, the migration cockpit, SAP Activate, and careers and certification.
+- New journey 'System conversion step by step (brownfield)', 13 new connections (all explained), 3 configuration walk-throughs (conversion sequence, remote ATC set-up) and 9 self-check questions.
+- Careers: SAP certification facts as of December 2026 (formats, 12-month validity, Learning Hub vs single exam) plus a suggested study route; shows best with the 'Switching into SAP' lens.
+- Phone layout fixed: on a phone held upright the map now uses two columns of clusters and fits to the screen width, so cluster titles are no longer cut off. Scroll or drag down to see the rest.
+- This completes the original 4-wave plan.
+
+## 3.2.0 (2026-12-12)
+
+- Batch 3.2: People, Spend, CX, Build & operate, Integration and Data at architect depth: 40 architect's notes, 22 configuration steps, 20 Run rows and 23 self-check questions.
+- 44 more connections now explain how the link works (100 of 116 in total), for example Ariba to purchasing, Sales Cloud to sales, Employee Central to S/4HANA HR and IDoc to RFC.
+- New configuration walk-throughs: transport landscape (STMS), PFCG role build, OData service activation, outbound IDoc set-up, Datasphere replication flow, Employee Central replication into S/4HANA.
+- Learning paths added for all six clusters. Sources: 33 new SAP Learning, SAP Help and SAP News pages.
+
+## 3.1.5 (2026-12-12)
+
+- New journey 'Make-to-Stock Production (SAP Best Practice BJ5)': 8 steps from a forecast through MRP, release, staging and confirmation to goods receipt and order costs.
+- Production Planning gains 13 confirmed apps and transactions, its Business roles block, 2 Cloud configuration steps, 3 architect's notes and 2 quiz questions (from BJ5).
+- Plant Maintenance gains settlement: 4 Run rows, 2 configuration steps, notes on order types YA01–YA05 and settling each ledger separately (from BF7). The last step of the BH1 journey now names the settlement app.
+- Not used: the J60 set-up guide, because it only covers China and South Korea.
+
+## 3.1.4 (2026-12-12)
+
+- New journey 'Corrective Maintenance (SAP Best Practice BH1)': 8 steps from a malfunction report to settlement, crossing maintenance, purchasing, payables and cost accounting.
+- Plant Maintenance gains its Business roles block, 6 confirmed apps, 3 architect's notes and 2 quiz questions (from the contributed BH1 test script).
+- General Ledger and Period-end close get Cloud Public configuration: 18 'Configure Your Solution' steps (Cloud has no SPRO) and 16 Run rows from your J58 test scripts.
+- Integration gets its first Configure tab: communication user, system and arrangement, from SAP's J45 set-up guide. Purchasing gets 2 optional output steps.
+- BD9_IN and J58_JP matched their sister documents, so they confirm the same facts. The two J45 files were identical.
+
+## 3.1.3 (2026-12-12)
+
+- The contributed BD9 test script (Sell from Stock, S/4HANA Cloud Public Edition 2608) is in: new journey 'Sell from Stock (SAP Best Practice BD9)' with business roles, Fiori apps and postings.
+- SD Run tab gains 10 apps and transactions from the test script, each confirmed by SAP's document (yellow footnote).
+- Not used: Order_to_Cash_SellfromStock_EN.pdf, because it describes SAP Business ByDesign, a different product.
+
+## 3.1.2 (2026-12-12)
+
+- The contributed full Fiori app export (3,841 SAPUI5 apps) is in: 10 app IDs filled in the Run tables, and 1579 apps listed by module on the Run tabs (with app ID and application component).
+- Fixed: group reporting apps (FIN-CS) are no longer listed under Period-end close.
+- Apps still without an ID are SAP GUI or Web Dynpro apps, which an SAPUI5-only export does not include.
+
+## 3.1.0 (2026-12-12)
+
+- Logistics at architect depth: MM, SD, PP, QM, PM, EWM and TM now have Architect's notes, Run tables with Fiori apps, self-check questions and a learning order.
+- Configure tabs for MM (org units, purchasing, inventory, valuation and OBYC, invoice verification), SD (org units, documents, pricing, SAP Credit Management, taxes and VKOA), PP, QM and EWM. Total SPRO steps in the guide: 181.
+- Connection cards now cover 56 of 116 lines, including PP↔MM, QM↔MM/PP, EWM↔MM/SD, PM→cost centers, TM→SD/AP, third-party and stock transfer, and consumption to cost centers.
+- S/4HANA changes called out: MB* transactions removed, 40-character material number, PRCD_ELEMENTS replaces KONV, SAP Credit Management, aATP, MRP Live, embedded EWM and PP/DS.
+
+## 3.0.1 (2026-12-12)
+
+- Fiori app IDs added next to 12 app names, matched against the app list in the contributed FIORI_APP_Configuration1.xlsx (which links to the SAP Fiori apps reference library).
+- Tap any line on the map to open its explanation card in the Connections tab.
+- The cost center standard hierarchy step now shows its full IMG path.
+
+## 3.0.0 (2026-12-12)
+
+- Architect-level depth for Finance, Controlling and Foundations. Topic pages now have tabs: Understand, Connections, Configure, Run and Check yourself.
+- Configure tabs list SPRO (IMG) paths in order with T-codes and what each setting decides, 127 steps, each from SAP Learning, SAP Community or the contributed S/4HANA course notes.
+- Most connections that touch finance or controlling now have an explanation card (44 of 114 lines on the map). The rest arrive with their own batches.
+- Architect's notes, a learning order per cluster and self-check questions on every FICO topic.
+- New topic: Period-end & year-end close. New connections: asset depreciation to cost centers, Material Ledger, closing steps.
+
+## 2.2.0 (2026-12-12)
+
+- Wave 3: three new clusters. Build & operate (system landscape & transports, authorizations & roles, access governance, ABAP Cloud, CDS, RAP, OData), Integration (Integration Suite, Cloud Integration, API Management, RFC & BAPI, IDoc), Data & analytics (Business Data Cloud, Datasphere, BW/4HANA, Analytics Cloud).
+- New journeys: Build a Fiori app (RAP), Data-to-Insight.
+- New verified T-codes: SCC4, PFCG, SU01, SU10, SEGW.
+
+## 2.1.0 (2026-12-12)
+
+- Wave 2: three new clusters. People (SuccessFactors, Employee Central, Recruiting & Onboarding, Talent management, SAP HCM for S/4HANA), Spend management (Ariba, Business Network, Concur, Fieldglass), Customer experience (portfolio, Sales Cloud, Service Cloud, Commerce Cloud, Emarsys).
+- Logistics adds SAP IBP and Transportation Management.
+- New journeys: Hire-to-Retire, Source-to-Pay (Ariba), Lead-to-Cash.
+
+## 2.0.0 (2026-12-12)
+
+- Redesign: zoomable map with clusters, plain-language topic pages (why, how it works, building blocks, ECC vs S/4HANA, where you do it), numbered footnotes with confidence, journey stepper with postings.
+- 12 new topics researched from SAP sources: Business Partner, Material master, Bank & cash, Tax, Cost centers & internal orders, Profit center accounting, Product costing, Margin analysis, Production planning, Quality management, Maintenance, EWM.
+- Organisational structure expanded with logistics and controlling units.
+- New journey: Plan-to-Produce. Order-to-Cash and Procure-to-Pay now show documents and debit/credit postings per step.
+- All v1.1 facts and archive entries kept under each topic's 'Good to know'.
+
+## 1.1.0 (2026-12-12)
+
+- Added 5 nodes from the contributed FICO notes: Enterprise structure, FI-GL, FI-AP, FI-AR, FI-AA (24 facts).
+- New facts: MM automatic account determination (OBYC), SD revenue account determination (VKOA), CO cost elements as G/L accounts.
+- Archived 3 ECC facts: KA01/KA06 cost elements, XD/XK customer and vendor maintenance, classic Asset Accounting.
+- Two conflicts shown, not resolved: house bank transactions (FI12 vs FI12_HBANK) and XD/XK codes vs business partner.
+- Order-to-Cash now runs SD → AR → universal journal; Procure-to-Pay runs MM → AP → universal journal.
+- The contributed study notes added as user sources (document and page).
+
+## 1.0.0 (2026-12-12)
+
+- First release: 14 nodes, 20 edges, 4 flows (Order-to-Cash, Procure-to-Pay, Record-to-Report, architecture request path).
+- Knowledge model stored as one JSON block; detail panel with confidence, validity, sources, lens notes and archive.
+- Archived the old name 'GROW with SAP' in favour of 'SAP GROW' (relaunched 2026).
