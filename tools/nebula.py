@@ -48,7 +48,8 @@ def main():
             nodes.append({"id": nid, "cluster": "g-" + g, "type": "concept", "title": c["title"], "short": c["title"],
                           "summary": f"{len(ids)} topics in {title}.",
                           "link": f"guides/{g}/index.html#topic-{first}", "linkText": f"Open {c['title']} in the {ui.get('subject', g)} guide",
-                          "topic": {"why": {"t": f"{len(ids)} topics: " + ", ".join(names) + ".", "s": [key], "v": [], "c": "high"}}})
+                          "links": [[n.get("short") or n["title"], f"guides/{g}/index.html#topic-{n['id']}"] for n in ids],
+                          "topic": {"why": {"t": f"{len(ids)} topics in this area. Tap one below to open it in the {ui.get('subject', g)} guide.", "s": [key], "v": [], "c": "high"}}})
             if d["meta"].get("centre") in [n["id"] for n in ids]:
                 hub_area = nid
         clusters.append({"id": "g-" + g, "title": title, "color": GCOL.get(g, ["#475569", "#a3b1c2"]),
@@ -84,7 +85,7 @@ def main():
     n_topics = sum(len(guides[g]["nodes"]) for g in order)
     data = {"meta": {"guideVersion": "1.1.0", "appVersion": "1.1.0", "contentVersion": "1.1.0", "lastUpdated": "2026-12-13", "centre": "",
                      "validTags": ["As of 2026-12"],
-                     "ui": {"title": "The Knowledge Nebula", "subject": "the Nebula", "noLens": True,
+                     "ui": {"title": "The Knowledge Nebula", "subject": "the Nebula", "noLens": True, "itemWord": "areas",
                             "search": "The Knowledge Nebula: a 3D star map that joins independent, sourced study guides (SAP, Python and MySQL) as galaxies. Each star is an area of a guide and opens it; bridges will show sourced links where two guides teach the same subject. Deep navy space with coloured galaxies, like a star chart.",
                             "tier1": "confirmed by the publisher's own pages", "tier2": "the guides in this Nebula"},
                      "about": ["The Knowledge Nebula joins independent study guides. Each galaxy is one guide; each star is an area of that guide and opens it.",

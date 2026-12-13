@@ -71,7 +71,7 @@ svg{display:block;width:100%;height:100%}
 /* panel */
 #panel{position:absolute;z-index:6;top:0;right:0;bottom:0;width:min(580px,100%);background:var(--panel);border-left:1px solid var(--line);transform:translateX(105%);transition:transform .35s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
 #panel.open{transform:none}
-.pclose{position:absolute;top:12px;right:12px;z-index:2}
+.pclose{position:absolute;top:12px;right:12px;z-index:4}
 .pb{overflow:auto;padding:22px 26px 40px;flex:1}
 .kick{display:flex;gap:8px;align-items:center;font-size:13px;font-weight:700;color:var(--cc)}
 .kick i{width:10px;height:10px;border-radius:50%;background:var(--cc)}
@@ -103,6 +103,16 @@ td code{font-weight:800;font-size:13px;background:var(--soft);padding:1px 6px;bo
 .tabs button{flex:none;border:0;background:none;padding:12px 10px 10px;font:inherit;font-weight:700;font-size:14px;color:var(--mute);border-bottom:3px solid transparent;white-space:nowrap;cursor:pointer;min-height:44px}
 .tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--cc)}
 .tabs small{font-weight:600;opacity:.95;margin-left:4px;font-size:12px}
+.navbar{position:sticky;top:-22px;z-index:3;display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:-22px -26px 14px;padding:10px 64px 10px 26px;background:var(--panel);border-bottom:1px solid var(--line)}
+.navbar button{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;min-height:36px;max-width:46%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.navbar button:disabled{opacity:.4;cursor:default}
+.navbar .sp{flex:1}
+.navbar .pos{font-size:12px;color:var(--mute);font-weight:700}
+.area{margin:14px 0 0;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.area b{display:block;font-size:12px;color:var(--mute);margin-bottom:6px}
+.area .alist{display:flex;flex-wrap:wrap;gap:6px}
+.area .alist button,.area .alist a{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;min-height:36px;text-decoration:none;display:inline-flex;align-items:center}
+.area .alist [aria-current=true]{background:var(--cc);color:var(--bg);border-color:var(--cc)}
 .lp{margin:16px 0 0;background:var(--soft);border-radius:14px;padding:10px 12px}
 .lp b{display:block;font-size:12px;color:var(--mute);margin-bottom:6px}
 .lp ol{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none;counter-reset:lp}
@@ -196,6 +206,9 @@ body.po #legend,body.po #hint,body.jo #hint,body.jo #zoom{display:none}
  body.po header{padding-right:12px}
  #panel{top:auto;height:90vh;width:100%;border-left:0;border-top:1px solid var(--line);border-radius:18px 18px 0 0;transform:translateY(105%)}
  .pb{padding:18px 18px 40px}
+ .navbar{top:-18px;margin:-18px -18px 12px;padding:8px 60px 8px 14px;flex-wrap:nowrap;gap:4px}
+ .navbar button{padding:6px 10px;min-width:40px}
+ .navbar .tx{display:none}
  dl.blocks{grid-template-columns:minmax(0,1fr)}
  .wt th:nth-child(4),.wt td:nth-child(4){display:none}.vm{display:block;margin-top:4px}
  #hint{display:none}
@@ -417,13 +430,18 @@ function srcHTML(){return `<ol class="srcs">${fnList.map((k,i)=>{const s=KG.sour
 // ---- topic page
 function tabsOf(n){const t=n.topic||{};const ne=KG.edges.filter(e=>e.from===n.id||e.to===n.id).length;const nc=(t.config||[]).reduce((a,g)=>a+g.rows.length,0);
  return [['u','Understand',''],['c','Connections',ne],['k','Configure',nc],['r','Run',(t.where||[]).length+(t.apps||[]).length],['q','Check yourself',(t.quiz||[]).length]].filter(x=>x[0]==='u'||x[2])}
+function areaList(c){const ids=KG.nodes.filter(x=>x.cluster===c).map(x=>x.id);const cl=clById[c];const first=(cl&&cl.learn||[]).filter(i=>ids.includes(i));return first.concat(ids.filter(i=>!first.includes(i)))}
+const NAV={st:[],i:-1};
+function navHTML(n){const L=areaList(n.cluster),k=L.indexOf(n.id),pv=k>0?byId[L[k-1]]:null,nx=k<L.length-1?byId[L[k+1]]:null;
+ return `<nav class="navbar" aria-label="Topic navigation"><button data-nav="back" ${NAV.i>0?'':'disabled'} aria-label="Back to the previous topic you opened">←<span class="tx"> Back</span></button><button data-nav="fwd" ${NAV.i<NAV.st.length-1?'':'disabled'} aria-label="Forward"><span class="tx">Forward </span>→</button><span class="sp"></span><button data-go="${pv?esc(pv.id):''}" ${pv?'':'disabled'} title="${pv?esc(pv.title):''}" aria-label="Previous topic in this area${pv?': '+esc(pv.title):''}">‹<span class="tx"> Prev</span></button><span class="pos">${k+1} / ${L.length}</span><button data-go="${nx?esc(nx.id):''}" ${nx?'':'disabled'} title="${nx?esc(nx.title):''}" aria-label="Next topic in this area${nx?': '+esc(nx.title):''}"><span class="tx">Next </span>›</button></nav>`}
+function areaHTML(n){const cl=clById[n.cluster];const L=areaList(n.cluster);let h=n.links&&n.links.length?`<div class="area" style="--cc:${cc(n.cluster)}"><b>Open a topic (${n.links.length})</b><div class="alist">${n.links.map(l=>`<a href="${esc(l[1])}">${esc(l[0])}</a>`).join('')}</div></div>`:'';h+=`<div class="area" style="--cc:${cc(n.cluster)}"><b>All ${L.length} ${esc(U.itemWord||'topics')} in ${esc(cl?cl.title:'this area')}</b><div class="alist">${L.map(i=>`<button data-go="${esc(i)}" ${i===n.id?'aria-current="true"':''}>${esc(byId[i].short||byId[i].title)}</button>`).join('')}</div></div>`;return h}
 function topicHTML(n){fresh();const t=n.topic||{},cl=clById[n.cluster];let h='';const tabs=tabsOf(n);if(!tabs.some(x=>x[0]===tab))tab='u';
- h+=learnBar()+`<div class="kick" style="--cc:${cc(n.cluster)}"><i></i>${esc(cl?cl.title:'')}</div><h2>${esc(n.title)}</h2>`;
+ h+=navHTML(n)+learnBar()+`<div class="kick" style="--cc:${cc(n.cluster)}"><i></i>${esc(cl?cl.title:'')}</div><h2>${esc(n.title)}</h2>`;
  if(n.link)h+=`<p><a class="btn pri golink" href="${esc(n.link)}">${esc(n.linkText||'Open')} →</a></p>`;
  if(t.why)h+=`<p class="lead">${esc(t.why.t)}${fn(t.why.s,t.why.c)}</p>${chips(t.why.v)}`;else h+=`<p class="lead">${esc(n.summary)}</p>`;
  h+=`<div class="tabs" role="tablist" style="--cc:${cc(n.cluster)}">${tabs.map(x=>`<button role="tab" data-tab="${x[0]}" aria-selected="${x[0]===tab}">${x[1]}${x[2]!==''?`<small>${x[2]}</small>`:''}</button>`).join('')}</div>`;
  if(tab==='u'){
-  if(cl&&cl.learn&&cl.learn.includes(n.id))h+=`<div class="lp" style="--cc:${cc(n.cluster)}"><b>Suggested learning order · ${esc(cl.title)}</b><ol>${cl.learn.filter(i=>byId[i]).map(i=>`<li><button data-go="${esc(i)}" ${i===n.id?'aria-current="true"':''}>${esc(byId[i].short||byId[i].title)}</button></li>`).join('')}</ol></div>`;
+  h+=areaHTML(n);
   if(lens==='switching'&&t.think)h+=`<div class="lens"><b>Think of it as (an analogy, not a spec)</b>${esc(t.think)}</div>`;
   if(lens==='working'&&t.work&&t.work.length)h+=`<div class="lens"><b>In practice</b><ul>${t.work.map(w=>`<li>${esc(w.t)}${fn(w.s,w.c)}</li>`).join('')}</ul></div>`;
   if(t.how&&t.how.steps)h+=`<h3>How it works${fn(t.how.s,t.how.c)} ${chips(t.how.v)}</h3><ol class="steps" style="--cc:${cc(n.cluster)}">${t.how.steps.map(s=>`<li><b>${esc(s[0])}</b><span>${esc(s[1])}</span></li>`).join('')}</ol>`;
@@ -449,15 +467,18 @@ function topicHTML(n){fresh();const t=n.topic||{},cl=clById[n.cluster];let h='';
  h+=`<h3>Sources</h3>${srcHTML()}<p class="empty">Last verified ${esc(KG.meta.lastUpdated)}. Yellow numbers: ${esc(U.tier1)}; outlined numbers: ${esc(U.tier2)}.</p>`;
  h+=`<details class="arch"><summary>Archive (${(n.archive||[]).length})</summary>${arch||'<p class="empty">No superseded facts. When a fact is replaced, the old version moves here with the date, reason and replacement.</p>'}</details>`;
  return codeify(h)}
-function openTopic(id,keepJourney){const n=byId[id];if(!n)return;if(journey&&!keepJourney)stopJourney();sel=id;
+function openTopic(id,keepJourney,how){const n=byId[id];if(!n)return;if(journey&&!keepJourney)stopJourney();
+ if(!how){if(NAV.st[NAV.i]!==id){NAV.st=NAV.st.slice(0,NAV.i+1);NAV.st.push(id);NAV.i=NAV.st.length-1}}sel=id;
  $('pbody').innerHTML=topicHTML(n);$('pbody').scrollTop=0;$('panel').classList.add('open');document.body.classList.add('po');highlight();
  if(!journey){const nb=[id,...KG.edges.filter(e=>e.from===id||e.to===id).map(e=>e.from===id?e.to:e.from)];fitNodes(nb,1.5)}
- try{history.replaceState(null,'','#topic-'+id)}catch(e){}say('Opened '+n.title)}
+ try{if(how==='pop')0;else if(location.hash==='#topic-'+id)history.replaceState(null,'','#topic-'+id);else history.pushState(null,'','#topic-'+id)}catch(e){}say('Opened '+n.title)}
+function navGo(d){const j=NAV.i+d;if(j<0||j>=NAV.st.length)return;NAV.i=j;openTopic(NAV.st[j],false,'nav')}
+window.addEventListener('popstate',()=>{const h=location.hash.slice(1);if(h.startsWith('topic-')&&byId[h.slice(6)]){const id=h.slice(6);const k=NAV.st.lastIndexOf(id);if(k>=0)NAV.i=k;openTopic(id,false,'pop')}else if(sel&&!h)closeTopic(true)});
 function openEdge(i){const e=KG.edges[i];if(!e)return;const id=(sel===e.to)?e.to:e.from;tab='c';openTopic(id);const card=$('pbody').querySelector(`.conn[data-e="${i}"]`);if(card){card.scrollIntoView({block:'center',behavior:reduce.matches?'auto':'smooth'});card.classList.add('flash');setTimeout(()=>card.classList.remove('flash'),1600)}}
-function closeTopic(){if(LRN){LRN=null;setMode('explore',true)}sel=null;$('panel').classList.remove('open');document.body.classList.remove('po');highlight();if(!journey)fitAll();try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
-$('pclose').onclick=closeTopic;
+function closeTopic(pop){if(LRN){LRN=null;setMode('explore',true)}sel=null;$('panel').classList.remove('open');document.body.classList.remove('po');highlight();if(!journey)fitAll();if(pop!==true&&location.hash)try{history.pushState(null,'',location.pathname+location.search)}catch(e){}}
+$('pclose').onclick=()=>closeTopic();
 $('pbody').addEventListener('click',e=>{const s=e.target.closest('sup.fn');if(s){const f=s.dataset.fn.split(',')[0];const li=$('src-'+f);if(li){li.scrollIntoView({block:'center',behavior:reduce.matches?'auto':'smooth'});li.classList.add('flash');setTimeout(()=>li.classList.remove('flash'),1400)}return}
- const b=e.target.closest('button');if(!b)return;if(b.dataset.tab){tab=b.dataset.tab;const pb=$('pbody');const tb=pb.querySelector('.tabs');const off=tb?tb.offsetTop:0;const keep=pb.scrollTop>off;pb.innerHTML=topicHTML(byId[sel]);if(keep){const t2=pb.querySelector('.tabs');pb.scrollTop=t2?t2.offsetTop:0}pb.querySelector('[data-tab="'+tab+'"]').focus();return}if(b.dataset.go)openTopic(b.dataset.go);if(b.dataset.flow){closeTopic();startJourney(b.dataset.flow)}});
+ const b=e.target.closest('button');if(!b)return;if(b.dataset.tab){tab=b.dataset.tab;const pb=$('pbody');const tb=pb.querySelector('.tabs');const off=tb?tb.offsetTop:0;const keep=pb.scrollTop>off;pb.innerHTML=topicHTML(byId[sel]);if(keep){const t2=pb.querySelector('.tabs');pb.scrollTop=t2?t2.offsetTop:0}pb.querySelector('[data-tab="'+tab+'"]').focus();return}if(b.dataset.nav){navGo(b.dataset.nav==='back'?-1:1);return}if(b.dataset.go)openTopic(b.dataset.go);if(b.dataset.flow){closeTopic();startJourney(b.dataset.flow)}});
 
 // ---- journeys
 let raf=null;
