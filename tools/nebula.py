@@ -85,12 +85,12 @@ def main():
     data = {"meta": {"guideVersion": "1.0.0", "appVersion": "1.0.0", "contentVersion": "1.0.0", "lastUpdated": "2026-12-13", "centre": "",
                      "validTags": ["As of 2026-12"],
                      "ui": {"title": "The Knowledge Nebula", "subject": "the Nebula", "noLens": True,
-                            "search": "The Knowledge Nebula: a 3D star map that joins independent, sourced study guides (SAP and Python) as galaxies. Each star is an area of a guide and opens it; glowing bridges show sourced links between subjects, such as SAP HANA's Python clients. Deep navy space with coloured galaxies, like a star chart.",
+                            "search": "The Knowledge Nebula: a 3D star map that joins independent, sourced study guides (SAP and Python) as galaxies. Each star is an area of a guide and opens it; bridges will show sourced links where two guides teach the same subject. Deep navy space with coloured galaxies, like a star chart.",
                             "tier1": "confirmed by the publisher's own pages", "tier2": "the guides in this Nebula"},
                      "about": ["The Knowledge Nebula joins independent study guides. Each galaxy is one guide; each star is an area of that guide and opens it.",
-                               "Bridges between galaxies are shown only where a source confirms the link. Lines inside a galaxy sum up that guide's connections between two areas.",
+                               "Bridges between galaxies are shown only where both guides teach the shared subject and a source confirms the link. There are none yet. Lines inside a galaxy sum up that guide's connections between two areas.",
                                f"{len(order)} guides, {n_topics} topics. Not affiliated with or endorsed by SAP SE or the Python Software Foundation. Content CC BY 4.0, code MIT."],
-                     "changelog": [{"version": "1.0.0", "date": "2026-12-13", "changes": ["First Nebula: SAP and Python galaxies, one sourced bridge (SAP HANA Python clients)."]}]},
+                     "changelog": [{"version": "1.0.0", "date": "2026-12-13", "changes": ["First Nebula: SAP and Python galaxies. No bridges yet: the two guides share no subject that both of them teach."]}]},
             "sources": sources, "nodes": nodes, "edges": edges, "flows": [], "clusters": clusters}
     tpl = (REPO / "engine" / "template.html").read_text(encoding="utf-8")
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")

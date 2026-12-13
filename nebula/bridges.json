@@ -1,10 +1,18 @@
 {
  "sources": {
-  "PYPI_HDBCLI": {"label": "PyPI: hdbcli, the SAP HANA Python client by SAP SE (PEP 249 database API), version 2.30.32, Nov 2026", "url": "https://pypi.org/project/hdbcli/", "tier": 1, "checked": "2026-12-13"},
-  "PYPI_HANAML": {"label": "PyPI: hana-ml, SAP's Python machine learning client for SAP HANA (DataFrames, PAL and APL algorithms in the database), Sep 2026", "url": "https://pypi.org/project/hana-ml/", "tier": 1, "checked": "2026-12-13"}
+  "PYPI_HDBCLI": {
+   "label": "PyPI: hdbcli, the SAP HANA Python client by SAP SE (PEP 249 database API), version 2.30.32, Nov 2026",
+   "url": "https://pypi.org/project/hdbcli/",
+   "tier": 1,
+   "checked": "2026-12-13"
+  },
+  "PYPI_HANAML": {
+   "label": "PyPI: hana-ml, SAP's Python machine learning client for SAP HANA (DataFrames, PAL and APL algorithms in the database), Sep 2026",
+   "url": "https://pypi.org/project/hana-ml/",
+   "tier": 1,
+   "checked": "2026-12-13"
+  }
  },
- "bridges": [
-  {"from": "sap:hana", "to": "python:py-modules", "label": "Python clients",
-   "how": {"t": "SAP publishes two Python packages for SAP HANA. hdbcli is the database client that follows Python's standard database API (connect, cursor, execute). hana-ml adds DataFrames that query HANA tables without copying the data, and runs HANA's machine learning libraries (PAL and APL) inside the database. Both are installed with pip and imported like any other module.", "s": ["PYPI_HDBCLI", "PYPI_HANAML"], "v": ["As of 2026-12"], "c": "high"}}
- ]
+ "bridges": [],
+ "rule": "A bridge is allowed only when both topics it joins actually cover the shared subject in their own text, and a source confirms the link. A true fact that neither guide teaches is not enough."
 }

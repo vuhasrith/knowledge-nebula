@@ -20,7 +20,7 @@ Independent, sourced study guides, each shown as its own galaxy: an interactive 
 - `index.html` — the Nebula home page
 - `engine/template.html` — the shared 3D engine; each guide sets its labels, colours and layout in its data (`meta.ui`, `meta.centre`, cluster `color`, `pos`, `hub`)
 - `guides/<name>/data/*.json` — a guide's content; `guides/<name>/index.html` is generated
-- `nebula/bridges.json` — sourced links between guides (topic ids like `sap:hana` → `python:py-modules`)
+- `nebula/bridges.json` — links between guides. A bridge needs both topics to teach the shared subject and a source; none yet
 - `tools/nebula.py` — builds the Nebula home page from every guide and the bridges; stops on unknown topics or sources
 - `tools/build.py` — builds and checks every guide (`--guide sap` for one, `--check` to verify)
 - `tools/pdf_html.py` + `tools/make_pdf.cjs` — PDF export: `python3 tools/pdf_html.py guides/sap/data/sap-knowledge-graph.json build/sap.html && node tools/make_pdf.cjs build/sap.html guides/sap/sap-knowledge-graph.pdf`
