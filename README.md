@@ -2,6 +2,8 @@
 
 Independent, sourced study guides, each shown as its own galaxy: an interactive 3D map with Explore, Process, Learn and Interview practice modes, a flat-map fallback and a printable PDF. The Nebula home page joins the galaxies in one 3D space, with bridges only where a source confirms a real link between subjects.
 
+Map engine 5.0 adds a fly-through camera (Overview, Chase or First person), lit routes with a travelling signal, drifting stars, area clouds and glow, brighter stars for topics you have visited (saved only in your browser), a small guide star that reacts to what you do, and optional sounds. Settings has Fast mode, a 30/60 fps cap and a Space effects switch that follows your device's reduced-motion setting.
+
 **Open it:** https://vuhasrith.github.io/knowledge-nebula/
 
 | Galaxy | Status | Folder |

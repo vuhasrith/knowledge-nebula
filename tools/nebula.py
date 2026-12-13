@@ -83,7 +83,7 @@ def main():
         how = dict(b["how"]); how["t"] = f"{ft} ↔ {tt}: " + how["t"]
         edges.append({"from": fa, "to": ta, "label": b["label"], "kind": "flow", "how": how, "bridge": True})
     n_topics = sum(len(guides[g]["nodes"]) for g in order)
-    data = {"meta": {"guideVersion": "1.1.0", "appVersion": "1.1.0", "contentVersion": "1.1.0", "lastUpdated": "2026-12-13", "centre": "",
+    data = {"meta": {"guideVersion": "1.2.0", "appVersion": "1.2.0", "contentVersion": "1.1.0", "lastUpdated": "2026-12-13", "centre": "",
                      "validTags": ["As of 2026-12"],
                      "ui": {"title": "The Knowledge Nebula", "subject": "the Nebula", "noLens": True, "itemWord": "areas",
                             "search": "The Knowledge Nebula: a 3D star map that joins independent, sourced study guides (SAP, Python and MySQL) as galaxies. Each star is an area of a guide and opens it; bridges will show sourced links where two guides teach the same subject. Deep navy space with coloured galaxies, like a star chart.",
@@ -91,7 +91,7 @@ def main():
                      "about": ["The Knowledge Nebula joins independent study guides. Each galaxy is one guide; each star is an area of that guide and opens it.",
                                "Bridges between galaxies are shown only where both guides teach the shared subject and a source confirms the link. There are none yet. Lines inside a galaxy sum up that guide's connections between two areas.",
                                f"{len(order)} guides, {n_topics} topics. Not affiliated with or endorsed by SAP SE, the Python Software Foundation or Oracle (MySQL is a trademark of Oracle). Content CC BY 4.0, code MIT."],
-                     "changelog": [{"version": "1.1.0", "date": "2026-12-13", "changes": ["Third galaxy: MySQL study guide (21 topics from the MySQL class, every example run on MySQL 8.0). Topic pages now show worked examples. Still no bridges: none of the three guides teaches a subject another one also teaches."]}, {"version": "1.0.0", "date": "2026-12-13", "changes": ["First Nebula: SAP and Python galaxies. No bridges yet: the two guides share no subject that both of them teach."]}]},
+                     "changelog": [{"version": "1.2.0", "date": "2026-12-13", "changes": ["Map engine 5.0: fly-through camera, lit routes with a travelling signal, star layers, dust, area clouds and glow, visited stars glow brighter, a guide star that reacts, optional sounds and new settings. No content changes."]}, {"version": "1.1.0", "date": "2026-12-13", "changes": ["Third galaxy: MySQL study guide (21 topics from the MySQL class, every example run on MySQL 8.0). Topic pages now show worked examples. Still no bridges: none of the three guides teaches a subject another one also teaches."]}, {"version": "1.0.0", "date": "2026-12-13", "changes": ["First Nebula: SAP and Python galaxies. No bridges yet: the two guides share no subject that both of them teach."]}]},
             "sources": sources, "nodes": nodes, "edges": edges, "flows": [], "clusters": clusters}
     tpl = (REPO / "engine" / "template.html").read_text(encoding="utf-8")
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
