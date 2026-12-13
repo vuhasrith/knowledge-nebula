@@ -6,8 +6,11 @@ Independent, sourced study guides, each shown as its own galaxy: an interactive 
 
 | Galaxy | Status | Folder |
 |---|---|---|
-| SAP | Live (app 4.2.0, content 3.7.1) | [guides/sap](guides/sap/) |
-| Python | Live (1.0.0) | [guides/python](guides/python/) |
+| SAP | Live (app 4.2.1, content 3.7.2) | [guides/sap](guides/sap/) |
+| Python | Live (1.1.0) | [guides/python](guides/python/) |
+| MySQL | Live (1.0.0) | [guides/mysql](guides/mysql/) |
+
+**Run it on your own PC:** see [RUN-ON-YOUR-PC.md](RUN-ON-YOUR-PC.md).
 
 ## Accuracy rules (every guide)
 
@@ -16,6 +19,8 @@ Independent, sourced study guides, each shown as its own galaxy: an interactive 
 - `python3 tools/build.py` stops if anything lacks a source, uses an unknown source or validity tag, or has a connection without a type.
 
 ## Layout
+
+- `guides/mysql/practice/shop.sql` — the MySQL guide's sample tables, to type along in your own MySQL
 
 - `index.html` — the Nebula home page
 - `engine/template.html` — the shared 3D engine; each guide sets its labels, colours and layout in its data (`meta.ui`, `meta.centre`, cluster `color`, `pos`, `hub`)
@@ -27,4 +32,4 @@ Independent, sourced study guides, each shown as its own galaxy: an interactive 
 
 ## Licences
 
-Content: CC BY 4.0 (`LICENSE`). Code: MIT (`LICENSE-CODE`). Not official SAP or Python documentation; not affiliated with SAP SE or the Python Software Foundation. Product names are trademarks of their owners.
+Content: CC BY 4.0 (`LICENSE`). Code: MIT (`LICENSE-CODE`). Not official SAP or Python documentation; not affiliated with SAP SE, the Python Software Foundation or Oracle (MySQL is a trademark of Oracle). Product names are trademarks of their owners.

@@ -127,6 +127,7 @@ td code{font-weight:800;font-size:13px;background:var(--soft);padding:1px 6px;bo
 .cfg .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:4px}
 .cfg code{font-weight:800;font-size:13px;background:var(--panel);border:1px solid var(--line);padding:1px 6px;border-radius:6px}
 .cfg .dec{margin:4px 0 0;color:var(--ink);opacity:.9}
+figure.ex{margin:0 0 14px}figure.ex pre{margin:0;padding:10px 12px;border-radius:10px;overflow-x:auto;font:12.5px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre;max-height:420px;overflow-y:auto}figure.ex pre.code{background:var(--soft);border:1px solid var(--line)}figure.ex pre.out{background:#0b1020;color:#d7e3ff;border:1px solid var(--line)}figure.ex figcaption{font-size:12px;color:var(--mute);margin:8px 0 4px;font-weight:700}
 .quiz details{border:1px solid var(--line);border-radius:12px;margin:0 0 8px;padding:0 12px}
 .quiz summary{cursor:pointer;font-weight:700;padding:12px 0;font-size:14px;list-style-position:outside}
 .quiz details>div{padding:0 0 12px;font-size:14px}
@@ -427,6 +428,7 @@ function topicHTML(n){fresh();const t=n.topic||{},cl=clById[n.cluster];let h='';
   if(lens==='working'&&t.work&&t.work.length)h+=`<div class="lens"><b>In practice</b><ul>${t.work.map(w=>`<li>${esc(w.t)}${fn(w.s,w.c)}</li>`).join('')}</ul></div>`;
   if(t.how&&t.how.steps)h+=`<h3>How it works${fn(t.how.s,t.how.c)} ${chips(t.how.v)}</h3><ol class="steps" style="--cc:${cc(n.cluster)}">${t.how.steps.map(s=>`<li><b>${esc(s[0])}</b><span>${esc(s[1])}</span></li>`).join('')}</ol>`;
   if(t.blocks&&t.blocks.length)h+=`<h3>Key building blocks</h3><dl class="blocks">${t.blocks.map(b=>`<div><dt>${esc(b[0])}</dt><dd>${esc(b[1])}${fn(b[2])}</dd></div>`).join('')}</dl>`;
+  if(t.examples&&t.examples.length)h+=`<h3>Examples</h3>${t.examples.map(x=>`<figure class="ex">${x.code?`<pre class="code">${esc(x.code)}</pre>`:''}${x.output?`<figcaption>${esc(x.outLabel||'Output')}</figcaption><pre class="out">${esc(x.output)}</pre>`:''}${x.note?`<p class="note">${esc(x.note)}</p>`:''}</figure>`).join('')}`;
   if(t.arch&&t.arch.length)h+=`<h3>Architect's notes</h3><ul class="archn" style="--cc:${cc(n.cluster)}">${t.arch.map(a=>`<li>${esc(a.t)}${fn(a.s,a.c)} ${chips(a.v)}</li>`).join('')}</ul>`;
   if(t.change)h+=`<h3>${esc(U.changeTitle)}${fn(t.change.s,t.change.c)} ${chips(t.change.v)}</h3><div class="change"><div><b>${esc(U.changeA)}</b>${esc(t.change.ecc)}</div><div><b>${esc(U.changeB)}</b>${esc(t.change.s4)}</div></div>`;
   const js=KG.flows.filter(f=>f.steps.some(s=>s.node===n.id));

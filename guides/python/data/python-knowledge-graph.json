@@ -1,10 +1,17 @@
 {
  "meta": {
-  "guideVersion": "1.0.0",
+  "guideVersion": "1.1.0",
   "lastUpdated": "2026-12-13",
-  "contentVersion": "1.0.0",
-  "appVersion": "1.0.0",
+  "contentVersion": "1.1.0",
+  "appVersion": "1.1.0",
   "changelog": [
+   {
+    "version": "1.1.0",
+    "date": "2026-12-13",
+    "changes": [
+     "Added the 13, 14 and 18 June classes and the package files: file modes, tell() and seek(), from-import and star imports, packages and sys.path, and the even/odd files exercise."
+    ]
+   },
    {
     "version": "1.0.0",
     "date": "2026-12-13",
@@ -48,9 +55,7 @@
    "appsTitle": "More for this topic",
    "appsNote": "",
    "codeQ": "Which function or method?",
-   "codeKind": "Function and method questions",
-   "home": "../../index.html",
-   "homeText": "Knowledge Nebula"
+   "codeKind": "Function and method questions"
   }
  },
  "sources": {
@@ -444,8 +449,26 @@
    "tier": 4,
    "checked": "2026-12-13"
   },
+  "PYC_20250613": {
+   "label": "Class notebook and whiteboard notes, 13 Jun 2025 (user upload)",
+   "url": "",
+   "tier": 4,
+   "checked": "2026-12-13"
+  },
+  "PYC_20250614": {
+   "label": "Class notebook and whiteboard notes, 14 Jun 2025 (user upload)",
+   "url": "",
+   "tier": 4,
+   "checked": "2026-12-13"
+  },
   "PYC_20250617": {
    "label": "Class notebook and whiteboard notes, 17 Jun 2025 (user upload)",
+   "url": "",
+   "tier": 4,
+   "checked": "2026-12-13"
+  },
+  "PYC_20250618": {
+   "label": "Class notebook and whiteboard notes, 18 Jun 2025 (user upload)",
    "url": "",
    "tier": 4,
    "checked": "2026-12-13"
@@ -464,6 +487,12 @@
   },
   "PYC_20250626": {
    "label": "Class notebook and whiteboard notes, 26 Jun 2025 (user upload)",
+   "url": "",
+   "tier": 4,
+   "checked": "2026-12-13"
+  },
+  "PYC_FILES": {
+   "label": "Class example files, June 2025, no date on them (user upload)",
    "url": "",
    "tier": 4,
    "checked": "2026-12-13"
@@ -1116,6 +1145,12 @@
    "tier": 1,
    "checked": "2026-12-13"
   },
+  "PY_TUTORIAL_MODULES_HTML_MORE_ON_MODULES": {
+   "label": "Python docs: Tutorial: more on modules (from ... import)",
+   "url": "https://docs.python.org/3/tutorial/modules.html#more-on-modules",
+   "tier": 1,
+   "checked": "2026-12-13"
+  },
   "PY_LIBRARY_RANDOM_HTML_RANDOM_RANDINT": {
    "label": "Python docs: random.randint()",
    "url": "https://docs.python.org/3/library/random.html#random.randint",
@@ -1149,6 +1184,36 @@
   "PY_LIBRARY_FUNCTIONS_HTML_CLASSMETHOD": {
    "label": "Python docs: classmethod() and staticmethod()",
    "url": "https://docs.python.org/3/library/functions.html#classmethod",
+   "tier": 1,
+   "checked": "2026-12-13"
+  },
+  "PY_LIBRARY_IO_HTML_IO_IOBASE_WRITABLE": {
+   "label": "Python docs: io.IOBase.writable()",
+   "url": "https://docs.python.org/3/library/io.html#io.IOBase.writable",
+   "tier": 1,
+   "checked": "2026-12-13"
+  },
+  "PY_LIBRARY_IO_HTML_IO_UNSUPPORTEDOPERATION": {
+   "label": "Python docs: io.UnsupportedOperation",
+   "url": "https://docs.python.org/3/library/io.html#io.UnsupportedOperation",
+   "tier": 1,
+   "checked": "2026-12-13"
+  },
+  "PY_TUTORIAL_MODULES_HTML_PACKAGES": {
+   "label": "Python docs: Tutorial: packages",
+   "url": "https://docs.python.org/3/tutorial/modules.html#packages",
+   "tier": 1,
+   "checked": "2026-12-13"
+  },
+  "PY_TUTORIAL_MODULES_HTML_THE_MODULE_SEARCH_": {
+   "label": "Python docs: Tutorial: the module search path",
+   "url": "https://docs.python.org/3/tutorial/modules.html#the-module-search-path",
+   "tier": 1,
+   "checked": "2026-12-13"
+  },
+  "PY_LIBRARY_SYS_HTML_SYS_PATH": {
+   "label": "Python docs: sys.path",
+   "url": "https://docs.python.org/3/library/sys.html#sys.path",
    "tier": 1,
    "checked": "2026-12-13"
   }
@@ -7562,7 +7627,7 @@
       "code": "m = map(str.upper, ['a', 'b'])\nprint(m)\nprint(list(m))\nprint(list(m))",
       "stdin": null,
       "files": null,
-      "output": "<map object at 0x7fca2a3ed900>\n['A', 'B']\n[]\n",
+      "output": "<map object at 0x7fd87b966ec0>\n['A', 'B']\n[]\n",
       "note": "An iterator can be used up only once."
      }
     ],
@@ -7927,6 +7992,14 @@
       ]
      ],
      [
+      "A file can hold any…",
+      "A file can hold any text, even Python code. On 14 June process.py wrote two new programs (reverse a number, sum of digits) into .py files that then ran like any other script.",
+      [
+       "PY_TUTORIAL_INPUTOUTPUT_HTML_READING_AND_WR",
+       "PYC_20250610"
+      ]
+     ],
+     [
       "Watch out",
       "Forgetting the \\n with write() or writelines() runs everything onto one line.",
       [
@@ -7979,14 +8052,22 @@
       "files": null,
       "output": "Hello again\nHello\n",
       "note": ""
+     },
+     {
+      "code": "code = \"print('Hello from a file this program wrote')\\nprint(2 + 3)\\n\"\nwith open('hello_gen.py', 'w') as f:\n    f.write(code)\n\nimport hello_gen",
+      "stdin": null,
+      "files": null,
+      "output": "Hello from a file this program wrote\n5\n",
+      "note": "The same idea as process.py from class: write code to a .py file, then run it (here by importing it)."
      }
     ],
     "classDates": [
      "2025-06-10",
      "2025-06-11",
-     "2025-06-12"
+     "2025-06-12",
+     "2025-06-14"
     ],
-    "keywords": "file open read write append close readline readlines writelines mode r w a with"
+    "keywords": "file open read write append close readline readlines writelines mode r w a with process generate"
    },
    "facts": [],
    "archive": [],
@@ -8005,6 +8086,7 @@
      "s": [
       "PY_TUTORIAL_MODULES_HTML",
       "PY_TUTORIAL_MODULES_HTML_EXECUTING_MODULES_",
+      "PY_TUTORIAL_MODULES_HTML_MORE_ON_MODULES",
       "PY_LIBRARY_RANDOM_HTML_RANDOM_RANDINT",
       "PYC_20250617"
      ],
@@ -8066,8 +8148,32 @@
       ]
      ],
      [
-      "`if __name__ == '__main__':` is…",
-      "`if __name__ == '__main__':` is the usual guard for code that should run only when the file is run directly.",
+      "`from mymodule1 import x, y`…",
+      "`from mymodule1 import x, y` copies those names into your file, so you write x instead of mymodule1.x.",
+      [
+       "PY_TUTORIAL_MODULES_HTML",
+       "PYC_20250617"
+      ]
+     ],
+     [
+      "`from mymodule1 import *` brings…",
+      "`from mymodule1 import *` brings in every name that does not start with _. The docs advise against it in real programs: you can no longer see where a name came from.",
+      [
+       "PY_TUTORIAL_MODULES_HTML",
+       "PYC_20250617"
+      ]
+     ],
+     [
+      "Names clash silently",
+      "Names clash silently: the last import or assignment wins. After two star imports x belongs to the second module; after x = 'python' it is yours.",
+      [
+       "PY_TUTORIAL_MODULES_HTML",
+       "PYC_20250617"
+      ]
+     ],
+     [
+      "Top-level code in a module…",
+      "Top-level code in a module runs when it is imported (importing mymodule3 printed its values). Put it under `if __name__ == '__main__':` to run it only when the file itself is run (mymodule4).",
       [
        "PY_TUTORIAL_MODULES_HTML",
        "PYC_20250617"
@@ -8096,6 +8202,14 @@
        "PY_TUTORIAL_MODULES_HTML",
        "PYC_20250617"
       ]
+     ],
+     [
+      "mymodule1 has x = 10 and mymodule2 has x = 100. After from mymodule1 import * and then from mymodule2 import *, what is x?",
+      "100. The later import replaces the name.",
+      [
+       "PY_TUTORIAL_MODULES_HTML",
+       "PYC_20250617"
+      ]
      ]
     ],
     "examples": [
@@ -8114,16 +8228,53 @@
       "files": null,
       "output": "18\n",
       "note": "seed() makes the random numbers repeatable, handy for testing."
+     },
+     {
+      "code": "from mymodule1 import *\nfrom mymodule2 import *\nprint(x, y)\nx = 'python'\nprint(x, y)",
+      "stdin": null,
+      "files": {
+       "mymodule1.py": "x = 10\ny = 20\n",
+       "mymodule2.py": "x = 100\ny = 200\n"
+      },
+      "output": "100 200\npython 200\n",
+      "note": "The second star import replaces x and y from the first; the assignment then replaces x again."
+     },
+     {
+      "code": "import phones\nprint('I am in the main file')\nprint(phones.x)",
+      "stdin": null,
+      "files": {
+       "phones.py": "x = 'samsung'\ny = 'iphone'\n\nif __name__ == '__main__':\n    print(f'x = {x}')\n    print(f'y = {y}')\n"
+      },
+      "output": "I am in the main file\nsamsung\n",
+      "note": "The prints inside the __main__ guard did not run, because phones was imported, not run directly."
      }
     ],
     "classDates": [
      "2025-06-17",
+     "2025-06-18",
      "2025-04-25",
      "2025-06-02"
     ],
-    "keywords": "module import as __name__ __main__ __file__ random functools keyword"
+    "keywords": "module import as from star __name__ __main__ __file__ random functools keyword"
    },
-   "facts": [],
+   "facts": [
+    {
+     "id": "py-modules-fix1",
+     "text": "That screenshot came from running test10.py. test11.py prints x = python and y = mysql, because assignments after the imports replace the imported names.",
+     "validFor": [
+      "Python 3 (all current versions)"
+     ],
+     "confidence": "high",
+     "verified": "2026-12-13",
+     "sources": [
+      "PY_TUTORIAL_MODULES_HTML_MORE_ON_MODULES"
+     ],
+     "lens": {
+      "working": "Class notes said: The 18 June notes show test11.py (two star imports, then x = 'python' and y = 'mysql') printing x = 100 and y = 200.",
+      "switching": ""
+     }
+    }
+   ],
    "archive": [],
    "status": "current"
   },
@@ -8388,6 +8539,313 @@
      }
     }
    ],
+   "archive": [],
+   "status": "current"
+  },
+  {
+   "id": "py-filepos",
+   "type": "concept",
+   "cluster": "py-io",
+   "title": "File modes, tell() and seek()",
+   "short": "File modes, tell() and seek()",
+   "summary": "A file object remembers where the next read starts.",
+   "topic": {
+    "why": {
+     "t": "A file object remembers where the next read starts. f.tell() reports that position, f.seek(n) moves it, and f.seek(0) goes back to the start so you can read again. The mode decides what is allowed: f.readable() and f.writable() tell you, and writing to a file opened with 'r' raises io.UnsupportedOperation.",
+     "s": [
+      "PY_TUTORIAL_INPUTOUTPUT_HTML_METHODS_OF_FIL",
+      "PY_TUTORIAL_INPUTOUTPUT_HTML_READING_AND_WR",
+      "PY_LIBRARY_IO_HTML_IO_IOBASE_WRITABLE",
+      "PY_LIBRARY_IO_HTML_IO_UNSUPPORTEDOPERATION",
+      "PYC_20250613"
+     ],
+     "v": [
+      "Python 3 (all current versions)"
+     ],
+     "c": "high"
+    },
+    "how": {
+     "steps": [],
+     "t": "",
+     "s": [
+      "PY_TUTORIAL_INPUTOUTPUT_HTML_METHODS_OF_FIL"
+     ],
+     "v": [
+      "Python 3 (all current versions)"
+     ],
+     "c": "high"
+    },
+    "blocks": [
+     [
+      "A newly opened file starts…",
+      "A newly opened file starts at position 0. After `f.readline()` the position is just past that line's line ending.",
+      [
+       "PY_TUTORIAL_INPUTOUTPUT_HTML_METHODS_OF_FIL",
+       "PYC_20250613"
+      ]
+     ],
+     [
+      "`f.read(14)` reads 14 characters and…",
+      "`f.read(14)` reads 14 characters and moves the position on; the next read continues from there.",
+      [
+       "PY_TUTORIAL_INPUTOUTPUT_HTML_METHODS_OF_FIL",
+       "PYC_20250613"
+      ]
+     ],
+     [
+      "`f.seek(0)` rewinds to the start…",
+      "`f.seek(0)` rewinds to the start, so the same line can be read twice.",
+      [
+       "PY_TUTORIAL_INPUTOUTPUT_HTML_METHODS_OF_FIL",
+       "PYC_20250613"
+      ]
+     ],
+     [
+      "`f.writable()` is False for mode…",
+      "`f.writable()` is False for mode 'r'. The class program checked it and printed a message instead of crashing; calling `f.write()` anyway raises io.UnsupportedOperation: not writable.",
+      [
+       "PY_TUTORIAL_INPUTOUTPUT_HTML_METHODS_OF_FIL",
+       "PYC_20250613"
+      ]
+     ],
+     [
+      "`f.readable()` is True for 'r'…",
+      "`f.readable()` is True for 'r' and False for 'w' and 'a'.",
+      [
+       "PY_TUTORIAL_INPUTOUTPUT_HTML_METHODS_OF_FIL",
+       "PYC_20250613"
+      ]
+     ],
+     [
+      "Watch out",
+      "A position in a text file is not a character count to do sums with. On Windows every line ending is stored as two characters (\\r\\n), so the same file gives bigger numbers there than on Linux or macOS.",
+      [
+       "PY_TUTORIAL_INPUTOUTPUT_HTML_METHODS_OF_FIL"
+      ]
+     ],
+     [
+      "Watch out",
+      "In a text file, only `seek(0)` or a number that `tell()` gave you is safe to seek to.",
+      [
+       "PY_TUTORIAL_INPUTOUTPUT_HTML_METHODS_OF_FIL"
+      ]
+     ]
+    ],
+    "where": [],
+    "work": [],
+    "think": "",
+    "apps": [],
+    "config": [],
+    "arch": [],
+    "quiz": [
+     [
+      "What does this print?\nwith open('t.txt', 'w') as f:\n    f.write('abc\\ndef\\n')\nf = open('t.txt')\nf.read(2)\nprint(f.read(3))\nf.seek(0)\nprint(f.read(1))\nf.close()",
+      "c\nd\na",
+      [
+       "PY_TUTORIAL_INPUTOUTPUT_HTML_METHODS_OF_FIL",
+       "PYC_20250613"
+      ]
+     ],
+     [
+      "You open a file with mode 'r' and call f.write('x'). What happens?",
+      "io.UnsupportedOperation: not writable. Check f.writable() first, or open the file with 'w' or 'a'.",
+      [
+       "PY_TUTORIAL_INPUTOUTPUT_HTML_METHODS_OF_FIL",
+       "PYC_20250613"
+      ]
+     ]
+    ],
+    "examples": [
+     {
+      "code": "with open('test.txt', 'w') as f:\n    f.write('Hyderabad\\nBangalore\\nPune\\n')\n\nf = open('test.txt', 'r')\nprint('start at', f.tell())\nprint(repr(f.readline()))\nprint('now at', f.tell())\nf.seek(0)\nprint(repr(f.readline()))\nf.close()",
+      "stdin": null,
+      "files": null,
+      "output": "start at 0\n'Hyderabad\\n'\nnow at 10\n'Hyderabad\\n'\n",
+      "note": "Here the position after the first line is 10. The class ran on Windows and saw 11: see Watch out."
+     },
+     {
+      "code": "with open('test.txt', 'w') as f:\n    f.write('Hyderabad\\n')\n\nf = open('test.txt', 'r')\nprint(f.readable(), f.writable())\nf.write('Hello')",
+      "stdin": null,
+      "files": null,
+      "output": "True False\nTraceback (most recent call last):\n  line 6, in <module>\nio.UnsupportedOperation: not writable\n",
+      "note": ""
+     }
+    ],
+    "classDates": [
+     "2025-06-13"
+    ],
+    "keywords": "tell seek file pointer position readable writable UnsupportedOperation mode newline rewind"
+   },
+   "facts": [
+    {
+     "id": "py-filepos-fix1",
+     "text": "True on Windows, where each line ending takes two characters on disk. On Linux and macOS it is 10, so seek(11) starts one letter into the second line. The docs call a text-file position ‘an opaque number’: only seek to 0 or to a value tell() returned.",
+     "validFor": [
+      "Python 3 (all current versions)"
+     ],
+     "confidence": "high",
+     "verified": "2026-12-13",
+     "sources": [
+      "PY_TUTORIAL_INPUTOUTPUT_HTML_METHODS_OF_FIL"
+     ],
+     "lens": {
+      "working": "Class notes said: After reading the first line (Hyderabad) the file pointer is at 11, and seek(11) jumps to the start of the second line.",
+      "switching": ""
+     }
+    }
+   ],
+   "archive": [],
+   "status": "current"
+  },
+  {
+   "id": "py-packages",
+   "type": "concept",
+   "cluster": "py-io",
+   "title": "Packages and sys.path",
+   "short": "Packages and sys.path",
+   "summary": "A package is a folder of modules with an `__init__.py` file in it.",
+   "topic": {
+    "why": {
+     "t": "A package is a folder of modules with an `__init__.py` file in it. In class the folder measure held length.py and weight.py, so you could write from measure import length and call length.meters_to_cent(1.7). Python finds modules and packages by searching the folders listed in sys.path, and a program can add a folder to that list.",
+     "s": [
+      "PY_TUTORIAL_MODULES_HTML_PACKAGES",
+      "PY_TUTORIAL_MODULES_HTML_THE_MODULE_SEARCH_",
+      "PY_LIBRARY_SYS_HTML_SYS_PATH",
+      "PY_TUTORIAL_CONTROLFLOW_HTML_DOCUMENTATION_",
+      "PYC_FILES"
+     ],
+     "v": [
+      "Python 3 (all current versions)"
+     ],
+     "c": "high"
+    },
+    "how": {
+     "steps": [],
+     "t": "",
+     "s": [
+      "PY_TUTORIAL_MODULES_HTML_PACKAGES"
+     ],
+     "v": [
+      "Python 3 (all current versions)"
+     ],
+     "c": "high"
+    },
+    "blocks": [
+     [
+      "Four ways to import from…",
+      "Four ways to import from a package, all used in class: `from measure import length`, `from measure import length as l`, `from measure.length import meters_to_cent`, and `from measure.length import *`.",
+      [
+       "PY_TUTORIAL_MODULES_HTML_PACKAGES",
+       "PYC_FILES"
+      ]
+     ],
+     [
+      "`import measure` runs `measure/__init__.py`. In…",
+      "`import measure` runs `measure/__init__.py`. In class it defined a help() function whose docstring describes the package.",
+      [
+       "PY_TUTORIAL_MODULES_HTML_PACKAGES",
+       "PYC_FILES"
+      ]
+     ],
+     [
+      "`__init__.py` may be empty. It…",
+      "`__init__.py` may be empty. It is what makes Python treat the folder as a regular package.",
+      [
+       "PY_TUTORIAL_MODULES_HTML_PACKAGES",
+       "PYC_FILES"
+      ]
+     ],
+     [
+      "The string just under a…",
+      "The string just under a def line is the function's docstring. `length.meters_to_cent.__doc__` prints it.",
+      [
+       "PY_TUTORIAL_MODULES_HTML_PACKAGES",
+       "PYC_FILES"
+      ]
+     ],
+     [
+      "Python looks for modules in…",
+      "Python looks for modules in the folders in sys.path, starting with the folder of the script you ran. To use a package stored elsewhere, the class added its parent folder: `sys.path.append(os.path.dirname(os.path.dirname(__file__)))`.",
+      [
+       "PY_TUTORIAL_MODULES_HTML_PACKAGES",
+       "PYC_FILES"
+      ]
+     ],
+     [
+      "Watch out",
+      "Do not name your own file random.py or math.py. The script's folder comes first in sys.path, so import random would load your file instead of the standard module.",
+      [
+       "PY_TUTORIAL_MODULES_HTML_PACKAGES"
+      ]
+     ],
+     [
+      "Watch out",
+      "A fixed path such as `sys.path.append('D:\\\\...')` only works on the computer it was written on. Building the path from __file__, as the class did, keeps it portable.",
+      [
+       "PY_TUTORIAL_MODULES_HTML_PACKAGES"
+      ]
+     ]
+    ],
+    "where": [],
+    "work": [],
+    "think": "",
+    "apps": [],
+    "config": [],
+    "arch": [],
+    "quiz": [
+     [
+      "What file must a folder contain to be a regular package?",
+      "`__init__.py`. It can be empty.",
+      [
+       "PY_TUTORIAL_MODULES_HTML_PACKAGES",
+       "PYC_FILES"
+      ]
+     ],
+     [
+      "measure/length.py defines meters_to_cent. Which import lets you call meters_to_cent(2) with no prefix?",
+      "`from measure.length import meters_to_cent`",
+      [
+       "PY_TUTORIAL_MODULES_HTML_PACKAGES",
+       "PYC_FILES"
+      ]
+     ],
+     [
+      "What does this print?\ndef f():\n    '''Adds one.'''\n    return 1\nprint(f.__doc__)",
+      "Adds one.",
+      [
+       "PY_TUTORIAL_MODULES_HTML_PACKAGES",
+       "PYC_FILES"
+      ]
+     ]
+    ],
+    "examples": [
+     {
+      "code": "from measure import length\nfrom measure.weight import kilograms_to_grams as kg_to_g\nprint(length.meters_to_cent(1.7))\nprint(length.centimeters_to_meters(850))\nprint(kg_to_g(2.4))\nprint(length.meters_to_cent.__doc__)",
+      "stdin": null,
+      "files": {
+       "measure/__init__.py": "def help():\n    \"\"\"This package has two modules: length and weight.\"\"\"\n",
+       "measure/length.py": "def meters_to_cent(val):\n    \"\"\"Convert meters to centimeters.\"\"\"\n    return val * 100\n\ndef centimeters_to_meters(val):\n    \"\"\"Convert centimeters to meters.\"\"\"\n    return val / 100\n",
+       "measure/weight.py": "def kilograms_to_grams(val):\n    \"\"\"Convert kilograms to grams.\"\"\"\n    return val * 1000\n\ndef grams_to_kilograms(val):\n    \"\"\"Convert grams to kilograms.\"\"\"\n    return val / 1000\n"
+      },
+      "output": "170.0\n8.5\n2400.0\nConvert meters to centimeters.\n",
+      "note": "The measure folder with its three files is created next to this example before it runs."
+     },
+     {
+      "code": "import measure\nprint(measure.help.__doc__)\nfrom measure import weight as w\nprint(w.grams_to_kilograms(720))",
+      "stdin": null,
+      "files": {
+       "measure/__init__.py": "def help():\n    \"\"\"This package has two modules: length and weight.\"\"\"\n",
+       "measure/length.py": "def meters_to_cent(val):\n    \"\"\"Convert meters to centimeters.\"\"\"\n    return val * 100\n\ndef centimeters_to_meters(val):\n    \"\"\"Convert centimeters to meters.\"\"\"\n    return val / 100\n",
+       "measure/weight.py": "def kilograms_to_grams(val):\n    \"\"\"Convert kilograms to grams.\"\"\"\n    return val * 1000\n\ndef grams_to_kilograms(val):\n    \"\"\"Convert grams to kilograms.\"\"\"\n    return val / 1000\n"
+      },
+      "output": "This package has two modules: length and weight.\n0.72\n",
+      "note": ""
+     }
+    ],
+    "classDates": [],
+    "keywords": "package __init__ folder measure length weight sys.path append docstring __doc__ dotted import"
+   },
+   "facts": [],
    "archive": [],
    "status": "current"
   }
@@ -9288,6 +9746,70 @@
     ],
     "c": "high"
    }
+  },
+  {
+   "from": "py-files",
+   "to": "py-filepos",
+   "label": "leads to",
+   "kind": "platform",
+   "how": {
+    "t": "tell() and seek() move around inside the same file objects",
+    "s": [
+     "PY_TUTORIAL_INPUTOUTPUT_HTML_METHODS_OF_FIL"
+    ],
+    "v": [
+     "Python 3 (all current versions)"
+    ],
+    "c": "high"
+   }
+  },
+  {
+   "from": "py-exceptions",
+   "to": "py-filepos",
+   "label": "leads to",
+   "kind": "platform",
+   "how": {
+    "t": "Writing to a read-only file raises io.UnsupportedOperation",
+    "s": [
+     "PY_TUTORIAL_INPUTOUTPUT_HTML_METHODS_OF_FIL"
+    ],
+    "v": [
+     "Python 3 (all current versions)"
+    ],
+    "c": "high"
+   }
+  },
+  {
+   "from": "py-modules",
+   "to": "py-packages",
+   "label": "leads to",
+   "kind": "platform",
+   "how": {
+    "t": "A package is a folder of modules imported with dotted names",
+    "s": [
+     "PY_TUTORIAL_MODULES_HTML_PACKAGES"
+    ],
+    "v": [
+     "Python 3 (all current versions)"
+    ],
+    "c": "high"
+   }
+  },
+  {
+   "from": "py-functions",
+   "to": "py-packages",
+   "label": "leads to",
+   "kind": "platform",
+   "how": {
+    "t": "Docstrings describe the functions a package offers",
+    "s": [
+     "PY_TUTORIAL_MODULES_HTML_PACKAGES"
+    ],
+    "v": [
+     "Python 3 (all current versions)"
+    ],
+    "c": "high"
+   }
   }
  ],
  "flows": [
@@ -9882,12 +10404,39 @@
      ]
     },
     {
+     "node": "py-filepos",
+     "title": "13 Jun 2025",
+     "what": "File modes, tell() and seek()",
+     "doc": "",
+     "s": [
+      "PYC_20250613"
+     ]
+    },
+    {
+     "node": "py-files",
+     "title": "14 Jun 2025",
+     "what": "Reading and writing files",
+     "doc": "",
+     "s": [
+      "PYC_20250614"
+     ]
+    },
+    {
      "node": "py-modules",
      "title": "17 Jun 2025",
      "what": "Modules and import",
      "doc": "",
      "s": [
       "PYC_20250617"
+     ]
+    },
+    {
+     "node": "py-modules",
+     "title": "18 Jun 2025",
+     "what": "Modules and import",
+     "doc": "",
+     "s": [
+      "PYC_20250618"
      ]
     },
     {
@@ -10288,6 +10837,61 @@
    "code": "table = int(input('table number : '))\nstart = int(input('starts at : '))\nend = int(input('ends at : '))\nif not 1 <= table <= 10:\n    print(table, 'is an invalid table number')\nelif start >= end:\n    print('start value should be lesser than end value')\nelse:\n    for i in range(start, end + 1):\n        print(f'{table} * {i} = {table * i}')",
    "stdin": "7\n1\n5",
    "output": "table number : 7\nstarts at : 1\nends at : 5\n7 * 1 = 7\n7 * 2 = 14\n7 * 3 = 21\n7 * 4 = 28\n7 * 5 = 35\n"
+  },
+  {
+   "id": "py-prog-evenodd",
+   "title": "Even and odd numbers into two files",
+   "description": "Read the comma-separated numbers in sample.txt, then write the even ones to even.txt and the odd ones to odd.txt, each ending with its total. This was the exercise set on 14 June.",
+   "steps": [
+    {
+     "node": "py-files",
+     "title": "Step 1",
+     "what": "Read the whole file and split it on commas.",
+     "doc": "",
+     "s": [
+      "PYC_20250614"
+     ]
+    },
+    {
+     "node": "py-clean",
+     "title": "Step 2",
+     "what": "Turn each piece into an int.",
+     "doc": "",
+     "s": [
+      "PYC_20250614"
+     ]
+    },
+    {
+     "node": "py-comprehensions",
+     "title": "Step 3",
+     "what": "Use % 2 to sort the numbers into two lists.",
+     "doc": "",
+     "s": [
+      "PYC_20250614"
+     ]
+    },
+    {
+     "node": "py-arith",
+     "title": "Step 4",
+     "what": "Write each list to its own file, one number per line, then a Total line.",
+     "doc": "",
+     "s": [
+      "PYC_20250614"
+     ]
+    },
+    {
+     "node": "py-arith",
+     "title": "Step 5",
+     "what": "Read both files back to check them.",
+     "doc": "",
+     "s": [
+      "PYC_20250614"
+     ]
+    }
+   ],
+   "code": "with open('sample.txt') as f:\n    numbers = [int(n) for n in f.read().split(',')]\n\nevens = [n for n in numbers if n % 2 == 0]\nodds = [n for n in numbers if n % 2 != 0]\n\nfor name, group in (('even.txt', evens), ('odd.txt', odds)):\n    with open(name, 'w') as f:\n        for n in group:\n            f.write(f'{n}\\n')\n        f.write(f'Total = {sum(group)}\\n')\n\nfor name in ('even.txt', 'odd.txt'):\n    print('---', name)\n    with open(name) as f:\n        print(f.read(), end='')",
+   "stdin": null,
+   "output": "--- even.txt\n32\n24\n542\n440\n618\n48\nTotal = 1704\n--- odd.txt\n65\n19\n209\nTotal = 293\n"
   }
  ],
  "clusters": [
@@ -10453,7 +11057,9 @@
    "learn": [
     "py-exceptions",
     "py-files",
-    "py-modules"
+    "py-filepos",
+    "py-modules",
+    "py-packages"
    ],
    "color": [
     "#b5337f",

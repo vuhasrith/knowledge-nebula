@@ -1,0 +1,3330 @@
+{
+ "meta": {
+  "guideVersion": "1.0.0",
+  "lastUpdated": "2026-12-13",
+  "contentVersion": "1.0.0",
+  "appVersion": "1.0.0",
+  "changelog": [
+   {
+    "version": "1.0.0",
+    "date": "2026-12-13",
+    "changes": [
+     "First version: 21 topics in 7 areas from the MySQL class (23 Aug to 19 Sep 2025). Every example was run on MySQL 8.0 and shows the real output."
+    ]
+   }
+  ],
+  "about": {
+   "course": "MySQL class DB1_25, 23 Aug to 19 Sep 2025: 7 terminal logs and 8 whiteboard PDFs (177 pages).",
+   "checked": "Facts checked against the MySQL 8.0 Reference Manual (dev.mysql.com). Every example and error message was produced by running it on MySQL Community Server 8.0.46 with the default SQL mode.",
+   "privacy": "The class sample tables used classmates' names, mobile numbers and emails. They are left out; examples use neutral names and 9000000001-style numbers."
+  },
+  "edgeKinds": {
+   "flow": "The output of one is the input of the other",
+   "config": "One sets rules the other follows",
+   "structure": "One is a part, variant or shortcut of the other",
+   "platform": "One builds on the other (learn it first)"
+  },
+  "validTags": [
+   "MySQL 8.0 and 8.4",
+   "Windows (MySQL default settings)",
+   "Linux and macOS (MySQL default settings)"
+  ],
+  "centre": "sql-what",
+  "ui": {
+   "title": "MySQL study guide",
+   "subject": "MySQL",
+   "search": "An interactive map of a beginner MySQL course: groups for getting started, data types and keys, changing rows, queries, joins, ALTER TABLE and transactions open into plain-language topic pages with real example output, common errors and quiz questions.",
+   "lensA": "Learning SQL",
+   "lensB": "Coming from spreadsheets",
+   "tier1": "confirmed by the MySQL manual or by running it",
+   "tier2": "your class notes",
+   "sampleTag": "MySQL 8.0 and 8.4",
+   "changeTitle": "Notes vs MySQL today",
+   "changeA": "Class notes",
+   "changeB": "MySQL today",
+   "cfgNote": "",
+   "cfgPrefix": "",
+   "runTitle": "Statements",
+   "colCode": "Statement",
+   "colApp": "",
+   "appsTitle": "",
+   "appsNote": "",
+   "codeQ": "Which statement?",
+   "codeKind": "Statement questions",
+   "home": "../../index.html",
+   "homeText": "Knowledge Nebula"
+  }
+ },
+ "sources": {
+  "MY_INTRO": {
+   "label": "MySQL 8.0 Reference Manual: What is MySQL?",
+   "url": "https://dev.mysql.com/doc/refman/8.0/en/what-is-mysql.html",
+   "tier": 1,
+   "checked": "2026-12-13"
+  },
+  "MY_CLIENT": {
+   "label": "MySQL 8.0 Reference Manual: mysql, the MySQL command-line client",
+   "url": "https://dev.mysql.com/doc/refman/8.0/en/mysql.html",
+   "tier": 1,
+   "checked": "2026-12-13"
+  },
+  "MY_CLIENTCMD": {
+   "label": "MySQL 8.0 Reference Manual: mysql client commands (use, exit, help)",
+   "url": "https://dev.mysql.com/doc/refman/8.0/en/mysql-commands.html",
+   "tier": 1,
+   "checked": "2026-12-13"
+  },
+  "MY_CREATEDB": {
+   "label": "MySQL 8.0 Reference Manual: CREATE DATABASE",
+   "url": "https://dev.mysql.com/doc/refman/8.0/en/create-database.html",
+   "tier": 1,
+   "checked": "2026-12-13"
+  },
+  "MY_DROPDB": {
+   "label": "MySQL 8.0 Reference Manual: DROP DATABASE",
+   "url": "https://dev.mysql.com/doc/refman/8.0/en/drop-database.html",
+   "tier": 1,
+   "checked": "2026-12-13"
+  },
+  "MY_SHOWDB": {
+   "label": "MySQL 8.0 Reference Manual: SHOW DATABASES",
+   "url": "https://dev.mysql.com/doc/refman/8.0/en/show-databases.html",
+   "tier": 1,
+   "checked": "2026-12-13"
+  },
+  "MY_USE": {
+   "label": "MySQL 8.0 Reference Manual: USE statement",
+   "url": "https://dev.mysql.com/doc/refman/8.0/en/use.html",
+   "tier": 1,
+   "checked": "2026-12-13"
+  },
+  "MY_SYSDB": {
+   "label": "MySQL 8.0 Reference Manual: The mysql system schema",
+   "url": "https://dev.mysql.com/doc/refman/8.0/en/system-schema.html",
+   "tier": 1,
+   "checked": "2026-12-13"
+  },
+  "MY_CREATETABLE": {
+   "label": "MySQL 8.0 Reference Manual: CREATE TABLE",
+   "url": "https://dev.mysql.com/doc/refman/8.0/en/create-table.html",
+   "tier": 1,
+   "checked": "2026-12-13"
+  },
+  "MY_SHOWTABLES": {
+   "label": "MySQL 8.0 Reference Manual: SHOW TABLES",
+   "url": "https://dev.mysql.com/doc/refman/8.0/en/show-tables.html",
+   "tier": 1,
+   "checked": "2026-12-13"
+  },
+  "MY_DESCRIBE": {
+   "label": "MySQL 8.0 Reference Manual: DESCRIBE statement",
+   "url": "https://dev.mysql.com/doc/refman/8.0/en/describe.html",
+   "tier": 1,
+   "checked": "2026-12-13"
+  },
+  "MY_SHOWCOLS": {
+   "label": "MySQL 8.0 Reference Manual: SHOW COLUMNS",
+   "url": "https://dev.mysql.com/doc/refman/8.0/en/show-columns.html",
+   "tier": 1,
+   "checked": "2026-12-13"
+  },
+  "MY_DROPTABLE": {
+   "label": "MySQL 8.0 Reference Manual: DROP TABLE",
+   "url": "https://dev.mysql.com/doc/refman/8.0/en/drop-table.html",
+   "tier": 1,
+   "checked": "2026-12-13"
+  },
+  "MY_TYPES": {
+   "label": "MySQL 8.0 Reference Manual: Data types",
+   "url": "https://dev.mysql.com/doc/refman/8.0/en/data-types.html",
+   "tier": 1,
+   "checked": "2026-12-13"
+  },
+  "MY_CHAR": {
+   "label": "MySQL 8.0 Reference Manual: The CHAR and VARCHAR types",
+   "url": "https://dev.mysql.com/doc/refman/8.0/en/char.html",
+   "tier": 1,
+   "checked": "2026-12-13"
+  },
+  "MY_INT": {
+   "label": "MySQL 8.0 Reference Manual: Integer types",
+   "url": "https://dev.mysql.com/doc/refman/8.0/en/integer-types.html",
+   "tier": 1,
+   "checked": "2026-12-13"
+  },
+  "MY_DEC": {
+   "label": "MySQL 8.0 Reference Manual: Fixed-point types (DECIMAL)",
+   "url": "https://dev.mysql.com/doc/refman/8.0/en/fixed-point-types.html",
+   "tier": 1,
+   "checked": "2026-12-13"
+  },
+  "MY_DEFAULTS": {
+   "label": "MySQL 8.0 Reference Manual: Data type default values",
+   "url": "https://dev.mysql.com/doc/refman/8.0/en/data-type-defaults.html",
+   "tier": 1,
+   "checked": "2026-12-13"
+  },
+  "MY_STRICT": {
+   "label": "MySQL 8.0 Reference Manual: Server SQL modes (strict mode)",
+   "url": "https://dev.mysql.com/doc/refman/8.0/en/sql-mode.html",
+   "tier": 1,
+   "checked": "2026-12-13"
+  },
+  "MY_NULL": {
+   "label": "MySQL 8.0 Reference Manual: Working with NULL values",
+   "url": "https://dev.mysql.com/doc/refman/8.0/en/working-with-null.html",
+   "tier": 1,
+   "checked": "2026-12-13"
+  },
+  "MY_AUTOINC": {
+   "label": "MySQL 8.0 Reference Manual: Using AUTO_INCREMENT",
+   "url": "https://dev.mysql.com/doc/refman/8.0/en/example-auto-increment.html",
+   "tier": 1,
+   "checked": "2026-12-13"
+  },
+  "MY_INNOAUTO": {
+   "label": "MySQL 8.0 Reference Manual: AUTO_INCREMENT handling in InnoDB (lost values and gaps)",
+   "url": "https://dev.mysql.com/doc/refman/8.0/en/innodb-auto-increment-handling.html",
+   "tier": 1,
+   "checked": "2026-12-13"
+  },
+  "MY_FK": {
+   "label": "MySQL 8.0 Reference Manual: FOREIGN KEY constraints",
+   "url": "https://dev.mysql.com/doc/refman/8.0/en/create-table-foreign-keys.html",
+   "tier": 1,
+   "checked": "2026-12-13"
+  },
+  "MY_INSERT": {
+   "label": "MySQL 8.0 Reference Manual: INSERT statement",
+   "url": "https://dev.mysql.com/doc/refman/8.0/en/insert.html",
+   "tier": 1,
+   "checked": "2026-12-13"
+  },
+  "MY_UPDATE": {
+   "label": "MySQL 8.0 Reference Manual: UPDATE statement",
+   "url": "https://dev.mysql.com/doc/refman/8.0/en/update.html",
+   "tier": 1,
+   "checked": "2026-12-13"
+  },
+  "MY_DELETE": {
+   "label": "MySQL 8.0 Reference Manual: DELETE statement",
+   "url": "https://dev.mysql.com/doc/refman/8.0/en/delete.html",
+   "tier": 1,
+   "checked": "2026-12-13"
+  },
+  "MY_SELECT": {
+   "label": "MySQL 8.0 Reference Manual: SELECT statement",
+   "url": "https://dev.mysql.com/doc/refman/8.0/en/select.html",
+   "tier": 1,
+   "checked": "2026-12-13"
+  },
+  "MY_COMPARE": {
+   "label": "MySQL 8.0 Reference Manual: Comparison functions and operators (=, <>, BETWEEN, IN)",
+   "url": "https://dev.mysql.com/doc/refman/8.0/en/comparison-operators.html",
+   "tier": 1,
+   "checked": "2026-12-13"
+  },
+  "MY_LOGIC": {
+   "label": "MySQL 8.0 Reference Manual: Logical operators (AND, OR, NOT)",
+   "url": "https://dev.mysql.com/doc/refman/8.0/en/logical-operators.html",
+   "tier": 1,
+   "checked": "2026-12-13"
+  },
+  "MY_LIKE": {
+   "label": "MySQL 8.0 Reference Manual: String comparison functions (LIKE, % and _)",
+   "url": "https://dev.mysql.com/doc/refman/8.0/en/string-comparison-functions.html",
+   "tier": 1,
+   "checked": "2026-12-13"
+  },
+  "MY_CASE": {
+   "label": "MySQL 8.0 Reference Manual: Case sensitivity in string searches",
+   "url": "https://dev.mysql.com/doc/refman/8.0/en/case-sensitivity.html",
+   "tier": 1,
+   "checked": "2026-12-13"
+  },
+  "MY_SORT": {
+   "label": "MySQL 8.0 Reference Manual: Sorting rows (ORDER BY)",
+   "url": "https://dev.mysql.com/doc/refman/8.0/en/sorting-rows.html",
+   "tier": 1,
+   "checked": "2026-12-13"
+  },
+  "MY_GROUPBY": {
+   "label": "MySQL 8.0 Reference Manual: MySQL handling of GROUP BY (ONLY_FULL_GROUP_BY)",
+   "url": "https://dev.mysql.com/doc/refman/8.0/en/group-by-handling.html",
+   "tier": 1,
+   "checked": "2026-12-13"
+  },
+  "MY_AGG": {
+   "label": "MySQL 8.0 Reference Manual: Aggregate functions (COUNT, SUM, AVG, MIN, MAX)",
+   "url": "https://dev.mysql.com/doc/refman/8.0/en/aggregate-functions.html",
+   "tier": 1,
+   "checked": "2026-12-13"
+  },
+  "MY_JOIN": {
+   "label": "MySQL 8.0 Reference Manual: JOIN clause",
+   "url": "https://dev.mysql.com/doc/refman/8.0/en/join.html",
+   "tier": 1,
+   "checked": "2026-12-13"
+  },
+  "MY_ALTER": {
+   "label": "MySQL 8.0 Reference Manual: ALTER TABLE",
+   "url": "https://dev.mysql.com/doc/refman/8.0/en/alter-table.html",
+   "tier": 1,
+   "checked": "2026-12-13"
+  },
+  "MY_COMMIT": {
+   "label": "MySQL 8.0 Reference Manual: START TRANSACTION, COMMIT and ROLLBACK",
+   "url": "https://dev.mysql.com/doc/refman/8.0/en/commit.html",
+   "tier": 1,
+   "checked": "2026-12-13"
+  },
+  "MY_AUTOCOMMIT": {
+   "label": "MySQL 8.0 Reference Manual: autocommit, commit and rollback in InnoDB",
+   "url": "https://dev.mysql.com/doc/refman/8.0/en/innodb-autocommit-commit-rollback.html",
+   "tier": 1,
+   "checked": "2026-12-13"
+  },
+  "MY_IDCASE": {
+   "label": "MySQL 8.0 Reference Manual: Identifier case sensitivity (table names on Windows and Linux)",
+   "url": "https://dev.mysql.com/doc/refman/8.0/en/identifier-case-sensitivity.html",
+   "tier": 1,
+   "checked": "2026-12-13"
+  },
+  "MY_KEYWORDS": {
+   "label": "MySQL 8.0 Reference Manual: Keywords and reserved words",
+   "url": "https://dev.mysql.com/doc/refman/8.0/en/keywords.html",
+   "tier": 1,
+   "checked": "2026-12-13"
+  },
+  "MY_SQLSTMT": {
+   "label": "MySQL 8.0 Reference Manual: SQL statements (data definition, data manipulation, transactional)",
+   "url": "https://dev.mysql.com/doc/refman/8.0/en/sql-statements.html",
+   "tier": 1,
+   "checked": "2026-12-13"
+  },
+  "MY_ERRORS": {
+   "label": "MySQL 8.0 Error Message Reference: server error codes",
+   "url": "https://dev.mysql.com/doc/mysql-errors/8.0/en/server-error-reference.html",
+   "tier": 1,
+   "checked": "2026-12-13"
+  },
+  "MY_EOL": {
+   "label": "endoflife.ai: MySQL 8.0 reached end of life on 30 April 2026; 8.4 LTS supported to April 2032",
+   "url": "https://dev.to/endoflifeai/mysql-80-is-now-end-of-life-heres-the-version-map-you-actually-need-43p8",
+   "tier": 3,
+   "checked": "2026-12-13"
+  },
+  "RUN": {
+   "label": "Run by this guide on MySQL Community Server 8.0.46 (default SQL mode, Linux): output shown is what the server returned",
+   "url": "",
+   "tier": 1,
+   "checked": "2026-12-13"
+  },
+  "DBC_20250823": {
+   "label": "Class terminal log and whiteboard notes, 23 Aug 2025 (user upload)",
+   "url": "",
+   "tier": 4,
+   "checked": "2026-12-13"
+  },
+  "DBC_20250901": {
+   "label": "Class terminal log and whiteboard notes, 1 Sep 2025 (user upload)",
+   "url": "",
+   "tier": 4,
+   "checked": "2026-12-13"
+  },
+  "DBC_20250902": {
+   "label": "Class terminal log and whiteboard notes, 2 Sep 2025 (user upload)",
+   "url": "",
+   "tier": 4,
+   "checked": "2026-12-13"
+  },
+  "DBC_20250903": {
+   "label": "Class terminal log and whiteboard notes, 3 Sep 2025 (user upload)",
+   "url": "",
+   "tier": 4,
+   "checked": "2026-12-13"
+  },
+  "DBC_20250904": {
+   "label": "Class terminal log and whiteboard notes, 4 Sep 2025 (user upload)",
+   "url": "",
+   "tier": 4,
+   "checked": "2026-12-13"
+  },
+  "DBC_20250906": {
+   "label": "Class terminal log and whiteboard notes, 6 Sep 2025 (user upload)",
+   "url": "",
+   "tier": 4,
+   "checked": "2026-12-13"
+  },
+  "DBC_20250913": {
+   "label": "Class terminal log and whiteboard notes, 13 Sep 2025 (user upload)",
+   "url": "",
+   "tier": 4,
+   "checked": "2026-12-13"
+  },
+  "DBC_20250919": {
+   "label": "Class terminal log and whiteboard notes, 19 Sep 2025 (user upload)",
+   "url": "",
+   "tier": 4,
+   "checked": "2026-12-13"
+  }
+ },
+ "nodes": [
+  {
+   "id": "sql-what",
+   "type": "concept",
+   "cluster": "sql-start",
+   "title": "Databases and SQL",
+   "short": "Databases and SQL",
+   "summary": "A database keeps data in tables so many programs and people can store, find and change it safely.",
+   "topic": {
+    "why": {
+     "t": "A database keeps data in tables so many programs and people can store, find and change it safely. MySQL is a relational database management system (RDBMS): you talk to it in SQL, the Structured Query Language.",
+     "s": [
+      "MY_INTRO",
+      "MY_SQLSTMT",
+      "DBC_20250823"
+     ],
+     "v": [
+      "MySQL 8.0 and 8.4"
+     ],
+     "c": "high"
+    },
+    "how": {
+     "steps": [
+      [
+       "Server",
+       "MySQL runs as a server program that owns the data files."
+      ],
+      [
+       "Client",
+       "You connect with a client such as the mysql command line."
+      ],
+      [
+       "Statements",
+       "You send SQL statements, each ending with a semicolon."
+      ],
+      [
+       "Results",
+       "The server answers with rows, a count of changed rows, or an error."
+      ]
+     ],
+     "t": "",
+     "s": [
+      "MY_INTRO",
+      "MY_SQLSTMT"
+     ],
+     "v": [
+      "MySQL 8.0 and 8.4"
+     ],
+     "c": "high"
+    },
+    "blocks": [
+     [
+      "Other relational databases",
+      "The 23 Aug class listed MySQL, PostgreSQL, Oracle, Microsoft SQL Server and Sybase. They all speak SQL, with small differences in each product.",
+      [
+       "DBC_20250823",
+       "MY_INTRO"
+      ]
+     ],
+     [
+      "Table, row, column",
+      "A table is a grid. Each column has a name and a type; each row (also called a record) is one entry.",
+      [
+       "MY_CREATETABLE",
+       "DBC_20250823"
+      ]
+     ],
+     [
+      "Four kinds of statement",
+      "Data definition (CREATE, ALTER, DROP) changes structure. Data manipulation (INSERT, UPDATE, DELETE) changes rows. SELECT reads rows. Transaction statements (COMMIT, ROLLBACK) decide when changes become permanent.",
+      [
+       "MY_SQLSTMT"
+      ]
+     ],
+     [
+      "Keywords are not case-sensitive",
+      "`select`, `SELECT` and `Select` are the same. Writing keywords in capitals is only a habit that makes statements easier to read.",
+      [
+       "MY_KEYWORDS",
+       "RUN"
+      ]
+     ],
+     [
+      "Which MySQL?",
+      "The class used MySQL 8.0.36. MySQL 8.0 reached end of life on 30 April 2026; 8.4 is the long-term support release, supported to April 2032. Everything in this guide works the same on 8.4.",
+      [
+       "MY_EOL",
+       "DBC_20250823"
+      ]
+     ]
+    ],
+    "where": [],
+    "work": [],
+    "think": "",
+    "apps": [],
+    "config": [],
+    "arch": [],
+    "quiz": [
+     [
+      "Which kind of statement is ALTER TABLE: data definition or data manipulation?",
+      "Data definition: it changes the structure of a table, not its rows.",
+      [
+       "MY_SQLSTMT"
+      ]
+     ],
+     [
+      "Is SELECT * FROM t the same as select * from t?",
+      "Yes. SQL keywords are not case-sensitive. (Table names can be, on Linux: see Tables.)",
+      [
+       "MY_KEYWORDS",
+       "MY_IDCASE"
+      ]
+     ]
+    ],
+    "examples": []
+   }
+  },
+  {
+   "id": "sql-connect",
+   "type": "concept",
+   "cluster": "sql-start",
+   "title": "Connecting with the mysql client",
+   "short": "Connecting with the mysql client",
+   "summary": "You open a command prompt, run mysql -u root -p and type the password.",
+   "topic": {
+    "why": {
+     "t": "You open a command prompt, run mysql -u root -p and type the password. The mysql> prompt means you are connected; exit (or quit) ends the session and prints Bye.",
+     "s": [
+      "MY_CLIENT",
+      "MY_CLIENTCMD",
+      "DBC_20250823"
+     ],
+     "v": [
+      "MySQL 8.0 and 8.4"
+     ],
+     "c": "high"
+    },
+    "how": {
+     "steps": [
+      [
+       "Open a terminal",
+       "On Windows press Windows+R, type cmd and press Enter."
+      ],
+      [
+       "Check the client",
+       "mysql --version prints the installed version."
+      ],
+      [
+       "Log in",
+       "mysql -u root -p, then type the password when asked."
+      ],
+      [
+       "Work",
+       "Type statements at the mysql> prompt."
+      ],
+      [
+       "Leave",
+       "exit prints Bye and returns to the shell."
+      ]
+     ],
+     "t": "",
+     "s": [
+      "MY_CLIENT",
+      "MY_CLIENTCMD"
+     ],
+     "v": [
+      "MySQL 8.0 and 8.4"
+     ],
+     "c": "high"
+    },
+    "blocks": [
+     [
+      "-u and -p",
+      "-u names the user. -p on its own makes the client ask for the password, so it is not shown on screen or saved in the command history.",
+      [
+       "MY_CLIENT"
+      ]
+     ],
+     [
+      "The -> prompt",
+      "A statement can run over many lines. The client shows -> until it sees the closing semicolon.",
+      [
+       "MY_CLIENT",
+       "DBC_20250901"
+      ]
+     ],
+     [
+      "\\c cancels",
+      "Typing \\c clears a half-typed statement without running it.",
+      [
+       "MY_CLIENTCMD"
+      ]
+     ],
+     [
+      "Watch out",
+      "If mysql is not recognised as a command, the MySQL bin folder is not on the PATH. Open the MySQL Command Line Client from the Start menu, or add the folder to PATH.",
+      [
+       "MY_CLIENT"
+      ]
+     ],
+     [
+      "Watch out",
+      "Use a strong password for root on any machine other people can reach. The simple classroom password is only for a practice install.",
+      [
+       "MY_CLIENT"
+      ]
+     ]
+    ],
+    "where": [
+     [
+      "Log in",
+      "mysql -u root -p",
+      "",
+      [
+       "MySQL 8.0 and 8.4"
+      ],
+      [
+       "MY_CLIENT"
+      ]
+     ],
+     [
+      "Show the client version",
+      "mysql --version",
+      "",
+      [
+       "MySQL 8.0 and 8.4"
+      ],
+      [
+       "MY_CLIENT"
+      ]
+     ],
+     [
+      "Leave the client",
+      "exit",
+      "",
+      [
+       "MySQL 8.0 and 8.4"
+      ],
+      [
+       "MY_CLIENTCMD"
+      ]
+     ]
+    ],
+    "work": [],
+    "think": "",
+    "apps": [],
+    "config": [],
+    "arch": [],
+    "quiz": [
+     [
+      "What does the -> prompt mean?",
+      "The statement is not finished yet: the client is waiting for more lines and the closing semicolon.",
+      [
+       "MY_CLIENT"
+      ]
+     ]
+    ],
+    "examples": []
+   }
+  },
+  {
+   "id": "sql-databases",
+   "type": "concept",
+   "cluster": "sql-start",
+   "title": "Databases: create, use, drop",
+   "short": "Databases: create, use, drop",
+   "summary": "One MySQL server holds many databases.",
+   "topic": {
+    "why": {
+     "t": "One MySQL server holds many databases. CREATE DATABASE makes one, USE makes it the current database for your session, and DROP DATABASE deletes it with every table inside.",
+     "s": [
+      "MY_CREATEDB",
+      "MY_USE",
+      "MY_DROPDB",
+      "MY_SHOWDB",
+      "DBC_20250823",
+      "DBC_20250902"
+     ],
+     "v": [
+      "MySQL 8.0 and 8.4"
+     ],
+     "c": "high"
+    },
+    "how": null,
+    "blocks": [
+     [
+      "SHOW DATABASES",
+      "Lists the databases you may see. information_schema, mysql, performance_schema and sys come with the server; leave them alone.",
+      [
+       "MY_SHOWDB",
+       "MY_SYSDB",
+       "DBC_20250823"
+      ]
+     ],
+     [
+      "USE needs no semicolon",
+      "`use shop` works without ; because USE is also a client command. A semicolon does no harm.",
+      [
+       "MY_CLIENTCMD",
+       "DBC_20250904"
+      ]
+     ],
+     [
+      "IF NOT EXISTS",
+      "CREATE DATABASE on an existing name gives error 1007; CREATE DATABASE IF NOT EXISTS shop skips it quietly.",
+      [
+       "MY_CREATEDB",
+       "RUN"
+      ]
+     ],
+     [
+      "Watch out",
+      "DROP DATABASE deletes every table in it, with no undo.",
+      [
+       "MY_DROPDB"
+      ]
+     ]
+    ],
+    "where": [
+     [
+      "List databases",
+      "SHOW DATABASES;",
+      "",
+      [
+       "MySQL 8.0 and 8.4"
+      ],
+      [
+       "MY_SHOWDB"
+      ]
+     ],
+     [
+      "Create a database",
+      "CREATE DATABASE shop;",
+      "",
+      [
+       "MySQL 8.0 and 8.4"
+      ],
+      [
+       "MY_CREATEDB"
+      ]
+     ],
+     [
+      "Switch to it",
+      "USE shop;",
+      "",
+      [
+       "MySQL 8.0 and 8.4"
+      ],
+      [
+       "MY_USE"
+      ]
+     ],
+     [
+      "Delete it",
+      "DROP DATABASE shop;",
+      "",
+      [
+       "MySQL 8.0 and 8.4"
+      ],
+      [
+       "MY_DROPDB"
+      ]
+     ]
+    ],
+    "work": [],
+    "think": "",
+    "apps": [],
+    "config": [],
+    "arch": [],
+    "quiz": [
+     [
+      "You run CREATE DATABASE shop; twice. What happens the second time?",
+      "ERROR 1007: Can't create database 'shop'; database exists.",
+      [
+       "MY_CREATEDB",
+       "RUN"
+      ]
+     ]
+    ],
+    "examples": []
+   }
+  },
+  {
+   "id": "sql-tables",
+   "type": "concept",
+   "cluster": "sql-start",
+   "title": "Tables: create, describe, drop",
+   "short": "Tables: create, describe, drop",
+   "summary": "CREATE TABLE names the table and lists its columns with a data type for each.",
+   "topic": {
+    "why": {
+     "t": "CREATE TABLE names the table and lists its columns with a data type for each. SHOW TABLES lists the tables in the current database, DESC shows a table's columns, and DROP TABLE deletes the table and its rows.",
+     "s": [
+      "MY_CREATETABLE",
+      "MY_SHOWTABLES",
+      "MY_DESCRIBE",
+      "MY_DROPTABLE",
+      "DBC_20250823",
+      "DBC_20250902"
+     ],
+     "v": [
+      "MySQL 8.0 and 8.4"
+     ],
+     "c": "high"
+    },
+    "how": null,
+    "blocks": [
+     [
+      "DESC = DESCRIBE",
+      "DESC person, DESCRIBE person and SHOW COLUMNS FROM person give the same list: Field, Type, Null, Key, Default, Extra.",
+      [
+       "MY_DESCRIBE",
+       "MY_SHOWCOLS"
+      ]
+     ],
+     [
+      "Reading DESC",
+      "Null YES means the column may be empty. Key PRI marks the primary key, MUL a column with a non-unique index (for example a foreign key). Extra shows auto_increment.",
+      [
+       "MY_SHOWCOLS",
+       "DBC_20250904"
+      ]
+     ],
+     [
+      "Table names and case",
+      "On Windows, PERSON and person are the same table, which is why the class could create PERSON and query person. On Linux and macOS they are different tables unless the server is set otherwise. Pick lower case and stay with it.",
+      [
+       "MY_IDCASE",
+       "RUN"
+      ]
+     ],
+     [
+      "Column names and case",
+      "Column names are not case-sensitive on any system: NAME and name are the same column.",
+      [
+       "MY_IDCASE"
+      ]
+     ],
+     [
+      "Watch out",
+      "A typo in a table name gives ERROR 1146 Table ... doesn't exist. Check spelling with SHOW TABLES.",
+      [
+       "MY_ERRORS",
+       "DBC_20250904"
+      ]
+     ]
+    ],
+    "where": [
+     [
+      "List tables",
+      "SHOW TABLES;",
+      "",
+      [
+       "MySQL 8.0 and 8.4"
+      ],
+      [
+       "MY_SHOWTABLES"
+      ]
+     ],
+     [
+      "Show columns",
+      "DESC person;",
+      "",
+      [
+       "MySQL 8.0 and 8.4"
+      ],
+      [
+       "MY_DESCRIBE"
+      ]
+     ],
+     [
+      "Delete a table",
+      "DROP TABLE person;",
+      "",
+      [
+       "MySQL 8.0 and 8.4"
+      ],
+      [
+       "MY_DROPTABLE"
+      ]
+     ]
+    ],
+    "work": [],
+    "think": "",
+    "apps": [],
+    "config": [],
+    "arch": [],
+    "quiz": [
+     [
+      "On a Linux server you create table person and then run SELECT * FROM PERSON. What happens?",
+      "ERROR 1146: Table '...PERSON' doesn't exist. Table names are case-sensitive on Linux by default.",
+      [
+       "MY_IDCASE",
+       "RUN"
+      ]
+     ],
+     [
+      "Which DESC column tells you a field can be left empty?",
+      "Null: YES means NULL is allowed.",
+      [
+       "MY_SHOWCOLS"
+      ]
+     ]
+    ],
+    "examples": [
+     {
+      "code": "",
+      "output": "mysql> CREATE TABLE person(\n    -> name VARCHAR(50),\n    -> mobile VARCHAR(10)\n    -> );\nQuery OK, 0 rows affected\n\nmysql> SHOW TABLES;\n+----------------+\n| Tables_in_shop |\n+----------------+\n| person         |\n+----------------+\n1 row in set\n\nmysql> DESC person;\n+--------+-------------+------+-----+---------+-------+\n| Field  | Type        | Null | Key | Default | Extra |\n+--------+-------------+------+-----+---------+-------+\n| name   | varchar(50) | YES  |     | NULL    |       |\n| mobile | varchar(10) | YES  |     | NULL    |       |\n+--------+-------------+------+-----+---------+-------+\n2 rows in set\n\nmysql> SELECT * FROM PERSON;\nERROR 1146 (42S02): Table 'shop.PERSON' doesn't exist\n",
+      "outLabel": "What MySQL shows",
+      "note": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "sql-datatypes",
+   "type": "concept",
+   "cluster": "sql-types",
+   "title": "Data types",
+   "short": "Data types",
+   "summary": "Every column has a type that decides what it can hold.",
+   "topic": {
+    "why": {
+     "t": "Every column has a type that decides what it can hold. The class used VARCHAR(n) for text up to n characters, INT for whole numbers and DECIMAL(p,s) for exact money amounts.",
+     "s": [
+      "MY_TYPES",
+      "MY_CHAR",
+      "MY_INT",
+      "MY_DEC",
+      "DBC_20250902",
+      "DBC_20250919"
+     ],
+     "v": [
+      "MySQL 8.0 and 8.4"
+     ],
+     "c": "high"
+    },
+    "how": null,
+    "blocks": [
+     [
+      "VARCHAR(n)",
+      "Text of up to n characters. VARCHAR(10) fits a 10-digit mobile number stored as text.",
+      [
+       "MY_CHAR",
+       "DBC_20250902"
+      ]
+     ],
+     [
+      "Why store phone numbers as text?",
+      "You never do maths on them, and text keeps leading zeros and the + sign.",
+      [
+       "MY_CHAR"
+      ]
+     ],
+     [
+      "INT",
+      "Whole numbers from about -2.1 billion to 2.1 billion.",
+      [
+       "MY_INT"
+      ]
+     ],
+     [
+      "DECIMAL(8,2)",
+      "8 digits in total, 2 after the point, so the largest value is 999999.99. DECIMAL is exact, which is why money uses it instead of FLOAT.",
+      [
+       "MY_DEC",
+       "RUN"
+      ]
+     ],
+     [
+      "Strict mode",
+      "MySQL 8.0 runs in strict mode by default, so a value that does not fit is rejected with an error instead of being cut down quietly.",
+      [
+       "MY_STRICT",
+       "RUN"
+      ]
+     ]
+    ],
+    "where": [],
+    "work": [],
+    "think": "",
+    "apps": [],
+    "config": [],
+    "arch": [],
+    "quiz": [
+     [
+      "What is the largest value DECIMAL(8,2) can hold?",
+      "999999.99 (8 digits in total, 2 of them after the point).",
+      [
+       "MY_DEC",
+       "RUN"
+      ]
+     ],
+     [
+      "You insert an 11-character mobile number into VARCHAR(10). What does MySQL 8.0 do by default?",
+      "Rejects it: ERROR 1406 Data too long for column.",
+      [
+       "MY_STRICT",
+       "RUN"
+      ]
+     ]
+    ],
+    "examples": [
+     {
+      "code": "",
+      "output": "mysql> CREATE TABLE pay(salary DECIMAL(8,2), mobile VARCHAR(10));\nQuery OK, 0 rows affected\n\nmysql> INSERT INTO pay VALUES (999999.99,'9000000001');\nQuery OK, 1 row affected\n\nmysql> INSERT INTO pay VALUES (1000000,'9000000001');\nERROR 1264 (22003): Out of range value for column 'salary' at row 1\n\nmysql> INSERT INTO pay VALUES (100,'90000000012');\nERROR 1406 (22001): Data too long for column 'mobile' at row 1\n\nmysql> SELECT * FROM pay;\n+-----------+------------+\n| salary    | mobile     |\n+-----------+------------+\n| 999999.99 | 9000000001 |\n+-----------+------------+\n1 row in set\n",
+      "outLabel": "What MySQL shows",
+      "note": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "sql-constraints",
+   "type": "concept",
+   "cluster": "sql-types",
+   "title": "NOT NULL and DEFAULT",
+   "short": "NOT NULL and DEFAULT",
+   "summary": "Constraints are rules the database enforces for you.",
+   "topic": {
+    "why": {
+     "t": "Constraints are rules the database enforces for you. NOT NULL says a column must always have a value; DEFAULT gives the value to use when an INSERT leaves the column out.",
+     "s": [
+      "MY_CREATETABLE",
+      "MY_DEFAULTS",
+      "MY_NULL",
+      "DBC_20250902",
+      "DBC_20250903",
+      "DBC_20250919"
+     ],
+     "v": [
+      "MySQL 8.0 and 8.4"
+     ],
+     "c": "high"
+    },
+    "how": null,
+    "blocks": [
+     [
+      "NULL means no value",
+      "NULL is not zero and not an empty string. A column left out of an INSERT becomes NULL unless it has a DEFAULT.",
+      [
+       "MY_NULL",
+       "DBC_20250902"
+      ]
+     ],
+     [
+      "NOT NULL",
+      "Leaving out a NOT NULL column that has no default gives ERROR 1364 Field ... doesn't have a default value.",
+      [
+       "MY_DEFAULTS",
+       "RUN"
+      ]
+     ],
+     [
+      "DEFAULT",
+      "salary DECIMAL(8,2) DEFAULT 25000.00 fills 25000.00 whenever a new row gives no salary. Rows that already exist do not change.",
+      [
+       "MY_DEFAULTS",
+       "DBC_20250903"
+      ]
+     ],
+     [
+      "Change or drop a default",
+      "ALTER TABLE t ALTER col SET DEFAULT value, or ALTER TABLE t ALTER col DROP DEFAULT.",
+      [
+       "MY_ALTER",
+       "DBC_20250919"
+      ]
+     ]
+    ],
+    "where": [],
+    "work": [],
+    "think": "",
+    "apps": [],
+    "config": [],
+    "arch": [],
+    "quiz": [
+     [
+      "A column has DEFAULT 25000.00 and you insert a row without it. What is stored?",
+      "25000.00.",
+      [
+       "MY_DEFAULTS",
+       "RUN"
+      ]
+     ],
+     [
+      "Is NULL the same as an empty string?",
+      "No. NULL means no value at all; '' is a value (an empty text).",
+      [
+       "MY_NULL"
+      ]
+     ]
+    ],
+    "examples": [
+     {
+      "code": "",
+      "output": "mysql> CREATE TABLE person(\n    -> name VARCHAR(50) NOT NULL,\n    -> city VARCHAR(30),\n    -> salary DECIMAL(8,2) DEFAULT 25000.00\n    -> );\nQuery OK, 0 rows affected\n\nmysql> INSERT INTO person(name) VALUES ('amal');\nQuery OK, 1 row affected\n\nmysql> INSERT INTO person(city) VALUES ('vizag');\nERROR 1364 (HY000): Field 'name' doesn't have a default value\n\nmysql> SELECT * FROM person;\n+------+------+----------+\n| name | city | salary   |\n+------+------+----------+\n| amal | NULL | 25000.00 |\n+------+------+----------+\n1 row in set\n",
+      "outLabel": "What MySQL shows",
+      "note": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "sql-keys",
+   "type": "concept",
+   "cluster": "sql-types",
+   "title": "Primary keys and AUTO_INCREMENT",
+   "short": "Primary keys and AUTO_INCREMENT",
+   "summary": "A primary key is the column whose value identifies each row: it must be unique and not NULL.",
+   "topic": {
+    "why": {
+     "t": "A primary key is the column whose value identifies each row: it must be unique and not NULL. AUTO_INCREMENT lets MySQL number new rows for you: 1, 2, 3 and so on.",
+     "s": [
+      "MY_CREATETABLE",
+      "MY_AUTOINC",
+      "DBC_20250903",
+      "DBC_20250919"
+     ],
+     "v": [
+      "MySQL 8.0 and 8.4"
+     ],
+     "c": "high"
+    },
+    "how": null,
+    "blocks": [
+     [
+      "One primary key per table",
+      "Adding a second gives ERROR 1068 Multiple primary key defined. That is the error the 19 Sep class hit when repeating PRIMARY KEY in ALTER TABLE.",
+      [
+       "MY_CREATETABLE",
+       "RUN",
+       "DBC_20250919"
+      ]
+     ],
+     [
+      "Leave the id out",
+      "INSERT INTO item(name, price) VALUES (...) lets MySQL pick the next number. You may still give a value yourself.",
+      [
+       "MY_AUTOINC",
+       "DBC_20250903"
+      ]
+     ],
+     [
+      "Numbers are never reused",
+      "If you delete row 5, the next row still gets 6. Rolled-back inserts also use up numbers, so gaps are normal.",
+      [
+       "MY_INNOAUTO",
+       "RUN",
+       "DBC_20250913"
+      ]
+     ],
+     [
+      "Watch out",
+      "AUTO_INCREMENT must be on a key column, and a table can have only one.",
+      [
+       "MY_CREATETABLE"
+      ]
+     ]
+    ],
+    "where": [],
+    "work": [],
+    "think": "",
+    "apps": [],
+    "config": [],
+    "arch": [],
+    "quiz": [
+     [
+      "Rows 1 to 3 exist and you delete row 3. Which ID does the next AUTO_INCREMENT insert get?",
+      "4. Numbers are not reused.",
+      [
+       "MY_INNOAUTO",
+       "RUN"
+      ]
+     ],
+     [
+      "You insert ID 1 when ID 1 already exists. What happens?",
+      "ERROR 1062: Duplicate entry '1' for key 'item.PRIMARY'.",
+      [
+       "MY_CREATETABLE",
+       "RUN"
+      ]
+     ]
+    ],
+    "examples": [
+     {
+      "code": "",
+      "output": "mysql> CREATE TABLE item(\n    -> ID INT NOT NULL AUTO_INCREMENT,\n    -> NAME VARCHAR(50) NOT NULL,\n    -> PRICE DECIMAL(8,2) NOT NULL,\n    -> PRIMARY KEY (ID)\n    -> );\nQuery OK, 0 rows affected\n\nmysql> INSERT INTO item VALUES (1,'phone',5000.00);\nQuery OK, 1 row affected\n\nmysql> INSERT INTO item(NAME, PRICE) VALUES ('headset',2500.00),('mouse',600.00);\nQuery OK, 2 rows affected\n\nmysql> DELETE FROM item WHERE ID = 3;\nQuery OK, 1 row affected\n\nmysql> INSERT INTO item(NAME, PRICE) VALUES ('keyboard',1200.00);\nQuery OK, 1 row affected\n\nmysql> SELECT * FROM item;\n+----+----------+---------+\n| ID | NAME     | PRICE   |\n+----+----------+---------+\n|  1 | phone    | 5000.00 |\n|  2 | headset  | 2500.00 |\n|  4 | keyboard | 1200.00 |\n+----+----------+---------+\n3 rows in set\n\nmysql> INSERT INTO item VALUES (1,'pen',10.00);\nERROR 1062 (23000): Duplicate entry '1' for key 'item.PRIMARY'\n",
+      "outLabel": "What MySQL shows",
+      "note": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "sql-fk",
+   "type": "concept",
+   "cluster": "sql-types",
+   "title": "Foreign keys",
+   "short": "Foreign keys",
+   "summary": "A foreign key links a column to the primary key of another table, so every order must point at a customer that exists.",
+   "topic": {
+    "why": {
+     "t": "A foreign key links a column to the primary key of another table, so every order must point at a customer that exists. MySQL refuses inserts and deletes that would break the link.",
+     "s": [
+      "MY_FK",
+      "DBC_20250904"
+     ],
+     "v": [
+      "MySQL 8.0 and 8.4"
+     ],
+     "c": "high"
+    },
+    "how": null,
+    "blocks": [
+     [
+      "Parent and child",
+      "customer is the parent table; orders is the child, with FOREIGN KEY (customerid) REFERENCES customer (ID).",
+      [
+       "MY_FK",
+       "DBC_20250904"
+      ]
+     ],
+     [
+      "Insert check",
+      "An order for a customer id that does not exist fails with ERROR 1452 Cannot add or update a child row.",
+      [
+       "MY_FK",
+       "RUN"
+      ]
+     ],
+     [
+      "Delete check",
+      "Deleting a customer who still has orders fails with ERROR 1451 Cannot delete or update a parent row. Delete the orders first, or design ON DELETE rules.",
+      [
+       "MY_FK",
+       "RUN"
+      ]
+     ],
+     [
+      "Create order",
+      "Create the parent tables first, then the child; drop them in the opposite order.",
+      [
+       "MY_FK"
+      ]
+     ],
+     [
+      "MUL in DESC",
+      "Foreign key columns show Key MUL, because MySQL creates an index on them.",
+      [
+       "MY_FK",
+       "DBC_20250904"
+      ]
+     ]
+    ],
+    "where": [],
+    "work": [],
+    "think": "",
+    "apps": [],
+    "config": [],
+    "arch": [],
+    "quiz": [
+     [
+      "Why does DELETE FROM customer WHERE ID = 3 fail when customer 3 has orders?",
+      "The foreign key on orders.customerid would point at a missing row, so MySQL refuses (ERROR 1451).",
+      [
+       "MY_FK",
+       "RUN"
+      ]
+     ]
+    ],
+    "examples": [
+     {
+      "code": "",
+      "output": "mysql> INSERT INTO orders(customerid, itemid) VALUES (9,1);\nERROR 1452 (23000): Cannot add or update a child row: a foreign key constraint fails (`shop`.`orders`, CONSTRAINT `orders_ibfk_1` FOREIGN KEY (`customerid`) REFERENCES `customer` (`ID`))\n\nmysql> DELETE FROM customer WHERE ID = 3;\nERROR 1451 (23000): Cannot delete or update a parent row: a foreign key constraint fails (`shop`.`orders`, CONSTRAINT `orders_ibfk_1` FOREIGN KEY (`customerid`) REFERENCES `customer` (`ID`))\n\nmysql> DESC orders;\n+------------+------+------+-----+---------+----------------+\n| Field      | Type | Null | Key | Default | Extra          |\n+------------+------+------+-----+---------+----------------+\n| orderid    | int  | NO   | PRI | NULL    | auto_increment |\n| customerid | int  | NO   | MUL | NULL    |                |\n| itemid     | int  | NO   | MUL | NULL    |                |\n+------------+------+------+-----+---------+----------------+\n3 rows in set\n",
+      "outLabel": "What MySQL shows",
+      "note": "Set-up (not shown): the sample tables from the guide."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sql-insert",
+   "type": "concept",
+   "cluster": "sql-dml",
+   "title": "INSERT: adding rows",
+   "short": "INSERT: adding rows",
+   "summary": "INSERT INTO table (columns) VALUES (...) adds rows.",
+   "topic": {
+    "why": {
+     "t": "INSERT INTO table (columns) VALUES (...) adds rows. Name the columns and the values follow that order; leave the list out and you must give every column in table order.",
+     "s": [
+      "MY_INSERT",
+      "DBC_20250901",
+      "DBC_20250902",
+      "DBC_20250903"
+     ],
+     "v": [
+      "MySQL 8.0 and 8.4"
+     ],
+     "c": "high"
+    },
+    "how": null,
+    "blocks": [
+     [
+      "Any column order",
+      "INSERT INTO person(mobile, name) VALUES (...) works: values match the column list you wrote, not the table order.",
+      [
+       "MY_INSERT",
+       "DBC_20250901"
+      ]
+     ],
+     [
+      "Missing columns",
+      "Columns you leave out get their DEFAULT, or NULL.",
+      [
+       "MY_INSERT",
+       "DBC_20250902"
+      ]
+     ],
+     [
+      "Many rows at once",
+      "One VALUES keyword, then the rows separated by commas: VALUES (...), (...), (...);",
+      [
+       "MY_INSERT",
+       "DBC_20250901"
+      ]
+     ],
+     [
+      "Watch out",
+      "Writing VALUES again before the second row, or an extra ) at the end, gives ERROR 1064 syntax error.",
+      [
+       "MY_INSERT",
+       "RUN",
+       "DBC_20250901",
+       "DBC_20250904"
+      ]
+     ],
+     [
+      "Watch out",
+      "Text values need quotes; numbers do not. INSERT INFO instead of INTO is a classic typo (ERROR 1064).",
+      [
+       "MY_INSERT",
+       "DBC_20250903"
+      ]
+     ]
+    ],
+    "where": [
+     [
+      "Add one row",
+      "INSERT INTO person(name, city) VALUES ('amal','vizag');",
+      "",
+      [
+       "MySQL 8.0 and 8.4"
+      ],
+      [
+       "MY_INSERT"
+      ]
+     ],
+     [
+      "Add several rows",
+      "INSERT INTO person(name) VALUES ('a'),('b');",
+      "",
+      [
+       "MySQL 8.0 and 8.4"
+      ],
+      [
+       "MY_INSERT"
+      ]
+     ]
+    ],
+    "work": [],
+    "think": "",
+    "apps": [],
+    "config": [],
+    "arch": [],
+    "quiz": [
+     [
+      "INSERT INTO person(city, name) VALUES ('vizag', 'bina'): which value goes into name?",
+      "'bina': values follow the column list you wrote.",
+      [
+       "MY_INSERT"
+      ]
+     ],
+     [
+      "What is wrong with VALUES (...) VALUES (...)?",
+      "The VALUES keyword appears once; separate rows with commas.",
+      [
+       "MY_INSERT",
+       "RUN"
+      ]
+     ]
+    ],
+    "examples": [
+     {
+      "code": "",
+      "output": "mysql> CREATE TABLE person(name VARCHAR(50), mobile VARCHAR(10), city VARCHAR(30));\nQuery OK, 0 rows affected\n\nmysql> INSERT INTO person(name, mobile, city) VALUES ('amal','9000000001','Hyderabad');\nQuery OK, 1 row affected\n\nmysql> INSERT INTO person(city, name) VALUES ('vizag','bina');\nQuery OK, 1 row affected\n\nmysql> INSERT INTO person VALUES ('chen','8000000003','nizamabad'),('dev',NULL,'vizag');\nQuery OK, 2 rows affected\n\nmysql> INSERT INTO person VALUES ('esha','9000000005','vizag') VALUES ('farid','8000000006','vizag');\nERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'VALUES ('farid','8000000006','vizag')' at line 1\n\nmysql> SELECT * FROM person;\n+------+------------+-----------+\n| name | mobile     | city      |\n+------+------------+-----------+\n| amal | 9000000001 | Hyderabad |\n| bina | NULL       | vizag     |\n| chen | 8000000003 | nizamabad |\n| dev  | NULL       | vizag     |\n+------+------------+-----------+\n4 rows in set\n",
+      "outLabel": "What MySQL shows",
+      "note": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "sql-update",
+   "type": "concept",
+   "cluster": "sql-dml",
+   "title": "UPDATE: changing rows",
+   "short": "UPDATE: changing rows",
+   "summary": "UPDATE table SET column = value WHERE condition changes existing rows.",
+   "topic": {
+    "why": {
+     "t": "UPDATE table SET column = value WHERE condition changes existing rows. The WHERE decides which rows; without it, every row in the table changes.",
+     "s": [
+      "MY_UPDATE",
+      "DBC_20250901",
+      "DBC_20250902",
+      "DBC_20250903"
+     ],
+     "v": [
+      "MySQL 8.0 and 8.4"
+     ],
+     "c": "high"
+    },
+    "how": null,
+    "blocks": [
+     [
+      "Several columns at once",
+      "SET mobile = '9000000009', city = 'Hyderabad' changes both in one statement.",
+      [
+       "MY_UPDATE",
+       "DBC_20250902"
+      ]
+     ],
+     [
+      "Rows matched and changed",
+      "The reply says how many rows matched the WHERE and how many really changed (a row already holding the new value is matched but not changed).",
+      [
+       "MY_UPDATE"
+      ]
+     ],
+     [
+      "Watch out",
+      "The 1 Sep class ran UPDATE person SET mobile = ... without WHERE and every row got the same number. Always write the WHERE first.",
+      [
+       "MY_UPDATE",
+       "DBC_20250901"
+      ]
+     ]
+    ],
+    "where": [
+     [
+      "Change one row",
+      "UPDATE person SET city = 'vizag' WHERE name = 'amal';",
+      "",
+      [
+       "MySQL 8.0 and 8.4"
+      ],
+      [
+       "MY_UPDATE"
+      ]
+     ]
+    ],
+    "work": [],
+    "think": "",
+    "apps": [],
+    "config": [],
+    "arch": [],
+    "quiz": [
+     [
+      "What does UPDATE person SET city = 'vizag'; do?",
+      "Sets city to vizag in every row, because there is no WHERE.",
+      [
+       "MY_UPDATE",
+       "DBC_20250901"
+      ]
+     ]
+    ],
+    "examples": [
+     {
+      "code": "",
+      "output": "mysql> UPDATE person SET city = 'Hyderabad', salary = 33000.00 WHERE NAME = 'esha';\nQuery OK, 1 row affected\n\nmysql> UPDATE person SET TECHNOLOGY = 'python' WHERE TECHNOLOGY = 'python';\nQuery OK, 0 rows affected\n\nmysql> SELECT * FROM person WHERE NAME = 'esha';\n+------+------------+-----------+------------+----------+\n| NAME | MOBILE     | CITY      | TECHNOLOGY | SALARY   |\n+------+------------+-----------+------------+----------+\n| esha | 9000000005 | Hyderabad | python     | 33000.00 |\n+------+------------+-----------+------------+----------+\n1 row in set\n",
+      "outLabel": "What MySQL shows",
+      "note": "Set-up (not shown): the sample tables from the guide."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sql-delete",
+   "type": "concept",
+   "cluster": "sql-dml",
+   "title": "DELETE vs DROP",
+   "short": "DELETE vs DROP",
+   "summary": "DELETE FROM table WHERE .",
+   "topic": {
+    "why": {
+     "t": "DELETE FROM table WHERE ... removes rows and keeps the table. DROP TABLE removes the table itself, structure and all.",
+     "s": [
+      "MY_DELETE",
+      "MY_DROPTABLE",
+      "DBC_20250902",
+      "DBC_20250903"
+     ],
+     "v": [
+      "MySQL 8.0 and 8.4"
+     ],
+     "c": "high"
+    },
+    "how": null,
+    "blocks": [
+     [
+      "DELETE without WHERE",
+      "DELETE FROM person; empties the table. SELECT then shows Empty set, but DESC person still works.",
+      [
+       "MY_DELETE",
+       "DBC_20250902"
+      ]
+     ],
+     [
+      "DROP TABLE",
+      "After DROP TABLE person, SHOW TABLES no longer lists it and DESC fails.",
+      [
+       "MY_DROPTABLE",
+       "DBC_20250902"
+      ]
+     ],
+     [
+      "Watch out",
+      "With autocommit on (the default), a DELETE is permanent as soon as it runs. See Transactions.",
+      [
+       "MY_AUTOCOMMIT"
+      ]
+     ]
+    ],
+    "where": [
+     [
+      "Remove some rows",
+      "DELETE FROM person WHERE name = 'amal';",
+      "",
+      [
+       "MySQL 8.0 and 8.4"
+      ],
+      [
+       "MY_DELETE"
+      ]
+     ],
+     [
+      "Remove the table",
+      "DROP TABLE person;",
+      "",
+      [
+       "MySQL 8.0 and 8.4"
+      ],
+      [
+       "MY_DROPTABLE"
+      ]
+     ]
+    ],
+    "work": [],
+    "think": "",
+    "apps": [],
+    "config": [],
+    "arch": [],
+    "quiz": [
+     [
+      "After DELETE FROM person; does DESC person still work?",
+      "Yes. DELETE removes rows only; the table and its columns stay.",
+      [
+       "MY_DELETE",
+       "RUN"
+      ]
+     ]
+    ],
+    "examples": [
+     {
+      "code": "",
+      "output": "mysql> DELETE FROM person WHERE NAME = 'farid';\nQuery OK, 1 row affected\n\nmysql> DELETE FROM person;\nQuery OK, 5 rows affected\n\nmysql> SELECT * FROM person;\nEmpty set\n\nmysql> DESC person;\n+------------+--------------+------+-----+---------+-------+\n| Field      | Type         | Null | Key | Default | Extra |\n+------------+--------------+------+-----+---------+-------+\n| NAME       | varchar(50)  | NO   |     | NULL    |       |\n| MOBILE     | varchar(10)  | YES  |     | NULL    |       |\n| CITY       | varchar(30)  | YES  |     | NULL    |       |\n| TECHNOLOGY | varchar(20)  | YES  |     | NULL    |       |\n| SALARY     | decimal(8,2) | YES  |     | NULL    |       |\n+------------+--------------+------+-----+---------+-------+\n5 rows in set\n\nmysql> DROP TABLE person;\nQuery OK, 0 rows affected\n\nmysql> DESC person;\nERROR 1146 (42S02): Table 'shop.person' doesn't exist\n",
+      "outLabel": "What MySQL shows",
+      "note": "Set-up (not shown): the sample tables from the guide."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sql-select",
+   "type": "concept",
+   "cluster": "sql-query",
+   "title": "SELECT: reading rows",
+   "short": "SELECT: reading rows",
+   "summary": "SELECT columns FROM table reads data.",
+   "topic": {
+    "why": {
+     "t": "SELECT columns FROM table reads data. * means every column; listing names picks columns in the order you want, and AS gives a column a new heading.",
+     "s": [
+      "MY_SELECT",
+      "DBC_20250901",
+      "DBC_20250902"
+     ],
+     "v": [
+      "MySQL 8.0 and 8.4"
+     ],
+     "c": "high"
+    },
+    "how": null,
+    "blocks": [
+     [
+      "Pick and reorder",
+      "SELECT email, name FROM person shows email first. You can even repeat a column.",
+      [
+       "MY_SELECT",
+       "DBC_20250901"
+      ]
+     ],
+     [
+      "AS renames the heading",
+      "SELECT name AS EMPLOYEE shows EMPLOYEE as the column title. The table is not changed.",
+      [
+       "MY_SELECT",
+       "DBC_20250901",
+       "DBC_20250902"
+      ]
+     ],
+     [
+      "* plus more",
+      "SELECT *, name AS USER FROM person adds an extra column after all the others.",
+      [
+       "MY_SELECT",
+       "DBC_20250901"
+      ]
+     ],
+     [
+      "Rows come back in no promised order",
+      "Without ORDER BY, MySQL may return rows in any order. Add ORDER BY when order matters.",
+      [
+       "MY_SELECT",
+       "MY_SORT"
+      ]
+     ]
+    ],
+    "where": [
+     [
+      "Every column",
+      "SELECT * FROM person;",
+      "",
+      [
+       "MySQL 8.0 and 8.4"
+      ],
+      [
+       "MY_SELECT"
+      ]
+     ],
+     [
+      "Some columns, renamed",
+      "SELECT name AS employee, salary FROM person;",
+      "",
+      [
+       "MySQL 8.0 and 8.4"
+      ],
+      [
+       "MY_SELECT"
+      ]
+     ]
+    ],
+    "work": [],
+    "think": "",
+    "apps": [],
+    "config": [],
+    "arch": [],
+    "quiz": [
+     [
+      "Does SELECT name AS EMPLOYEE FROM person rename the column in the table?",
+      "No. AS only changes the heading in this result.",
+      [
+       "MY_SELECT"
+      ]
+     ]
+    ],
+    "examples": [
+     {
+      "code": "",
+      "output": "mysql> SELECT NAME, CITY FROM person;\n+-------+-----------+\n| NAME  | CITY      |\n+-------+-----------+\n| amal  | Hyderabad |\n| bina  | vizag     |\n| chen  | nizamabad |\n| dev   | Hyderabad |\n| esha  | nizamabad |\n| farid | vizag     |\n+-------+-----------+\n6 rows in set\n\nmysql> SELECT SALARY, NAME AS EMPLOYEE FROM person;\n+----------+----------+\n| SALARY   | EMPLOYEE |\n+----------+----------+\n| 32000.00 | amal     |\n| 35000.00 | bina     |\n| 30000.00 | chen     |\n| 50000.00 | dev      |\n| 32000.00 | esha     |\n| 35000.00 | farid    |\n+----------+----------+\n6 rows in set\n",
+      "outLabel": "What MySQL shows",
+      "note": "Set-up (not shown): the sample tables from the guide."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sql-where",
+   "type": "concept",
+   "cluster": "sql-query",
+   "title": "WHERE: filtering rows",
+   "short": "WHERE: filtering rows",
+   "summary": "WHERE keeps only the rows that make the condition true.",
+   "topic": {
+    "why": {
+     "t": "WHERE keeps only the rows that make the condition true. Compare with =, <> (not equal), <, <=, > and >=, and join conditions with AND and OR.",
+     "s": [
+      "MY_SELECT",
+      "MY_COMPARE",
+      "MY_LOGIC",
+      "DBC_20250902"
+     ],
+     "v": [
+      "MySQL 8.0 and 8.4"
+     ],
+     "c": "high"
+    },
+    "how": null,
+    "blocks": [
+     [
+      "Text needs quotes",
+      "WHERE city = 'vizag'. Numbers don't: WHERE salary > 32000.",
+      [
+       "MY_COMPARE",
+       "DBC_20250902"
+      ]
+     ],
+     [
+      "<> and != mean not equal",
+      "WHERE city <> 'vizag' returns every other city.",
+      [
+       "MY_COMPARE",
+       "DBC_20250902"
+      ]
+     ],
+     [
+      "AND / OR",
+      "AND needs both conditions true; OR needs at least one. AND is worked out before OR, so add brackets when you mix them.",
+      [
+       "MY_LOGIC"
+      ]
+     ],
+     [
+      "Text matching ignores case by default",
+      "WHERE city = 'hyderabad' also finds 'Hyderabad', because the default collation is case-insensitive.",
+      [
+       "MY_CASE",
+       "RUN"
+      ]
+     ],
+     [
+      "Watch out",
+      "NULL never equals anything, not even NULL. Use IS NULL / IS NOT NULL to find empty values.",
+      [
+       "MY_NULL",
+       "RUN"
+      ]
+     ]
+    ],
+    "where": [
+     [
+      "Filter",
+      "SELECT * FROM person WHERE city = 'vizag';",
+      "",
+      [
+       "MySQL 8.0 and 8.4"
+      ],
+      [
+       "MY_SELECT"
+      ]
+     ]
+    ],
+    "work": [],
+    "think": "",
+    "apps": [],
+    "config": [],
+    "arch": [],
+    "quiz": [
+     [
+      "Which rows does WHERE salary >= 32000 AND salary <= 40000 return from salaries 30000, 32000, 35000, 50000?",
+      "32000 and 35000.",
+      [
+       "MY_COMPARE",
+       "RUN"
+      ]
+     ],
+     [
+      "How do you find rows where city is empty (NULL)?",
+      "WHERE city IS NULL. WHERE city = NULL finds nothing.",
+      [
+       "MY_NULL",
+       "RUN"
+      ]
+     ]
+    ],
+    "examples": [
+     {
+      "code": "",
+      "output": "mysql> SELECT NAME, SALARY FROM person WHERE SALARY >= 32000.00 AND SALARY <= 40000.00;\n+-------+----------+\n| NAME  | SALARY   |\n+-------+----------+\n| amal  | 32000.00 |\n| bina  | 35000.00 |\n| esha  | 32000.00 |\n| farid | 35000.00 |\n+-------+----------+\n4 rows in set\n\nmysql> SELECT NAME, CITY FROM person WHERE CITY = 'hyderabad';\n+------+-----------+\n| NAME | CITY      |\n+------+-----------+\n| amal | Hyderabad |\n| dev  | Hyderabad |\n+------+-----------+\n2 rows in set\n\nmysql> SELECT NAME FROM person WHERE CITY <> 'vizag';\n+------+\n| NAME |\n+------+\n| amal |\n| chen |\n| dev  |\n| esha |\n+------+\n4 rows in set\n",
+      "outLabel": "What MySQL shows",
+      "note": "Set-up (not shown): the sample tables from the guide."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sql-inbetween",
+   "type": "concept",
+   "cluster": "sql-query",
+   "title": "IN and BETWEEN",
+   "short": "IN and BETWEEN",
+   "summary": "IN checks a value against a list, a short way to write several ORs.",
+   "topic": {
+    "why": {
+     "t": "IN checks a value against a list, a short way to write several ORs. BETWEEN a AND b checks a range, and both ends count.",
+     "s": [
+      "MY_COMPARE",
+      "DBC_20250902",
+      "DBC_20250903"
+     ],
+     "v": [
+      "MySQL 8.0 and 8.4"
+     ],
+     "c": "high"
+    },
+    "how": null,
+    "blocks": [
+     [
+      "IN",
+      "WHERE technology IN ('python','java') is the same as technology = 'python' OR technology = 'java'.",
+      [
+       "MY_COMPARE",
+       "DBC_20250902"
+      ]
+     ],
+     [
+      "BETWEEN includes both ends",
+      "WHERE salary BETWEEN 32000 AND 40000 is the same as salary >= 32000 AND salary <= 40000.",
+      [
+       "MY_COMPARE",
+       "DBC_20250903"
+      ]
+     ],
+     [
+      "NOT IN / NOT BETWEEN",
+      "Put NOT in front to turn the test round.",
+      [
+       "MY_COMPARE"
+      ]
+     ]
+    ],
+    "where": [],
+    "work": [],
+    "think": "",
+    "apps": [],
+    "config": [],
+    "arch": [],
+    "quiz": [
+     [
+      "Does BETWEEN 32000 AND 35000 include a salary of exactly 35000?",
+      "Yes. Both ends are included.",
+      [
+       "MY_COMPARE",
+       "RUN"
+      ]
+     ]
+    ],
+    "examples": [
+     {
+      "code": "",
+      "output": "mysql> SELECT NAME, TECHNOLOGY FROM person WHERE TECHNOLOGY IN ('python','java');\n+-------+------------+\n| NAME  | TECHNOLOGY |\n+-------+------------+\n| bina  | python     |\n| chen  | java       |\n| esha  | python     |\n| farid | python     |\n+-------+------------+\n4 rows in set\n\nmysql> SELECT NAME, SALARY FROM person WHERE SALARY BETWEEN 32000.00 AND 35000.00;\n+-------+----------+\n| NAME  | SALARY   |\n+-------+----------+\n| amal  | 32000.00 |\n| bina  | 35000.00 |\n| esha  | 32000.00 |\n| farid | 35000.00 |\n+-------+----------+\n4 rows in set\n",
+      "outLabel": "What MySQL shows",
+      "note": "Set-up (not shown): the sample tables from the guide."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sql-like",
+   "type": "concept",
+   "cluster": "sql-query",
+   "title": "LIKE: matching patterns",
+   "short": "LIKE: matching patterns",
+   "summary": "LIKE matches text against a pattern.",
+   "topic": {
+    "why": {
+     "t": "LIKE matches text against a pattern. % stands for any number of characters (even none) and _ for exactly one.",
+     "s": [
+      "MY_LIKE",
+      "DBC_20250902"
+     ],
+     "v": [
+      "MySQL 8.0 and 8.4"
+     ],
+     "c": "high"
+    },
+    "how": null,
+    "blocks": [
+     [
+      "'v%'",
+      "Starts with v.",
+      [
+       "MY_LIKE",
+       "DBC_20250902"
+      ]
+     ],
+     [
+      "'%d'",
+      "Ends with d.",
+      [
+       "MY_LIKE",
+       "DBC_20250902"
+      ]
+     ],
+     [
+      "'%i%'",
+      "Contains i anywhere.",
+      [
+       "MY_LIKE",
+       "DBC_20250902"
+      ]
+     ],
+     [
+      "'9%' on a phone number",
+      "Mobile numbers stored as text can be matched too: numbers that start with 9.",
+      [
+       "MY_LIKE",
+       "DBC_20250902"
+      ]
+     ],
+     [
+      "'_i%'",
+      "Second letter is i.",
+      [
+       "MY_LIKE"
+      ]
+     ],
+     [
+      "Case",
+      "With the default collation, LIKE 'h%' also matches 'Hyderabad'.",
+      [
+       "MY_CASE",
+       "RUN"
+      ]
+     ]
+    ],
+    "where": [],
+    "work": [],
+    "think": "",
+    "apps": [],
+    "config": [],
+    "arch": [],
+    "quiz": [
+     [
+      "Which of Hyderabad, vizag, nizamabad match LIKE '%i%'?",
+      "vizag and nizamabad. Hyderabad has no i.",
+      [
+       "MY_LIKE",
+       "DBC_20250902"
+      ]
+     ],
+     [
+      "What does _ mean in a LIKE pattern?",
+      "Exactly one character.",
+      [
+       "MY_LIKE"
+      ]
+     ]
+    ],
+    "examples": [
+     {
+      "code": "",
+      "output": "mysql> SELECT NAME, CITY FROM person WHERE CITY LIKE 'v%';\n+-------+-------+\n| NAME  | CITY  |\n+-------+-------+\n| bina  | vizag |\n| farid | vizag |\n+-------+-------+\n2 rows in set\n\nmysql> SELECT NAME, CITY FROM person WHERE CITY LIKE '%d';\n+------+-----------+\n| NAME | CITY      |\n+------+-----------+\n| amal | Hyderabad |\n| chen | nizamabad |\n| dev  | Hyderabad |\n| esha | nizamabad |\n+------+-----------+\n4 rows in set\n\nmysql> SELECT NAME, MOBILE FROM person WHERE MOBILE LIKE '9%' ORDER BY NAME;\n+------+------------+\n| NAME | MOBILE     |\n+------+------------+\n| amal | 9000000001 |\n| bina | 9000000002 |\n| dev  | 9000000004 |\n| esha | 9000000005 |\n+------+------------+\n4 rows in set\n",
+      "outLabel": "What MySQL shows",
+      "note": "Set-up (not shown): the sample tables from the guide."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sql-orderby",
+   "type": "concept",
+   "cluster": "sql-query",
+   "title": "ORDER BY: sorting",
+   "short": "ORDER BY: sorting",
+   "summary": "ORDER BY column sorts the result, smallest or A first (ASC is the default).",
+   "topic": {
+    "why": {
+     "t": "ORDER BY column sorts the result, smallest or A first (ASC is the default). Add DESC for largest first, and list more columns to break ties.",
+     "s": [
+      "MY_SORT",
+      "DBC_20250902"
+     ],
+     "v": [
+      "MySQL 8.0 and 8.4"
+     ],
+     "c": "high"
+    },
+    "how": null,
+    "blocks": [
+     [
+      "Ties",
+      "ORDER BY city, name sorts by city, then by name inside each city.",
+      [
+       "MY_SORT",
+       "DBC_20250902"
+      ]
+     ],
+     [
+      "DESC",
+      "ORDER BY salary DESC puts the highest salary first.",
+      [
+       "MY_SORT"
+      ]
+     ],
+     [
+      "Where it goes",
+      "ORDER BY comes after WHERE: SELECT ... FROM ... WHERE ... ORDER BY ...",
+      [
+       "MY_SELECT",
+       "DBC_20250902"
+      ]
+     ],
+     [
+      "Text sorts ignore case",
+      "With the default collation 'Hyderabad' and 'hyderabad' sort together; '.NET' sorts before letters.",
+      [
+       "MY_CASE",
+       "RUN"
+      ]
+     ]
+    ],
+    "where": [],
+    "work": [],
+    "think": "",
+    "apps": [],
+    "config": [],
+    "arch": [],
+    "quiz": [
+     [
+      "What is the default direction of ORDER BY?",
+      "ASC (ascending).",
+      [
+       "MY_SORT"
+      ]
+     ]
+    ],
+    "examples": [
+     {
+      "code": "",
+      "output": "mysql> SELECT NAME, CITY FROM person ORDER BY CITY, NAME;\n+-------+-----------+\n| NAME  | CITY      |\n+-------+-----------+\n| amal  | Hyderabad |\n| dev   | Hyderabad |\n| chen  | nizamabad |\n| esha  | nizamabad |\n| bina  | vizag     |\n| farid | vizag     |\n+-------+-----------+\n6 rows in set\n\nmysql> SELECT NAME, SALARY FROM person ORDER BY SALARY DESC;\n+-------+----------+\n| NAME  | SALARY   |\n+-------+----------+\n| dev   | 50000.00 |\n| bina  | 35000.00 |\n| farid | 35000.00 |\n| amal  | 32000.00 |\n| esha  | 32000.00 |\n| chen  | 30000.00 |\n+-------+----------+\n6 rows in set\n",
+      "outLabel": "What MySQL shows",
+      "note": "Set-up (not shown): the sample tables from the guide."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sql-groupby",
+   "type": "concept",
+   "cluster": "sql-query",
+   "title": "GROUP BY",
+   "short": "GROUP BY",
+   "summary": "GROUP BY puts rows with the same value into one group and returns one row per group.",
+   "topic": {
+    "why": {
+     "t": "GROUP BY puts rows with the same value into one group and returns one row per group. It is normally used with aggregate functions such as COUNT() and SUM().",
+     "s": [
+      "MY_GROUPBY",
+      "MY_AGG",
+      "DBC_20250902"
+     ],
+     "v": [
+      "MySQL 8.0 and 8.4"
+     ],
+     "c": "high"
+    },
+    "how": null,
+    "blocks": [
+     [
+      "One row per value",
+      "SELECT technology FROM person GROUP BY technology lists each technology once.",
+      [
+       "MY_GROUPBY",
+       "DBC_20250902"
+      ]
+     ],
+     [
+      "ONLY_FULL_GROUP_BY",
+      "MySQL 8.0 has this mode on by default: every selected column must be grouped or aggregated. That is why SELECT salary ... GROUP BY technology gave ERROR 1055 in class.",
+      [
+       "MY_GROUPBY",
+       "RUN",
+       "DBC_20250902"
+      ]
+     ],
+     [
+      "Next step: aggregates",
+      "SELECT technology, COUNT(*), AVG(salary) FROM person GROUP BY technology counts and averages each group.",
+      [
+       "MY_AGG",
+       "RUN"
+      ]
+     ],
+     [
+      "No automatic sorting",
+      "Since MySQL 8.0, GROUP BY does not sort; add ORDER BY if you want the groups in order.",
+      [
+       "MY_SORT",
+       "MY_GROUPBY"
+      ]
+     ]
+    ],
+    "where": [],
+    "work": [],
+    "think": "",
+    "apps": [],
+    "config": [],
+    "arch": [],
+    "quiz": [
+     [
+      "Why does SELECT salary FROM person GROUP BY technology fail in MySQL 8.0?",
+      "salary is neither grouped nor aggregated, so ONLY_FULL_GROUP_BY rejects it (ERROR 1055).",
+      [
+       "MY_GROUPBY",
+       "RUN"
+      ]
+     ],
+     [
+      "How do you count the people per technology?",
+      "SELECT technology, COUNT(*) FROM person GROUP BY technology;",
+      [
+       "MY_AGG"
+      ]
+     ]
+    ],
+    "examples": [
+     {
+      "code": "",
+      "output": "mysql> SELECT TECHNOLOGY FROM person GROUP BY TECHNOLOGY;\n+------------+\n| TECHNOLOGY |\n+------------+\n| c          |\n| python     |\n| java       |\n| .NET       |\n+------------+\n4 rows in set\n\nmysql> SELECT SALARY FROM person WHERE TECHNOLOGY = 'python' GROUP BY TECHNOLOGY;\nERROR 1055 (42000): Expression #1 of SELECT list is not in GROUP BY clause and contains nonaggregated column 'shop.person.SALARY' which is not functionally dependent on columns in GROUP BY clause; this is incompatible with sql_mode=only_full_group_by\n\nmysql> SELECT TECHNOLOGY, COUNT(*) AS people, AVG(SALARY) AS avg_salary FROM person GROUP BY TECHNOLOGY ORDER BY TECHNOLOGY;\n+------------+--------+--------------+\n| TECHNOLOGY | people | avg_salary   |\n+------------+--------+--------------+\n| .NET       |      1 | 50000.000000 |\n| c          |      1 | 32000.000000 |\n| java       |      1 | 30000.000000 |\n| python     |      3 | 34000.000000 |\n+------------+--------+--------------+\n4 rows in set\n",
+      "outLabel": "What MySQL shows",
+      "note": "Set-up (not shown): the sample tables from the guide."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sql-joins",
+   "type": "concept",
+   "cluster": "sql-join",
+   "title": "JOIN: combining tables",
+   "short": "JOIN: combining tables",
+   "summary": "A JOIN puts rows from two tables side by side wherever the ON condition matches, for example each order with its customer.",
+   "topic": {
+    "why": {
+     "t": "A JOIN puts rows from two tables side by side wherever the ON condition matches, for example each order with its customer. JOIN on its own means INNER JOIN: only rows with a match on both sides appear.",
+     "s": [
+      "MY_JOIN",
+      "DBC_20250904",
+      "DBC_20250906"
+     ],
+     "v": [
+      "MySQL 8.0 and 8.4"
+     ],
+     "c": "high"
+    },
+    "how": {
+     "steps": [
+      [
+       "FROM orders",
+       "Start from one table."
+      ],
+      [
+       "JOIN customer ON ...",
+       "Match each order to its customer by id."
+      ],
+      [
+       "JOIN item ON ...",
+       "Add a third table the same way."
+      ],
+      [
+       "WHERE / ORDER BY",
+       "Filter and sort the joined result."
+      ]
+     ],
+     "t": "",
+     "s": [
+      "MY_JOIN"
+     ],
+     "v": [
+      "MySQL 8.0 and 8.4"
+     ],
+     "c": "high"
+    },
+    "blocks": [
+     [
+      "Ambiguous columns",
+      "Both customer and item have NAME, so SELECT name gives ERROR 1052 Column ... is ambiguous. Write customer.name and item.name.",
+      [
+       "MY_JOIN",
+       "RUN",
+       "DBC_20250904"
+      ]
+     ],
+     [
+      "Table aliases",
+      "FROM orders o JOIN customer c ON o.customerid = c.id lets you write c.name instead of customer.name.",
+      [
+       "MY_JOIN",
+       "DBC_20250904"
+      ]
+     ],
+     [
+      "Watch out",
+      "orders.customer.id is not a column name; the column is orders.customerid (ERROR 1054 Unknown column).",
+      [
+       "MY_JOIN",
+       "DBC_20250906"
+      ]
+     ]
+    ],
+    "where": [],
+    "work": [],
+    "think": "",
+    "apps": [],
+    "config": [],
+    "arch": [],
+    "quiz": [
+     [
+      "Customer 1 has no orders. Does an inner JOIN of orders and customer show customer 1?",
+      "No. An inner join keeps only rows with a match on both sides.",
+      [
+       "MY_JOIN",
+       "RUN"
+      ]
+     ]
+    ],
+    "examples": [
+     {
+      "code": "",
+      "output": "mysql> SELECT o.orderid, c.NAME AS customer, i.NAME AS item, i.PRICE\n    -> FROM orders o\n    -> JOIN customer c ON o.customerid = c.ID\n    -> JOIN item i ON o.itemid = i.ID\n    -> ORDER BY o.orderid;\n+---------+----------+---------+-----------+\n| orderid | customer | item    | PRICE     |\n+---------+----------+---------+-----------+\n|       1 | chen     | mouse   |    600.00 |\n|       2 | chen     | headset |   2500.00 |\n|       3 | bina     | laptop  | 150000.00 |\n|       4 | dev      | phone   |   5000.00 |\n+---------+----------+---------+-----------+\n4 rows in set\n\nmysql> SELECT orderid, NAME FROM orders JOIN customer ON orders.customerid = customer.ID JOIN item ON orders.itemid = item.ID;\nERROR 1052 (23000): Column 'NAME' in field list is ambiguous\n",
+      "outLabel": "What MySQL shows",
+      "note": "Set-up (not shown): the sample tables from the guide."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sql-outer",
+   "type": "concept",
+   "cluster": "sql-join",
+   "title": "LEFT and RIGHT JOIN",
+   "short": "LEFT and RIGHT JOIN",
+   "summary": "An outer join also keeps the rows that have no match.",
+   "topic": {
+    "why": {
+     "t": "An outer join also keeps the rows that have no match. LEFT JOIN keeps every row of the left table, RIGHT JOIN every row of the right table, and fills the missing side with NULL.",
+     "s": [
+      "MY_JOIN",
+      "DBC_20250906"
+     ],
+     "v": [
+      "MySQL 8.0 and 8.4"
+     ],
+     "c": "high"
+    },
+    "how": null,
+    "blocks": [
+     [
+      "Customers with no orders",
+      "orders RIGHT JOIN customer shows every customer; those without orders have NULL in the order columns.",
+      [
+       "MY_JOIN",
+       "DBC_20250906"
+      ]
+     ],
+     [
+      "Items never ordered",
+      "Joining on to item with RIGHT JOIN lists every item, ordered or not.",
+      [
+       "MY_JOIN",
+       "DBC_20250906"
+      ]
+     ],
+     [
+      "LEFT or RIGHT?",
+      "A RIGHT JOIN B gives the same rows as B LEFT JOIN A. Most people write LEFT JOIN and put the table they want in full first.",
+      [
+       "MY_JOIN"
+      ]
+     ],
+     [
+      "Finding the gaps",
+      "Add WHERE o.orderid IS NULL to list only customers who never ordered.",
+      [
+       "MY_JOIN",
+       "MY_NULL",
+       "RUN"
+      ]
+     ]
+    ],
+    "where": [],
+    "work": [],
+    "think": "",
+    "apps": [],
+    "config": [],
+    "arch": [],
+    "quiz": [
+     [
+      "Which join lists every customer, including those with no orders, when customer is written first?",
+      "customer LEFT JOIN orders.",
+      [
+       "MY_JOIN",
+       "RUN"
+      ]
+     ]
+    ],
+    "examples": [
+     {
+      "code": "",
+      "output": "mysql> SELECT c.NAME, o.orderid FROM customer c LEFT JOIN orders o ON o.customerid = c.ID ORDER BY c.ID, o.orderid;\n+------+---------+\n| NAME | orderid |\n+------+---------+\n| amal |    NULL |\n| bina |       3 |\n| chen |       1 |\n| chen |       2 |\n| dev  |       4 |\n+------+---------+\n5 rows in set\n\nmysql> SELECT c.NAME FROM customer c LEFT JOIN orders o ON o.customerid = c.ID WHERE o.orderid IS NULL;\n+------+\n| NAME |\n+------+\n| amal |\n+------+\n1 row in set\n",
+      "outLabel": "What MySQL shows",
+      "note": "Set-up (not shown): the sample tables from the guide."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sql-alter",
+   "type": "concept",
+   "cluster": "sql-ddl",
+   "title": "ALTER TABLE: changing columns",
+   "short": "ALTER TABLE: changing columns",
+   "summary": "ALTER TABLE changes a table that already exists: add, drop, retype, rename and move columns, rename the table, and set or drop defaults.",
+   "topic": {
+    "why": {
+     "t": "ALTER TABLE changes a table that already exists: add, drop, retype, rename and move columns, rename the table, and set or drop defaults.",
+     "s": [
+      "MY_ALTER",
+      "DBC_20250903",
+      "DBC_20250919"
+     ],
+     "v": [
+      "MySQL 8.0 and 8.4"
+     ],
+     "c": "high"
+    },
+    "how": null,
+    "blocks": [
+     [
+      "ADD",
+      "ADD COLUMN email VARCHAR(50) adds at the end; AFTER age or FIRST puts it somewhere else.",
+      [
+       "MY_ALTER",
+       "DBC_20250919"
+      ]
+     ],
+     [
+      "MODIFY",
+      "Changes a column's definition, not its name: MODIFY COLUMN age INT.",
+      [
+       "MY_ALTER",
+       "DBC_20250919"
+      ]
+     ],
+     [
+      "CHANGE",
+      "Renames and redefines in one go: CHANGE age AGE INT. Name the column twice even if you keep the name.",
+      [
+       "MY_ALTER",
+       "DBC_20250919"
+      ]
+     ],
+     [
+      "RENAME COLUMN / RENAME",
+      "RENAME COLUMN a TO b changes only a name. ALTER TABLE emp RENAME employee renames the table.",
+      [
+       "MY_ALTER",
+       "DBC_20250919"
+      ]
+     ],
+     [
+      "DROP COLUMN",
+      "Removes the column and its data.",
+      [
+       "MY_ALTER",
+       "DBC_20250919"
+      ]
+     ],
+     [
+      "Watch out: MODIFY rewrites the whole column",
+      "Anything you do not repeat is lost: NOT NULL, DEFAULT and AUTO_INCREMENT. That is why in class NAME became nullable and ID lost auto_increment. The PRIMARY KEY stays, because it is an index.",
+      [
+       "MY_ALTER",
+       "RUN",
+       "DBC_20250919"
+      ]
+     ],
+     [
+      "Watch out",
+      "Repeating PRIMARY KEY on a column that already is one gives ERROR 1068 Multiple primary key defined.",
+      [
+       "MY_ALTER",
+       "RUN",
+       "DBC_20250919"
+      ]
+     ]
+    ],
+    "where": [
+     [
+      "Add a column",
+      "ALTER TABLE emp ADD COLUMN email VARCHAR(50);",
+      "",
+      [
+       "MySQL 8.0 and 8.4"
+      ],
+      [
+       "MY_ALTER"
+      ]
+     ],
+     [
+      "Change a type",
+      "ALTER TABLE emp MODIFY COLUMN age INT;",
+      "",
+      [
+       "MySQL 8.0 and 8.4"
+      ],
+      [
+       "MY_ALTER"
+      ]
+     ],
+     [
+      "Rename a column",
+      "ALTER TABLE emp RENAME COLUMN mobile TO phone;",
+      "",
+      [
+       "MySQL 8.0 and 8.4"
+      ],
+      [
+       "MY_ALTER"
+      ]
+     ],
+     [
+      "Drop a default",
+      "ALTER TABLE emp ALTER name DROP DEFAULT;",
+      "",
+      [
+       "MySQL 8.0 and 8.4"
+      ],
+      [
+       "MY_ALTER"
+      ]
+     ]
+    ],
+    "work": [],
+    "think": "",
+    "apps": [],
+    "config": [],
+    "arch": [],
+    "quiz": [
+     [
+      "A column is VARCHAR(50) NOT NULL. You run MODIFY COLUMN name VARCHAR(50) DEFAULT 'x'. Is it still NOT NULL?",
+      "No. MODIFY replaces the whole definition; write NOT NULL again to keep it.",
+      [
+       "MY_ALTER",
+       "RUN"
+      ]
+     ],
+     [
+      "MODIFY or CHANGE to rename a column?",
+      "CHANGE (or RENAME COLUMN). MODIFY cannot rename.",
+      [
+       "MY_ALTER"
+      ]
+     ]
+    ],
+    "examples": [
+     {
+      "code": "",
+      "output": "mysql> CREATE TABLE emp(NAME VARCHAR(50) NOT NULL, AGE VARCHAR(2));\nQuery OK, 0 rows affected\n\nmysql> ALTER TABLE emp ADD COLUMN email VARCHAR(50);\nQuery OK, 0 rows affected\n\nmysql> ALTER TABLE emp ADD COLUMN mobile VARCHAR(10) AFTER AGE;\nQuery OK, 0 rows affected\n\nmysql> ALTER TABLE emp MODIFY COLUMN AGE INT;\nQuery OK, 0 rows affected\n\nmysql> ALTER TABLE emp ADD COLUMN ID INT NOT NULL AUTO_INCREMENT PRIMARY KEY FIRST;\nQuery OK, 0 rows affected\n\nmysql> ALTER TABLE emp MODIFY COLUMN NAME VARCHAR(50) DEFAULT 'your_name';\nQuery OK, 0 rows affected\n\nmysql> ALTER TABLE emp RENAME employee;\nQuery OK, 0 rows affected\n\nmysql> DESC employee;\n+--------+-------------+------+-----+-----------+----------------+\n| Field  | Type        | Null | Key | Default   | Extra          |\n+--------+-------------+------+-----+-----------+----------------+\n| ID     | int         | NO   | PRI | NULL      | auto_increment |\n| NAME   | varchar(50) | YES  |     | your_name |                |\n| AGE    | int         | YES  |     | NULL      |                |\n| mobile | varchar(10) | YES  |     | NULL      |                |\n| email  | varchar(50) | YES  |     | NULL      |                |\n+--------+-------------+------+-----+-----------+----------------+\n5 rows in set\n\nmysql> ALTER TABLE employee MODIFY COLUMN ID INT NOT NULL AUTO_INCREMENT PRIMARY KEY;\nERROR 1068 (42000): Multiple primary key defined\n",
+      "outLabel": "What MySQL shows",
+      "note": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "sql-tx",
+   "type": "concept",
+   "cluster": "sql-tx",
+   "title": "Transactions: COMMIT and ROLLBACK",
+   "short": "Transactions: COMMIT and ROLLBACK",
+   "summary": "A transaction is a group of changes that become permanent together.",
+   "topic": {
+    "why": {
+     "t": "A transaction is a group of changes that become permanent together. By default autocommit is on, so every statement is saved at once; SET autocommit = 0 holds changes until you COMMIT, or undoes them with ROLLBACK.",
+     "s": [
+      "MY_COMMIT",
+      "MY_AUTOCOMMIT",
+      "DBC_20250913"
+     ],
+     "v": [
+      "MySQL 8.0 and 8.4"
+     ],
+     "c": "high"
+    },
+    "how": {
+     "steps": [
+      [
+       "SET autocommit = 0",
+       "Changes now wait."
+      ],
+      [
+       "INSERT / UPDATE / DELETE",
+       "You see your changes; other sessions do not yet."
+      ],
+      [
+       "COMMIT",
+       "Makes them permanent."
+      ],
+      [
+       "or ROLLBACK",
+       "Throws them away."
+      ]
+     ],
+     "t": "",
+     "s": [
+      "MY_COMMIT",
+      "MY_AUTOCOMMIT"
+     ],
+     "v": [
+      "MySQL 8.0 and 8.4"
+     ],
+     "c": "high"
+    },
+    "blocks": [
+     [
+      "Leaving without COMMIT",
+      "Ending the session with uncommitted changes rolls them back. In class the new customer disappeared after exit.",
+      [
+       "MY_AUTOCOMMIT",
+       "RUN",
+       "DBC_20250913"
+      ]
+     ],
+     [
+      "The skipped number",
+      "The rolled-back insert still used up an AUTO_INCREMENT value, so the next row got 9 instead of 8.",
+      [
+       "MY_INNOAUTO",
+       "RUN",
+       "DBC_20250913"
+      ]
+     ],
+     [
+      "START TRANSACTION",
+      "START TRANSACTION ... COMMIT holds changes for one block without turning autocommit off for the whole session.",
+      [
+       "MY_COMMIT"
+      ]
+     ],
+     [
+      "Watch out",
+      "CREATE, ALTER and DROP commit by themselves, so they cannot be rolled back.",
+      [
+       "MY_COMMIT"
+      ]
+     ]
+    ],
+    "where": [
+     [
+      "Hold changes",
+      "SET autocommit = 0;",
+      "",
+      [
+       "MySQL 8.0 and 8.4"
+      ],
+      [
+       "MY_AUTOCOMMIT"
+      ]
+     ],
+     [
+      "Save them",
+      "COMMIT;",
+      "",
+      [
+       "MySQL 8.0 and 8.4"
+      ],
+      [
+       "MY_COMMIT"
+      ]
+     ],
+     [
+      "Undo them",
+      "ROLLBACK;",
+      "",
+      [
+       "MySQL 8.0 and 8.4"
+      ],
+      [
+       "MY_COMMIT"
+      ]
+     ]
+    ],
+    "work": [],
+    "think": "",
+    "apps": [],
+    "config": [],
+    "arch": [],
+    "quiz": [
+     [
+      "With autocommit = 0 you insert a row and then exit. Is the row saved?",
+      "No. Uncommitted changes are rolled back when the session ends.",
+      [
+       "MY_AUTOCOMMIT",
+       "RUN"
+      ]
+     ],
+     [
+      "Can ROLLBACK undo a DROP TABLE?",
+      "No. DROP (like CREATE and ALTER) commits on its own.",
+      [
+       "MY_COMMIT"
+      ]
+     ]
+    ],
+    "examples": [
+     {
+      "code": "",
+      "output": "mysql> CREATE TABLE customer(ID INT NOT NULL AUTO_INCREMENT PRIMARY KEY, NAME VARCHAR(50));\nQuery OK, 0 rows affected\n\nmysql> INSERT INTO customer(NAME) VALUES ('amal'),('bina');\nQuery OK, 2 rows affected\n\nmysql> SET autocommit = 0;\nQuery OK, 0 rows affected\n\nmysql> INSERT INTO customer(NAME) VALUES ('chen');\nQuery OK, 1 row affected\n\nmysql> exit\nBye\n\n(log in again: mysql -u root -p, then USE the same database)\nmysql> INSERT INTO customer(NAME) VALUES ('dev');\nQuery OK, 1 row affected\n\nmysql> COMMIT;\nQuery OK, 0 rows affected\n\nmysql> SET autocommit = 0;\nQuery OK, 0 rows affected\n\nmysql> UPDATE customer SET NAME = 'DEV' WHERE ID = 4;\nQuery OK, 1 row affected\n\nmysql> ROLLBACK;\nQuery OK, 0 rows affected\n\nmysql> SELECT * FROM customer;\n+----+------+\n| ID | NAME |\n+----+------+\n|  1 | amal |\n|  2 | bina |\n|  4 | dev  |\n+----+------+\n3 rows in set\n",
+      "outLabel": "What MySQL shows",
+      "note": ""
+     }
+    ]
+   }
+  }
+ ],
+ "edges": [
+  {
+   "from": "sql-what",
+   "to": "sql-connect",
+   "label": "leads to",
+   "kind": "platform",
+   "how": {
+    "t": "You reach the database through a client: the mysql command line is the first one the class used.",
+    "s": [
+     "MY_CLIENT"
+    ],
+    "v": [
+     "MySQL 8.0 and 8.4"
+    ],
+    "c": "high"
+   }
+  },
+  {
+   "from": "sql-connect",
+   "to": "sql-databases",
+   "label": "leads to",
+   "kind": "platform",
+   "how": {
+    "t": "Once logged in, SHOW DATABASES and USE pick where you work.",
+    "s": [
+     "MY_SHOWDB",
+     "MY_USE"
+    ],
+    "v": [
+     "MySQL 8.0 and 8.4"
+    ],
+    "c": "high"
+   }
+  },
+  {
+   "from": "sql-databases",
+   "to": "sql-tables",
+   "label": "contains",
+   "kind": "structure",
+   "how": {
+    "t": "Tables live inside a database; SHOW TABLES lists those of the current one.",
+    "s": [
+     "MY_SHOWTABLES"
+    ],
+    "v": [
+     "MySQL 8.0 and 8.4"
+    ],
+    "c": "high"
+   }
+  },
+  {
+   "from": "sql-tables",
+   "to": "sql-datatypes",
+   "label": "needs",
+   "kind": "config",
+   "how": {
+    "t": "CREATE TABLE gives every column a data type.",
+    "s": [
+     "MY_CREATETABLE"
+    ],
+    "v": [
+     "MySQL 8.0 and 8.4"
+    ],
+    "c": "high"
+   }
+  },
+  {
+   "from": "sql-datatypes",
+   "to": "sql-constraints",
+   "label": "leads to",
+   "kind": "platform",
+   "how": {
+    "t": "After the type come the rules: NOT NULL and DEFAULT are written right after it.",
+    "s": [
+     "MY_CREATETABLE"
+    ],
+    "v": [
+     "MySQL 8.0 and 8.4"
+    ],
+    "c": "high"
+   }
+  },
+  {
+   "from": "sql-constraints",
+   "to": "sql-keys",
+   "label": "leads to",
+   "kind": "structure",
+   "how": {
+    "t": "A primary key is a stronger rule: NOT NULL plus unique.",
+    "s": [
+     "MY_CREATETABLE"
+    ],
+    "v": [
+     "MySQL 8.0 and 8.4"
+    ],
+    "c": "high"
+   }
+  },
+  {
+   "from": "sql-keys",
+   "to": "sql-fk",
+   "label": "is referenced by",
+   "kind": "structure",
+   "how": {
+    "t": "A foreign key points at another table's primary key.",
+    "s": [
+     "MY_FK"
+    ],
+    "v": [
+     "MySQL 8.0 and 8.4"
+    ],
+    "c": "high"
+   }
+  },
+  {
+   "from": "sql-tables",
+   "to": "sql-insert",
+   "label": "filled by",
+   "kind": "flow",
+   "how": {
+    "t": "A new table is empty until INSERT adds rows.",
+    "s": [
+     "MY_INSERT"
+    ],
+    "v": [
+     "MySQL 8.0 and 8.4"
+    ],
+    "c": "high"
+   }
+  },
+  {
+   "from": "sql-constraints",
+   "to": "sql-insert",
+   "label": "checked by",
+   "kind": "config",
+   "how": {
+    "t": "NOT NULL and DEFAULT decide what happens to columns an INSERT leaves out.",
+    "s": [
+     "MY_DEFAULTS"
+    ],
+    "v": [
+     "MySQL 8.0 and 8.4"
+    ],
+    "c": "high"
+   }
+  },
+  {
+   "from": "sql-insert",
+   "to": "sql-update",
+   "label": "then",
+   "kind": "flow",
+   "how": {
+    "t": "Rows that exist can be changed with UPDATE.",
+    "s": [
+     "MY_UPDATE"
+    ],
+    "v": [
+     "MySQL 8.0 and 8.4"
+    ],
+    "c": "high"
+   }
+  },
+  {
+   "from": "sql-update",
+   "to": "sql-delete",
+   "label": "then",
+   "kind": "flow",
+   "how": {
+    "t": "Rows that are no longer needed are removed with DELETE.",
+    "s": [
+     "MY_DELETE"
+    ],
+    "v": [
+     "MySQL 8.0 and 8.4"
+    ],
+    "c": "high"
+   }
+  },
+  {
+   "from": "sql-where",
+   "to": "sql-update",
+   "label": "targets",
+   "kind": "config",
+   "how": {
+    "t": "UPDATE uses the same WHERE as SELECT to pick rows; test the WHERE with a SELECT first.",
+    "s": [
+     "MY_UPDATE"
+    ],
+    "v": [
+     "MySQL 8.0 and 8.4"
+    ],
+    "c": "high"
+   }
+  },
+  {
+   "from": "sql-where",
+   "to": "sql-delete",
+   "label": "targets",
+   "kind": "config",
+   "how": {
+    "t": "DELETE uses the same WHERE to pick rows; without it, all rows go.",
+    "s": [
+     "MY_DELETE"
+    ],
+    "v": [
+     "MySQL 8.0 and 8.4"
+    ],
+    "c": "high"
+   }
+  },
+  {
+   "from": "sql-insert",
+   "to": "sql-select",
+   "label": "checked with",
+   "kind": "flow",
+   "how": {
+    "t": "After every change the class ran SELECT * to see the result.",
+    "s": [
+     "MY_SELECT",
+     "DBC_20250902"
+    ],
+    "v": [
+     "MySQL 8.0 and 8.4"
+    ],
+    "c": "high"
+   }
+  },
+  {
+   "from": "sql-select",
+   "to": "sql-where",
+   "label": "filtered by",
+   "kind": "structure",
+   "how": {
+    "t": "WHERE is the clause that narrows a SELECT.",
+    "s": [
+     "MY_SELECT"
+    ],
+    "v": [
+     "MySQL 8.0 and 8.4"
+    ],
+    "c": "high"
+   }
+  },
+  {
+   "from": "sql-where",
+   "to": "sql-inbetween",
+   "label": "shortcut",
+   "kind": "structure",
+   "how": {
+    "t": "IN replaces chains of OR; BETWEEN replaces >= AND <=.",
+    "s": [
+     "MY_COMPARE"
+    ],
+    "v": [
+     "MySQL 8.0 and 8.4"
+    ],
+    "c": "high"
+   }
+  },
+  {
+   "from": "sql-where",
+   "to": "sql-like",
+   "label": "pattern form",
+   "kind": "structure",
+   "how": {
+    "t": "LIKE is a WHERE test for text patterns instead of exact values.",
+    "s": [
+     "MY_LIKE"
+    ],
+    "v": [
+     "MySQL 8.0 and 8.4"
+    ],
+    "c": "high"
+   }
+  },
+  {
+   "from": "sql-select",
+   "to": "sql-orderby",
+   "label": "sorted by",
+   "kind": "structure",
+   "how": {
+    "t": "ORDER BY comes last in a SELECT and sorts what it returns.",
+    "s": [
+     "MY_SORT"
+    ],
+    "v": [
+     "MySQL 8.0 and 8.4"
+    ],
+    "c": "high"
+   }
+  },
+  {
+   "from": "sql-select",
+   "to": "sql-groupby",
+   "label": "grouped by",
+   "kind": "structure",
+   "how": {
+    "t": "GROUP BY folds the selected rows into one row per value.",
+    "s": [
+     "MY_GROUPBY"
+    ],
+    "v": [
+     "MySQL 8.0 and 8.4"
+    ],
+    "c": "high"
+   }
+  },
+  {
+   "from": "sql-fk",
+   "to": "sql-joins",
+   "label": "joined by",
+   "kind": "flow",
+   "how": {
+    "t": "The foreign key column is exactly what the JOIN ... ON condition matches.",
+    "s": [
+     "MY_JOIN",
+     "MY_FK"
+    ],
+    "v": [
+     "MySQL 8.0 and 8.4"
+    ],
+    "c": "high"
+   }
+  },
+  {
+   "from": "sql-select",
+   "to": "sql-joins",
+   "label": "extended by",
+   "kind": "structure",
+   "how": {
+    "t": "A JOIN is a SELECT that reads from more than one table.",
+    "s": [
+     "MY_JOIN"
+    ],
+    "v": [
+     "MySQL 8.0 and 8.4"
+    ],
+    "c": "high"
+   }
+  },
+  {
+   "from": "sql-joins",
+   "to": "sql-outer",
+   "label": "variant",
+   "kind": "structure",
+   "how": {
+    "t": "LEFT and RIGHT JOIN also keep rows without a match.",
+    "s": [
+     "MY_JOIN"
+    ],
+    "v": [
+     "MySQL 8.0 and 8.4"
+    ],
+    "c": "high"
+   }
+  },
+  {
+   "from": "sql-tables",
+   "to": "sql-alter",
+   "label": "changed by",
+   "kind": "flow",
+   "how": {
+    "t": "ALTER TABLE changes a table that already exists.",
+    "s": [
+     "MY_ALTER"
+    ],
+    "v": [
+     "MySQL 8.0 and 8.4"
+    ],
+    "c": "high"
+   }
+  },
+  {
+   "from": "sql-alter",
+   "to": "sql-constraints",
+   "label": "sets",
+   "kind": "config",
+   "how": {
+    "t": "ALTER TABLE ... MODIFY, SET DEFAULT and DROP DEFAULT change the rules on a column.",
+    "s": [
+     "MY_ALTER"
+    ],
+    "v": [
+     "MySQL 8.0 and 8.4"
+    ],
+    "c": "high"
+   }
+  },
+  {
+   "from": "sql-alter",
+   "to": "sql-keys",
+   "label": "adds",
+   "kind": "config",
+   "how": {
+    "t": "ADD COLUMN ID INT NOT NULL AUTO_INCREMENT PRIMARY KEY adds a key to a table later.",
+    "s": [
+     "MY_ALTER"
+    ],
+    "v": [
+     "MySQL 8.0 and 8.4"
+    ],
+    "c": "high"
+   }
+  },
+  {
+   "from": "sql-tx",
+   "to": "sql-update",
+   "label": "can undo",
+   "kind": "flow",
+   "how": {
+    "t": "With autocommit off, ROLLBACK undoes INSERT, UPDATE and DELETE.",
+    "s": [
+     "MY_COMMIT"
+    ],
+    "v": [
+     "MySQL 8.0 and 8.4"
+    ],
+    "c": "high"
+   }
+  },
+  {
+   "from": "sql-tx",
+   "to": "sql-keys",
+   "label": "skips numbers in",
+   "kind": "structure",
+   "how": {
+    "t": "Rolled-back inserts still use up AUTO_INCREMENT values.",
+    "s": [
+     "MY_INNOAUTO"
+    ],
+    "v": [
+     "MySQL 8.0 and 8.4"
+    ],
+    "c": "high"
+   }
+  }
+ ],
+ "flows": [
+  {
+   "id": "sql-course",
+   "title": "The course, class by class",
+   "description": "Every class from 23 Aug to 19 Sep 2025 and what it covered.",
+   "steps": [
+    {
+     "node": "sql-connect",
+     "title": "23 Aug 2025",
+     "what": "Installing MySQL, logging in, first database and table, insert, select, delete, drop.",
+     "doc": "",
+     "s": [
+      "DBC_20250823"
+     ]
+    },
+    {
+     "node": "sql-insert",
+     "title": "1 Sep 2025",
+     "what": "INSERT in any column order, SELECT with AS, UPDATE with and without WHERE.",
+     "doc": "",
+     "s": [
+      "DBC_20250901"
+     ]
+    },
+    {
+     "node": "sql-where",
+     "title": "2 Sep 2025",
+     "what": "NOT NULL, DECIMAL, WHERE with =, <>, >, AND, OR, IN, LIKE, ORDER BY, GROUP BY.",
+     "doc": "",
+     "s": [
+      "DBC_20250902"
+     ]
+    },
+    {
+     "node": "sql-keys",
+     "title": "3 Sep 2025",
+     "what": "BETWEEN, DEFAULT with ALTER, AUTO_INCREMENT primary keys: item and customer tables.",
+     "doc": "",
+     "s": [
+      "DBC_20250903"
+     ]
+    },
+    {
+     "node": "sql-fk",
+     "title": "4 Sep 2025",
+     "what": "Foreign keys (orders table), JOIN of three tables, aliases, ambiguous columns.",
+     "doc": "",
+     "s": [
+      "DBC_20250904"
+     ]
+    },
+    {
+     "node": "sql-outer",
+     "title": "6 Sep 2025",
+     "what": "LEFT and RIGHT JOIN.",
+     "doc": "",
+     "s": [
+      "DBC_20250906"
+     ]
+    },
+    {
+     "node": "sql-tx",
+     "title": "13 Sep 2025",
+     "what": "autocommit, COMMIT and ROLLBACK.",
+     "doc": "",
+     "s": [
+      "DBC_20250913"
+     ]
+    },
+    {
+     "node": "sql-alter",
+     "title": "19 Sep 2025",
+     "what": "ALTER TABLE: ADD, AFTER, FIRST, MODIFY, CHANGE, DROP COLUMN, RENAME, defaults.",
+     "doc": "",
+     "s": [
+      "DBC_20250919"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sql-shop",
+   "title": "Build a small shop database",
+   "description": "From an empty server to a report of who bought what.",
+   "steps": [
+    {
+     "node": "sql-databases",
+     "title": "Create the database",
+     "what": "CREATE DATABASE shop; USE shop;",
+     "doc": "",
+     "s": [
+      "MY_CREATEDB"
+     ]
+    },
+    {
+     "node": "sql-keys",
+     "title": "Create item and customer",
+     "what": "Each with an AUTO_INCREMENT primary key ID.",
+     "doc": "",
+     "s": [
+      "MY_AUTOINC"
+     ]
+    },
+    {
+     "node": "sql-fk",
+     "title": "Create orders",
+     "what": "customerid and itemid are foreign keys to the two parent tables.",
+     "doc": "",
+     "s": [
+      "MY_FK"
+     ]
+    },
+    {
+     "node": "sql-insert",
+     "title": "Add data",
+     "what": "Insert items and customers first, then orders that point at them.",
+     "doc": "",
+     "s": [
+      "MY_INSERT"
+     ]
+    },
+    {
+     "node": "sql-joins",
+     "title": "Report",
+     "what": "JOIN orders to customer and item to show who bought what.",
+     "doc": "",
+     "s": [
+      "MY_JOIN"
+     ]
+    },
+    {
+     "node": "sql-outer",
+     "title": "Find gaps",
+     "what": "LEFT JOIN with IS NULL lists customers who never ordered.",
+     "doc": "",
+     "s": [
+      "MY_JOIN"
+     ]
+    }
+   ]
+  }
+ ],
+ "clusters": [
+  {
+   "id": "sql-start",
+   "title": "Getting started",
+   "learn": [
+    "sql-what",
+    "sql-connect",
+    "sql-databases",
+    "sql-tables"
+   ],
+   "color": [
+    "#1c6fd1",
+    "#6cb6ff"
+   ],
+   "pos": [
+    250,
+    300
+   ],
+   "hub": "sql-what",
+   "port": 0,
+   "ico": 0,
+   "blurb": "What a database is, logging in, databases and tables."
+  },
+  {
+   "id": "sql-types",
+   "title": "Types and rules",
+   "learn": [
+    "sql-datatypes",
+    "sql-constraints",
+    "sql-keys",
+    "sql-fk"
+   ],
+   "color": [
+    "#7a52c7",
+    "#b394f2"
+   ],
+   "pos": [
+    760,
+    320
+   ],
+   "hub": "sql-datatypes",
+   "port": 1,
+   "ico": 1,
+   "blurb": "Data types, NOT NULL, DEFAULT, primary and foreign keys."
+  },
+  {
+   "id": "sql-dml",
+   "title": "Changing rows",
+   "learn": [
+    "sql-insert",
+    "sql-update",
+    "sql-delete"
+   ],
+   "color": [
+    "#0f8f7e",
+    "#3fd0b8"
+   ],
+   "pos": [
+    1250,
+    300
+   ],
+   "hub": "sql-insert",
+   "port": 2,
+   "ico": 2,
+   "blurb": "INSERT, UPDATE and DELETE."
+  },
+  {
+   "id": "sql-query",
+   "title": "Asking questions",
+   "learn": [
+    "sql-select",
+    "sql-where",
+    "sql-inbetween",
+    "sql-like",
+    "sql-orderby",
+    "sql-groupby"
+   ],
+   "color": [
+    "#b0472b",
+    "#ff9a7a"
+   ],
+   "pos": [
+    1750,
+    320
+   ],
+   "hub": "sql-select",
+   "port": 3,
+   "ico": 3,
+   "blurb": "SELECT with WHERE, IN, BETWEEN, LIKE, ORDER BY and GROUP BY."
+  },
+  {
+   "id": "sql-join",
+   "title": "Joining tables",
+   "learn": [
+    "sql-joins",
+    "sql-outer"
+   ],
+   "color": [
+    "#8a6a00",
+    "#e8c547"
+   ],
+   "pos": [
+    260,
+    820
+   ],
+   "hub": "sql-joins",
+   "port": 4,
+   "ico": 4,
+   "blurb": "Inner, left and right joins."
+  },
+  {
+   "id": "sql-ddl",
+   "title": "Changing structure",
+   "learn": [
+    "sql-alter"
+   ],
+   "color": [
+    "#a33a7a",
+    "#f08fc8"
+   ],
+   "pos": [
+    760,
+    830
+   ],
+   "hub": "sql-alter",
+   "port": 5,
+   "ico": 5,
+   "blurb": "ALTER TABLE: add, change, move and drop columns."
+  },
+  {
+   "id": "sql-tx",
+   "title": "Transactions",
+   "learn": [
+    "sql-tx"
+   ],
+   "color": [
+    "#2e7d32",
+    "#7bd389"
+   ],
+   "pos": [
+    1250,
+    820
+   ],
+   "hub": "sql-tx",
+   "port": 6,
+   "ico": 6,
+   "blurb": "autocommit, COMMIT and ROLLBACK."
+  }
+ ],
+ "staging": []
+}
