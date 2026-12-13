@@ -1,0 +1,104 @@
+#!/usr/bin/env python3
+"""Build the Nebula home page (index.html) from every guide plus nebula/bridges.json.
+
+Each guide becomes a galaxy (a cluster); each of its areas becomes one star
+(a node) that links into the guide. Connections inside a guide are summed per
+pair of areas. Bridges between guides must name real topic ids and carry
+sources; the build stops otherwise. The page uses the shared engine.
+
+Usage: python3 tools/nebula.py
+"""
+import json, sys
+from collections import Counter
+from pathlib import Path
+from html import escape
+
+REPO = Path(__file__).resolve().parent.parent
+GCOL = {"sap": ["#1f5aa6", "#6aa1ff"], "python": ["#2e7d32", "#7bd389"]}
+GORDER = ["sap", "python"]
+
+
+def main():
+    guides = {}
+    for p in sorted((REPO / "guides").iterdir()):
+        files = list((p / "data").glob("*.json"))
+        if len(files) == 1:
+            guides[p.name] = json.loads(files[0].read_text(encoding="utf-8"))
+    order = [g for g in GORDER if g in guides] + [g for g in guides if g not in GORDER]
+    br = json.loads((REPO / "nebula" / "bridges.json").read_text(encoding="utf-8"))
+    nodes, edges, clusters, sources = [], [], [], dict(br["sources"])
+    area_of = {}
+    for gi, g in enumerate(order):
+        d = guides[g]
+        ui = d["meta"].get("ui", {})
+        title = ui.get("title", g)
+        live = [c for c in d["clusters"] if not c.get("ghost")]
+        key = "GUIDE_" + g.upper()
+        sources[key] = {"label": f"{title}, version {d['meta'].get('appVersion', d['meta'].get('guideVersion'))}", "url": f"guides/{g}/index.html", "tier": 2, "checked": d["meta"]["changelog"][0]["date"]}
+        hub_area = None
+        for c in live:
+            ids = [n for n in d["nodes"] if n["cluster"] == c["id"]]
+            for n in ids:
+                area_of[f"{g}:{n['id']}"] = f"{g}--{c['id']}"
+            if not ids:
+                continue
+            first = c.get("hub") or ids[0]["id"]
+            nid = f"{g}--{c['id']}"
+            names = [n.get("short") or n["title"] for n in ids]
+            nodes.append({"id": nid, "cluster": "g-" + g, "type": "concept", "title": c["title"], "short": c["title"],
+                          "summary": f"{len(ids)} topics in {title}.",
+                          "link": f"guides/{g}/index.html#topic-{first}", "linkText": f"Open {c['title']} in the {ui.get('subject', g)} guide",
+                          "topic": {"why": {"t": f"{len(ids)} topics: " + ", ".join(names) + ".", "s": [key], "v": [], "c": "high"}}})
+            if d["meta"].get("centre") in [n["id"] for n in ids]:
+                hub_area = nid
+        clusters.append({"id": "g-" + g, "title": title, "color": GCOL.get(g, ["#475569", "#a3b1c2"]),
+                         "pos": [400 + (gi % 3) * 700, 450 + (gi // 3) * 700], "hub": hub_area or nodes[-1]["id"], "port": gi, "ico": gi})
+        pairs = Counter()
+        kinds = {}
+        for e in d["edges"]:
+            a, b = area_of.get(f"{g}:{e['from']}"), area_of.get(f"{g}:{e['to']}")
+            if a and b and a != b:
+                k = tuple(sorted((a, b)))
+                pairs[k] += 1
+                kinds.setdefault(k, Counter())[e.get("kind", "structure")] += 1
+        for (a, b), n in pairs.items():
+            edges.append({"from": a, "to": b, "label": f"{n} link{'s' if n > 1 else ''}", "kind": kinds[(a, b)].most_common(1)[0][0]})
+    bad = []
+    for b in br["bridges"]:
+        for end in ("from", "to"):
+            if b[end] not in area_of:
+                bad.append(f"bridge {b['from']} -> {b['to']}: unknown topic {b[end]}")
+        for s in b["how"]["s"]:
+            if s not in sources:
+                bad.append(f"bridge {b['from']} -> {b['to']}: unknown source {s}")
+        if not b["how"]["s"]:
+            bad.append(f"bridge {b['from']} -> {b['to']}: no source")
+    if bad:
+        sys.exit("nebula build stopped:\n  " + "\n  ".join(bad))
+    for b in br["bridges"]:
+        fa, ta = area_of[b["from"]], area_of[b["to"]]
+        ft = next(n["title"] for n in guides[b["from"].split(":")[0]]["nodes"] if n["id"] == b["from"].split(":", 1)[1])
+        tt = next(n["title"] for n in guides[b["to"].split(":")[0]]["nodes"] if n["id"] == b["to"].split(":", 1)[1])
+        how = dict(b["how"]); how["t"] = f"{ft} ↔ {tt}: " + how["t"]
+        edges.append({"from": fa, "to": ta, "label": b["label"], "kind": "flow", "how": how, "bridge": True})
+    n_topics = sum(len(guides[g]["nodes"]) for g in order)
+    data = {"meta": {"guideVersion": "1.0.0", "appVersion": "1.0.0", "contentVersion": "1.0.0", "lastUpdated": "2026-12-13", "centre": "",
+                     "validTags": ["As of 2026-12"],
+                     "ui": {"title": "The Knowledge Nebula", "subject": "the Nebula", "noLens": True,
+                            "search": "The Knowledge Nebula: a 3D star map that joins independent, sourced study guides (SAP and Python) as galaxies. Each star is an area of a guide and opens it; glowing bridges show sourced links between subjects, such as SAP HANA's Python clients. Deep navy space with coloured galaxies, like a star chart.",
+                            "tier1": "confirmed by the publisher's own pages", "tier2": "the guides in this Nebula"},
+                     "about": ["The Knowledge Nebula joins independent study guides. Each galaxy is one guide; each star is an area of that guide and opens it.",
+                               "Bridges between galaxies are shown only where a source confirms the link. Lines inside a galaxy sum up that guide's connections between two areas.",
+                               f"{len(order)} guides, {n_topics} topics. Not affiliated with or endorsed by SAP SE or the Python Software Foundation. Content CC BY 4.0, code MIT."],
+                     "changelog": [{"version": "1.0.0", "date": "2026-12-13", "changes": ["First Nebula: SAP and Python galaxies, one sourced bridge (SAP HANA Python clients)."]}]},
+            "sources": sources, "nodes": nodes, "edges": edges, "flows": [], "clusters": clusters}
+    tpl = (REPO / "engine" / "template.html").read_text(encoding="utf-8")
+    payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    ui = data["meta"]["ui"]
+    page = tpl.replace("__TITLE__", escape(ui["title"])).replace("__SEARCH__", escape(ui["search"])).replace("__KG__", payload)
+    (REPO / "index.html").write_text(page, encoding="utf-8")
+    print(f"built Nebula: {len(order)} galaxies, {len(nodes)} stars, {len(edges)} lines, {len(br['bridges'])} bridges")
+
+
+if __name__ == "__main__":
+    main()

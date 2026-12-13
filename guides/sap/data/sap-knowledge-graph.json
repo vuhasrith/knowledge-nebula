@@ -375,7 +375,9 @@
    "appsSrc": "UAPL",
    "appsNote": "From your Fiori apps library export, grouped by SAP application component.",
    "codeQ": "Which T-code?",
-   "codeKind": "T-code questions"
+   "codeKind": "T-code questions",
+   "home": "../../index.html",
+   "homeText": "Knowledge Nebula"
   }
  },
  "sources": {
