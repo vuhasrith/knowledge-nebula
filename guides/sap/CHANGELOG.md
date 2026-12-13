@@ -2,6 +2,20 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 4.2.1 (2026-12-13)
+
+- Full accuracy audit of every topic, edge and journey (content version 3.7.2). 10 corrections:
+- Enterprise structure: assigning a shipping point to a plant is OVXC (OVL2 is shipping point determination).
+- Sales: defining a shipping point is EC07 (was EC21).
+- Universal journal: local and global currency plus up to eight freely defined currencies (was 'up to 8 currencies').
+- Financial accounting: field status rule now says Suppress plus Required is an error.
+- G/L: number range intervals are defined in FBN1; the document type (OBA7) only points to a range.
+- ABAP: custom lock objects start with EY or EZ (was EZ only).
+- MM: classic release for requisitions can be item by item; only purchase orders are released as a whole.
+- MM: stochastic block / item amount check row now names OMRF/OMRH (activate) and OMRG/OMRI (values).
+- EWM: classic WM end date aligned to the final transition period (end of May 2026).
+- IDoc: segments form a parent-child hierarchy (the 'three levels' was only SAP's example figure). BW 7.5: mainstream maintenance to 2027, extended to 2030.
+
 ## 4.2.0 (2026-12-13)
 
 - Engine made subject-neutral for the coming Knowledge Nebula: labels, colours, layout and hub topics now come from the data (meta.ui, meta.centre, cluster color/pos/hub). The SAP guide looks and works the same. Content is unchanged (content version 3.7.1).

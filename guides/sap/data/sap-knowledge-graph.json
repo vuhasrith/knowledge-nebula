@@ -1,8 +1,25 @@
 {
  "meta": {
-  "guideVersion": "4.2.0",
-  "lastUpdated": "2026-12-12",
+  "guideVersion": "4.2.1",
+  "lastUpdated": "2026-12-13",
   "changelog": [
+   {
+    "version": "4.2.1",
+    "date": "2026-12-13",
+    "changes": [
+     "Full accuracy audit of every topic, edge and journey (content version 3.7.2). 10 corrections:",
+     "Enterprise structure: assigning a shipping point to a plant is OVXC (OVL2 is shipping point determination).",
+     "Sales: defining a shipping point is EC07 (was EC21).",
+     "Universal journal: local and global currency plus up to eight freely defined currencies (was 'up to 8 currencies').",
+     "Financial accounting: field status rule now says Suppress plus Required is an error.",
+     "G/L: number range intervals are defined in FBN1; the document type (OBA7) only points to a range.",
+     "ABAP: custom lock objects start with EY or EZ (was EZ only).",
+     "MM: classic release for requisitions can be item by item; only purchase orders are released as a whole.",
+     "MM: stochastic block / item amount check row now names OMRF/OMRH (activate) and OMRG/OMRI (values).",
+     "EWM: classic WM end date aligned to the final transition period (end of May 2026).",
+     "IDoc: segments form a parent-child hierarchy (the 'three levels' was only SAP's example figure). BW 7.5: mainstream maintenance to 2027, extended to 2030."
+    ]
+   },
    {
     "version": "4.2.0",
     "date": "2026-12-13",
@@ -307,7 +324,7 @@
    "SAP changes quickly. Always check against SAP Help and the SAP Notes for your release before configuring a real system. Tax rates and legal rules (for example India GST) change by notification, so check the official government source too.",
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
-  "contentVersion": "3.7.1",
+  "contentVersion": "3.7.2",
   "appVersion": "4.2.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
@@ -375,9 +392,7 @@
    "appsSrc": "UAPL",
    "appsNote": "From your Fiori apps library export, grouped by SAP application component.",
    "codeQ": "Which T-code?",
-   "codeKind": "T-code questions",
-   "home": "../../index.html",
-   "homeText": "Knowledge Nebula"
+   "codeKind": "T-code questions"
   }
  },
  "sources": {
@@ -2366,6 +2381,42 @@
    "url": "",
    "tier": 4,
    "checked": "2026-12-13"
+  },
+  "X_EC07": {
+   "label": "SE80 T-code reference: EC07 Org. object copier: shipping point",
+   "url": "https://www.se80.co.uk/saptcodes/e/ec07/ec07.htm",
+   "tier": 3,
+   "checked": "2026-12-13"
+  },
+  "X_OVXC": {
+   "label": "SAP Community archive: define shipping point (EC07) and assign to plant (OVXC)",
+   "url": "https://archive.sap.com/discussions/thread/676813",
+   "tier": 3,
+   "checked": "2026-12-13"
+  },
+  "X_PRREL": {
+   "label": "SAP Learning: Releasing purchase requisitions",
+   "url": "https://learning.sap.com/courses/purchasing-in-sap-s-4hana/releasing-purchase-requisitions",
+   "tier": 2,
+   "checked": "2026-12-13"
+  },
+  "H_NAMES": {
+   "label": "SAP Help: Customer name ranges (lock objects EY*, EZ*)",
+   "url": "https://help.sap.com/saphelp_nw73/helpdata/en/2a/6b0b1f547a11d189600000e829fbbd/content.htm",
+   "tier": 1,
+   "checked": "2026-12-13"
+  },
+  "N_BS7": {
+   "label": "SAP News: Beyond 2030 for SAP Business Suite 7 and SAP NetWeaver customers (Oct 2026)",
+   "url": "https://news.sap.com/2026/10/beyond-2030-sap-business-suite-7-sap-netweaver-customers-third-party-databases-java/",
+   "tier": 1,
+   "checked": "2026-12-13"
+  },
+  "X_IVBLK": {
+   "label": "SAP Learning: Use further blocking reasons (invoice verification)",
+   "url": "https://learning.sap.com/courses/invoice-verification-in-sap-s-4hana/use-further-blocking-reasons",
+   "tier": 2,
+   "checked": "2026-12-13"
   }
  },
  "nodes": [
@@ -2752,10 +2803,11 @@
      ],
      [
       "More Dictionary objects",
-      "ECC had transparent, pooled and cluster tables. For example, BSEG was a cluster table in ECC, while BKPF has always been transparent. When a system moves to SAP HANA, pooled and cluster tables are converted to transparent tables, so BSEG is transparent in S/4HANA. Custom fields go into a custom table through an include structure, or into a standard table through an append structure. Search helps offer input values: an elementary one has one source, and a collective one combines several. Lock objects (names start with EZ for custom ones) generate ENQUEUE_ and DEQUEUE_ function modules, so two users can't change the same record at once.",
+      "ECC had transparent, pooled and cluster tables. For example, BSEG was a cluster table in ECC, while BKPF has always been transparent. When a system moves to SAP HANA, pooled and cluster tables are converted to transparent tables, so BSEG is transparent in S/4HANA. Custom fields go into a custom table through an include structure, or into a standard table through an append structure. Search helps offer input values: an elementary one has one source, and a collective one combines several. Lock objects (custom names start with EY or EZ) generate ENQUEUE_ and DEQUEUE_ function modules, so two users can't change the same record at once.",
       [
        "U_ABAPCLS",
-       "K_DECL"
+       "K_DECL",
+       "H_NAMES"
       ]
      ]
     ],
@@ -3832,13 +3884,14 @@
        [
         "Assign shipping point to plant",
         "Enterprise Structure > Assignment > Logistics Execution > Assign shipping point to plant",
-        "OVL2",
+        "OVXC",
         "Where deliveries leave from.",
         [
          "On-premise & private (IMG)"
         ],
         [
-         "NSD"
+         "NSD",
+         "X_OVXC"
         ]
        ]
       ]
@@ -4713,7 +4766,7 @@
       "c": "medium"
      },
      {
-      "t": "Up to 8 currencies can be stored; local currency is field HSL and global currency KSL.",
+      "t": "Besides the local currency (field HSL) and the global currency (KSL), up to eight freely defined currencies can be configured.",
       "s": [
        "LPCA2"
       ],
@@ -5001,7 +5054,7 @@
     ],
     "arch": [
      {
-      "t": "Field status priority is Suppress, then Required, then Optional when the account and posting key disagree.",
+      "t": "When the G/L account and the posting key set different field statuses, the stronger one wins: Suppress, then Required, then Optional. Suppress on one side and Required on the other is not allowed and gives an error.",
       "s": [
        "LDOC"
       ],
@@ -6653,7 +6706,7 @@
     },
     {
      "id": "gl-doc",
-     "text": "Every posting creates a document with a document type (for example SA for G/L postings). Document number ranges are defined with OBA7 or FBN1, numbering either per fiscal year or until a future fiscal year.",
+     "text": "Every posting creates a document with a document type (for example SA for G/L postings). Number range intervals are defined in FBN1, per fiscal year or up to a future fiscal year; each document type (OBA7) is assigned one number range, and one range can serve several document types.",
      "validFor": [
       "S/4HANA on-premise & private (IMG)",
       "ECC 6.0"
@@ -6661,7 +6714,8 @@
      "confidence": "medium",
      "verified": "2026-12-12",
      "sources": [
-      "UGL2"
+      "UGL2",
+      "LDOC"
      ],
      "lens": {
       "working": "Missing number range for the new year is a classic go-live and new-year error.",
@@ -13762,15 +13816,16 @@
         ]
        ],
        [
-        "Stochastic block / item amount check",
+        "Activate stochastic block / item amount check",
         "Materials Management > Logistics Invoice Verification > Invoice Block > Stochastic Block / Item Amount Check",
         "OMRF / OMRH",
-        "Random and value-based payment blocks.",
+        "OMRF switches on the random (stochastic) block and OMRH the item amount check per company code; the detailed values are set in OMRG and OMRI.",
         [
          "On-premise & private (IMG)"
         ],
         [
-         "X_IVB"
+         "X_IVB",
+         "X_IVBLK"
         ]
        ],
        [
@@ -13871,10 +13926,11 @@
       "c": "medium"
      },
      {
-      "t": "Flexible workflow (from 1709) is the modern approval for POs and requisitions; classic release strategies work at header level only.",
+      "t": "Flexible workflow (from 1709) is the modern approval for POs and requisitions. In the classic release procedure, purchase orders are released as a whole document, while requisitions can be released item by item or overall.",
       "s": [
        "X_FWF",
-       "X_REL"
+       "X_REL",
+       "X_PRREL"
       ],
       "v": [
        "S/4HANA 1709+"
@@ -16073,14 +16129,15 @@
        [
         "Define shipping point",
         "Enterprise Structure > Definition > Logistics Execution > Define, copy, delete, check shipping point",
-        "EC21",
+        "EC07",
         "Every delivery is processed by exactly one shipping point.",
         [
          "On-premise & private (IMG)"
         ],
         [
          "NSD",
-         "X_SDORG"
+         "X_SDORG",
+         "X_EC07"
         ]
        ],
        [
@@ -20298,7 +20355,7 @@
       "c": "medium"
      },
      {
-      "t": "Classic WM was in the compatibility pack and usable until the end of 2025; Stock Room Management can be used beyond that.",
+      "t": "Classic WM was in the compatibility pack; its use rights ran to the end of 2025 with a final transition period to the end of May 2026. Stock Room Management can be used beyond that.",
       "s": [
        "X_EWM2"
       ],
@@ -25060,7 +25117,7 @@
      ],
      [
       "Data records",
-      "Application data in segments, up to three levels deep.",
+      "Application data in segments, arranged as a parent-child hierarchy.",
       [
        "LRFC"
       ]
@@ -25619,9 +25676,10 @@
     "where": [],
     "work": [
      {
-      "t": "As of 2026-12, SAP plans BW/4HANA maintenance until 2040; SAP BW 7.5 mainstream maintenance was extended to 2030.",
+      "t": "As of 2026-12, SAP plans BW/4HANA maintenance until 2040; SAP BW 7.5 follows SAP Business Suite 7: mainstream maintenance to the end of 2027, optional extended maintenance to the end of 2030.",
       "s": [
-       "LBWDS"
+       "LBWDS",
+       "N_BS7"
       ],
       "v": [
        "On-premise"
