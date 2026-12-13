@@ -15,7 +15,7 @@
 --warn:light-dark(#b0472b,#ff9a7a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%}
+html,body{height:100%}html{overflow:hidden}#labels{contain:strict}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
 button,input,select{font:inherit;color:inherit}
 a{color:inherit;text-underline-offset:2px}
@@ -35,6 +35,8 @@ input[type=search]{width:180px}
 .btn{min-height:44px;min-width:44px;border:1px solid var(--line);background:var(--panel);border-radius:12px;cursor:pointer;font-weight:700;padding:0 14px;font-size:14px}
 .btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 a.golink{display:inline-flex;align-items:center;text-decoration:none;margin:6px 0}
+a.home{display:inline-flex;align-items:center;text-decoration:none;white-space:nowrap}
+a.home[hidden]{display:none}
 #stage{position:absolute;inset:0;touch-action:none;cursor:grab}
 #stage.drag{cursor:grabbing}
 svg{display:block;width:100%;height:100%}
@@ -298,6 +300,7 @@ body.v3 #stage{background:#0b1424}
   <div class="sub"><span id="ver"></span> · <button id="logbtn">Change log</button> · <button id="abtbtn">About</button> · <button id="setbtn">Settings</button><span id="homel"></span></div>
  </div>
  <div class="ctrl">
+  <a class="btn home" id="homeb" href="#" hidden></a>
   <div class="seg" role="group" aria-label="Lens">
    <button id="lw" aria-pressed="true"></button>
    <button id="ls" aria-pressed="false"></button>
@@ -418,7 +421,7 @@ gN.innerHTML=KG.nodes.map(n=>{const p=pos[n.id],r=rOf(n);
  return `<g class="node${Object.values(HUB).includes(n.id)?' hub':''}" tabindex="0" role="button" aria-label="${esc(n.title)}" data-id="${esc(n.id)}" style="--cc:${cc(n.cluster)}" transform="translate(${p.x},${p.y})"><circle class="halo" r="${r+7}"/><circle class="dot" r="${r}"/><text y="${r+5}" text-anchor="middle">${esc(n.short||n.title)}</text></g>`}).join('');
 {const gh=KG.clusters.filter(c=>c.ghost);$('lgNext').innerHTML=gh.length?'<b>Coming next:</b> '+gh.map(c=>esc(c.title)+' ('+esc(c.ghost)+')').join(', '):'';if(!gh.length)$('lgNext').style.display='none'}
 $('lgCl').innerHTML=KG.clusters.filter(c=>!c.ghost).map(c=>`<span><i style="background:${cc(c.id)}"></i>${esc(c.title)}</span>`).join('');
-if(U.home)$('homel').innerHTML=` · <a href="${esc(U.home)}" style="font-weight:700">${esc(U.homeText||'Home')}</a>`;
+if(U.home){const h=$('homeb');h.href=U.home;h.textContent='← '+(U.homeText||'Home');h.setAttribute('aria-label','Back to the '+(U.homeText||'home page'));h.hidden=false}
 if(U.noLens)document.querySelector('.seg[aria-label=Lens]').style.display='none';
 if(!KG.flows.length)$('hint').textContent='Drag to turn the map, pinch or scroll to zoom, and tap a star to open it.';
 $('lw').textContent=U.lensA;$('ls').textContent=U.lensB;$('lgT1').textContent=U.tier1;$('lgT2').textContent=U.tier2;$('lgTag').textContent=U.sampleTag;
@@ -724,10 +727,15 @@ function init3D(){const T=window.THREE,cv=$('gl'),lab=$('labels');
  function resize(){const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;r.setSize(w,h,false);cam.aspect=w/h;const o=pw(),jc=$('jcard'),oy=innerWidth<=820&&jc.classList.contains('show')?(Math.min(jc.offsetHeight,h*.6)-document.querySelector('header').offsetHeight)/2:0;if(o||oy)cam.setViewOffset(w,h,o/2,oy,w,h);else cam.clearViewOffset();cam.updateProjectionMatrix();kick()}
  const v=new T.Vector3();
  function labels(){const w=cv.clientWidth,h=cv.clientHeight;const near=SET.l==='all'?1e9:Math.max(70,sph.d*.75);
+  const RE=w-pw(),TOP=document.querySelector('header').offsetHeight,cand=[];
   KG.nodes.forEach(n=>{const d=L[n.id],m=M[n.id];v.copy(m.position).project(cam);const vis=v.z<1&&Math.abs(v.x)<1.1&&Math.abs(v.y)<1.1;
-   const dist=cam.position.distanceTo(m.position);const want=vis&&(HL.on.has(n.id)&&HL.any||n.id===hov||isHub(n.id)&&sph.d<200||dist<near&&!(HL.any&&!HL.on.has(n.id)));
-   d.classList.toggle('show',want);if(want){d.style.transform=`translate(${(v.x+1)/2*w}px,${(1-v.y)/2*h+size(n)*900/Math.max(dist,1)*.9+6}px) translateX(-50%)`;d.classList.toggle('on',n.id===HL.sel)}});
-  LIVE.forEach(c=>{const d=CL[c.id];v.copy(cen[c.id]);v.y+=20;v.project(cam);const vis=v.z<1;d.style.display=vis&&sph.d>110?'block':'none';d.style.transform=`translate(${(v.x+1)/2*w}px,${(1-v.y)/2*h}px) translate(-50%,-50%)`;d.classList.toggle('dim',HL.any)})}
+   const dist=cam.position.distanceTo(m.position);const want=vis&&(HL.any?HL.on.has(n.id)||n.id===hov:(n.id===hov||isHub(n.id)&&sph.d<200||dist<near));
+   if(!want){d.classList.remove('show');return}cand.push({n,d,dist,x:(v.x+1)/2*w,y:(1-v.y)/2*h+size(n)*900/Math.max(dist,1)*.9+6,p:n.id===HL.sel?0:n.id===hov?1:HL.on.has(n.id)?2:isHub(n.id)?3:4})});
+  cand.sort((a,b)=>a.p-b.p||a.dist-b.dist);const box=[];
+  cand.forEach(c=>{const d=c.d;d.classList.add('show');d._w=d._w||d.offsetWidth||c.n.title.length*7;const l=c.x-d._w/2-4,rr=c.x+d._w/2+4,t=c.y-2,b=c.y+18;
+   if(c.p!==0&&(rr>RE-8||t<TOP||box.some(o=>l<o[2]&&rr>o[0]&&t<o[3]&&b>o[1]))){d.classList.remove('show');return}
+   box.push([l,t,rr,b]);d.style.transform=`translate(${c.x}px,${c.y}px) translateX(-50%)`;d.classList.toggle('on',c.n.id===HL.sel)});
+  LIVE.forEach(c=>{const d=CL[c.id];v.copy(cen[c.id]);v.y+=20;v.project(cam);const vis=v.z<1;d.style.display=vis&&sph.d>110&&!HL.any?'block':'none';d.style.transform=`translate(${(v.x+1)/2*w}px,${(1-v.y)/2*h}px) translate(-50%,-50%)`;d.classList.toggle('dim',HL.any)})}
  // journey path: tube along visited steps and a pulse on the latest leg
  let path=null,pulse=null,leg=null;
  function journey3(ids){if(path){scene.remove(path);path.geometry.dispose()}path=null;leg=null;if(pulse)pulse.visible=false;
@@ -743,7 +751,7 @@ function init3D(){const T=window.THREE,cv=$('gl'),lab=$('labels');
  function hl(on,eon,s){HL.on=on;HL.eon=eon;HL.sel=s;HL.any=on.size>0;
   KG.nodes.forEach(n=>{const m=M[n.id],dm=HL.any&&!on.has(n.id);m.material.opacity=dm?.18:1;m.material.depthWrite=!dm;G[n.id].userData.dim=dm});
   E.forEach((l,i)=>{const k=l.userData.k;if(eon.has(i)){l.material.color.set('#ffd84a');l.material.opacity=1}else{l.material.color.set(k.c);l.material.opacity=HL.any?.07:k.o}});
-  if(s&&M[s]){halo.visible=true;halo.position.copy(M[s].position);halo.scale.setScalar(size(byId[s])*7)}else halo.visible=false;kick()}
+  CLOUDS.children.forEach(m=>{if(m.userData.o===undefined)m.userData.o=m.material.opacity;m.material.opacity=m.userData.o*(HL.any?.35:1)});if(s&&M[s]){halo.visible=true;halo.position.copy(M[s].position);halo.scale.setScalar(size(byId[s])*7)}else halo.visible=false;kick()}
  // camera moves
  // tw: plain eased tween of target + distance. FT: fly-through (arc or ride along the route, then pull back)
  let FT=null;const look=new T.Vector3();

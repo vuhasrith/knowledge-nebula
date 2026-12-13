@@ -39,6 +39,10 @@ def load_data():
     missing = [k for k in REQUIRED_KEYS if k not in data]
     if missing:
         sys.exit(f"data file is missing keys: {', '.join(missing)}")
+    # every guide in this repo links back to the Nebula home (button in the header)
+    ui = data["meta"].setdefault("ui", {})
+    ui.setdefault("home", "../../index.html")
+    ui.setdefault("homeText", "Knowledge Nebula")
     return data
 
 
