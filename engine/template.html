@@ -219,6 +219,43 @@ body.po #legend,body.po #hint,body.jo #hint,body.jo #zoom{display:none}
  #jcard{bottom:10px;right:12px;left:12px;width:auto;max-height:60vh}
 }
 @media(prefers-reduced-motion:reduce){#panel{transition:none}}
+/* 6.0: T-code cards, scenarios, simulator, T-code index */
+button.tc{font:800 13px/1.3 inherit;background:color-mix(in srgb,var(--hi) 22%,var(--panel));color:var(--ink);border:1px solid var(--hi);border-radius:6px;padding:1px 7px;cursor:pointer;white-space:nowrap}
+button.tc:hover,button.tc:focus-visible{background:var(--hi);color:#101418}
+.tcnote{font-size:13px;color:var(--mute);margin:4px 0 8px}
+#tcd .box h2 code{font-size:22px;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:2px 8px;margin-right:6px}
+#tcd .box h3,#tix .box h3{font-size:15px;margin:16px 0 6px}
+ol.st2{margin:0;padding-left:20px}ol.st2 li{margin:3px 0}
+table.chg{width:100%;border-collapse:collapse;font-size:14px}table.chg th,table.chg td{border-top:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}table.chg th{width:118px;font-weight:700}
+.ar{display:inline-block;font-size:12px;font-weight:800;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--ac) 28%,transparent);border:1px solid var(--ac)}
+.scn{border:1px solid var(--line);border-radius:14px;padding:4px 14px;margin:12px 0;background:var(--panel)}
+.scn>summary{cursor:pointer;font-weight:800;font-size:16px;padding:10px 0;list-style:none}.scn>summary::-webkit-details-marker{display:none}
+.scn>summary::before{content:'▸ ';color:var(--mute)}.scn[open]>summary::before{content:'▾ '}
+.scn .lv{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:1px 7px;margin-right:4px;vertical-align:2px}
+.scn h4{margin:16px 0 6px;font-size:14px}.scn h4 small{font-weight:500;color:var(--mute)}
+ol.sst{padding-left:20px;margin:0}ol.sst li{margin:6px 0}ol.sst li>span{display:block;color:var(--mute);font-size:14px}
+button.mini{font:600 12px/1.2 inherit;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:999px;padding:2px 8px;cursor:pointer}
+.je{margin:8px 0 12px}.je .jw{font-weight:700;font-size:14px;margin-bottom:4px}
+.je table,.sout table{width:100%;border-collapse:collapse;font-size:14px}.je th,.je td,.sout th,.sout td{border-bottom:1px solid var(--line);padding:5px 8px;text-align:right}
+.je th:first-child,.je td:first-child,.sout th:first-child,.sout td:first-child{text-align:left}.je td.cr,.sout td.cr{padding-left:30px}
+.je tr.tot td,.sout tr.tot td{font-weight:800;border-bottom:0}
+.sim{background:var(--soft);border-radius:12px;padding:10px 12px;margin:12px 0}
+.sin{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:8px 0}
+.sin label{display:flex;flex-direction:column;font-size:12px;font-weight:700;color:var(--mute);gap:3px}
+.sin input,.sin select{font:15px inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);min-height:36px}
+.bal{font-size:13px;font-weight:800;margin:6px 0}.bal.ok{color:#2e7d4f}.bal.no{color:var(--warn)}
+.tacc{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin-top:8px}
+.tacc>div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 8px;font-size:13px}
+.tacc b{display:block;text-align:center;border-bottom:2px solid var(--ink);padding-bottom:3px;margin-bottom:3px}
+.tacc .tc2{display:grid;grid-template-columns:1fr 1fr}.tacc .tc2>div:first-child{border-right:2px solid var(--ink);padding-right:6px}.tacc .tc2>div:last-child{padding-left:6px;text-align:right}
+.tacc .bl{margin-top:3px;font-weight:700;text-align:center;color:var(--mute)}
+dl.err{margin:0}dl.err dt{font-weight:700;margin-top:8px}dl.err dd{margin:2px 0 0;color:var(--mute)}
+table.sapt{width:100%;border-collapse:collapse;font-size:14px}table.sapt th,table.sapt td{border-top:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}table.sapt th{width:34%}table.sapt th div{margin-top:4px;display:flex;flex-wrap:wrap;gap:4px}
+#tixq{width:100%;font:16px inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);margin:8px 0}
+.tixf{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.tixf select{font:14px inherit;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}.tixf label{font-size:13px;display:flex;align-items:center;gap:4px}
+ul.tixl{list-style:none;margin:0;padding:0}ul.tixl li{display:grid;grid-template-columns:120px 1fr;gap:8px;padding:8px 0;border-top:1px solid var(--line);align-items:start}
+ul.tixl li code{font-weight:800}ul.tixl li .d{font-size:14px}ul.tixl li .d small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
+@media(max-width:820px){ul.tixl li{grid-template-columns:92px 1fr}table.chg th{width:92px}}
 /* guide star */
 #bud{position:fixed;z-index:6;right:18px;bottom:240px;width:58px;height:58px;pointer-events:none;display:none}
 body.bud #bud{display:block}
@@ -297,7 +334,7 @@ body.v3 #stage{background:#0b1424}
 <header>
  <div class="brand">
   <h1 id="ttl">__TITLE__</h1>
-  <div class="sub"><span id="ver"></span> · <button id="logbtn">Change log</button> · <button id="abtbtn">About</button> · <button id="setbtn">Settings</button><span id="homel"></span></div>
+  <div class="sub"><span id="ver"></span> · <button id="logbtn">Change log</button> · <button id="abtbtn">About</button> · <button id="setbtn">Settings</button><span id="tixw" hidden> · <button id="tixbtn">T-codes</button></span><span id="homel"></span></div>
  </div>
  <div class="ctrl">
   <a class="btn home" id="homeb" href="#" hidden></a>
@@ -340,6 +377,8 @@ body.v3 #stage{background:#0b1424}
 <div id="log" role="dialog" aria-modal="true" aria-labelledby="logt"><div class="box"><button class="btn pclose" id="logclose" aria-label="Close change log">✕</button><h2 id="logt">Change log</h2><div id="logbody"></div></div></div>
 <div id="jlist" role="dialog" aria-modal="true" aria-labelledby="jlt"><div class="box"><button class="btn pclose" id="jlclose" aria-label="Close journeys">✕</button><h2 id="jlt">Process journeys</h2><p class="note">Pick a business process. The map travels from topic to topic and shows what happens, the document created and the posting at each step.</p><div class="jl" id="jlbody"></div></div></div>
 <div id="ln" class="dlg" role="dialog" aria-modal="true" aria-labelledby="lnt"><div class="box"><button class="btn pclose" id="lnclose" aria-label="Close learn">✕</button><h2 id="lnt">Learn an area</h2><p class="note">Go through an area's topics in a sensible order, then test yourself on its questions.</p><div class="jl" id="lnbody"></div></div></div>
+<div id="tcd" class="dlg" role="dialog" aria-modal="true" aria-labelledby="tcdt"><div class="box"><button class="btn pclose" id="tcdclose" aria-label="Close">✕</button><div id="tcdbody"></div></div></div>
+<div id="tix" class="dlg" role="dialog" aria-modal="true" aria-labelledby="tixt"><div class="box"><button class="btn pclose" id="tixclose" aria-label="Close T-code index">✕</button><h2 id="tixt">T-code index</h2><p class="note" id="tixn"></p><input id="tixq" type="search" placeholder="Search a T-code or what it does" autocomplete="off" aria-label="Search T-codes"><div class="tixf"><select id="tixa" aria-label="Area"></select><select id="tixc" aria-label="What it changes"></select><label><input type="checkbox" id="tixk"> Only with full cards</label></div><p class="note" id="tixcount" aria-live="polite"></p><ul class="tixl" id="tixl"></ul></div></div>
 <div id="iv" class="dlg" role="dialog" aria-modal="true" aria-labelledby="ivt"><div class="box"><button class="btn pclose" id="ivclose" aria-label="Close interview practice">✕</button><h2 id="ivt">Interview practice</h2><div id="ivbody" aria-live="polite"></div></div></div>
 <div id="bud" aria-hidden="true"><svg viewBox="0 0 64 64"><path class="st" d=""/><ellipse class="ey" cx="26" cy="33" rx="2.6" ry="3.2"/><ellipse class="ey" cx="38" cy="33" rx="2.6" ry="3.2"/><path class="mo" d="M27 40 Q32 44 37 40"/></svg><span class="bb"></span></div>
 <div id="set" role="dialog" aria-modal="true" aria-labelledby="sett"><div class="box"><button class="btn pclose" id="setclose" aria-label="Close settings">✕</button><h2 id="sett">Settings</h2><div id="setbody"></div></div></div>
@@ -361,6 +400,11 @@ const U=Object.assign({title:'Knowledge Graph',subject:'this subject',lensA:'Wor
 KG.clusters.forEach(c=>{if(c.color)document.documentElement.style.setProperty('--c-'+c.id,`light-dark(${c.color[0]},${c.color[1]})`)});
 const byId={};KG.nodes.forEach(n=>byId[n.id]=n);
 const clById={};KG.clusters.forEach(c=>clById[c.id]=c);
+// ---- 6.0 data: T-code cards, scenarios (scenario steps also play as hidden journeys)
+const TC=KG.tcodes||{},SCN=KG.scenarios||[],SFL=[];
+const amt=v=>v==null||v===''||v===0&&false?'':Number(v).toLocaleString('en-IN',{maximumFractionDigits:2,minimumFractionDigits:0});
+SCN.forEach(s=>{const st=(s.steps||[]).filter(x=>x.node&&byId[x.node]);if(st.length<2)return;
+ SFL.push({id:'sc-'+s.id,title:s.title,description:s.situation,steps:st.map(x=>({node:x.node,title:x.t,what:x.what,doc:x.tc?x.tc:'',s:s.s,post:(x.je!=null&&s.je&&s.je[x.je]?s.je[x.je].lines.map(l=>({dr:l[1]?l[0]+' '+amt(l[1]):'',cr:l[2]?l[0]+' '+amt(l[2]):'',s:[]})):[])}))})});
 let lens='working',sel=null,journey=null,jstep=0,tab='u';
 try{lens=localStorage.getItem('sapkg-lens')||'working'}catch(e){}
 const SET={q:'auto',m:'system',l:'near',v:'3d',cam:'overview',fast:'off',fx:'system',fps:'60',snd:'off',bud:'on'};
@@ -480,12 +524,52 @@ function fn(keys,conf){if(!keys||!keys.length)return'';const ns=keys.filter(k=>K
  const c=conf||(keys.some(k=>KG.sources[k]&&KG.sources[k].tier===1)?'high':'medium');
  return `<sup class="fn ${c==='high'?'high':'medium'}" data-fn="${ns.join(',')}" title="${esc(c==='high'?U.tier1:U.tier2)}">${ns.join(',')}</sup>`}
 const chips=v=>v&&v.length?`<span class="chips">${v.map(x=>`<span class="chip">${esc(x)}</span>`).join('')}</span>`:'';
-function srcHTML(){return `<ol class="srcs">${fnList.map((k,i)=>{const s=KG.sources[k];const t=s.tier==='user'?'your notes':s.tier===4?'Tier 4 · opinion':`Tier ${s.tier}`;
- return `<li id="src-${i+1}"><span class="n">${i+1}</span><span>${s.url?`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a>`:esc(s.label)} · <span class="tier">${esc(t)}</span></span></li>`}).join('')}</ol>`}
+function srcHTML(pf){pf=pf||'src-';return `<ol class="srcs">${fnList.map((k,i)=>{const s=KG.sources[k];const t=s.tier==='user'?'your notes':s.tier===4?'Tier 4 · opinion':`Tier ${s.tier}`;
+ return `<li id="${pf}${i+1}"><span class="n">${i+1}</span><span>${s.url?`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a>`:esc(s.label)} · <span class="tier">${esc(t)}</span></span></li>`}).join('')}</ol>`}
 
 // ---- topic page
+const scOf=n=>SCN.filter(s=>s.node===n.id||(s.nodes||[]).includes(n.id));
+const tcSplit=x=>String(x||'').split(/(\s*[\/,]\s*)/);
+function tcLink(x){return tcSplit(x).map(p=>{const k=p.trim();if(!k)return '';if(/^[\/,]$/.test(k))return esc(p);return TC[k]?`<button class="tc" data-tc="${esc(k)}" aria-label="What ${esc(k)} does, how and why">${esc(k)}</button>`:`<code>${esc(k)}</code>`}).join('')}
+function jeHTML(j){const d=j.lines.reduce((a,l)=>a+(+l[1]||0),0),c=j.lines.reduce((a,l)=>a+(+l[2]||0),0);
+ return `<div class="je"><div class="jw">${esc(j.when)}</div><table><thead><tr><th>Account</th><th>Debit</th><th>Credit</th></tr></thead><tbody>${j.lines.map(l=>`<tr><td class="${l[2]&&!l[1]?'cr':''}">${l[2]&&!l[1]?'to ':''}${esc(l[0])}</td><td>${l[1]?amt(l[1]):''}</td><td>${l[2]?amt(l[2]):''}</td></tr>`).join('')}<tr class="tot"><td>Total</td><td>${amt(d)}</td><td>${amt(c)}</td></tr></tbody></table>${j.note?`<p class="note">${esc(j.note)}</p>`:''}</div>`}
+function simHTML(s){const m=s.sim;return `<div class="sim" data-sim="${esc(s.id)}"><h4>Try it: posting simulator</h4><p class="note">${esc(m.note||'Change the numbers and the entries update.')}</p><div class="sin">${m.inputs.map(i=>i.opts?`<label>${esc(i.l)}<select data-k="${esc(i.k)}">${i.opts.map(o=>`<option value="${o[0]}" ${o[0]==i.v?'selected':''}>${esc(o[1])}</option>`).join('')}</select></label>`:`<label>${esc(i.l)}<input type="number" step="any" inputmode="decimal" data-k="${esc(i.k)}" value="${i.v}"></label>`).join('')}</div><div class="sout" aria-live="polite"></div></div>`}
+const XF={min:Math.min,max:Math.max,abs:Math.abs,round:x=>Math.round(x*100)/100};
+function evalX(src,V){const t=String(src).match(/\d+(?:\.\d+)?|[A-Za-z_]\w*|<=|>=|==|[-+*\/(),<>]/g)||[];let i=0;const pk=()=>t[i],nx=()=>t[i++];
+ const prim=()=>{const x=nx();if(x==='('){const v=cmp();nx();return v}if(x==='-')return -prim();if(x===undefined)throw Error('end');if(/^\d/.test(x))return +x;if(XF[x]&&pk()==='('){nx();const a=[cmp()];while(pk()===','){nx();a.push(cmp())}nx();return XF[x](...a)}if(x in V)return +V[x];throw Error('unknown '+x)};
+ const mul=()=>{let v=prim();while(pk()==='*'||pk()==='/'){const o=nx(),r=prim();v=o==='*'?v*r:v/r}return v};
+ const add=()=>{let v=mul();while(pk()==='+'||pk()==='-'){const o=nx(),r=mul();v=o==='+'?v+r:v-r}return v};
+ const cmp=()=>{let v=add();while(['<','>','<=','>=','=='].includes(pk())){const o=nx(),r=add();v=+(o==='<'?v<r:o==='>'?v>r:o==='<='?v<=r:o==='>='?v>=r:v===r)}return v};
+ const v=cmp();if(i<t.length)throw Error('extra');return v}
+function simRun(box){const s=SCN.find(x=>x.id===box.dataset.sim);if(!s)return;const m=s.sim,V={};box.querySelectorAll('[data-k]').forEach(i=>V[i.dataset.k]=+i.value);
+ const out=box.querySelector('.sout');try{(m.vars||[]).forEach(v=>V[v[0]]=evalX(v[1],V));const T={};let h='',ok=true;
+  m.entries.forEach(e=>{if(e.if&&!evalX(e.if,V))return;const L=e.lines.map(l=>[l[0],l[1]?XF.round(evalX(l[1],V)):0,l[2]?XF.round(evalX(l[2],V)):0]).map(l=>l[1]<0?[l[0],0,-l[1]]:l[2]<0?[l[0],-l[2],0]:l).filter(l=>l[1]||l[2]);if(!L.length)return;
+   const d=L.reduce((a,l)=>a+l[1],0),c=L.reduce((a,l)=>a+l[2],0);if(Math.abs(d-c)>.005)ok=false;h+=jeHTML({when:e.when,lines:L});L.forEach(l=>{(T[l[0]]=T[l[0]]||{d:[],c:[]});if(l[1])T[l[0]].d.push(l[1]);if(l[2])T[l[0]].c.push(l[2])})});
+  h+=`<div class="bal ${ok?'ok':'no'}">${ok?'✓ Every entry balances: debits equal credits.':'These entries do not balance. Check the numbers.'}</div><div class="tacc">${Object.entries(T).map(([a,x])=>{const b=x.d.reduce((p,q)=>p+q,0)-x.c.reduce((p,q)=>p+q,0);return `<div><b>${esc(a)}</b><div class="tc2"><div>${x.d.map(amt).join('<br>')||'&nbsp;'}</div><div>${x.c.map(amt).join('<br>')||'&nbsp;'}</div></div><div class="bl">${b>=0?'Debit':'Credit'} balance ${amt(Math.abs(XF.round(b)))}</div></div>`}).join('')}</div>`;out.innerHTML=h}catch(err){out.innerHTML='<p class="bal no">Check the numbers.</p>'}}
+function scnHTML(s,open){fn(s.s);let h=`<details class="scn" id="scn-${esc(s.id)}" ${open?'open':''}><summary><span class="lv">${esc(s.level||'Scenario')}</span>${esc(s.title)}</summary><p>${esc(s.situation)}${fn(s.s)} ${chips(s.v)}</p>`;
+ if(SFL.some(f=>f.id==='sc-'+s.id))h+=`<p><button class="btn" data-play="${esc(s.id)}">▶ Play it on the map</button></p>`;
+ h+=`<h4>Steps in the system</h4><ol class="sst">${(s.steps||[]).map(st=>`<li><b>${esc(st.t)}</b> ${st.tc?tcLink(st.tc):''} ${st.node&&byId[st.node]&&st.node!==sel?`<button class="mini" data-go="${esc(st.node)}">${esc(byId[st.node].short||byId[st.node].title)}</button>`:''}<span>${esc(st.what)}</span></li>`).join('')}</ol>`;
+ if(s.je&&s.je.length)h+=`<h4>Journal entries <small>· illustration, amounts in ${esc(s.cur||'INR')}</small></h4>${s.je.map(jeHTML).join('')}`;
+ if(s.sim)h+=simHTML(s);
+ if(s.changes&&s.changes.length)h+=`<h4>What changes where</h4><table class="chg"><tbody>${s.changes.map(x=>`<tr><th>${esc(x[0])}</th><td>${esc(x[1])}</td></tr>`).join('')}</tbody></table>`;
+ if(s.errors&&s.errors.length)h+=`<h4>Common problems and fixes</h4><dl class="err">${s.errors.map(x=>`<dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd>`).join('')}</dl>`;
+ if(s.interview&&s.interview.length)h+=`<h4>Interview angle</h4><div class="quiz">${s.interview.map(q=>`<details><summary>${esc(q[0])}</summary><div>${esc(q[1])}</div></details>`).join('')}</div>`;
+ return h+'</details>'}
+function cardHTML(k){const c=TC[k];if(!c)return'';fresh();const has=x=>tcSplit(x).map(y=>y.trim()).includes(k);
+ const used=KG.nodes.filter(n=>{const t=n.topic||{};return (t.where||[]).some(r=>has(r[1]))||(t.config||[]).some(g=>g.rows.some(r=>has(r[2])))||(t.sap||[]).some(r=>has(r[3]))});
+ const sc=SCN.filter(s=>(s.steps||[]).some(st=>has(st.tc)));
+ let h=`<h2 id="tcdt"><code>${esc(k)}</code>${esc(c.t)}</h2>${chips(c.v)}<h3>What it does</h3><p>${esc(c.what)}${fn(c.s)}</p>`;
+ h+=`<h3>How you run it</h3>${Array.isArray(c.how)?`<ol class="st2">${c.how.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:`<p>${esc(c.how)}</p>`}<h3>Why the business needs it</h3><p>${esc(c.why)}</p>`;
+ h+=`<h3>What it changes</h3><table class="chg"><tbody>${c.changes.map(x=>`<tr><th><span class="ar" style="--ac:${AREA[x[0]]||'#a3b1c2'}">${esc(x[0])}</span></th><td>${esc(x[1])}</td></tr>`).join('')}</tbody></table>`;
+ if(c.pre)h+=`<h3>Before you start</h3><p>${esc(c.pre)}</p>`;if(c.undo)h+=`<h3>How to undo it</h3><p>${esc(c.undo)}</p>`;if(c.ed)h+=`<h3>S/4HANA and edition notes</h3><p>${esc(c.ed)}</p>`;
+ if(used.length)h+=`<h3>Topics that use it</h3><div class="rel">${used.map(n=>`<button data-go="${esc(n.id)}">${esc(n.title)}</button>`).join('')}</div>`;
+ if(sc.length)h+=`<h3>Scenarios that use it</h3><div class="rel">${sc.map(s=>`<button data-scn="${esc(s.id)}">${esc(s.title)}</button>`).join('')}</div>`;
+ return codeify(h+`<h3>Sources</h3>${srcHTML('tsrc-')}`)}
+const AREA={Document:'#6aa1ff',GL:'#e0b000',Subledger:'#b394f2',Stock:'#2fb383',CO:'#ff9a7a',Status:'#a3b1c2',Tax:'#f472b6',Bank:'#38bdf8',Asset:'#94a3b8'};
+function openCard(k){if(!TC[k])return;$('tcdbody').innerHTML=cardHTML(k);$('tcd').classList.add('show');$('tcd').querySelector('.box').scrollTop=0;$('tcdclose').focus();say(k+': '+TC[k].t)}
+function openScenario(id){const s=SCN.find(x=>x.id===id);if(!s)return;['tcd','tix'].forEach(d=>$(d).classList.remove('show'));tab='s';openTopic(s.node);const el=document.getElementById('scn-'+id);if(el){el.open=true;el.scrollIntoView({block:'start',behavior:reduce.matches?'auto':'smooth'})}}
 function tabsOf(n){const t=n.topic||{};const ne=KG.edges.filter(e=>e.from===n.id||e.to===n.id).length;const nc=(t.config||[]).reduce((a,g)=>a+g.rows.length,0);
- return [['u','Understand',''],['c','Connections',ne],['k','Configure',nc],['r','Run',(t.where||[]).length+(t.apps||[]).length],['q','Check yourself',(t.quiz||[]).length]].filter(x=>x[0]==='u'||x[2])}
+ return [['u','Understand',''],['s','Scenarios',scOf(n).length],['c','Connections',ne],['k','Configure',nc],['r','Run',(t.where||[]).length+(t.apps||[]).length],['q','Check yourself',(t.quiz||[]).length]].filter(x=>x[0]==='u'||x[2])}
 function areaList(c){const ids=KG.nodes.filter(x=>x.cluster===c).map(x=>x.id);const cl=clById[c];const first=(cl&&cl.learn||[]).filter(i=>ids.includes(i));return first.concat(ids.filter(i=>!first.includes(i)))}
 const NAV={st:[],i:-1};
 function navHTML(n){const L=areaList(n.cluster),k=L.indexOf(n.id),pv=k>0?byId[L[k-1]]:null,nx=k<L.length-1?byId[L[k+1]]:null;
@@ -503,20 +587,22 @@ function topicHTML(n){fresh();const t=n.topic||{},cl=clById[n.cluster];let h='';
   if(t.how&&t.how.steps)h+=`<h3>How it works${fn(t.how.s,t.how.c)} ${chips(t.how.v)}</h3><ol class="steps" style="--cc:${cc(n.cluster)}">${t.how.steps.map(s=>`<li><b>${esc(s[0])}</b><span>${esc(s[1])}</span></li>`).join('')}</ol>`;
   if(t.blocks&&t.blocks.length)h+=`<h3>Key building blocks</h3><dl class="blocks">${t.blocks.map(b=>`<div><dt>${esc(b[0])}</dt><dd>${esc(b[1])}${fn(b[2])}</dd></div>`).join('')}</dl>`;
   if(t.examples&&t.examples.length)h+=`<h3>Examples</h3>${t.examples.map(x=>`<figure class="ex">${x.code?`<pre class="code">${esc(x.code)}</pre>`:''}${x.output?`<figcaption>${esc(x.outLabel||'Output')}</figcaption><pre class="out">${esc(x.output)}</pre>`:''}${x.note?`<p class="note">${esc(x.note)}</p>`:''}</figure>`).join('')}`;
+  if(t.sap&&t.sap.length)h+=`<h3>How SAP does it</h3><table class="sapt"><tbody>${t.sap.map(r=>`<tr><th>${esc(r[0])}${r[3]?`<div>${tcLink(r[3])}</div>`:''}</th><td>${esc(r[1])}${fn(r[2])}</td></tr>`).join('')}</tbody></table>`;
   if(t.arch&&t.arch.length)h+=`<h3>Architect's notes</h3><ul class="archn" style="--cc:${cc(n.cluster)}">${t.arch.map(a=>`<li>${esc(a.t)}${fn(a.s,a.c)} ${chips(a.v)}</li>`).join('')}</ul>`;
   if(t.change)h+=`<h3>${esc(U.changeTitle)}${fn(t.change.s,t.change.c)} ${chips(t.change.v)}</h3><div class="change"><div><b>${esc(U.changeA)}</b>${esc(t.change.ecc)}</div><div><b>${esc(U.changeB)}</b>${esc(t.change.s4)}</div></div>`;
   const js=KG.flows.filter(f=>f.steps.some(s=>s.node===n.id));
   if(js.length)h+=`<h3>Appears in journeys</h3><div class="rel">${js.map(f=>`<button data-flow="${esc(f.id)}">▶ ${esc(f.title)}</button>`).join('')}</div>`;
   if(n.facts&&n.facts.length)h+=`<h3>Good to know</h3><ul class="facts">${n.facts.map(f=>`<li>${f.conflict?`<div class="cfl"><b>Conflict</b>${esc(f.conflict)}</div>`:''}${esc(f.text)}${fn(f.sources,f.confidence)}<br>${chips(f.validFor)}${f.lens&&f.lens[lens]?`<div class="empty" style="margin-top:4px">${lens==='working'?'In practice: ':'Analogy: '}${esc(f.lens[lens])}</div>`:''}</li>`).join('')}</ul>`;
  }
+ if(tab==='s'){const L=scOf(n);h+=`<p class="note">Real business situations: the steps through the system, the journal entries and what changes in each module. Amounts are illustrations.</p>`+L.map((s,i)=>scnHTML(s,i===0)).join('')}
  if(tab==='c'){const es=KG.edges.filter(e=>e.from===n.id||e.to===n.id).sort((a,b)=>(b.how?1:0)-(a.how?1:0));
   h+=`<p class="note">How ${esc(n.short||n.title)} hands data to other areas: what triggers it, what crosses over and which settings control it.</p>`;
   h+=es.map(e=>{const out=e.from===n.id,o=byId[out?e.to:e.from];return `<div class="conn" data-e="${KG.edges.indexOf(e)}"><button class="go" data-go="${esc(o.id)}" style="--cc:${cc(o.cluster)}"><i></i>${out?'→':'←'} ${esc(o.title)} <span>${esc(e.label)}</span></button>${e.how?`<p>${esc(e.how.t)}${fn(e.how.s,e.how.c)} ${chips(e.how.v)}</p>`:`<p class="todo">Detailed explanation comes with the ${esc((clById[o.cluster]||{}).title||'')} batch.</p>`}</div>`}).join('');
  }
  if(tab==='k'){h+=`<p class="note">${esc(U.cfgNote)}</p>`;
-  (t.config||[]).forEach(g=>{h+=`<h3>${esc(g.g)}</h3><ol class="cfg" style="--cc:${cc(n.cluster)}">${g.rows.map(r=>{const app=r[1].startsWith('(app)'),nc=!app&&r[1].startsWith('(');return `<li><div class="act">${esc(r[0])}</div><div class="path${nc||app?' nc':''}">${app?esc(r[1].slice(6)):nc?esc(r[1].slice(1,-1))+' · full IMG path not confirmed':(r[1].includes('›')?esc(r[1]):esc(U.cfgPrefix)+r[1].split(' > ').map(esc).join(' › '))}</div><div class="dec">${esc(r[3])}${fn(r[5])}</div><div class="meta">${r[2]?`<code>${esc(r[2])}</code>`:''}${chips(r[4])}</div></li>`}).join('')}</ol>`});
+  (t.config||[]).forEach(g=>{h+=`<h3>${esc(g.g)}</h3><ol class="cfg" style="--cc:${cc(n.cluster)}">${g.rows.map(r=>{const app=r[1].startsWith('(app)'),nc=!app&&r[1].startsWith('(');return `<li><div class="act">${esc(r[0])}</div><div class="path${nc||app?' nc':''}">${app?esc(r[1].slice(6)):nc?esc(r[1].slice(1,-1))+' · full IMG path not confirmed':(r[1].includes('›')?esc(r[1]):esc(U.cfgPrefix)+r[1].split(' > ').map(esc).join(' › '))}</div><div class="dec">${esc(r[3])}${fn(r[5])}</div><div class="meta">${r[2]?tcLink(r[2]):''}${chips(r[4])}</div></li>`}).join('')}</ol>`});
  }
- if(tab==='r'&&t.where&&t.where.length)h+=`<h3>${esc(U.runTitle)}</h3><div class="scroll"><table class="wt"><thead><tr><th>Task</th><th>${esc(U.colCode)}</th><th>${esc(U.colApp)}</th><th>Valid for</th></tr></thead><tbody>${t.where.map(w=>`<tr><td>${esc(w[0])}${fn(w[4])}<div class="vm">${chips(w[3])}</div></td><td>${w[1]?`<code>${esc(w[1])}</code>`:'–'}</td><td>${w[2]?esc(w[2]):'–'}</td><td>${chips(w[3])}</td></tr>`).join('')}</tbody></table></div>`;
+ if(tab==='r'&&t.where&&t.where.length)h+=`<h3>${esc(U.runTitle)}</h3>${t.where.some(w=>tcSplit(w[1]).some(x=>TC[x.trim()]))?'<p class="tcnote">Tap a highlighted T-code to see what it does, how you run it, why, and what it changes.</p>':''}<div class="scroll"><table class="wt"><thead><tr><th>Task</th><th>${esc(U.colCode)}</th><th>${esc(U.colApp)}</th><th>Valid for</th></tr></thead><tbody>${t.where.map(w=>`<tr><td>${esc(w[0])}${fn(w[4])}<div class="vm">${chips(w[3])}</div></td><td>${w[1]?tcLink(w[1]):'–'}</td><td>${w[2]?esc(w[2]):'–'}</td><td>${chips(w[3])}</td></tr>`).join('')}</tbody></table></div>`;
  if(tab==='r'&&t.apps&&t.apps.length){const li=a=>`<li><span>${esc(a[0])}</span><code>${esc(a[1])}</code><small>${esc(a[2])}</small></li>`;h+=`<h3>${esc(U.appsTitle)} (${t.apps.length})${fn(U.appsSrc?[U.appsSrc]:[])}</h3>${U.appsNote?`<p class="note">${esc(U.appsNote)}</p>`:''}<ul class="apps">${t.apps.slice(0,12).map(li).join('')}</ul>${t.apps.length>12?`<details class="more"><summary>Show all ${t.apps.length} apps</summary><ul class="apps">${t.apps.slice(12).map(li).join('')}</ul></details>`:''}`}
  if(tab==='q')h+=`<p class="note">Answer in your head first, then tap to check.</p><div class="quiz">${(t.quiz||[]).map(q=>`<details><summary>${esc(q[0])}</summary><div>${esc(q[1])}${fn(q[2])}</div></details>`).join('')}</div>`;
  const arch=(n.archive||[]).map(f=>`<div class="item">${esc(f.text)}${fn(f.sources,f.confidence)} ${chips(f.validFor)}<div class="why">Archived ${esc(f.archivedOn)}. ${esc(f.reason)}${f.replacedBy?` Replaced by the current fact (${esc(f.replacedBy)}).`:''}</div></div>`).join('');
@@ -534,11 +620,32 @@ function openEdge(i){const e=KG.edges[i];if(!e)return;const id=(sel===e.to)?e.to
 function closeTopic(pop){if(LRN){LRN=null;setMode('explore',true)}sel=null;$('panel').classList.remove('open');document.body.classList.remove('po');highlight();if(!journey)fitAll();if(pop!==true&&location.hash)try{history.pushState(null,'',location.pathname+location.search)}catch(e){}}
 $('pclose').onclick=()=>closeTopic();
 $('pbody').addEventListener('click',e=>{const s=e.target.closest('sup.fn');if(s){const f=s.dataset.fn.split(',')[0];const li=$('src-'+f);if(li){li.scrollIntoView({block:'center',behavior:reduce.matches?'auto':'smooth'});li.classList.add('flash');setTimeout(()=>li.classList.remove('flash'),1400)}return}
- const b=e.target.closest('button');if(!b)return;if(b.dataset.tab){tab=b.dataset.tab;const pb=$('pbody');const tb=pb.querySelector('.tabs');const off=tb?tb.offsetTop:0;const keep=pb.scrollTop>off;pb.innerHTML=topicHTML(byId[sel]);if(keep){const t2=pb.querySelector('.tabs');pb.scrollTop=t2?t2.offsetTop:0}pb.querySelector('[data-tab="'+tab+'"]').focus();return}if(b.dataset.nav){navGo(b.dataset.nav==='back'?-1:1);return}if(b.dataset.go)openTopic(b.dataset.go);if(b.dataset.flow){closeTopic();startJourney(b.dataset.flow)}});
+ const b=e.target.closest('button');if(!b)return;if(b.dataset.tab){tab=b.dataset.tab;const pb=$('pbody');const tb=pb.querySelector('.tabs');const off=tb?tb.offsetTop:0;const keep=pb.scrollTop>off;pb.innerHTML=topicHTML(byId[sel]);if(keep){const t2=pb.querySelector('.tabs');pb.scrollTop=t2?t2.offsetTop:0}pb.querySelector('[data-tab="'+tab+'"]').focus();return}if(b.dataset.nav){navGo(b.dataset.nav==='back'?-1:1);return}if(b.dataset.play){closeTopic();startJourney('sc-'+b.dataset.play);return}if(b.dataset.tc)return;if(b.dataset.go)openTopic(b.dataset.go);if(b.dataset.flow){closeTopic();startJourney(b.dataset.flow)}});
 
+$('pbody').addEventListener('input',e=>{const box=e.target.closest('.sim');if(box)simRun(box)});
+$('pbody').addEventListener('toggle',e=>{const d=e.target;if(d.classList&&d.classList.contains('scn')&&d.open)d.querySelectorAll('.sim').forEach(simRun)},true);
+// T-code cards and index (work from any panel or dialog)
+document.addEventListener('click',e=>{const b=e.target.closest('button.tc');if(b){e.preventDefault();openCard(b.dataset.tc)}});
+$('tcdclose').onclick=()=>$('tcd').classList.remove('show');$('tcd').addEventListener('click',e=>{if(e.target.id==='tcd'){$('tcd').classList.remove('show');return}
+ const s=e.target.closest('sup.fn');if(s){const li=$('tsrc-'+s.dataset.fn.split(',')[0]);if(li){li.scrollIntoView({block:'center'});li.classList.add('flash');setTimeout(()=>li.classList.remove('flash'),1400)}return}
+ const b=e.target.closest('button');if(!b)return;if(b.dataset.go){['tcd','tix'].forEach(d=>$(d).classList.remove('show'));tab='r';openTopic(b.dataset.go)}if(b.dataset.scn)openScenario(b.dataset.scn)});
+const TIX=(()=>{const m=new Map(),RX=/^[A-Z][A-Z0-9_]{1,}[A-Z0-9_.-]*$|^F[.-][0-9A-Z]+$/;const add=(k,d,n,kind)=>{k=k.trim();if(!RX.test(k)&&!TC[k])return;const e=m.get(k)||{k,d:'',n:new Set(),kind:new Set()};if(!e.d)e.d=d;if(n)e.n.add(n);e.kind.add(kind);m.set(k,e)};
+ Object.keys(TC).forEach(k=>add(k,TC[k].t,null,'Card'));
+ KG.nodes.forEach(n=>{const t=n.topic||{};(t.where||[]).forEach(r=>tcSplit(r[1]).forEach(k=>add(k,r[0],n.id,'Run')));(t.config||[]).forEach(g=>g.rows.forEach(r=>tcSplit(r[2]).forEach(k=>add(k,r[0],n.id,'Configure'))))});
+ return [...m.values()].filter(e=>e.k&&!/^[\/,]$/.test(e.k)).sort((a,b)=>a.k.localeCompare(b.k))})();
+if(TIX.length){$('tixw').hidden=false;
+ const cls=[...new Set(TIX.flatMap(e=>[...e.n].map(i=>byId[i].cluster)))];$('tixa').innerHTML='<option value="">All areas</option>'+KG.clusters.filter(c=>cls.includes(c.id)).map(c=>`<option value="${esc(c.id)}">${esc(c.title)}</option>`).join('');
+ $('tixc').innerHTML='<option value="">Changes anything</option>'+Object.keys(AREA).filter(a=>Object.values(TC).some(c=>c.changes.some(x=>x[0]===a))).map(a=>`<option value="${a}">Changes: ${a}</option>`).join('');
+ $('tixn').textContent=`${TIX.length} T-codes in this guide, ${Object.keys(TC).length} with a full card (what, how, why and what it changes). More cards arrive with each module batch.`}
+function tixRender(){const q=$('tixq').value.trim().toLowerCase(),a=$('tixa').value,c=$('tixc').value,k=$('tixk').checked;
+ const L=TIX.filter(e=>(!q||e.k.toLowerCase().includes(q)||e.d.toLowerCase().includes(q)||(TC[e.k]&&TC[e.k].what.toLowerCase().includes(q)))&&(!a||[...e.n].some(i=>byId[i].cluster===a))&&(!k||TC[e.k])&&(!c||TC[e.k]&&TC[e.k].changes.some(x=>x[0]===c)));
+ $('tixcount').textContent=`${L.length} shown`;$('tixl').innerHTML=L.slice(0,300).map(e=>`<li><span>${TC[e.k]?`<button class="tc" data-tc="${esc(e.k)}">${esc(e.k)}</button>`:`<code>${esc(e.k)}</code>`}</span><span class="d">${esc(TC[e.k]?TC[e.k].what:e.d)}<small>${[...e.n].map(i=>`<button class="mini" data-go="${esc(i)}">${esc(byId[i].short||byId[i].title)}</button>`).join(' ')} ${esc([...e.kind].filter(x=>x!=='Card').join(', '))}</small></span></li>`).join('')+(L.length>300?'<li><span></span><span class="d">Showing the first 300. Search to narrow the list.</span></li>':'')}
+$('tixbtn').onclick=()=>{tixRender();$('tix').classList.add('show');$('tixq').focus()};$('tixclose').onclick=()=>$('tix').classList.remove('show');
+['tixq','tixa','tixc','tixk'].forEach(i=>$(i).addEventListener('input',tixRender));
+$('tix').addEventListener('click',e=>{if(e.target.id==='tix'){$('tix').classList.remove('show');return}const b=e.target.closest('button.mini');if(b&&b.dataset.go){$('tix').classList.remove('show');tab='r';openTopic(b.dataset.go)}});
 // ---- journeys
 let raf=null;
-function startJourney(id){journey=KG.flows.find(f=>f.id===id)||null;$('jlist').classList.remove('show');if(!journey){stopJourney();return}setMode('process',true);try{history.replaceState(null,'','#journey-'+id)}catch(e){}
+function startJourney(id){journey=KG.flows.find(f=>f.id===id)||SFL.find(f=>f.id===id)||null;$('jlist').classList.remove('show');if(!journey){stopJourney();return}setMode('process',true);try{history.replaceState(null,'','#journey-'+id)}catch(e){}
  if(sel){sel=null;$('panel').classList.remove('open');document.body.classList.remove('po')}jstep=0;renderJourney();fitNodes(journey.steps.map(s=>s.node),1.4)}
 function stopJourney(){journey=null;$('jcard').classList.remove('show');if(V3)V3.resize();playing=false;clearTimeout(ptimer);cancelAnimationFrame(raf);gP.innerHTML='';gJ.innerHTML='';$('jcard').classList.remove('show');document.body.classList.remove('jo');if(V3)V3.journey();highlight();if(!sel)fitAll();setMode('explore',true);if(!sel)try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
 function renderJourney(){const f=journey,st=f.steps[jstep];fresh();const n=byId[st.node];
@@ -574,14 +681,16 @@ $('jump').addEventListener('change',e=>{const q=e.target.value.trim().toLowerCas
 $('jump').addEventListener('keydown',e=>{if(e.key==='Enter')e.target.dispatchEvent(new Event('change'))});
 $('jump').addEventListener('input',e=>{const q=e.target.value.trim();if(q)bud('listen','Looking for “'+q.slice(0,24)+'”…');else bud('idle')});
 $('jump').addEventListener('blur',()=>{if(BUD.el&&BUD.el.classList.contains('listen'))bud('idle')});
-const ENGINE={v:'5.0.0',date:'2026-12-13',changes:['Fly-through camera: opening a topic swoops in and pulls back. Settings offers Overview, Chase and First person, plus Fast mode.','Lit routes: a signal travels along the connecting lines from the last topic to the next one, also on each journey step.','Deeper space: three drifting star layers, dust, a soft cloud behind each area and a glow around every topic.','Visited topics glow brighter on the 3D map and carry a tick in the area list. Progress is saved only on this device and can be reset in Settings.','A guide star reacts to searching, interview answers and finished areas. It never writes answers.','Optional short sounds (off by default), a 30 or 60 fps cap, and Space effects that follow your device’s reduced-motion setting.']};
+const ENGINE={v:'6.0.0',date:'2026-12-14',changes:['T-code cards: tap a highlighted T-code for what it does, how you run it, why, and what it changes (documents, ledgers, stock, Controlling, status).','Scenarios tab: business situations with steps, journal entries, a posting simulator with T-accounts, what changes in each module, common problems and an interview angle. Scenarios can play on the map.','T-code index: every T-code in the guide in one searchable list, filtered by area or by what it changes.','Accounting concept topics show how SAP carries each concept out.'],prev:['Fly-through camera: opening a topic swoops in and pulls back. Settings offers Overview, Chase and First person, plus Fast mode.','Lit routes: a signal travels along the connecting lines from the last topic to the next one, also on each journey step.','Deeper space: three drifting star layers, dust, a soft cloud behind each area and a glow around every topic.','Visited topics glow brighter on the 3D map and carry a tick in the area list. Progress is saved only on this device and can be reset in Settings.','A guide star reacts to searching, interview answers and finished areas. It never writes answers.','Optional short sounds (off by default), a 30 or 60 fps cap, and Space effects that follow your device’s reduced-motion setting.']};
 $('logbody').innerHTML=`<p class="sub">Guide version ${esc(KG.meta.guideVersion)} · map engine ${ENGINE.v} · last updated ${esc(KG.meta.lastUpdated)}</p>`+KG.meta.changelog.map(c=>`<h3>${esc(c.version)} · ${esc(c.date)}</h3><ul>${c.changes.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join('')+
- `<h3>Map engine ${ENGINE.v} · ${ENGINE.date}</h3><ul>${ENGINE.changes.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h3>How to read this guide</h3><ul><li>Every statement has a numbered source. Yellow numbers: ${esc(U.tier1)} (Tier 1); outlined numbers: ${esc(U.tier2)}.</li><li>Grey chips say which release or edition a statement is valid for.</li><li>Tier 4 sources are partner or analyst opinion and never the only source for a technical fact.</li><li>The Switching lens shows analogies to help orientation; they are not specifications.</li></ul>`;
+ `<h3>Map engine ${ENGINE.v} · ${ENGINE.date}</h3><ul>${ENGINE.changes.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h3>Map engine 5.0.0 · 2026-12-13</h3><ul>${ENGINE.prev.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h3>How to read this guide</h3><ul><li>Every statement has a numbered source. Yellow numbers: ${esc(U.tier1)} (Tier 1); outlined numbers: ${esc(U.tier2)}.</li><li>Grey chips say which release or edition a statement is valid for.</li><li>Tier 4 sources are partner or analyst opinion and never the only source for a technical fact.</li><li>The Switching lens shows analogies to help orientation; they are not specifications.</li></ul>`;
 $('logbtn').onclick=()=>{$('log').classList.add('show');$('logclose').focus()};
 $('logclose').onclick=()=>$('log').classList.remove('show');
 {const AB=KG.meta.about;var ABL=[].concat(AB&&typeof AB==='object'&&!Array.isArray(AB)?Object.values(AB):AB||[])}$('abtbody').innerHTML=ABL.map(x=>'<p>'+esc(x)+'</p>').join('');$('abtbtn').onclick=()=>{$('abt').classList.add('show');$('abtclose').focus()};$('abtclose').onclick=()=>$('abt').classList.remove('show');
 $('log').addEventListener('click',e=>{if(e.target.id==='log')$('log').classList.remove('show')});
-document.addEventListener('keydown',e=>{if(e.target.matches('input,select'))return;
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&($('tcd').classList.contains('show')||$('tix').classList.contains('show'))){if($('tcd').classList.contains('show'))$('tcd').classList.remove('show');else $('tix').classList.remove('show');return}
+ if(e.target.matches('input,select'))return;
  if(e.key==='Escape'){if($('iv').classList.contains('show')||$('ln').classList.contains('show')){$('iv').classList.remove('show');$('ln').classList.remove('show');setMode('explore',true)}else if($('set').classList.contains('show'))$('set').classList.remove('show');else if($('jlist').classList.contains('show')){$('jlist').classList.remove('show');if(!journey)setMode('explore',true)}else if($('abt').classList.contains('show'))$('abt').classList.remove('show');else if($('log').classList.contains('show'))$('log').classList.remove('show');else if(sel)closeTopic();else if(journey)stopJourney()}
 
  if(V3on&&sel&&!journey&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){const nb=KG.edges.filter(x=>x.from===sel||x.to===sel).map(x=>x.from===sel?x.to:x.from);if(nb.length){const i=(nb.indexOf(V3.last)+(e.key==='ArrowRight'?1:-1)+nb.length)%nb.length;V3.last=nb[i];openTopic(nb[i])}}
@@ -650,10 +759,10 @@ function init3D(){const T=window.THREE,cv=$('gl'),lab=$('labels');
  scene.add(new T.AmbientLight(0xffffff,.62));const dl=new T.DirectionalLight(0xffffff,.75);cam.add(dl);dl.position.set(.4,.8,1);scene.add(cam);
  const COL={};KG.clusters.forEach(c=>{COL[c.id]=c.color?c.color[1]:'#a3b1c2'});const CEN=KG.meta.centre||'';
  // layout: up to 12 areas on the vertices of an icosahedron, the meta.centre topic at the centre
- const ph=(1+Math.sqrt(5))/2,ICO=[[0,1,ph],[0,-1,ph],[ph,0,1],[-ph,0,1],[1,ph,0],[-1,ph,0],[1,-ph,0],[-1,-ph,0],[ph,0,-1],[-ph,0,-1],[0,1,-ph],[0,-1,-ph]].map(v=>{const l=Math.hypot(...v);return new T.Vector3(v[0]/l,v[1]/l,v[2]/l)});
+ const ph=(1+Math.sqrt(5))/2,ICO=[[0,1,ph],[0,-1,ph],[ph,0,1],[-ph,0,1],[1,ph,0],[-1,ph,0],[1,-ph,0],[-1,-ph,0],[ph,0,-1],[-ph,0,-1],[0,1,-ph],[0,-1,-ph],[1,1,1],[-1,-1,-1],[1,-1,1],[-1,1,-1],[1,1,-1],[-1,-1,1],[1,-1,-1],[-1,1,1]].map(v=>{const l=Math.hypot(...v);return new T.Vector3(v[0]/l,v[1]/l,v[2]/l)});
  const ORD=LIVE.slice().sort((a,b)=>(a.ico??99)-(b.ico??99)).map(c=>c.id);
  const P={},cen={};const RAD=78;
- LIVE.forEach(c=>{const i=ORD.indexOf(c.id);const C=ICO[i>=0?i:LIVE.indexOf(c)%12].clone().multiplyScalar(RAD);cen[c.id]=C;
+ LIVE.forEach(c=>{const i=ORD.indexOf(c.id);const C=ICO[i>=0?i:LIVE.indexOf(c)%ICO.length].clone().multiplyScalar(RAD);cen[c.id]=C;
   const ms=KG.nodes.filter(n=>n.cluster===c.id),hub=ms.find(n=>n.id===HUB[c.id])||ms[0],rest=ms.filter(n=>n!==hub&&n.id!==CEN);
   if(hub&&hub.id!==CEN)P[hub.id]=C.clone();
   const rr=11+rest.length*1.1,N=rest.length;
@@ -834,6 +943,7 @@ if(SET.v==='3d')load3D();
 const hsh=t=>{let h=0;for(const c of t)h=(h*31+c.charCodeAt(0))|0;return (h>>>0).toString(36)};
 const BANK=[];
 KG.nodes.forEach(n=>((n.topic||{}).quiz||[]).forEach(q=>BANK.push({id:'q:'+n.id+':'+hsh(q[0]),k:'open',n:n.id,cl:n.cluster,q:q[0],a:q[1],s:q[2]||[]})));
+SCN.forEach(s=>byId[s.node]&&(s.interview||[]).forEach(q=>BANK.push({id:'s:'+s.id+':'+hsh(q[0]),k:'open',n:s.node,cl:byId[s.node].cluster,q:q[0],a:q[1],s:s.s||[]})));
 {const TC=/^[A-Z][A-Z0-9_]{1,}[A-Z0-9_.-]*$|^F[.-][0-9A-Z]+$/,rows=[];
  KG.nodes.forEach(n=>{const t=n.topic||{};(t.where||[]).forEach(r=>rows.push([n,r[0],r[1],r[4]]));(t.config||[]).forEach(g=>g.rows.forEach(r=>rows.push([n,r[0],r[2],r[5]])))});
  const byT={},byA={};rows.forEach(([n,a,t])=>{if(!t)return;const al=a.toLowerCase();(byT[t]=byT[t]||new Set()).add(al);(byA[al]=byA[al]||new Set()).add(t)});

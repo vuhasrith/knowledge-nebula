@@ -1,8 +1,19 @@
 {
  "meta": {
-  "guideVersion": "4.2.1",
-  "lastUpdated": "2026-12-13",
+  "guideVersion": "6.0.0",
+  "lastUpdated": "2026-12-14",
   "changelog": [
+   {
+    "version": "6.0.0",
+    "date": "2026-12-14",
+    "changes": [
+     "New area: Accounting concepts (22 topics). Each one explains the concept from the IFRS / Ind AS text or SAP's own course material, then shows how SAP carries it out, with the T-codes and settings involved.",
+     "T-code cards (9 to start): what the transaction does, how you run it, why the business needs it, and what it changes (documents, ledgers, sub-ledgers, stock, Controlling, status). Tap a highlighted T-code anywhere in the guide.",
+     "Scenarios tab with 3 Finance pilot scenarios: invoice price differs from the purchase order (standard vs moving average price), supplier paid early with cash discount, and a foreign-currency customer invoice revalued at month end. Each has journal entries, a posting simulator, what changes where, common problems and interview questions, and can play on the map.",
+     "T-code index: every T-code in the guide in one searchable list.",
+     "Plan 6.0 continues with Finance (all Run rows get cards), then Controlling, MM, SD, PP/QM/PM, EWM/TM/PS and the rest."
+    ]
+   },
    {
     "version": "4.2.1",
     "date": "2026-12-13",
@@ -324,13 +335,14 @@
    "SAP changes quickly. Always check against SAP Help and the SAP Notes for your release before configuring a real system. Tax rates and legal rules (for example India GST) change by notification, so check the official government source too.",
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
-  "contentVersion": "3.7.2",
-  "appVersion": "4.2.0",
+  "contentVersion": "3.8.0",
+  "appVersion": "6.0.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
    "config": "One needs settings or master data from the other",
    "structure": "One is part of, or a version of, the other",
-   "platform": "One runs on, is built on or extends the other"
+   "platform": "One runs on, is built on or extends the other",
+   "concept": "An accounting concept and the SAP area that carries it out"
   },
   "validTags": [
    "All releases",
@@ -348,6 +360,9 @@
    "ECC 6.0",
    "ECC 6.0 on non-HANA databases",
    "ECC 6.0 → S/4HANA",
+   "IFRS Accounting Standards (2025–26 editions)",
+   "Illustration (sample amounts)",
+   "Ind AS (converged with IFRS)",
    "India GST law (as of Dec 2026)",
    "On-premise",
    "On-premise & private (IMG)",
@@ -2417,6 +2432,78 @@
    "url": "https://learning.sap.com/courses/invoice-verification-in-sap-s-4hana/use-further-blocking-reasons",
    "tier": 2,
    "checked": "2026-12-13"
+  },
+  "IFRS_CF": {
+   "label": "IFRS Foundation: Conceptual Framework for Financial Reporting (para 1.17, accrual accounting)",
+   "url": "https://www.ifrs.org/content/dam/ifrs/publications/html-standards/english/2026/issued/cf.html",
+   "tier": 1,
+   "checked": "2026-12-14"
+  },
+  "IFRS_IAS2": {
+   "label": "IFRS Foundation: IAS 2 Inventories (paras 9, 21, 25, 27, 34)",
+   "url": "https://www.ifrs.org/content/dam/ifrs/publications/html-standards/english/2026/issued/ias2.html",
+   "tier": 1,
+   "checked": "2026-12-14"
+  },
+  "IFRS_IAS16": {
+   "label": "IFRS Foundation: IAS 16 Property, Plant and Equipment (paras 6, 50, 55, 62, 67, 68, 71)",
+   "url": "https://www.ifrs.org/content/dam/ifrs/publications/html-standards/english/2025/issued/ias16.html",
+   "tier": 1,
+   "checked": "2026-12-14"
+  },
+  "IFRS_IAS21": {
+   "label": "IFRS Foundation: IAS 21 The Effects of Changes in Foreign Exchange Rates (paras 21, 23, 28)",
+   "url": "https://www.ifrs.org/content/dam/ifrs/publications/html-standards/english/2025/issued/ias21.html",
+   "tier": 1,
+   "checked": "2026-12-14"
+  },
+  "IFRS_IAS37": {
+   "label": "IFRS Foundation: IAS 37 Provisions, Contingent Liabilities and Contingent Assets (paras 10, 14)",
+   "url": "https://www.ifrs.org/content/dam/ifrs/publications/html-standards/english/2025/issued/ias37.html",
+   "tier": 1,
+   "checked": "2026-12-14"
+  },
+  "IFRS_15": {
+   "label": "IFRS Foundation: IFRS 15 Revenue from Contracts with Customers (standard summary, five steps)",
+   "url": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-15-revenue-from-contracts-with-customers/",
+   "tier": 1,
+   "checked": "2026-12-14"
+  },
+  "IFRS_10": {
+   "label": "IFRS Foundation: IFRS 10 Consolidated Financial Statements (standard summary)",
+   "url": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-10-consolidated-financial-statements/",
+   "tier": 1,
+   "checked": "2026-12-14"
+  },
+  "D_INDAS": {
+   "label": "Deloitte DART (IASB article, 2015): India's new accounting standards (Ind AS) substantially converged with IFRS Standards",
+   "url": "https://dart.deloitte.com/UKGAAP/home/ifrs-financial-reporting/ifrs-literature/iasb-speeches-articles-presentations/2015/india-s-new-accounting-standards-substantially",
+   "tier": 3,
+   "checked": "2026-12-14"
+  },
+  "L_P2PPOST": {
+   "label": "SAP Learning: Identifying account postings for a procure-to-pay and an order-to-cash process",
+   "url": "https://learning.sap.com/courses/configuring-cross-application-processes-in-sap-s-4hana-sales-and-procurement/identifying-account-postings-for-a-procure-to-pay-and-an-order-to-cash-process_e2728c65-9d0d-4bff-b30e-d35fba847d0e",
+   "tier": 2,
+   "checked": "2026-12-14"
+  },
+  "L_IVVAR": {
+   "label": "SAP Learning: Entering invoices with variances (standard vs moving average price)",
+   "url": "https://learning.sap.com/courses/invoice-verification-in-sap-s-4hana/entering-invoices-with-variances-1",
+   "tier": 2,
+   "checked": "2026-12-14"
+  },
+  "L_FXDIF": {
+   "label": "SAP Learning: Managing exchange rate differences",
+   "url": "https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/managing-exchange-rate-differences",
+   "tier": 2,
+   "checked": "2026-12-14"
+  },
+  "L_GRELIM": {
+   "label": "SAP Learning: Intercompany matching and elimination in Group Reporting (business scenario)",
+   "url": "https://learning.sap.com/courses/performing-intercompany-matching-and-elimination-in-group-reporting/outlining-the-business-scenario-and-implementation-steps_a1af4fb0-5047-4397-824d-4aa5b72010f3",
+   "tier": 2,
+   "checked": "2026-12-14"
   }
  },
  "nodes": [
@@ -27566,6 +27653,1944 @@
    "facts": [],
    "archive": [],
    "status": "current"
+  },
+  {
+   "id": "ac-double",
+   "type": "concept",
+   "cluster": "acct",
+   "title": "Double entry and the journal entry",
+   "short": "Double entry",
+   "summary": "Every event is recorded as debits and credits of equal value.",
+   "facts": [],
+   "topic": {
+    "why": {
+     "t": "Every business event is recorded at least twice: one account is debited and another credited by the same total. In SAP each posted accounting document has at least two lines, for example a debit and a credit.",
+     "s": [
+      "LDOC",
+      "L_P2PPOST"
+     ],
+     "v": [
+      "S/4HANA (all)"
+     ],
+     "c": "medium"
+    },
+    "how": {
+     "steps": [
+      [
+       "Event",
+       "Something happens: goods arrive, an invoice comes in, cash is paid."
+      ],
+      [
+       "Accounts",
+       "Decide which accounts change: what you get (debit) and what you give or owe (credit)."
+      ],
+      [
+       "Journal entry",
+       "Post one document whose debit lines equal its credit lines."
+      ],
+      [
+       "Ledgers",
+       "Balances of every account update, and the trial balance still balances."
+      ]
+     ],
+     "s": [
+      "LDOC",
+      "L_P2PPOST"
+     ]
+    },
+    "blocks": [
+     [
+      "Posting key",
+      "Tells SAP whether a line is a debit or a credit and which account type it hits: for example 40/50 for G/L accounts, 01/11 for customers, 21/31 for suppliers.",
+      [
+       "LDOC"
+      ]
+     ],
+     [
+      "Document header and lines",
+      "The header holds what applies to the whole document (dates, type, reference). Each line holds its own account, amount and assignments.",
+      [
+       "LDOC"
+      ]
+     ],
+     [
+      "Universal journal",
+      "In S/4HANA, Finance and Controlling data are recorded in one table, ACDOCA, so FI and CO no longer need reconciling.",
+      [
+       "LUJ"
+      ]
+     ]
+    ],
+    "sap": [
+     [
+      "Posting keys",
+      "Each line's posting key sets debit or credit and the account type (G/L, customer, supplier, asset, material).",
+      [
+       "LDOC"
+      ],
+      ""
+     ],
+     [
+      "Journal entry (FI document)",
+      "Every posting creates a document with a header and at least two lines, numbered by its document type.",
+      [
+       "LDOC",
+       "BBP",
+       "UREV"
+      ],
+      "FB01 / FB50"
+     ],
+     [
+      "ACDOCA",
+      "The single line-item table behind every journal entry in S/4HANA, shared by FI and CO.",
+      [
+       "LUJ"
+      ],
+      ""
+     ]
+    ],
+    "quiz": [
+     [
+      "Which posting keys does SAP propose by default for a G/L debit and a G/L credit?",
+      "40 for a debit and 50 for a credit.",
+      [
+       "LDOC"
+      ]
+     ],
+     [
+      "Why is no FI–CO reconciliation needed in S/4HANA?",
+      "Because FI and CO post into the same line items in the universal journal (ACDOCA).",
+      [
+       "LUJ"
+      ]
+     ]
+    ]
+   },
+   "status": "current"
+  },
+  {
+   "id": "ac-accrual",
+   "type": "concept",
+   "cluster": "acct",
+   "title": "Accrual accounting",
+   "short": "Accruals",
+   "summary": "Record events when they happen, not when cash moves.",
+   "facts": [],
+   "topic": {
+    "why": {
+     "t": "Accrual accounting records the effects of transactions in the periods in which they occur, even when the cash is received or paid in a different period. This gives a better picture of performance than cash alone.",
+     "s": [
+      "IFRS_CF"
+     ],
+     "v": [
+      "IFRS Accounting Standards (2025–26 editions)"
+     ],
+     "c": "high"
+    },
+    "how": {
+     "steps": [
+      [
+       "Event date",
+       "Goods or services change hands in period 1."
+      ],
+      [
+       "Recognise",
+       "Record the income, expense, asset or liability in period 1."
+      ],
+      [
+       "Cash later",
+       "Payment in period 2 only settles the receivable or payable."
+      ]
+     ],
+     "s": [
+      "IFRS_CF"
+     ]
+    },
+    "blocks": [
+     [
+      "Accrual vs cash",
+      "Cash basis waits for money to move. Accrual basis follows the economic event.",
+      [
+       "IFRS_CF"
+      ]
+     ],
+     [
+      "Liability at goods receipt",
+      "In procure-to-pay, the goods receipt already credits the GR/IR clearing account, so the obligation shows before the invoice arrives.",
+      [
+       "L_P2PPOST"
+      ]
+     ]
+    ],
+    "sap": [
+     [
+      "Posting date and period",
+      "Each journal entry is dated into a posting period; only open periods accept postings.",
+      [
+       "LPP",
+       "UGL1",
+       "UAPL",
+       "NGL"
+      ],
+      "OB52"
+     ],
+     [
+      "Accrual engine",
+      "Proposes and posts accruals for purchase orders whose goods or services were received but not yet invoiced.",
+      [
+       "LACR"
+      ],
+      "ACEPROPOSALRUN / ACEPOSTINGRUN"
+     ],
+     [
+      "GR/IR clearing",
+      "The goods receipt posting recognises the obligation at receipt, before the invoice.",
+      [
+       "L_P2PPOST",
+       "LMIGO"
+      ],
+      "MIGO"
+     ]
+    ],
+    "quiz": [
+     [
+      "Under accrual accounting, when is an expense recorded?",
+      "In the period the related event happens, even if it is paid in a later period.",
+      [
+       "IFRS_CF"
+      ]
+     ]
+    ]
+   },
+   "status": "current"
+  },
+  {
+   "id": "ac-recon",
+   "type": "concept",
+   "cluster": "acct",
+   "title": "Sub-ledgers and reconciliation accounts",
+   "short": "Sub-ledgers",
+   "summary": "Customer and supplier detail rolls up into G/L control accounts.",
+   "facts": [],
+   "topic": {
+    "why": {
+     "t": "Customers, suppliers and assets have their own sub-ledger accounts. Every sub-ledger posting also posts to a G/L reconciliation account, so the general ledger always shows the total.",
+     "s": [
+      "UAR1"
+     ],
+     "v": [
+      "S/4HANA (all)",
+      "ECC 6.0"
+     ],
+     "c": "medium"
+    },
+    "how": {
+     "steps": [
+      [
+       "Master record",
+       "Each customer or supplier master names its reconciliation account."
+      ],
+      [
+       "Posting",
+       "An invoice posts to the customer or supplier account."
+      ],
+      [
+       "G/L total",
+       "SAP posts the same amount to the reconciliation account at the same time."
+      ]
+     ],
+     "s": [
+      "UAR1"
+     ]
+    },
+    "blocks": [
+     [
+      "Why not post the G/L account directly",
+      "Reconciliation accounts can't be posted to directly. Even foreign currency valuation posts its difference to a separate adjustment account shown on the same balance sheet line.",
+      [
+       "LFCV"
+      ]
+     ]
+    ],
+    "sap": [
+     [
+      "Reconciliation account in the master",
+      "Links each customer or supplier to its G/L control account.",
+      [
+       "UAR1"
+      ],
+      ""
+     ],
+     [
+      "Line item reports",
+      "Open and cleared items per customer or supplier.",
+      [
+       "UAR1",
+       "UAP1"
+      ],
+      "FBL5N / FBL1N"
+     ]
+    ],
+    "quiz": [
+     [
+      "Can you post directly to a reconciliation account?",
+      "No. It is updated only through postings to the sub-ledger accounts.",
+      [
+       "LFCV",
+       "UAR1"
+      ]
+     ]
+    ]
+   },
+   "status": "current"
+  },
+  {
+   "id": "ac-grir",
+   "type": "concept",
+   "cluster": "acct",
+   "title": "GR/IR clearing",
+   "short": "GR/IR",
+   "summary": "A bridge account between goods receipt and supplier invoice.",
+   "facts": [],
+   "topic": {
+    "why": {
+     "t": "Goods receipt debits stock and credits the GR/IR clearing account. The supplier invoice then debits GR/IR and credits the supplier. When both have happened, GR/IR nets to zero for that purchase order item.",
+     "s": [
+      "L_P2PPOST",
+      "LAAD"
+     ],
+     "v": [
+      "S/4HANA (all)"
+     ],
+     "c": "medium"
+    },
+    "how": {
+     "steps": [
+      [
+       "Goods receipt",
+       "Dr stock, Cr GR/IR clearing."
+      ],
+      [
+       "Invoice receipt",
+       "Dr GR/IR clearing, Cr supplier."
+      ],
+      [
+       "Payment",
+       "Dr supplier, Cr bank."
+      ],
+      [
+       "Month end",
+       "Analyse what is left on GR/IR: received not invoiced, or invoiced not received."
+      ]
+     ],
+     "s": [
+      "L_P2PPOST",
+      "X_GRIR"
+     ]
+    },
+    "blocks": [
+     [
+      "Transaction keys",
+      "BSX finds the stock account and WRX the GR/IR clearing account in automatic account determination.",
+      [
+       "LAAD"
+      ]
+     ],
+     [
+      "Open balance",
+      "A balance means a timing gap: goods received but not invoiced, or invoiced but not received.",
+      [
+       "L_P2PPOST",
+       "X_GRIR"
+      ]
+     ]
+    ],
+    "sap": [
+     [
+      "Automatic account determination",
+      "BSX (stock) and WRX (GR/IR) are set per chart of accounts, valuation grouping code and valuation class.",
+      [
+       "LAAD",
+       "NMM",
+       "X_AGC",
+       "LAAD3"
+      ],
+      "OBYC"
+     ],
+     [
+      "GR/IR reconciliation apps",
+      "Monitor and reconcile GR/IR accounts.",
+      [
+       "X_GRIR"
+      ],
+      ""
+     ],
+     [
+      "Regroup at close",
+      "Repost GR/IR balances for the balance sheet.",
+      [
+       "J58"
+      ],
+      "F.19"
+     ]
+    ],
+    "quiz": [
+     [
+      "What does the GR/IR account show at month end?",
+      "Purchases where goods receipt and invoice don't yet match: received not invoiced, or invoiced not received.",
+      [
+       "L_P2PPOST"
+      ]
+     ],
+     [
+      "Which transaction keys post the goods receipt for a PO?",
+      "BSX for the stock account and WRX for GR/IR clearing.",
+      [
+       "LAAD"
+      ]
+     ]
+    ]
+   },
+   "status": "current"
+  },
+  {
+   "id": "ac-inv",
+   "type": "concept",
+   "cluster": "acct",
+   "title": "Inventory valuation",
+   "short": "Inventory value",
+   "summary": "Stock at the lower of cost and net realisable value.",
+   "facts": [],
+   "topic": {
+    "why": {
+     "t": "Inventories are measured at the lower of cost and net realisable value. For interchangeable items, cost uses FIFO or weighted average cost. Standard cost may be used if the result approximates cost.",
+     "s": [
+      "IFRS_IAS2"
+     ],
+     "v": [
+      "IFRS Accounting Standards (2025–26 editions)",
+      "Ind AS (converged with IFRS)"
+     ],
+     "c": "high"
+    },
+    "how": {
+     "steps": [
+      [
+       "Choose a cost formula",
+       "FIFO or weighted average for interchangeable items (IAS 2.25)."
+      ],
+      [
+       "Value receipts",
+       "Each receipt adds quantity and value."
+      ],
+      [
+       "Value issues",
+       "Issues leave stock at the current valuation price."
+      ],
+      [
+       "Test at period end",
+       "Write down if net realisable value falls below cost (IAS 2.9)."
+      ]
+     ],
+     "s": [
+      "IFRS_IAS2"
+     ]
+    },
+    "blocks": [
+     [
+      "Weighted average",
+      "Can be worked out per period or after each new receipt (IAS 2.27). SAP's moving average price recalculates after each receipt.",
+      [
+       "IFRS_IAS2",
+       "L_IVVAR"
+      ]
+     ],
+     [
+      "Standard cost",
+      "Allowed for convenience if it approximates cost (IAS 2.21). SAP's standard price keeps value per unit fixed and sends differences to a price difference account.",
+      [
+       "IFRS_IAS2",
+       "L_IVVAR"
+      ]
+     ]
+    ],
+    "sap": [
+     [
+      "Price control S or V",
+      "Set per material and valuation area: S keeps a standard price, V a moving average price.",
+      [
+       "L_IVVAR"
+      ],
+      ""
+     ],
+     [
+      "Change the material price",
+      "Changes the standard or moving price and revalues stock.",
+      [
+       "LAAD2"
+      ],
+      "MR21"
+     ],
+     [
+      "Valuation class",
+      "Links material types to stock G/L accounts in account determination.",
+      [
+       "LAAD",
+       "NMM",
+       "X_AGC",
+       "LAAD3"
+      ],
+      "OBYC"
+     ]
+    ],
+    "quiz": [
+     [
+      "Does IAS 2 allow standard cost?",
+      "Yes, for convenience, if the results approximate cost (IAS 2.21).",
+      [
+       "IFRS_IAS2"
+      ]
+     ],
+     [
+      "What happens to a price variance under moving average price when stock is still on hand?",
+      "It goes to the stock account and changes the moving average price.",
+      [
+       "L_IVVAR"
+      ]
+     ]
+    ]
+   },
+   "status": "current"
+  },
+  {
+   "id": "ac-pricevar",
+   "type": "concept",
+   "cluster": "acct",
+   "title": "Price differences: standard vs moving average",
+   "short": "Price variances",
+   "summary": "Where the difference goes when invoice price ≠ order price.",
+   "facts": [],
+   "topic": {
+    "why": {
+     "t": "With standard price (S) a price variance goes to a price difference account and the standard price stays the same. With moving average price (V) the variance goes to stock and changes the price. If too little stock is left to absorb it, the uncovered part goes to the price difference account.",
+     "s": [
+      "L_IVVAR"
+     ],
+     "v": [
+      "S/4HANA (all)"
+     ],
+     "c": "medium"
+    },
+    "how": {
+     "steps": [
+      [
+       "Goods receipt",
+       "S: stock at standard, difference to price difference account. V: stock at PO price."
+      ],
+      [
+       "Invoice",
+       "Variance between invoice and PO price posts to price difference (S) or stock (V)."
+      ],
+      [
+       "Not enough stock (V)",
+       "The uncovered part of the variance goes to price difference, split in proportion."
+      ]
+     ],
+     "s": [
+      "L_IVVAR",
+      "L_P2PPOST"
+     ]
+    },
+    "blocks": [
+     [
+      "Why it matters",
+      "Standard price makes stock value predictable and shows purchasing variances. Moving average keeps stock close to actual cost.",
+      [
+       "L_IVVAR"
+      ]
+     ]
+    ],
+    "sap": [
+     [
+      "Price difference account",
+      "Found through account determination for price differences.",
+      [
+       "LAAD",
+       "NMM",
+       "X_AGC",
+       "LAAD3"
+      ],
+      "OBYC"
+     ],
+     [
+      "Invoice verification",
+      "Posts the variance at invoice entry.",
+      [
+       "LMIRO",
+       "X_TM5"
+      ],
+      "MIRO"
+     ]
+    ],
+    "quiz": [
+     [
+      "Under standard price, where does an invoice price variance go?",
+      "To a price difference account; the standard price does not change.",
+      [
+       "L_IVVAR"
+      ]
+     ],
+     [
+      "Under moving average price, what if only part of the goods is still in stock?",
+      "The variance is split proportionally between stock and the price difference account.",
+      [
+       "L_IVVAR"
+      ]
+     ]
+    ]
+   },
+   "status": "current"
+  },
+  {
+   "id": "ac-cogs",
+   "type": "concept",
+   "cluster": "acct",
+   "title": "Cost of goods sold and matching",
+   "short": "COGS",
+   "summary": "When goods are sold, their cost becomes an expense in the same period.",
+   "facts": [],
+   "topic": {
+    "why": {
+     "t": "When inventories are sold, their carrying amount is recognised as an expense in the same period as the related revenue. In SAP order-to-cash, the goods issue credits stock and debits a consumption (cost of goods) account; billing then records the revenue.",
+     "s": [
+      "IFRS_IAS2",
+      "L_P2PPOST"
+     ],
+     "v": [
+      "IFRS Accounting Standards (2025–26 editions)",
+      "S/4HANA (all)"
+     ],
+     "c": "high"
+    },
+    "how": {
+     "steps": [
+      [
+       "Goods issue",
+       "Dr cost of goods / material usage, Cr stock."
+      ],
+      [
+       "Billing",
+       "Dr customer, Cr revenue."
+      ],
+      [
+       "Same period",
+       "Cost and revenue both land in the period of the sale."
+      ]
+     ],
+     "s": [
+      "L_P2PPOST",
+      "IFRS_IAS2"
+     ]
+    },
+    "blocks": [
+     [
+      "Matching",
+      "Expense the cost in the period the related revenue is recognised (IAS 2.34).",
+      [
+       "IFRS_IAS2"
+      ]
+     ]
+    ],
+    "sap": [
+     [
+      "Picking and goods issue",
+      "Goods issue for the delivery reduces stock and posts the cost.",
+      [
+       "L_P2PPOST",
+       "BD9"
+      ],
+      "VL06O"
+     ],
+     [
+      "Billing",
+      "Posts the revenue and the receivable.",
+      [
+       "L_P2PPOST",
+       "LBILLAD",
+       "LBILL"
+      ],
+      "VF01"
+     ]
+    ],
+    "quiz": [
+     [
+      "Which document posts the cost of goods sold in order-to-cash?",
+      "The goods issue for the delivery (Dr material usage / cost of goods, Cr stock).",
+      [
+       "L_P2PPOST"
+      ]
+     ]
+    ]
+   },
+   "status": "current"
+  },
+  {
+   "id": "ac-rev",
+   "type": "concept",
+   "cluster": "acct",
+   "title": "Revenue recognition (five steps)",
+   "short": "Revenue",
+   "summary": "Recognise revenue when the customer gets control.",
+   "facts": [],
+   "topic": {
+    "why": {
+     "t": "IFRS 15 recognises revenue to show the transfer of goods or services to customers, at the amount the entity expects to be entitled to. It uses five steps: contract, performance obligations, transaction price, allocation, and recognition when each obligation is satisfied.",
+     "s": [
+      "IFRS_15"
+     ],
+     "v": [
+      "IFRS Accounting Standards (2025–26 editions)",
+      "Ind AS (converged with IFRS)"
+     ],
+     "c": "high"
+    },
+    "how": {
+     "steps": [
+      [
+       "1. Contract",
+       "Identify the contract with the customer."
+      ],
+      [
+       "2. Obligations",
+       "Identify each distinct promise."
+      ],
+      [
+       "3. Price",
+       "Determine the transaction price."
+      ],
+      [
+       "4. Allocate",
+       "Split the price by stand-alone selling prices."
+      ],
+      [
+       "5. Recognise",
+       "When control passes: at a point in time or over time."
+      ]
+     ],
+     "s": [
+      "IFRS_15"
+     ]
+    },
+    "blocks": [
+     [
+      "Point in time vs over time",
+      "Goods shipped are usually recognised at a point in time; long services can be over time.",
+      [
+       "IFRS_15"
+      ]
+     ]
+    ],
+    "sap": [
+     [
+      "Billing document",
+      "Posts revenue and the receivable in standard order-to-cash.",
+      [
+       "L_P2PPOST",
+       "LBILLAD",
+       "LBILL"
+      ],
+      "VF01"
+     ],
+     [
+      "Revenue account determination",
+      "Finds the revenue G/L account for billing.",
+      [
+       "LBILLAD",
+       "USD",
+       "NSD"
+      ],
+      "VKOA"
+     ]
+    ],
+    "quiz": [
+     [
+      "What are the five steps of IFRS 15?",
+      "Identify the contract, identify performance obligations, determine the price, allocate it, recognise revenue when each obligation is satisfied.",
+      [
+       "IFRS_15"
+      ]
+     ]
+    ]
+   },
+   "status": "current"
+  },
+  {
+   "id": "ac-disc",
+   "type": "concept",
+   "cluster": "acct",
+   "title": "Cash discount",
+   "short": "Cash discount",
+   "summary": "A reward for paying early, posted gross or net.",
+   "facts": [],
+   "topic": {
+    "why": {
+     "t": "Payment terms can offer up to three cash discount periods counted from a baseline date. With the gross method, SAP posts the discount automatically to a cash discount account when the item is cleared. With the net method, the invoice is posted net and a clearing account holds the discount.",
+     "s": [
+      "LPT"
+     ],
+     "v": [
+      "S/4HANA (all)"
+     ],
+     "c": "medium"
+    },
+    "how": {
+     "steps": [
+      [
+       "Terms",
+       "Baseline date plus discount periods, for example 2% within 10 days."
+      ],
+      [
+       "Invoice",
+       "Posted gross (full amount) or net (discount deducted)."
+      ],
+      [
+       "Payment",
+       "Paid in time: the discount is taken. Late: full amount, and under net method the lost discount is posted separately."
+      ]
+     ],
+     "s": [
+      "LPT"
+     ]
+    },
+    "blocks": [
+     [
+      "Gross method",
+      "Discount appears only when paid, in a cash discount received/expense account.",
+      [
+       "LPT"
+      ]
+     ],
+     [
+      "Net method",
+      "Expected discount is deducted at invoice; a lost discount is posted separately.",
+      [
+       "LPT"
+      ]
+     ]
+    ],
+    "sap": [
+     [
+      "Terms of payment",
+      "Baseline date and up to three discount periods.",
+      [
+       "LPT",
+       "NTOP"
+      ],
+      "OBB8"
+     ],
+     [
+      "Cash discount account (suppliers)",
+      "Where cash discount taken is posted.",
+      [
+       "NAP1"
+      ],
+      "OBXU"
+     ],
+     [
+      "Payment run",
+      "Takes the discount if the payment falls inside the period.",
+      [
+       "LPRUN",
+       "LPT",
+       "UHB"
+      ],
+      "F110"
+     ]
+    ],
+    "quiz": [
+     [
+      "How many cash discount periods can payment terms hold?",
+      "Up to three.",
+      [
+       "LPT"
+      ]
+     ]
+    ]
+   },
+   "status": "current"
+  },
+  {
+   "id": "ac-ppe",
+   "type": "concept",
+   "cluster": "acct",
+   "title": "Fixed assets and depreciation",
+   "short": "Depreciation",
+   "summary": "Spread an asset's cost over its useful life.",
+   "facts": [],
+   "topic": {
+    "why": {
+     "t": "Depreciation is the systematic allocation of an asset's depreciable amount over its useful life. It starts when the asset is available for use. Methods include straight-line, diminishing balance and units of production.",
+     "s": [
+      "IFRS_IAS16"
+     ],
+     "v": [
+      "IFRS Accounting Standards (2025–26 editions)",
+      "Ind AS (converged with IFRS)"
+     ],
+     "c": "high"
+    },
+    "how": {
+     "steps": [
+      [
+       "Capitalise",
+       "Record the asset at cost."
+      ],
+      [
+       "Available for use",
+       "Depreciation starts (IAS 16.55)."
+      ],
+      [
+       "Each period",
+       "Post depreciation expense; accumulated depreciation grows."
+      ],
+      [
+       "Review",
+       "Useful life and method can change prospectively."
+      ]
+     ],
+     "s": [
+      "IFRS_IAS16"
+     ]
+    },
+    "blocks": [
+     [
+      "Depreciable amount",
+      "Cost less residual value, spread over useful life (IAS 16.6, 16.50).",
+      [
+       "IFRS_IAS16"
+      ]
+     ],
+     [
+      "Methods",
+      "Straight-line, diminishing balance, units of production (IAS 16.62).",
+      [
+       "IFRS_IAS16"
+      ]
+     ]
+    ],
+    "sap": [
+     [
+      "Depreciation key",
+      "Combines the calculation methods for an asset.",
+      [
+       "NPA"
+      ],
+      "AFAMA"
+     ],
+     [
+      "Depreciation run",
+      "Posts depreciation to FI and to the real CO object; test run first.",
+      [
+       "LAACL"
+      ],
+      ""
+     ],
+     [
+      "Unit-of-production units",
+      "Number of units for production-based depreciation.",
+      [
+       "J62"
+      ],
+      ""
+     ]
+    ],
+    "quiz": [
+     [
+      "When does depreciation begin under IAS 16?",
+      "When the asset is available for use.",
+      [
+       "IFRS_IAS16"
+      ]
+     ],
+     [
+      "Name three depreciation methods IAS 16 mentions.",
+      "Straight-line, diminishing balance, and units of production.",
+      [
+       "IFRS_IAS16"
+      ]
+     ]
+    ]
+   },
+   "status": "current"
+  },
+  {
+   "id": "ac-disposal",
+   "type": "concept",
+   "cluster": "acct",
+   "title": "Asset disposal: gain or loss",
+   "short": "Asset disposal",
+   "summary": "Sale or scrapping removes the asset; the difference hits profit or loss.",
+   "facts": [],
+   "topic": {
+    "why": {
+     "t": "An asset is derecognised on disposal or when no future benefits are expected. The gain or loss is the net disposal proceeds minus the carrying amount, and goes to profit or loss.",
+     "s": [
+      "IFRS_IAS16"
+     ],
+     "v": [
+      "IFRS Accounting Standards (2025–26 editions)",
+      "Ind AS (converged with IFRS)"
+     ],
+     "c": "high"
+    },
+    "how": {
+     "steps": [
+      [
+       "Retire",
+       "Remove cost and accumulated depreciation."
+      ],
+      [
+       "Proceeds",
+       "Record any sale proceeds."
+      ],
+      [
+       "Result",
+       "Gain or loss = proceeds − carrying amount (IAS 16.71)."
+      ]
+     ],
+     "s": [
+      "IFRS_IAS16"
+     ]
+    },
+    "blocks": [
+     [
+      "Scrapping",
+      "No proceeds, so the loss equals the carrying amount.",
+      [
+       "IFRS_IAS16"
+      ]
+     ]
+    ],
+    "sap": [
+     [
+      "Retirement with revenue",
+      "Sale of an asset with a customer.",
+      [
+       "NPA"
+      ],
+      "F-92"
+     ],
+     [
+      "Scrapping (no revenue)",
+      "Retires the asset without proceeds.",
+      [
+       "BBP"
+      ],
+      "ABAVN"
+     ],
+     [
+      "Post Asset Retirement app",
+      "Cloud retirement posting.",
+      [
+       "J62"
+      ],
+      ""
+     ]
+    ],
+    "quiz": [
+     [
+      "How is the gain or loss on disposal worked out?",
+      "Net disposal proceeds minus the carrying amount (IAS 16.71).",
+      [
+       "IFRS_IAS16"
+      ]
+     ]
+    ]
+   },
+   "status": "current"
+  },
+  {
+   "id": "ac-fx",
+   "type": "concept",
+   "cluster": "acct",
+   "title": "Foreign currency transactions",
+   "short": "FX transactions",
+   "summary": "Record a foreign-currency transaction at the spot rate of the day.",
+   "facts": [],
+   "topic": {
+    "why": {
+     "t": "A foreign currency transaction is recorded in the functional currency at the spot exchange rate on the transaction date.",
+     "s": [
+      "IFRS_IAS21"
+     ],
+     "v": [
+      "IFRS Accounting Standards (2025–26 editions)",
+      "Ind AS (converged with IFRS)"
+     ],
+     "c": "high"
+    },
+    "how": {
+     "steps": [
+      [
+       "Transaction",
+       "Invoice in USD, books in INR."
+      ],
+      [
+       "Rate",
+       "Use the rate on the transaction date (IAS 21.21)."
+      ],
+      [
+       "Store both",
+       "SAP keeps the document currency amount and the translated local amount."
+      ]
+     ],
+     "s": [
+      "IFRS_IAS21",
+      "NFX"
+     ]
+    },
+    "blocks": [
+     [
+      "Document vs local currency",
+      "The document keeps the original currency amount and the local currency amount at the rate used.",
+      [
+       "NFX",
+       "LFCV"
+      ]
+     ]
+    ],
+    "sap": [
+     [
+      "Exchange rates",
+      "Rates per rate type and currency pair.",
+      [
+       "NFX"
+      ],
+      "OB08"
+     ],
+     [
+      "Translation ratios",
+      "Ratio per rate type and currency pair.",
+      [
+       "NFX"
+      ],
+      "OBBS"
+     ],
+     [
+      "Currency exchange rates app",
+      "Cloud maintenance of rates.",
+      [
+       "J58"
+      ],
+      ""
+     ]
+    ],
+    "quiz": [
+     [
+      "Which rate does IAS 21 use when a foreign-currency transaction is first recorded?",
+      "The spot rate on the transaction date.",
+      [
+       "IFRS_IAS21"
+      ]
+     ]
+    ]
+   },
+   "status": "current"
+  },
+  {
+   "id": "ac-fxval",
+   "type": "concept",
+   "cluster": "acct",
+   "title": "Month-end foreign currency revaluation",
+   "short": "FX revaluation",
+   "summary": "Open foreign-currency items are restated at the closing rate.",
+   "facts": [],
+   "topic": {
+    "why": {
+     "t": "At each reporting date, monetary items such as receivables and payables in foreign currency are translated at the closing rate. In SAP, foreign currency valuation (FAGL_FCV) values open items at the key date and posts the difference to an adjustment account, then reverses it on the first day of the next period.",
+     "s": [
+      "IFRS_IAS21",
+      "LFCV"
+     ],
+     "v": [
+      "IFRS Accounting Standards (2025–26 editions)",
+      "S/4HANA (all)"
+     ],
+     "c": "high"
+    },
+    "how": {
+     "steps": [
+      [
+       "Key date",
+       "Enter the closing rates."
+      ],
+      [
+       "Run valuation",
+       "FAGL_FCV values open items and balances."
+      ],
+      [
+       "Post",
+       "Difference goes to a foreign currency adjustment account, not to the receivable or payable account."
+      ],
+      [
+       "Reverse",
+       "Valuation is reversed on the first day of the next month (or delta logic is used)."
+      ]
+     ],
+     "s": [
+      "LFCV"
+     ]
+    },
+    "blocks": [
+     [
+      "Monetary vs non-monetary",
+      "Monetary items use the closing rate; non-monetary items at historical cost keep the transaction-date rate (IAS 21.23).",
+      [
+       "IFRS_IAS21"
+      ]
+     ]
+    ],
+    "sap": [
+     [
+      "Foreign currency valuation",
+      "Values open items at the key date.",
+      [
+       "LFCV",
+       "J58"
+      ],
+      "FAGL_FCV"
+     ],
+     [
+      "Valuation method",
+      "Defines the approach, such as lowest value or always valuate.",
+      [
+       "LFCV"
+      ],
+      ""
+     ]
+    ],
+    "quiz": [
+     [
+      "Why doesn't FAGL_FCV post to the customer reconciliation account?",
+      "Reconciliation accounts can't be posted directly; the difference goes to an adjustment account on the same balance sheet line.",
+      [
+       "LFCV"
+      ]
+     ]
+    ]
+   },
+   "status": "current"
+  },
+  {
+   "id": "ac-fxreal",
+   "type": "concept",
+   "cluster": "acct",
+   "title": "Realised exchange differences",
+   "short": "Realised FX",
+   "summary": "When a foreign-currency item is paid, the rate difference is a real gain or loss.",
+   "facts": [],
+   "topic": {
+    "why": {
+     "t": "Exchange differences that arise when a monetary item is settled at a different rate from the one used at first recognition go to profit or loss. In SAP, clearing a foreign-currency open item posts the difference automatically to the realised gain or loss account.",
+     "s": [
+      "IFRS_IAS21",
+      "L_FXDIF"
+     ],
+     "v": [
+      "IFRS Accounting Standards (2025–26 editions)",
+      "S/4HANA (all)"
+     ],
+     "c": "high"
+    },
+    "how": {
+     "steps": [
+      [
+       "Invoice",
+       "Recorded at the rate of the day."
+      ],
+      [
+       "Payment",
+       "Received at a different rate."
+      ],
+      [
+       "Clearing",
+       "SAP posts the difference to the realised exchange gain or loss account."
+      ]
+     ],
+     "s": [
+      "L_FXDIF"
+     ]
+    },
+    "blocks": [
+     [
+      "Account set-up",
+      "Gain and loss accounts are assigned per reconciliation or open-item G/L account, by currency and currency type if needed.",
+      [
+       "L_FXDIF"
+      ]
+     ]
+    ],
+    "sap": [
+     [
+      "Incoming payment",
+      "Clears the customer item and posts any exchange difference.",
+      [
+       "UAR1",
+       "L_FXDIF"
+      ],
+      "F-28"
+     ],
+     [
+      "Exchange rate difference accounts",
+      "Gain and loss accounts for realised differences.",
+      [
+       "L_FXDIF"
+      ],
+      ""
+     ]
+    ],
+    "quiz": [
+     [
+      "Where does SAP post the difference when a foreign-currency invoice is paid at a new rate?",
+      "To the realised exchange rate gain or loss account assigned to the reconciliation account.",
+      [
+       "L_FXDIF"
+      ]
+     ]
+    ]
+   },
+   "status": "current"
+  },
+  {
+   "id": "ac-prov",
+   "type": "concept",
+   "cluster": "acct",
+   "title": "Provisions and accrued expenses",
+   "short": "Provisions",
+   "summary": "Liabilities of uncertain timing or amount.",
+   "facts": [],
+   "topic": {
+    "why": {
+     "t": "A provision is a liability of uncertain timing or amount. It is recognised when there is a present obligation from a past event, an outflow is probable, and the amount can be estimated reliably.",
+     "s": [
+      "IFRS_IAS37"
+     ],
+     "v": [
+      "IFRS Accounting Standards (2025–26 editions)",
+      "Ind AS (converged with IFRS)"
+     ],
+     "c": "high"
+    },
+    "how": {
+     "steps": [
+      [
+       "Test",
+       "Present obligation, probable outflow, reliable estimate (IAS 37.14)."
+      ],
+      [
+       "Post",
+       "Dr expense, Cr provision."
+      ],
+      [
+       "Review",
+       "Adjust or use the provision when the outflow happens."
+      ]
+     ],
+     "s": [
+      "IFRS_IAS37"
+     ]
+    },
+    "blocks": [
+     [
+      "Provision vs accrual",
+      "Both are liabilities; a provision carries more uncertainty about timing or amount.",
+      [
+       "IFRS_IAS37"
+      ]
+     ]
+    ],
+    "sap": [
+     [
+      "General journal entries",
+      "Manual or uploaded journal entries, with approval if needed.",
+      [
+       "J58"
+      ],
+      ""
+     ],
+     [
+      "Recurring entries",
+      "Repeat the same posting each period.",
+      [
+       "J58"
+      ],
+      ""
+     ],
+     [
+      "Purchase order accruals",
+      "Accrual engine for received-not-invoiced goods and services.",
+      [
+       "LACR"
+      ],
+      "ACEPROPOSALRUN"
+     ]
+    ],
+    "quiz": [
+     [
+      "What three conditions must hold to recognise a provision?",
+      "A present obligation from a past event, a probable outflow, and a reliable estimate.",
+      [
+       "IFRS_IAS37"
+      ]
+     ]
+    ]
+   },
+   "status": "current"
+  },
+  {
+   "id": "ac-gst",
+   "type": "concept",
+   "cluster": "acct",
+   "title": "GST input and output tax",
+   "short": "GST",
+   "summary": "Tax on purchases and sales, posted through tax codes.",
+   "facts": [],
+   "topic": {
+    "why": {
+     "t": "Tax settings calculate input tax on purchases and output tax on sales and post them to their own G/L accounts, so tax returns can be produced from the books. India GST uses the condition-based procedure TAXINN, and the GST type follows the place of supply: IGST between states, CGST plus SGST inside a state.",
+     "s": [
+      "LTAX",
+      "K_TAXINN",
+      "H_TRMIN"
+     ],
+     "v": [
+      "S/4HANA (all)",
+      "India GST law (as of Dec 2026)"
+     ],
+     "c": "high"
+    },
+    "how": {
+     "steps": [
+      [
+       "Tax code",
+       "Each invoice line carries a tax code."
+      ],
+      [
+       "Calculation",
+       "The tax procedure works out the tax amounts."
+      ],
+      [
+       "Posting",
+       "Account keys send input and output tax to their G/L accounts."
+      ]
+     ],
+     "s": [
+      "LTAX"
+     ]
+    },
+    "blocks": [
+     [
+      "Account keys",
+      "In the tax procedure, account keys decide which G/L account each tax amount posts to.",
+      [
+       "LTAX"
+      ]
+     ]
+    ],
+    "sap": [
+     [
+      "Tax codes",
+      "Holds rates and links the document to the calculation.",
+      [
+       "LTAX",
+       "NTAX",
+       "LTAXC",
+       "K_GSTRATE",
+       "K_FTXP"
+      ],
+      "FTXP"
+     ],
+     [
+      "India GST",
+      "Condition-based procedure TAXINN.",
+      [
+       "K_TAXINN"
+      ],
+      ""
+     ]
+    ],
+    "quiz": [
+     [
+      "Which tax procedure does India GST use in S/4HANA?",
+      "The condition-based procedure TAXINN.",
+      [
+       "K_TAXINN"
+      ]
+     ]
+    ]
+   },
+   "status": "current"
+  },
+  {
+   "id": "ac-tds",
+   "type": "concept",
+   "cluster": "acct",
+   "title": "Withholding tax (TDS)",
+   "short": "TDS",
+   "summary": "Deduct tax from a supplier payment and pay it to the government.",
+   "facts": [],
+   "topic": {
+    "why": {
+     "t": "With India withholding tax, tax is deducted on the supplier invoice or payment using the withholding tax codes on the supplier master. The payable to the supplier is reduced and a TDS liability is recorded until it is paid to the government.",
+     "s": [
+      "K_WHTIN",
+      "BBP"
+     ],
+     "v": [
+      "S/4HANA (all)"
+     ],
+     "c": "medium"
+    },
+    "how": {
+     "steps": [
+      [
+       "Supplier master",
+       "Withholding tax types and codes."
+      ],
+      [
+       "Invoice or payment",
+       "Tax is deducted."
+      ],
+      [
+       "Remit",
+       "The TDS liability is paid to the government."
+      ]
+     ],
+     "s": [
+      "K_WHTIN",
+      "BBP"
+     ]
+    },
+    "blocks": [
+     [
+      "Extended withholding tax",
+      "The framework SAP uses for India TDS.",
+      [
+       "K_WHTIN"
+      ]
+     ]
+    ],
+    "sap": [
+     [
+      "Supplier invoice",
+      "Deducts TDS when set to invoice time.",
+      [
+       "K_WHTIN",
+       "UAP1"
+      ],
+      "FB60"
+     ]
+    ],
+    "quiz": [
+     [
+      "What happens to the supplier payable when TDS is deducted?",
+      "It is reduced by the TDS, and a TDS liability is recorded.",
+      [
+       "K_WHTIN",
+       "BBP"
+      ]
+     ]
+    ]
+   },
+   "status": "current"
+  },
+  {
+   "id": "ac-close",
+   "type": "concept",
+   "cluster": "acct",
+   "title": "Period-end close and cut-off",
+   "short": "Period close",
+   "summary": "Make each period complete, then lock it.",
+   "facts": [],
+   "topic": {
+    "why": {
+     "t": "Accrual accounting needs every period to carry its own events. In SAP the close runs valuations and accruals in open periods, then closes the periods and carries balances forward at year end.",
+     "s": [
+      "IFRS_CF",
+      "LPP",
+      "LTECH"
+     ],
+     "v": [
+      "S/4HANA (all)"
+     ],
+     "c": "medium"
+    },
+    "how": {
+     "steps": [
+      [
+       "Cut-off",
+       "Post all events of the period."
+      ],
+      [
+       "Valuate",
+       "FX valuation, GR/IR analysis, depreciation, accruals."
+      ],
+      [
+       "Close",
+       "Close posting periods."
+      ],
+      [
+       "Year end",
+       "Carry balances forward."
+      ]
+     ],
+     "s": [
+      "LFCV",
+      "LAACL",
+      "LPP",
+      "LTECH"
+     ]
+    },
+    "blocks": [
+     [
+      "Closing cockpit",
+      "Organises closing tasks and their order.",
+      [
+       "LFCC"
+      ]
+     ]
+    ],
+    "sap": [
+     [
+      "Posting periods",
+      "Open and close periods.",
+      [
+       "LPP",
+       "UGL1",
+       "UAPL",
+       "NGL"
+      ],
+      "OB52"
+     ],
+     [
+      "Closing cockpit",
+      "Process closing tasks.",
+      [
+       "LFCC"
+      ],
+      "FCLOCO"
+     ],
+     [
+      "Balance carryforward",
+      "Carries balances into the new fiscal year.",
+      [
+       "LTECH",
+       "NPA"
+      ],
+      "FAGLGVTR"
+     ]
+    ],
+    "quiz": [
+     [
+      "Name three typical month-end tasks in SAP.",
+      "Foreign currency valuation, depreciation run, accruals; then closing the posting periods.",
+      [
+       "LFCV",
+       "LAACL",
+       "LACR",
+       "LPP"
+      ]
+     ]
+    ]
+   },
+   "status": "current"
+  },
+  {
+   "id": "ac-costalloc",
+   "type": "concept",
+   "cluster": "acct",
+   "title": "Cost allocation",
+   "short": "Cost allocation",
+   "summary": "Overheads collected where they arise, then passed on.",
+   "facts": [],
+   "topic": {
+    "why": {
+     "t": "Overhead cost controlling plans, allocates and monitors costs that can't be traced directly to a product. Costs are collected on cost centres and internal orders and then allocated onward.",
+     "s": [
+      "LMGA"
+     ],
+     "v": [
+      "S/4HANA (all)"
+     ],
+     "c": "medium"
+    },
+    "how": {
+     "steps": [
+      [
+       "Collect",
+       "Expenses post to cost centres or internal orders."
+      ],
+      [
+       "Allocate",
+       "Pass costs to the objects that use the service."
+      ],
+      [
+       "Compare",
+       "Plan against actual by cost centre."
+      ]
+     ],
+     "s": [
+      "LMGA"
+     ]
+    },
+    "blocks": [
+     [
+      "Cost centre",
+      "Where costs arise, such as a department.",
+      [
+       "LMGA"
+      ]
+     ],
+     [
+      "Internal order",
+      "Collects costs of an activity or event.",
+      [
+       "LMGA"
+      ]
+     ]
+    ],
+    "sap": [
+     [
+      "Cost centre accounting",
+      "Collects and allocates overheads.",
+      [
+       "LMGA"
+      ],
+      ""
+     ]
+    ],
+    "quiz": [
+     [
+      "What is the difference between a cost centre and an internal order?",
+      "A cost centre is a lasting unit where costs arise; an internal order collects costs for a specific activity or period.",
+      [
+       "LMGA"
+      ]
+     ]
+    ]
+   },
+   "status": "current"
+  },
+  {
+   "id": "ac-margin",
+   "type": "concept",
+   "cluster": "acct",
+   "title": "Contribution margin and profitability",
+   "short": "Profitability",
+   "summary": "Which customers and products make money.",
+   "facts": [],
+   "topic": {
+    "why": {
+     "t": "Profitability analysis shows which customers, products and channels make money. In S/4HANA, Margin Analysis is account-based: Finance and Controlling post together and reconcile by account.",
+     "s": [
+      "LMGA",
+      "LPA"
+     ],
+     "v": [
+      "S/4HANA (all)"
+     ],
+     "c": "medium"
+    },
+    "how": {
+     "steps": [
+      [
+       "Revenue",
+       "Billing posts revenue with market segment details."
+      ],
+      [
+       "Cost",
+       "Cost of goods and other costs reach the same segments."
+      ],
+      [
+       "Margin",
+       "Revenue minus costs per customer, product or region."
+      ]
+     ],
+     "s": [
+      "LPA"
+     ]
+    },
+    "blocks": [
+     [
+      "Account-based vs costing-based",
+      "Account-based posts with Finance; costing-based uses value fields.",
+      [
+       "LPA"
+      ]
+     ]
+    ],
+    "sap": [
+     [
+      "Margin Analysis",
+      "Account-based profitability in the universal journal.",
+      [
+       "LPA"
+      ],
+      ""
+     ]
+    ],
+    "quiz": [
+     [
+      "Why is account-based Margin Analysis easy to reconcile with Finance?",
+      "Because it posts together with Finance, reconciled by account.",
+      [
+       "LPA"
+      ]
+     ]
+    ]
+   },
+   "status": "current"
+  },
+  {
+   "id": "ac-consol",
+   "type": "concept",
+   "cluster": "acct",
+   "title": "Consolidation and intercompany elimination",
+   "short": "Consolidation",
+   "summary": "Group accounts show the group as one entity.",
+   "facts": [],
+   "topic": {
+    "why": {
+     "t": "A parent that controls subsidiaries presents consolidated statements, showing the group as a single economic entity. So trading inside the group is removed: Group Reporting eliminates intercompany payables and receivables, revenue and cost, and profit in inventory.",
+     "s": [
+      "IFRS_10",
+      "L_GRELIM"
+     ],
+     "v": [
+      "IFRS Accounting Standards (2025–26 editions)",
+      "S/4HANA (all)"
+     ],
+     "c": "high"
+    },
+    "how": {
+     "steps": [
+      [
+       "Collect",
+       "Bring in each company's data."
+      ],
+      [
+       "Match",
+       "Intercompany matching and reconciliation."
+      ],
+      [
+       "Eliminate",
+       "Payables/receivables, revenue/cost, profit in inventory."
+      ],
+      [
+       "Report",
+       "Consolidated statements."
+      ]
+     ],
+     "s": [
+      "L_GRELIM"
+     ]
+    },
+    "blocks": [
+     [
+      "Cross-company postings",
+      "One entry can post to two company codes using clearing accounts.",
+      [
+       "NXCC"
+      ]
+     ]
+    ],
+    "sap": [
+     [
+      "Cross-company clearing accounts",
+      "Set up clearing between company codes.",
+      [
+       "NXCC"
+      ],
+      "OBYA"
+     ],
+     [
+      "Reverse cross-company document",
+      "Reverses both sides.",
+      [
+       "NXCC"
+      ],
+      "FBU8"
+     ],
+     [
+      "Intercompany matching and elimination",
+      "Group Reporting tasks.",
+      [
+       "L_GRELIM"
+      ],
+      ""
+     ]
+    ],
+    "quiz": [
+     [
+      "Which three intercompany items does Group Reporting eliminate?",
+      "Payables and receivables, revenue and cost, and profit in inventory.",
+      [
+       "L_GRELIM"
+      ]
+     ]
+    ]
+   },
+   "status": "current"
+  },
+  {
+   "id": "ac-indas",
+   "type": "concept",
+   "cluster": "acct",
+   "title": "IFRS and Ind AS",
+   "short": "Ind AS",
+   "summary": "India's standards are based on IFRS.",
+   "facts": [],
+   "topic": {
+    "why": {
+     "t": "Ind AS are based on and substantially converged with IFRS Standards. They applied first, from 1 April 2016, to companies with net worth of Rs 500 crore or more and their group companies, and then more widely from 1 April 2017.",
+     "s": [
+      "D_INDAS"
+     ],
+     "v": [
+      "Ind AS (converged with IFRS)"
+     ],
+     "c": "medium"
+    },
+    "blocks": [
+     [
+      "Matching numbers",
+      "Ind AS numbering mostly follows IFRS: Ind AS 2 (inventories), 16 (PPE), 21 (FX), 37 (provisions), 115 (revenue).",
+      [
+       "D_INDAS"
+      ]
+     ]
+    ],
+    "sap": [
+     [
+      "Parallel ledgers",
+      "Different accounting principles can be kept in parallel ledgers in S/4HANA.",
+      [
+       "LLED2"
+      ],
+      "FINSC_LEDGER"
+     ]
+    ],
+    "quiz": [
+     [
+      "Are Ind AS the same as IFRS?",
+      "They are based on and substantially converged with IFRS, with some differences.",
+      [
+       "D_INDAS"
+      ]
+     ]
+    ]
+   },
+   "status": "current"
   }
  ],
  "edges": [
@@ -29716,6 +31741,393 @@
     "c": "medium"
    },
    "kind": "structure"
+  },
+  {
+   "from": "ac-double",
+   "to": "gl",
+   "label": "recorded in",
+   "kind": "concept",
+   "how": {
+    "t": "General ledger postings are journal entries with debit and credit lines, each line carrying a posting key.",
+    "s": [
+     "LDOC"
+    ],
+    "c": "medium"
+   }
+  },
+  {
+   "from": "ac-double",
+   "to": "uj",
+   "label": "stored in",
+   "kind": "concept",
+   "how": {
+    "t": "In S/4HANA every journal entry line lands in the universal journal table ACDOCA.",
+    "s": [
+     "LUJ"
+    ],
+    "c": "medium"
+   }
+  },
+  {
+   "from": "ac-accrual",
+   "to": "close",
+   "label": "applied at",
+   "kind": "concept",
+   "how": {
+    "t": "Month-end accruals and open posting periods make sure each period carries its own income and expenses.",
+    "s": [
+     "LACR",
+     "LPP"
+    ],
+    "c": "medium"
+   }
+  },
+  {
+   "from": "ac-accrual",
+   "to": "ac-grir",
+   "label": "example",
+   "kind": "concept",
+   "how": {
+    "t": "GR/IR is accrual accounting in action: the receipt is recorded before the invoice.",
+    "s": [
+     "L_P2PPOST"
+    ],
+    "c": "medium"
+   }
+  },
+  {
+   "from": "ac-recon",
+   "to": "ap",
+   "label": "used by",
+   "kind": "concept",
+   "how": {
+    "t": "Supplier invoices and payments post to the supplier account and its reconciliation account.",
+    "s": [
+     "UAP1",
+     "UAR1"
+    ],
+    "c": "medium"
+   }
+  },
+  {
+   "from": "ac-recon",
+   "to": "ar",
+   "label": "used by",
+   "kind": "concept",
+   "how": {
+    "t": "Customer invoices and payments post to the customer account and its reconciliation account.",
+    "s": [
+     "UAR1"
+    ],
+    "c": "medium"
+   }
+  },
+  {
+   "from": "ac-grir",
+   "to": "mm",
+   "label": "posted by",
+   "kind": "concept",
+   "how": {
+    "t": "The goods receipt (MIGO) and the invoice (MIRO) both post to GR/IR clearing.",
+    "s": [
+     "L_P2PPOST"
+    ],
+    "c": "medium"
+   }
+  },
+  {
+   "from": "ac-grir",
+   "to": "close",
+   "label": "reviewed at",
+   "kind": "concept",
+   "how": {
+    "t": "At period end GR/IR is analysed and regrouped (F.19) for the balance sheet.",
+    "s": [
+     "J58",
+     "X_GRIR"
+    ],
+    "c": "high"
+   }
+  },
+  {
+   "from": "ac-inv",
+   "to": "mm",
+   "label": "valued in",
+   "kind": "concept",
+   "how": {
+    "t": "Every MM goods movement is valued at the material's price control (S or V).",
+    "s": [
+     "L_IVVAR",
+     "LAAD"
+    ],
+    "c": "medium"
+   }
+  },
+  {
+   "from": "ac-inv",
+   "to": "pc",
+   "label": "driven by",
+   "kind": "concept",
+   "how": {
+    "t": "For produced items, the standard price usually comes from the product cost estimate.",
+    "s": [
+     "LPCP"
+    ],
+    "c": "medium"
+   }
+  },
+  {
+   "from": "ac-pricevar",
+   "to": "mm",
+   "label": "arises in",
+   "kind": "concept",
+   "how": {
+    "t": "Price differences appear at goods receipt (standard price) and at invoice entry (MIRO).",
+    "s": [
+     "L_IVVAR",
+     "L_P2PPOST"
+    ],
+    "c": "medium"
+   }
+  },
+  {
+   "from": "ac-cogs",
+   "to": "sd",
+   "label": "posted by",
+   "kind": "concept",
+   "how": {
+    "t": "Delivery goods issue posts the cost; billing posts revenue.",
+    "s": [
+     "L_P2PPOST"
+    ],
+    "c": "medium"
+   }
+  },
+  {
+   "from": "ac-cogs",
+   "to": "pa",
+   "label": "analysed in",
+   "kind": "concept",
+   "how": {
+    "t": "Margin Analysis shows revenue and cost of goods side by side by customer and product.",
+    "s": [
+     "LPA"
+    ],
+    "c": "medium"
+   }
+  },
+  {
+   "from": "ac-rev",
+   "to": "sd",
+   "label": "posted by",
+   "kind": "concept",
+   "how": {
+    "t": "In standard order-to-cash, billing posts Dr customer and Cr revenue.",
+    "s": [
+     "L_P2PPOST"
+    ],
+    "c": "medium"
+   }
+  },
+  {
+   "from": "ac-disc",
+   "to": "ap",
+   "label": "applied in",
+   "kind": "concept",
+   "how": {
+    "t": "Supplier payments clear invoices and post any discount taken.",
+    "s": [
+     "LPT",
+     "LPRUN"
+    ],
+    "c": "medium"
+   }
+  },
+  {
+   "from": "ac-ppe",
+   "to": "aa",
+   "label": "posted by",
+   "kind": "concept",
+   "how": {
+    "t": "Asset Accounting calculates and posts depreciation in the depreciation run.",
+    "s": [
+     "LAACL",
+     "NPA"
+    ],
+    "c": "medium"
+   }
+  },
+  {
+   "from": "ac-disposal",
+   "to": "aa",
+   "label": "posted by",
+   "kind": "concept",
+   "how": {
+    "t": "Asset retirement transactions remove the asset and post the gain or loss.",
+    "s": [
+     "NPA",
+     "J62"
+    ],
+    "c": "high"
+   }
+  },
+  {
+   "from": "ac-fx",
+   "to": "close",
+   "label": "maintained in",
+   "kind": "concept",
+   "how": {
+    "t": "Exchange rates entered in OB08 drive translation of every foreign-currency posting.",
+    "s": [
+     "NFX"
+    ],
+    "c": "medium"
+   }
+  },
+  {
+   "from": "ac-fxval",
+   "to": "close",
+   "label": "run at",
+   "kind": "concept",
+   "how": {
+    "t": "Foreign currency valuation is a standard month-end closing step.",
+    "s": [
+     "LFCV"
+    ],
+    "c": "medium"
+   }
+  },
+  {
+   "from": "ac-fxreal",
+   "to": "ar",
+   "label": "arises in",
+   "kind": "concept",
+   "how": {
+    "t": "Clearing customer items paid in foreign currency.",
+    "s": [
+     "L_FXDIF"
+    ],
+    "c": "medium"
+   }
+  },
+  {
+   "from": "ac-fxreal",
+   "to": "ap",
+   "label": "arises in",
+   "kind": "concept",
+   "how": {
+    "t": "Clearing supplier items paid in foreign currency.",
+    "s": [
+     "L_FXDIF"
+    ],
+    "c": "medium"
+   }
+  },
+  {
+   "from": "ac-prov",
+   "to": "close",
+   "label": "posted at",
+   "kind": "concept",
+   "how": {
+    "t": "Provisions and accruals are typical month-end journal entries.",
+    "s": [
+     "J58",
+     "LACR"
+    ],
+    "c": "high"
+   }
+  },
+  {
+   "from": "ac-gst",
+   "to": "tax",
+   "label": "set up in",
+   "kind": "concept",
+   "how": {
+    "t": "Tax codes, procedures and accounts are configured in the Tax topic.",
+    "s": [
+     "LTAX"
+    ],
+    "c": "medium"
+   }
+  },
+  {
+   "from": "ac-tds",
+   "to": "tax",
+   "label": "set up in",
+   "kind": "concept",
+   "how": {
+    "t": "Withholding tax types and codes are part of the tax settings.",
+    "s": [
+     "K_WHTIN"
+    ],
+    "c": "high"
+   }
+  },
+  {
+   "from": "ac-close",
+   "to": "close",
+   "label": "carried out in",
+   "kind": "concept",
+   "how": {
+    "t": "The Closing topic lists the SAP closing tasks and apps.",
+    "s": [
+     "LPP",
+     "LFCC"
+    ],
+    "c": "medium"
+   }
+  },
+  {
+   "from": "ac-costalloc",
+   "to": "cca",
+   "label": "carried out in",
+   "kind": "concept",
+   "how": {
+    "t": "Cost centre accounting collects and allocates overheads.",
+    "s": [
+     "LMGA"
+    ],
+    "c": "medium"
+   }
+  },
+  {
+   "from": "ac-margin",
+   "to": "pa",
+   "label": "carried out in",
+   "kind": "concept",
+   "how": {
+    "t": "Margin Analysis is SAP's profitability analysis.",
+    "s": [
+     "LPA"
+    ],
+    "c": "medium"
+   }
+  },
+  {
+   "from": "ac-consol",
+   "to": "gl",
+   "label": "starts in",
+   "kind": "concept",
+   "how": {
+    "t": "Intercompany postings between company codes are the source of later eliminations.",
+    "s": [
+     "NXCC"
+    ],
+    "c": "medium"
+   }
+  },
+  {
+   "from": "ac-indas",
+   "to": "gl",
+   "label": "kept in",
+   "kind": "concept",
+   "how": {
+    "t": "Where local and group standards differ, S/4HANA can keep parallel ledgers.",
+    "s": [
+     "LLED2"
+    ],
+    "c": "medium"
+   }
   }
  ],
  "flows": [
@@ -30987,7 +33399,1091 @@
    "hub": "mig",
    "port": 11,
    "ico": 11
+  },
+  {
+   "id": "acct",
+   "title": "Accounting concepts",
+   "color": [
+    "#4338ca",
+    "#a5b4fc"
+   ],
+   "pos": [
+    1005,
+    2080
+   ],
+   "hub": "ac-double",
+   "port": 12,
+   "ico": 12,
+   "learn": [
+    "ac-double",
+    "ac-accrual",
+    "ac-recon",
+    "ac-grir",
+    "ac-inv",
+    "ac-pricevar",
+    "ac-cogs",
+    "ac-rev",
+    "ac-disc",
+    "ac-ppe",
+    "ac-disposal",
+    "ac-fx",
+    "ac-fxval",
+    "ac-fxreal",
+    "ac-prov",
+    "ac-gst",
+    "ac-tds",
+    "ac-close",
+    "ac-costalloc",
+    "ac-margin",
+    "ac-consol",
+    "ac-indas"
+   ]
   }
  ],
- "staging": []
+ "staging": [],
+ "tcodes": {
+  "ME21N": {
+   "t": "Create purchase order",
+   "what": "Creates a purchase order: the formal order to a supplier for materials or services at agreed prices, quantities and dates.",
+   "how": [
+    "Enter supplier, purchasing organisation, purchasing group and company code.",
+    "Add items: material, quantity, price, plant and delivery date.",
+    "Check, then save. Release it first if a release strategy applies."
+   ],
+   "why": "It commits the company to buy and sets the expected price and quantity. Goods receipt and invoice verification are later checked against it.",
+   "changes": [
+    [
+     "Document",
+     "A purchase order document with its items, prices and delivery dates."
+    ],
+    [
+     "Status",
+     "Open quantity waiting for goods receipt and invoice."
+    ],
+    [
+     "GL",
+     "No journal entry. In procure-to-pay the first posting comes at goods receipt."
+    ]
+   ],
+   "pre": "Supplier and material master data; purchasing organisation set-up.",
+   "undo": "Change or delete items with ME22N before goods receipt.",
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "s": [
+    "LPOC",
+    "L_P2PPOST"
+   ]
+  },
+  "MIGO": {
+   "t": "Goods movement (goods receipt for a PO)",
+   "what": "Posts goods movements. For a purchase order, it records that ordered goods have arrived (movement type 101).",
+   "how": [
+    "Choose Goods Receipt and Purchase Order, enter the PO number.",
+    "Check quantities, storage location and batch if needed.",
+    "Mark items OK and post."
+   ],
+   "why": "Stock becomes usable and the company records what it now owes, before the invoice arrives.",
+   "changes": [
+    [
+     "Document",
+     "A material document. In S/4HANA it is stored in MATDOC."
+    ],
+    [
+     "Stock",
+     "Quantity and value increase at the plant and storage location."
+    ],
+    [
+     "GL",
+     "Accounting document: Dr stock (key BSX), Cr GR/IR clearing (key WRX). With standard price, any PO-price difference goes to a price difference account."
+    ],
+    [
+     "Status",
+     "The PO history shows the receipt."
+    ]
+   ],
+   "pre": "An open purchase order; automatic account determination (OBYC) set up.",
+   "undo": "Cancel the material document in MIGO, which posts a reversal movement.",
+   "ed": "Material documents live in MATDOC; MKPF/MSEG are no longer the storage tables in S/4HANA.",
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "s": [
+    "LMIGO",
+    "L_P2PPOST",
+    "LAAD",
+    "K_MATDOC",
+    "L_IVVAR"
+   ]
+  },
+  "MIRO": {
+   "t": "Enter supplier invoice (logistics invoice verification)",
+   "what": "Enters a supplier invoice that refers to a purchase order and checks it against the order and goods receipt.",
+   "how": [
+    "Enter invoice date, amount and tax.",
+    "Enter the PO number; SAP proposes the received items.",
+    "Check quantities and prices, then post or park."
+   ],
+   "why": "Pays only what was ordered and received, at the agreed price.",
+   "changes": [
+    [
+     "Document",
+     "A supplier invoice document and its accounting document."
+    ],
+    [
+     "GL",
+     "Dr GR/IR clearing, Cr supplier (reconciliation account). A price variance goes to price difference (standard price) or stock (moving average)."
+    ],
+    [
+     "Subledger",
+     "An open item on the supplier account, due by the payment terms."
+    ],
+    [
+     "Status",
+     "The PO history shows the invoice."
+    ]
+   ],
+   "pre": "Goods receipt posted (for GR-based invoice verification).",
+   "undo": "Reverse the invoice with MR8M.",
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "s": [
+    "LMIRO",
+    "L_P2PPOST",
+    "L_IVVAR",
+    "BBP"
+   ]
+  },
+  "F110": {
+   "t": "Automatic payment run",
+   "what": "Selects due supplier (and customer) open items, groups them into payments, posts the payment documents and produces payment media.",
+   "how": [
+    "Enter run date and identification.",
+    "Set parameters: company codes, payment methods, next run date, accounts.",
+    "Run the proposal; edit it (blocks, discounts, items).",
+    "Run the payment, then create the payment media."
+   ],
+   "why": "Pays suppliers on time, takes cash discounts and creates bank files or cheques without manual postings.",
+   "changes": [
+    [
+     "Document",
+     "Payment documents."
+    ],
+    [
+     "Subledger",
+     "Supplier open items are cleared."
+    ],
+    [
+     "GL",
+     "Dr supplier, Cr bank; any cash discount taken posts to the cash discount account."
+    ],
+    [
+     "Bank",
+     "Payment medium in the format of the payment method."
+    ]
+   ],
+   "pre": "Payment program settings (FBZP): company codes, payment methods, bank determination.",
+   "undo": "Reset the clearing (FBRA) and reverse the payment document (FB08).",
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "s": [
+    "LPRUN",
+    "LPAY",
+    "L_P2PPOST",
+    "LPT",
+    "LAPP2",
+    "LAPP3",
+    "UREV"
+   ]
+  },
+  "FB60": {
+   "t": "Enter supplier invoice (no purchase order)",
+   "what": "Posts a supplier invoice directly in Finance, for costs without a purchase order such as rent or services.",
+   "how": [
+    "Enter supplier, invoice date, amount and tax code.",
+    "Add expense lines with G/L account, amount and cost object.",
+    "Simulate, then post."
+   ],
+   "why": "Records what is owed for costs that don't go through purchasing.",
+   "changes": [
+    [
+     "Document",
+     "An FI journal entry (in S/4HANA, lines in ACDOCA)."
+    ],
+    [
+     "GL",
+     "Dr expense, Cr supplier reconciliation account."
+    ],
+    [
+     "Subledger",
+     "An open item on the supplier account."
+    ],
+    [
+     "CO",
+     "The expense line carries its Controlling assignment, such as a cost centre, in the same line."
+    ],
+    [
+     "Tax",
+     "Input tax lines if a tax code applies."
+    ]
+   ],
+   "pre": "Supplier master with reconciliation account and payment terms.",
+   "undo": "Reverse with FB08.",
+   "v": [
+    "S/4HANA (all)",
+    "ECC 6.0"
+   ],
+   "s": [
+    "UAP1",
+    "LDOC",
+    "LUJ",
+    "UREV",
+    "LTAX"
+   ]
+  },
+  "FB70": {
+   "t": "Enter customer invoice (no sales order)",
+   "what": "Posts a customer invoice directly in Finance, without SD billing.",
+   "how": [
+    "Enter customer, invoice date, currency, amount and tax code.",
+    "Add revenue lines with G/L account and amount.",
+    "Simulate, then post."
+   ],
+   "why": "Bills customers for items that don't go through sales and distribution.",
+   "changes": [
+    [
+     "Document",
+     "An FI journal entry."
+    ],
+    [
+     "GL",
+     "Dr customer reconciliation account, Cr revenue."
+    ],
+    [
+     "Subledger",
+     "An open item on the customer account."
+    ],
+    [
+     "Tax",
+     "Output tax lines if a tax code applies."
+    ]
+   ],
+   "pre": "Customer master with reconciliation account and payment terms; exchange rates for foreign currency.",
+   "undo": "Reverse with FB08.",
+   "v": [
+    "S/4HANA (all)",
+    "ECC 6.0"
+   ],
+   "s": [
+    "UAR1",
+    "LDOC",
+    "UREV",
+    "LTAX",
+    "NFX"
+   ]
+  },
+  "F-28": {
+   "t": "Post incoming payment",
+   "what": "Records a customer payment and clears the open invoices it pays.",
+   "how": [
+    "Enter bank account, amount and value date.",
+    "Select the customer and open items to clear.",
+    "Handle any difference (discount, residual or partial payment), then post."
+   ],
+   "why": "Shows the cash received and closes the customer's open items.",
+   "changes": [
+    [
+     "Document",
+     "A payment (clearing) document."
+    ],
+    [
+     "GL",
+     "Dr bank, Cr customer; a foreign-currency difference posts to the realised exchange gain or loss account."
+    ],
+    [
+     "Subledger",
+     "Customer open items are cleared."
+    ]
+   ],
+   "pre": "Open customer items; tolerance groups for payment differences.",
+   "undo": "Reset the clearing (FBRA) and reverse the document (FB08).",
+   "v": [
+    "S/4HANA (all)",
+    "ECC 6.0"
+   ],
+   "s": [
+    "UAR1",
+    "LOIC",
+    "L_FXDIF",
+    "LPDIF",
+    "UREV",
+    "L_P2PPOST"
+   ]
+  },
+  "FAGL_FCV": {
+   "t": "Foreign currency valuation",
+   "what": "Values open items and balances in foreign currency at the key-date exchange rate and posts the difference.",
+   "how": [
+    "Enter company code, key date and valuation area.",
+    "Choose open items and/or G/L balances; run in test mode.",
+    "Post the valuation (with automatic reversal for the next period)."
+   ],
+   "why": "The balance sheet must show foreign-currency receivables and payables at the closing rate.",
+   "changes": [
+    [
+     "Document",
+     "Valuation documents, reversed on the first day of the next month."
+    ],
+    [
+     "GL",
+     "The difference posts to a foreign currency adjustment account and an exchange gain or loss account, not to the reconciliation account."
+    ],
+    [
+     "Status",
+     "Valuation differences are stored per open item."
+    ]
+   ],
+   "pre": "Valuation methods and areas; closing exchange rates entered.",
+   "undo": "The program reverses its own postings on the reversal date.",
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "s": [
+    "LFCV",
+    "IFRS_IAS21"
+   ]
+  },
+  "OB08": {
+   "t": "Enter exchange rates",
+   "what": "Maintains exchange rates per rate type, currency pair and validity date.",
+   "how": [
+    "Choose the rate type and currency pair.",
+    "Enter the rate and valid-from date.",
+    "Save."
+   ],
+   "why": "Every foreign-currency posting is translated with these rates.",
+   "changes": [
+    [
+     "Status",
+     "The exchange rate table used for translation. No journal entry."
+    ]
+   ],
+   "pre": "Translation ratios (OBBS) for the currency pair.",
+   "v": [
+    "S/4HANA (all)",
+    "ECC 6.0"
+   ],
+   "s": [
+    "NFX",
+    "J58"
+   ]
+  }
+ },
+ "scenarios": [
+  {
+   "id": "p2pvar",
+   "node": "ap",
+   "nodes": [
+    "mm",
+    "ac-pricevar",
+    "ac-grir"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "Invoice price differs from the purchase order",
+   "situation": "You order 10 units at 100 each. The material's standard price is 95. The supplier invoices 104 each. Where do the differences go, under standard price and under moving average price?",
+   "steps": [
+    {
+     "t": "Create the purchase order",
+     "tc": "ME21N",
+     "node": "mm",
+     "what": "10 units at 100. Nothing posts to the ledger yet."
+    },
+    {
+     "t": "Post the goods receipt",
+     "tc": "MIGO",
+     "node": "mm",
+     "what": "Stock in, GR/IR credited at the PO price.",
+     "je": 0
+    },
+    {
+     "t": "Enter the supplier invoice",
+     "tc": "MIRO",
+     "node": "ap",
+     "what": "GR/IR cleared at PO value; the 4-per-unit variance is posted.",
+     "je": 1
+    },
+    {
+     "t": "Pay the supplier",
+     "tc": "F110",
+     "node": "bank",
+     "what": "Payment run clears the supplier item.",
+     "je": 2
+    }
+   ],
+   "je": [
+    {
+     "when": "Goods receipt (standard price 95)",
+     "lines": [
+      [
+       "Stock (BSX)",
+       950,
+       0
+      ],
+      [
+       "Price difference",
+       50,
+       0
+      ],
+      [
+       "GR/IR clearing (WRX)",
+       0,
+       1000
+      ]
+     ]
+    },
+    {
+     "when": "Invoice (104 each)",
+     "lines": [
+      [
+       "GR/IR clearing",
+       1000,
+       0
+      ],
+      [
+       "Price difference",
+       40,
+       0
+      ],
+      [
+       "Supplier",
+       0,
+       1040
+      ]
+     ]
+    },
+    {
+     "when": "Payment",
+     "lines": [
+      [
+       "Supplier",
+       1040,
+       0
+      ],
+      [
+       "Bank",
+       0,
+       1040
+      ]
+     ]
+    }
+   ],
+   "sim": {
+    "note": "Pick the price control and change the numbers. Under moving average, \"units still in stock\" decides how much of the invoice variance stock can absorb.",
+    "inputs": [
+     {
+      "k": "pc",
+      "l": "Price control",
+      "v": 1,
+      "opts": [
+       [
+        1,
+        "Standard price (S)"
+       ],
+       [
+        0,
+        "Moving average (V)"
+       ]
+      ]
+     },
+     {
+      "k": "qty",
+      "l": "Quantity",
+      "v": 10
+     },
+     {
+      "k": "po",
+      "l": "PO price per unit",
+      "v": 100
+     },
+     {
+      "k": "std",
+      "l": "Standard price per unit",
+      "v": 95
+     },
+     {
+      "k": "inv",
+      "l": "Invoice price per unit",
+      "v": 104
+     },
+     {
+      "k": "cover",
+      "l": "Units still in stock at invoice",
+      "v": 10
+     }
+    ],
+    "vars": [
+     [
+      "v",
+      "qty*(inv-po)"
+     ],
+     [
+      "cv",
+      "min(max(cover,0),qty)/qty"
+     ]
+    ],
+    "entries": [
+     {
+      "when": "Goods receipt",
+      "lines": [
+       [
+        "Stock",
+        "pc*qty*std+(1-pc)*qty*po",
+        ""
+       ],
+       [
+        "Price difference",
+        "pc*qty*(po-std)",
+        ""
+       ],
+       [
+        "GR/IR clearing",
+        "",
+        "qty*po"
+       ]
+      ]
+     },
+     {
+      "when": "Invoice",
+      "lines": [
+       [
+        "GR/IR clearing",
+        "qty*po",
+        ""
+       ],
+       [
+        "Stock",
+        "(1-pc)*v*cv",
+        ""
+       ],
+       [
+        "Price difference",
+        "pc*v+(1-pc)*v*(1-cv)",
+        ""
+       ],
+       [
+        "Supplier",
+        "",
+        "qty*inv"
+       ]
+      ]
+     },
+     {
+      "when": "Payment",
+      "lines": [
+       [
+        "Supplier",
+        "qty*inv",
+        ""
+       ],
+       [
+        "Bank",
+        "",
+        "qty*inv"
+       ]
+      ]
+     }
+    ]
+   },
+   "changes": [
+    [
+     "MM",
+     "Stock quantity +10; stock value at standard (S) or PO price (V); PO history shows GR and invoice."
+    ],
+    [
+     "FI",
+     "GR/IR clears to zero for the item; supplier open item, then cleared by payment."
+    ],
+    [
+     "CO",
+     "Price differences are a cost; with standard price, they show the purchasing variance."
+    ],
+    [
+     "Material price",
+     "S: unchanged. V: moving average moves with the variance (if stock covers it)."
+    ]
+   ],
+   "errors": [
+    [
+     "Invoice blocked for payment",
+     "The price variance exceeds the tolerance; release it after checking (blocked invoices)."
+    ],
+    [
+     "GR/IR does not clear",
+     "Quantities or prices of GR and invoice differ; analyse with the GR/IR monitor."
+    ],
+    [
+     "Variance posted to price difference under V",
+     "Not enough stock left to absorb it; the uncovered part goes to price difference."
+    ]
+   ],
+   "interview": [
+    [
+     "Under standard price, why is there a posting to price difference already at goods receipt?",
+     "Stock is always valued at standard (95), but GR/IR is credited at the PO price (100). The difference goes to the price difference account."
+    ],
+    [
+     "What changes if the material uses moving average price?",
+     "Goods receipt values stock at the PO price; the invoice variance goes to stock and changes the moving average, unless stock is too low to absorb it."
+    ]
+   ],
+   "s": [
+    "L_P2PPOST",
+    "L_IVVAR",
+    "LAAD"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "Illustration (sample amounts)"
+   ]
+  },
+  {
+   "id": "apdisc",
+   "node": "ap",
+   "nodes": [
+    "bank",
+    "ac-disc"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "Supplier invoice without a PO, paid early with cash discount",
+   "situation": "A service supplier invoices 50,000 with terms of 2% discount if paid within 10 days. You pay on day 8 in the payment run. (Taxes left out to keep the entries short.)",
+   "steps": [
+    {
+     "t": "Enter the invoice",
+     "tc": "FB60",
+     "node": "ap",
+     "what": "Expense and supplier open item, due by the payment terms.",
+     "je": 0
+    },
+    {
+     "t": "Run the payment program",
+     "tc": "F110",
+     "node": "bank",
+     "what": "Proposal picks the item inside the discount period; payment run posts and clears it.",
+     "je": 1
+    }
+   ],
+   "je": [
+    {
+     "when": "Invoice (FB60)",
+     "lines": [
+      [
+       "Service expense",
+       50000,
+       0
+      ],
+      [
+       "Supplier",
+       0,
+       50000
+      ]
+     ]
+    },
+    {
+     "when": "Payment within the discount period (gross method)",
+     "lines": [
+      [
+       "Supplier",
+       50000,
+       0
+      ],
+      [
+       "Bank",
+       0,
+       49000
+      ],
+      [
+       "Cash discount received",
+       0,
+       1000
+      ]
+     ]
+    }
+   ],
+   "sim": {
+    "note": "Change the amount, the discount rate, or pay late (0) to see the discount disappear.",
+    "inputs": [
+     {
+      "k": "amt",
+      "l": "Invoice amount",
+      "v": 50000
+     },
+     {
+      "k": "pct",
+      "l": "Discount %",
+      "v": 2
+     },
+     {
+      "k": "early",
+      "l": "Paid within discount period?",
+      "v": 1,
+      "opts": [
+       [
+        1,
+        "Yes"
+       ],
+       [
+        0,
+        "No"
+       ]
+      ]
+     }
+    ],
+    "vars": [
+     [
+      "dsc",
+      "round(early*amt*pct/100)"
+     ]
+    ],
+    "entries": [
+     {
+      "when": "Invoice",
+      "lines": [
+       [
+        "Service expense",
+        "amt",
+        ""
+       ],
+       [
+        "Supplier",
+        "",
+        "amt"
+       ]
+      ]
+     },
+     {
+      "when": "Payment",
+      "lines": [
+       [
+        "Supplier",
+        "amt",
+        ""
+       ],
+       [
+        "Bank",
+        "",
+        "amt-dsc"
+       ],
+       [
+        "Cash discount received",
+        "",
+        "dsc"
+       ]
+      ]
+     }
+    ]
+   },
+   "changes": [
+    [
+     "FI",
+     "Supplier open item created, then cleared; bank reduced by the discounted amount."
+    ],
+    [
+     "CO",
+     "The expense line carries its cost centre."
+    ],
+    [
+     "Bank",
+     "The payment run creates the payment medium for the bank."
+    ]
+   ],
+   "errors": [
+    [
+     "Item not picked by the payment run",
+     "Payment block, wrong payment method or no bank details in the supplier master; check the exception list."
+    ],
+    [
+     "Discount not taken",
+     "Payment date fell outside the discount period, or the terms on the invoice differ."
+    ]
+   ],
+   "interview": [
+    [
+     "How does the gross method differ from the net method for cash discount?",
+     "Gross posts the invoice in full and books the discount only when paid; net posts it net and uses a clearing account, posting any lost discount separately."
+    ],
+    [
+     "Which settings must exist before F110 can pay?",
+     "Payment program settings in FBZP: company codes, payment methods and bank determination."
+    ]
+   ],
+   "s": [
+    "UAP1",
+    "LPRUN",
+    "LPT",
+    "NAP1"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "Illustration (sample amounts)"
+   ]
+  },
+  {
+   "id": "arfx",
+   "node": "ar",
+   "nodes": [
+    "close",
+    "ac-fxval",
+    "ac-fxreal",
+    "ac-fx"
+   ],
+   "level": "Advanced",
+   "cur": "INR",
+   "title": "Foreign-currency customer invoice, month-end revaluation and payment",
+   "situation": "You invoice an export customer USD 1,000 at 83.00. At month end the closing rate is 84.00. The customer pays next month when the rate is 83.50. (Rates are illustrations.)",
+   "steps": [
+    {
+     "t": "Maintain exchange rates",
+     "tc": "OB08",
+     "node": "close",
+     "what": "Rates for the invoice date and the month-end key date."
+    },
+    {
+     "t": "Post the invoice",
+     "tc": "FB70",
+     "node": "ar",
+     "what": "Revenue and receivable at the invoice-date rate.",
+     "je": 0
+    },
+    {
+     "t": "Month-end valuation",
+     "tc": "FAGL_FCV",
+     "node": "close",
+     "what": "Open item revalued at the closing rate; posted to an adjustment account.",
+     "je": 1
+    },
+    {
+     "t": "Automatic reversal",
+     "node": "close",
+     "what": "The valuation is reversed on the first day of the next month.",
+     "je": 2
+    },
+    {
+     "t": "Customer pays",
+     "tc": "F-28",
+     "node": "ar",
+     "what": "Payment clears the item; the rate difference is a realised gain.",
+     "je": 3
+    }
+   ],
+   "je": [
+    {
+     "when": "Invoice at 83.00",
+     "lines": [
+      [
+       "Customer",
+       83000,
+       0
+      ],
+      [
+       "Revenue",
+       0,
+       83000
+      ]
+     ]
+    },
+    {
+     "when": "Month end at 84.00 (unrealised)",
+     "lines": [
+      [
+       "Receivables FX adjustment",
+       1000,
+       0
+      ],
+      [
+       "Unrealised exchange gain",
+       0,
+       1000
+      ]
+     ]
+    },
+    {
+     "when": "Reversal, first day of next month",
+     "lines": [
+      [
+       "Unrealised exchange gain",
+       1000,
+       0
+      ],
+      [
+       "Receivables FX adjustment",
+       0,
+       1000
+      ]
+     ]
+    },
+    {
+     "when": "Payment at 83.50",
+     "lines": [
+      [
+       "Bank",
+       83500,
+       0
+      ],
+      [
+       "Customer",
+       0,
+       83000
+      ],
+      [
+       "Realised exchange gain",
+       0,
+       500
+      ]
+     ]
+    }
+   ],
+   "sim": {
+    "note": "Change the rates. A negative difference flips to the debit side and shows as a loss.",
+    "inputs": [
+     {
+      "k": "usd",
+      "l": "Invoice in USD",
+      "v": 1000
+     },
+     {
+      "k": "r0",
+      "l": "Rate on invoice date",
+      "v": 83
+     },
+     {
+      "k": "r1",
+      "l": "Closing rate at month end",
+      "v": 84
+     },
+     {
+      "k": "r2",
+      "l": "Rate on payment date",
+      "v": 83.5
+     }
+    ],
+    "entries": [
+     {
+      "when": "Invoice",
+      "lines": [
+       [
+        "Customer",
+        "usd*r0",
+        ""
+       ],
+       [
+        "Revenue",
+        "",
+        "usd*r0"
+       ]
+      ]
+     },
+     {
+      "when": "Month-end valuation",
+      "lines": [
+       [
+        "Receivables FX adjustment",
+        "usd*(r1-r0)",
+        ""
+       ],
+       [
+        "Unrealised exchange gain/loss",
+        "",
+        "usd*(r1-r0)"
+       ]
+      ]
+     },
+     {
+      "when": "Reversal next month",
+      "lines": [
+       [
+        "Unrealised exchange gain/loss",
+        "usd*(r1-r0)",
+        ""
+       ],
+       [
+        "Receivables FX adjustment",
+        "",
+        "usd*(r1-r0)"
+       ]
+      ]
+     },
+     {
+      "when": "Payment",
+      "lines": [
+       [
+        "Bank",
+        "usd*r2",
+        ""
+       ],
+       [
+        "Customer",
+        "",
+        "usd*r0"
+       ],
+       [
+        "Realised exchange gain/loss",
+        "",
+        "usd*(r2-r0)"
+       ]
+      ]
+     }
+    ]
+   },
+   "changes": [
+    [
+     "FI",
+     "Customer open item in USD and INR; valuation difference on an adjustment account; realised difference at clearing."
+    ],
+    [
+     "Balance sheet",
+     "At month end the receivable shows at the closing rate (IAS 21.23)."
+    ],
+    [
+     "P&L",
+     "Unrealised gain in month 1, reversed in month 2; realised gain at payment (IAS 21.28)."
+    ]
+   ],
+   "errors": [
+    [
+     "Valuation posts nothing",
+     "No closing rate for the key date, or the valuation method excludes gains (lowest value principle)."
+    ],
+    [
+     "Double counting after valuation",
+     "Automatic reversal not set; use reversal or delta logic."
+    ]
+   ],
+   "interview": [
+    [
+     "Why does FAGL_FCV post to an adjustment account instead of the customer account?",
+     "Reconciliation accounts can't be posted directly; the adjustment account sits on the same balance sheet line."
+    ],
+    [
+     "What is the difference between unrealised and realised exchange differences?",
+     "Unrealised comes from revaluing open items at the closing rate; realised arises when the item is actually settled at a different rate."
+    ]
+   ],
+   "s": [
+    "UAR1",
+    "NFX",
+    "LFCV",
+    "L_FXDIF",
+    "IFRS_IAS21"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "IFRS Accounting Standards (2025–26 editions)",
+    "Illustration (sample amounts)"
+   ]
+  }
+ ]
 }

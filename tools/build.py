@@ -66,7 +66,46 @@ def validate(data):
     return problems
 
 
-EDGE_KINDS = ("flow", "config", "structure", "platform")
+EDGE_KINDS = ("flow", "config", "structure", "platform", "concept")
+CARD_PARTS = ("t", "what", "how", "why", "changes")
+CHANGE_AREAS = ("Document", "GL", "Subledger", "Stock", "CO", "Status", "Tax", "Bank", "Asset")
+
+
+def eval_expr(src, names):
+    """Evaluate a simulator formula with the same small grammar the page uses
+    (numbers, names, + - * /, brackets, comparisons, min/max/abs/round)."""
+    import ast
+    fns = {"min": min, "max": max, "abs": abs, "round": lambda x: round(x, 2)}
+    tree = ast.parse(str(src), mode="eval")
+    ok = (ast.Expression, ast.BinOp, ast.UnaryOp, ast.Compare, ast.Call, ast.Name, ast.Load, ast.Constant,
+          ast.Add, ast.Sub, ast.Mult, ast.Div, ast.USub, ast.Lt, ast.Gt, ast.LtE, ast.GtE, ast.Eq)
+    for node in ast.walk(tree):
+        if not isinstance(node, ok):
+            raise ValueError(f"not allowed in a formula: {type(node).__name__}")
+        if isinstance(node, ast.Call) and not (isinstance(node.func, ast.Name) and node.func.id in fns):
+            raise ValueError("unknown function")
+    return float(eval(compile(tree, "<sim>", "eval"), {"__builtins__": {}}, {**fns, **names}))
+
+
+def split_codes(x):
+    return [k.strip() for k in str(x or "").replace(",", "/").split("/") if k.strip()]
+
+
+def coverage(data):
+    """Per area: distinct T-codes on Run rows, and how many have a full card."""
+    if "tcodes" not in data:
+        return []
+    cards = data.get("tcodes") or {}
+    cl = {c["id"]: c["title"] for c in data["clusters"]}
+    per = {}
+    for n in data["nodes"]:
+        for r in (n.get("topic") or {}).get("where", []):
+            for k in split_codes(r[1]):
+                per.setdefault(n["cluster"], set()).add(k)
+    rows = []
+    for c, codes in per.items():
+        rows.append((cl.get(c, c), len(codes), sum(1 for k in codes if k in cards)))
+    return sorted(rows)
 
 
 def content_checks(data):
@@ -128,6 +167,57 @@ def content_checks(data):
             gaps.append(f"{nid}: no Configure data")
         if t and not t.get("where") and not t.get("apps"):
             gaps.append(f"{nid}: no Run data")
+        for r in t.get("sap", []):
+            need(f"{nid} sap row '{r[0]}'", r[2] if len(r) > 2 else [])
+    known_nodes = {n["id"] for n in data["nodes"]}
+    cards = data.get("tcodes") or {}
+    for code, c in cards.items():
+        for part in CARD_PARTS:
+            if not c.get(part):
+                errors.append(f"card {code}: missing '{part}'")
+        for ch in c.get("changes", []):
+            if ch[0] not in CHANGE_AREAS:
+                errors.append(f"card {code}: change area '{ch[0]}' not one of {CHANGE_AREAS}")
+        need(f"card {code}", c.get("s"))
+        tag(f"card {code}", c.get("v"))
+    for sc in data.get("scenarios", []):
+        name = f"scenario {sc.get('id')}"
+        for nid in [sc.get("node")] + list(sc.get("nodes", [])):
+            if nid not in known_nodes:
+                errors.append(f"{name}: unknown topic '{nid}'")
+        need(name, sc.get("s"))
+        tag(name, sc.get("v"))
+        for st in sc.get("steps", []):
+            if st.get("node") and st["node"] not in known_nodes:
+                errors.append(f"{name}: step '{st.get('t')}' unknown topic '{st['node']}'")
+            for k in split_codes(st.get("tc")):
+                if k not in cards:
+                    gaps.append(f"{name}: step T-code {k} has no card yet")
+            if st.get("je") is not None and not (0 <= st["je"] < len(sc.get("je", []))):
+                errors.append(f"{name}: step '{st.get('t')}' points to a missing journal entry")
+        for je in sc.get("je", []):
+            dr = sum(l[1] or 0 for l in je["lines"]); cr = sum(l[2] or 0 for l in je["lines"])
+            if abs(dr - cr) > 0.005:
+                errors.append(f"{name}: journal entry '{je.get('when')}' does not balance ({dr} vs {cr})")
+        sim = sc.get("sim")
+        if sim:
+            vals = {i["k"]: float(i["v"]) for i in sim["inputs"]}
+            try:
+                for k, f in sim.get("vars", []):
+                    vals[k] = eval_expr(f, vals)
+                for e in sim["entries"]:
+                    if e.get("if") and not eval_expr(e["if"], vals):
+                        continue
+                    tot = 0.0
+                    for l in e["lines"]:
+                        tot += (eval_expr(l[1], vals) if l[1] else 0) - (eval_expr(l[2], vals) if l[2] else 0)
+                    if abs(tot) > 0.005:
+                        errors.append(f"{name}: simulator entry '{e.get('when')}' does not balance with the default inputs")
+            except Exception as ex:
+                errors.append(f"{name}: simulator formula error: {ex}")
+    for area, total, done in coverage(data):
+        if done < total:
+            gaps.append(f"coverage {area}: {done} of {total} Run T-codes have a card")
     for s in data.get("staging", []):
         gaps.append(f"staging (unverified, not shown): {s.get('text') or s}")
     return errors, gaps
@@ -202,7 +292,8 @@ def main(argv):
     CHANGELOG.write_text(changelog_md(data), encoding="utf-8")
     meta = data["meta"]
     print(f"built index.html: guide version {meta.get('guideVersion')}, "
-          f"{len(data['nodes'])} topics, {len(gaps)} gaps, {len(data['edges'])} connections, {len(data['flows'])} journeys")
+          f"{len(data['nodes'])} topics, {len(gaps)} gaps, {len(data['edges'])} connections, {len(data['flows'])} journeys, "
+          f"{len(data.get('tcodes') or {})} T-code cards, {len(data.get('scenarios') or [])} scenarios")
 
 
 if __name__ == "__main__":

@@ -2,6 +2,14 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 6.0.0 (2026-12-14)
+
+- New area: Accounting concepts (22 topics). Each one explains the concept from the IFRS / Ind AS text or SAP's own course material, then shows how SAP carries it out, with the T-codes and settings involved.
+- T-code cards (9 to start): what the transaction does, how you run it, why the business needs it, and what it changes (documents, ledgers, sub-ledgers, stock, Controlling, status). Tap a highlighted T-code anywhere in the guide.
+- Scenarios tab with 3 Finance pilot scenarios: invoice price differs from the purchase order (standard vs moving average price), supplier paid early with cash discount, and a foreign-currency customer invoice revalued at month end. Each has journal entries, a posting simulator, what changes where, common problems and interview questions, and can play on the map.
+- T-code index: every T-code in the guide in one searchable list.
+- Plan 6.0 continues with Finance (all Run rows get cards), then Controlling, MM, SD, PP/QM/PM, EWM/TM/PS and the rest.
+
 ## 4.2.1 (2026-12-13)
 
 - Full accuracy audit of every topic, edge and journey (content version 3.7.2). 10 corrections:
