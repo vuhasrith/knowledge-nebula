@@ -1,8 +1,19 @@
 {
  "meta": {
-  "guideVersion": "6.0.0",
-  "lastUpdated": "2026-12-14",
+  "guideVersion": "6.1.0",
+  "lastUpdated": "2026-12-15",
   "changelog": [
+   {
+    "version": "6.1.0",
+    "date": "2026-12-15",
+    "changes": [
+     "Finance T-code cards: every T-code on a Finance Run row now has a full card (what it does, how you run it, why the business needs it, what it changes): 94 of 94 Finance T-codes. Codes like FB08, FBRA, F-48, F-92, ABAVN, FBCJ, J1INCHLN and FAGLGVTR included.",
+     "New topic: Inventory valuation in SAP (price control, valuation area and class, material ledger, period-end revaluation and lowest value determination), linked to the IAS 2 concept, MM, product costing and the close.",
+     "11 new Finance scenarios with posting simulators: reversal and repost, supplier advance, customer short payment, asset life from purchase to scrapping or sale, year-end GR/IR reposting, petty cash, India TDS, India GST (same state vs other state), supplier credit note, month-end accrual, standard price change.",
+     "Where a card can't confirm an effect from a source it says so (for example the G/L side of legacy asset transfer).",
+     "Sources added: 8 SAP Learning lessons (document reversal, parking, G/L clearing, asset acquisitions, retirements and transfers, regrouping, dunning run)."
+    ]
+   },
    {
     "version": "6.0.0",
     "date": "2026-12-14",
@@ -335,7 +346,7 @@
    "SAP changes quickly. Always check against SAP Help and the SAP Notes for your release before configuring a real system. Tax rates and legal rules (for example India GST) change by notification, so check the official government source too.",
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
-  "contentVersion": "3.8.0",
+  "contentVersion": "3.9.0",
   "appVersion": "6.0.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
@@ -2504,6 +2515,54 @@
    "url": "https://learning.sap.com/courses/performing-intercompany-matching-and-elimination-in-group-reporting/outlining-the-business-scenario-and-implementation-steps_a1af4fb0-5047-4397-824d-4aa5b72010f3",
    "tier": 2,
    "checked": "2026-12-14"
+  },
+  "L_REV": {
+   "label": "SAP Learning: Configuring document reversal (normal reversal vs negative posting, reversal reasons)",
+   "url": "https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/configuring-document-reversal",
+   "tier": 2,
+   "checked": "2026-12-15"
+  },
+  "L_PARK": {
+   "label": "SAP Learning: Processing parked documents",
+   "url": "https://learning.sap.com/courses/configuring-additional-settings-in-financial-accounting-in-sap-s-4hana/processing-parked-documents",
+   "tier": 2,
+   "checked": "2026-12-15"
+  },
+  "L_GLCLR": {
+   "label": "SAP Learning: Processing manual clearing for the general ledger",
+   "url": "https://learning.sap.com/courses/configuring-document-clearing/processing-manual-clearing-for-the-general-ledger",
+   "tier": 2,
+   "checked": "2026-12-15"
+  },
+  "L_AARET": {
+   "label": "SAP Learning: Posting integrated and non-integrated asset retirements",
+   "url": "https://learning.sap.com/courses/configuring-asset-accounting-in-sap-s4hana/posting-integrated-and-non-integrated-asset-retirements",
+   "tier": 2,
+   "checked": "2026-12-15"
+  },
+  "L_AAACQ": {
+   "label": "SAP Learning: Processing acquisitions (Asset Accounting)",
+   "url": "https://learning.sap.com/courses/configuring-asset-accounting-in-sap-s4hana/processing-acquisitions",
+   "tier": 2,
+   "checked": "2026-12-15"
+  },
+  "L_AATRF": {
+   "label": "SAP Learning: Performing transfers within company code and intercompany asset transfers",
+   "url": "https://learning.sap.com/courses/configuring-asset-accounting-in-sap-s4hana/performing-transfers-within-company-code-and-intercompany-asset-transfers",
+   "tier": 2,
+   "checked": "2026-12-15"
+  },
+  "L_REGRP": {
+   "label": "SAP Learning: Regrouping receivables and payables",
+   "url": "https://learning.sap.com/courses/configuring-the-financial-closing-in-sap-s-4hana/regrouping-receivables-and-payables",
+   "tier": 2,
+   "checked": "2026-12-15"
+  },
+  "L_DUNRUN": {
+   "label": "SAP Learning: Running the dunning program",
+   "url": "https://learning.sap.com/courses/configuring-additional-settings-in-financial-accounting-in-sap-s-4hana/running-the-dunning-program",
+   "tier": 2,
+   "checked": "2026-12-15"
   }
  },
  "nodes": [
@@ -29591,6 +29650,174 @@
     ]
    },
    "status": "current"
+  },
+  {
+   "id": "inv",
+   "type": "module",
+   "cluster": "fin",
+   "title": "Inventory valuation in SAP",
+   "short": "Valuation",
+   "summary": "How SAP puts a value on stock: price control, account determination, material ledger and period-end revaluation.",
+   "facts": [],
+   "status": "current",
+   "topic": {
+    "think": "The price tag SAP puts on every unit in the warehouse, and how that tag reaches the balance sheet.",
+    "why": {
+     "t": "Stock is valued at the lower of cost and net realisable value. Every goods movement changes stock value, cost of goods sold and profit, so the valuation method decides what the balance sheet and P&L show.",
+     "s": [
+      "IFRS_IAS2",
+      "LMMCL"
+     ],
+     "v": [
+      "S/4HANA (all)",
+      "IFRS Accounting Standards (2025–26 editions)"
+     ],
+     "c": "high"
+    },
+    "how": {
+     "steps": [
+      [
+       "Valuation area",
+       "You enter a plant; SAP derives its valuation area and company code."
+      ],
+      [
+       "Price control",
+       "Per material and valuation area: S keeps a standard price, V a moving average price."
+      ],
+      [
+       "Account determination",
+       "Valuation class and transaction key (BSX for stock, WRX for GR/IR) find the G/L account, per chart of accounts."
+      ],
+      [
+       "Material ledger",
+       "Built in: stock can be valued in up to three currencies or valuations. Actual costing is optional."
+      ],
+      [
+       "Period end",
+       "Revalue stock for the balance sheet, apply lowest value determination, repost GR/IR."
+      ]
+     ],
+     "s": [
+      "LAAD2",
+      "L_IVVAR",
+      "LML",
+      "LMMCL"
+     ],
+     "v": [
+      "S/4HANA (all)"
+     ],
+     "c": "high"
+    },
+    "blocks": [
+     [
+      "Standard vs moving average",
+      "With S, stock always carries the standard price and differences go to a price difference account. With V, receipts change the average price, unless stock is too low to absorb an invoice variance.",
+      [
+       "L_IVVAR"
+      ]
+     ],
+     [
+      "Material ledger in S/4HANA",
+      "On by default. Price determination 2 values each transaction at S or V. Price determination 3 (standard price only) keeps the standard during the period and calculates a periodic unit price at period end, spreading variances to the ending inventory and to higher-level materials.",
+      [
+       "LML"
+      ]
+     ],
+     [
+      "Typical stock groups",
+      "Raw materials are often at moving average price; work in process and finished goods at standard price.",
+      [
+       "LMMCL"
+      ]
+     ],
+     [
+      "Lowest value determination",
+      "At the balance sheet date stock can be devalued by market prices or by rate of movement and coverage range (reports RMNIWE00, RMNIWE10 and RMNIWE20).",
+      [
+       "LMMCL",
+       "IFRS_IAS2"
+      ]
+     ],
+     [
+      "Physical inventory",
+      "Continuous, periodic or cycle counting. The difference between counted and book quantity is posted in MM.",
+      [
+       "LMMCL"
+      ]
+     ]
+    ],
+    "where": [
+     [
+      "Change the material price (revalues stock)",
+      "MR21",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "LAAD2",
+       "LMMCL"
+      ]
+     ],
+     [
+      "Balance sheet values by account",
+      "MRN9",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "LMMCL"
+      ]
+     ],
+     [
+      "Check and reverse delta postings",
+      "MRN9DELTA",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "LMMCL"
+      ]
+     ],
+     [
+      "Material cost estimate with quantity structure",
+      "CK11N",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "LMMCL",
+       "LPCP"
+      ]
+     ]
+    ],
+    "quiz": [
+     [
+      "Which keys find the stock and GR/IR accounts at goods receipt?",
+      "BSX for the stock posting and WRX for the GR/IR clearing posting.",
+      [
+       "LAAD2"
+      ]
+     ],
+     [
+      "What does price determination 3 in the material ledger do?",
+      "Keeps the standard price during the period and calculates a periodic unit price at period end; it needs standard price control.",
+      [
+       "LML"
+      ]
+     ],
+     [
+      "Name two ways lowest value determination can devalue stock.",
+      "By current market prices, and by rate of movement and coverage range.",
+      [
+       "LMMCL"
+      ]
+     ]
+    ]
+   }
   }
  ],
  "edges": [
@@ -32128,6 +32355,61 @@
     ],
     "c": "medium"
    }
+  },
+  {
+   "from": "ac-inv",
+   "to": "inv",
+   "label": "is done by",
+   "kind": "concept",
+   "how": {
+    "t": "IAS 2 cost formulas meet SAP price control: weighted average is what moving average price (V) does; standard cost is what standard price (S) does.",
+    "s": [
+     "IFRS_IAS2",
+     "L_IVVAR"
+    ],
+    "c": "medium"
+   }
+  },
+  {
+   "from": "mm",
+   "to": "inv",
+   "label": "values stock through",
+   "kind": "flow",
+   "how": {
+    "t": "Each goods movement posts stock at the material's price; account determination picks the stock account (BSX).",
+    "s": [
+     "LAAD2",
+     "L_IVVAR"
+    ],
+    "c": "high"
+   }
+  },
+  {
+   "from": "pc",
+   "to": "inv",
+   "label": "sets the standard price in",
+   "kind": "flow",
+   "how": {
+    "t": "A released material cost estimate (CK11N) updates the standard price.",
+    "s": [
+     "LMMCL",
+     "LPCP"
+    ],
+    "c": "medium"
+   }
+  },
+  {
+   "from": "inv",
+   "to": "close",
+   "label": "is revalued in",
+   "kind": "flow",
+   "how": {
+    "t": "At period end stock is revalued for the balance sheet (MRN9) and lowest value determination may devalue it.",
+    "s": [
+     "LMMCL"
+    ],
+    "c": "high"
+   }
   }
  ],
  "flows": [
@@ -33181,6 +33463,7 @@
     "bank",
     "tax",
     "aa",
+    "inv",
     "close"
    ],
    "color": [
@@ -33778,6 +34061,2308 @@
    "s": [
     "NFX",
     "J58"
+   ]
+  },
+  "FB50": {
+   "t": "Enter G/L account document",
+   "what": "Posts a journal entry that has only G/L account lines, with no customer or supplier line.",
+   "how": [
+    "Enter document date, posting date and company code.",
+    "Add debit and credit lines: G/L account, amount and, for cost accounts, a cost object.",
+    "Simulate to check the balance, then post."
+   ],
+   "why": "Accruals, reclassifications and corrections that move value between G/L accounts.",
+   "changes": [
+    [
+     "Document",
+     "An FI journal entry; in S/4HANA its lines are stored in the universal journal (ACDOCA)."
+    ],
+    [
+     "GL",
+     "Debits and credits update the G/L account balances."
+    ],
+    [
+     "CO",
+     "Lines on cost accounts carry the cost centre or other cost object in the same line."
+    ]
+   ],
+   "pre": "Posting period open (OB52); accounts created for the company code (FS00).",
+   "undo": "Reverse with FB08.",
+   "s": [
+    "LDOC",
+    "LUJ",
+    "UREV",
+    "LPP"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "ECC 6.0"
+   ]
+  },
+  "FAGLB03": {
+   "t": "Display G/L account balances",
+   "what": "Shows debits, credits and the running balance per period for a G/L account, ledger and fiscal year.",
+   "how": [
+    "Enter account, company code, fiscal year and ledger.",
+    "Read the period totals.",
+    "Double-click a period to drill into its line items."
+   ],
+   "why": "Checks balances during the close and traces a figure back to its postings.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "UREV"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "FAGLL03": {
+   "t": "G/L account line items",
+   "what": "Lists the line items of G/L accounts: open, cleared or all items, with a chosen layout.",
+   "how": [
+    "Enter accounts and company code.",
+    "Choose open items at a key date, cleared items or all items.",
+    "Filter, total and sort with the layout."
+   ],
+   "why": "Reconciles accounts and finds the documents behind a balance.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "ed": "In S/4HANA the Fiori app Display Line Items in General Ledger offers the same view.",
+   "s": [
+    "UREV"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "FS00": {
+   "t": "Maintain G/L account (centrally)",
+   "what": "Creates or changes a G/L account: chart-of-accounts data and company-code data in one screen.",
+   "how": [
+    "Enter the account number and company code.",
+    "Chart of accounts data: account type, description, account group.",
+    "Company code data: account currency, open item management, line item display, field status group, reconciliation account type.",
+    "Save."
+   ],
+   "why": "Every posting needs an account with the right controls, for example open item management for clearing accounts.",
+   "changes": [
+    [
+     "Status",
+     "Master data only. No journal entry."
+    ]
+   ],
+   "pre": "Chart of accounts assigned to the company code.",
+   "undo": "Block the account for posting or mark it for deletion.",
+   "ed": "In S/4HANA cost elements are G/L accounts (account type primary or secondary costs), so FS00 replaces the separate cost element transactions.",
+   "s": [
+    "LGLA",
+    "LUJ",
+    "UGL2",
+    "HCE"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "ECC 6.0"
+   ]
+  },
+  "FBN1": {
+   "t": "Document number ranges",
+   "what": "Defines number range intervals per company code and fiscal year for accounting documents.",
+   "how": [
+    "Choose the company code.",
+    "Add intervals: number, year, from and to numbers.",
+    "Assign each document type to an interval in the document type settings (OBA7)."
+   ],
+   "why": "Every document gets a unique, gap-controlled number, which audits and legal rules require.",
+   "changes": [
+    [
+     "Status",
+     "Customising only. No journal entry."
+    ]
+   ],
+   "s": [
+    "UGL2"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "ECC 6.0"
+   ]
+  },
+  "FB08": {
+   "t": "Reverse document",
+   "what": "Reverses a posted FI document with a reversal document. A reversal reason is required.",
+   "how": [
+    "Enter document number, company code and fiscal year.",
+    "Choose the reversal reason; enter a different posting date if the reason allows it.",
+    "Display before reversal to check, then post."
+   ],
+   "why": "Corrects a wrong posting while keeping the audit trail: the original stays and a mirror document cancels it.",
+   "changes": [
+    [
+     "Document",
+     "A reversal document that refers to the original."
+    ],
+    [
+     "GL",
+     "Normal reversal posts the opposite debits and credits, so both totals rise. Negative posting reduces the original totals instead (company code and reason must allow it)."
+    ],
+    [
+     "Subledger",
+     "The original open item and the reversal clear each other."
+    ],
+    [
+     "Status",
+     "The original document shows it was reversed."
+    ]
+   ],
+   "pre": "No cleared items in the document (reset them first with FBRA); posting period open.",
+   "undo": "Post the entry again correctly.",
+   "ed": "Documents from MM or SD are reversed in their own transaction (for example MR8M for invoices, MIGO for goods movements).",
+   "s": [
+    "L_REV",
+    "UREV"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "ECC 6.0"
+   ]
+  },
+  "FBRA": {
+   "t": "Reset cleared items",
+   "what": "Cancels a clearing so the cleared items become open again. Optionally reverses the clearing document too.",
+   "how": [
+    "Enter the clearing document, company code and fiscal year.",
+    "Choose reset only, or reset and reverse (for example a payment).",
+    "Save."
+   ],
+   "why": "Needed before a payment or a cleared invoice can be reversed, or when items were cleared against each other by mistake.",
+   "changes": [
+    [
+     "Subledger",
+     "The items are open again."
+    ],
+    [
+     "Document",
+     "If chosen, the clearing document is reversed."
+    ],
+    [
+     "Status",
+     "Clearing date and clearing document number are removed from the items."
+    ]
+   ],
+   "undo": "Clear the items again (F-03, F-32, F-44).",
+   "s": [
+    "L_GLCLR",
+    "UREV"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "ECC 6.0"
+   ]
+  },
+  "F-03": {
+   "t": "Clear G/L account open items",
+   "what": "Clears open items on a G/L account managed by open items, when the selected items net to zero.",
+   "how": [
+    "Enter the account, clearing date and company code.",
+    "Select the items that belong together.",
+    "Check the difference is zero or within tolerance, then post."
+   ],
+   "why": "Shows which entries settle each other on clearing accounts such as bank clearing or GR/IR.",
+   "changes": [
+    [
+     "Document",
+     "A clearing document."
+    ],
+    [
+     "Status",
+     "The items are marked cleared with clearing date and document."
+    ],
+    [
+     "GL",
+     "No change in balance when items net to zero; a difference within tolerance posts to the account set in Customising."
+    ]
+   ],
+   "pre": "Account set for open item management (FS00).",
+   "undo": "Reset with FBRA.",
+   "s": [
+    "L_GLCLR",
+    "LOIC",
+    "UREV"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "ECC 6.0"
+   ]
+  },
+  "OB52": {
+   "t": "Open and close posting periods",
+   "what": "Sets which posting periods are open per posting period variant and account type.",
+   "how": [
+    "Choose the variant (assigned to company codes).",
+    "For each account type (+ for all, A assets, D customers, K suppliers, S G/L, M materials, V contract accounts) enter the open period intervals.",
+    "Save."
+   ],
+   "why": "Stops postings into closed months, which is how a period close is locked.",
+   "changes": [
+    [
+     "Status",
+     "Period table only. No journal entry."
+    ]
+   ],
+   "ed": "A third interval controls CO-to-FI postings. CO periods are locked separately with OKP1.",
+   "s": [
+    "LPP",
+    "LTECH",
+    "UGL1",
+    "UAPL"
+   ],
+   "v": [
+    "On-premise & private (IMG)",
+    "S/4HANA (all)"
+   ]
+  },
+  "FINSC_LEDGER": {
+   "t": "Define ledgers",
+   "what": "Defines the ledgers in the universal journal: the leading ledger and further standard or extension ledgers.",
+   "how": [
+    "Create or check the leading ledger (0L).",
+    "Add further ledgers, for example for another accounting principle.",
+    "Assign company codes, currencies and accounting principles."
+   ],
+   "why": "Parallel accounting: one posting can be valued under local GAAP and IFRS in separate ledgers.",
+   "changes": [
+    [
+     "Status",
+     "Customising only. No journal entry."
+    ]
+   ],
+   "s": [
+    "LLED2",
+    "LUJ"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "F.13": {
+   "t": "Automatic clearing",
+   "what": "Clears open items automatically on accounts with open item management when items share the grouping criteria and net to zero.",
+   "how": [
+    "Choose company codes, account types and accounts.",
+    "Run in test mode and check the log.",
+    "Run again to post."
+   ],
+   "why": "Clears thousands of matching items (for example GR/IR after invoicing) without manual work.",
+   "changes": [
+    [
+     "Document",
+     "Clearing documents."
+    ],
+    [
+     "Status",
+     "Matched items are marked cleared."
+    ]
+   ],
+   "pre": "Grouping criteria for automatic clearing set in Customising.",
+   "undo": "Reset with FBRA.",
+   "s": [
+    "J58",
+    "L_GLCLR"
+   ],
+   "v": [
+    "S/4HANA Cloud Public (2608)"
+   ]
+  },
+  "FB01": {
+   "t": "General posting",
+   "what": "Posts a document to any account type (G/L, customer, supplier, asset) using posting keys.",
+   "how": [
+    "Enter header data and the first posting key and account.",
+    "Enter amount and details, then the next posting key.",
+    "Post when debits equal credits."
+   ],
+   "why": "Covers postings that the simpler entry screens (FB50, FB60, FB70) do not.",
+   "changes": [
+    [
+     "Document",
+     "An FI journal entry."
+    ],
+    [
+     "GL",
+     "G/L and reconciliation accounts updated."
+    ],
+    [
+     "Subledger",
+     "Customer or supplier items, if those accounts are posted."
+    ]
+   ],
+   "undo": "Reverse with FB08.",
+   "s": [
+    "BBP",
+    "LDOC"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "FB05": {
+   "t": "Post with clearing",
+   "what": "Posts a document and clears open items in the same step, for example a transfer that settles invoices.",
+   "how": [
+    "Choose the clearing transaction (for example transfer posting with clearing).",
+    "Enter the account and select the open items.",
+    "Post; any difference can be posted as a residual or written off within tolerance."
+   ],
+   "why": "Settles items with a posting in one step instead of posting and clearing separately.",
+   "changes": [
+    [
+     "Document",
+     "A posting that is also the clearing document."
+    ],
+    [
+     "Subledger",
+     "Selected items cleared."
+    ],
+    [
+     "GL",
+     "The new lines post to their accounts."
+    ]
+   ],
+   "undo": "Reset with FBRA, then reverse.",
+   "s": [
+    "L_GLCLR",
+    "BBP"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "FB02": {
+   "t": "Change document",
+   "what": "Changes fields of a posted document that the document change rules allow, such as text, assignment or a payment block.",
+   "how": [
+    "Enter the document number.",
+    "Open the line and change the allowed field.",
+    "Save; the change is logged."
+   ],
+   "why": "Adds information or blocks a payment without reversing the document.",
+   "changes": [
+    [
+     "Status",
+     "Changed fields and a change log entry. No new journal entry."
+    ]
+   ],
+   "ed": "Amounts and accounts cannot be changed: correct those by reversing and posting again.",
+   "s": [
+    "BBP",
+    "LDOC"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "F.52": {
+   "t": "Balance interest calculation (G/L)",
+   "what": "Calculates interest on G/L account balances and can post it.",
+   "how": [
+    "Choose accounts with an interest indicator.",
+    "Enter the calculation period.",
+    "Run, check the list, and post."
+   ],
+   "why": "Interest on internal or bank accounts based on their balances.",
+   "changes": [
+    [
+     "Document",
+     "Interest posting."
+    ],
+    [
+     "GL",
+     "Interest income or expense against the account."
+    ]
+   ],
+   "pre": "Interest indicator and interest terms in Customising and the account master.",
+   "s": [
+    "NINT"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "FBU8": {
+   "t": "Reverse cross-company document",
+   "what": "Reverses all the documents of a cross-company transaction together, using its cross-company number.",
+   "how": [
+    "Enter the document of the first company code.",
+    "Choose the reversal reason.",
+    "Post: each company code gets its reversal document."
+   ],
+   "why": "A cross-company posting creates one document per company code; they must be reversed as a set.",
+   "changes": [
+    [
+     "Document",
+     "Reversal documents in each company code."
+    ],
+    [
+     "GL",
+     "Intercompany receivable and payable lines reversed."
+    ]
+   ],
+   "s": [
+    "NXCC",
+    "L_XCC"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "F-53": {
+   "t": "Post outgoing payment",
+   "what": "Records a manual payment to a supplier and clears the invoices it pays.",
+   "how": [
+    "Enter bank account, amount and value date.",
+    "Select the supplier and the open items.",
+    "Handle any difference, then post."
+   ],
+   "why": "Single urgent payments outside the payment run.",
+   "changes": [
+    [
+     "Document",
+     "A payment (clearing) document."
+    ],
+    [
+     "GL",
+     "Dr supplier, Cr bank."
+    ],
+    [
+     "Subledger",
+     "Supplier open items cleared."
+    ]
+   ],
+   "undo": "Reset with FBRA and reverse.",
+   "s": [
+    "UAP1",
+    "LOIC"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "ECC 6.0"
+   ]
+  },
+  "FBZP": {
+   "t": "Set up the payment program",
+   "what": "Customising for the automatic payment run: company codes, payment methods, bank determination.",
+   "how": [
+    "All company codes: paying company code, tolerance days, special G/L items.",
+    "Paying company codes: minimum amounts, forms.",
+    "Payment methods per country and per company code.",
+    "Bank determination: ranking of house banks, available amounts, value dates."
+   ],
+   "why": "Decides what the payment run may pay, how and from which bank.",
+   "changes": [
+    [
+     "Status",
+     "Customising only. No journal entry."
+    ]
+   ],
+   "s": [
+    "UHB",
+    "LAPP1",
+    "LAPP2",
+    "LAPP3"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "ECC 6.0"
+   ]
+  },
+  "FBL1N": {
+   "t": "Supplier line items",
+   "what": "Lists supplier open, cleared or all items, with due dates and payment blocks.",
+   "how": [
+    "Enter suppliers and company code.",
+    "Choose open items at a key date or cleared items.",
+    "Sort or total with the layout."
+   ],
+   "why": "Shows what is owed and when it falls due.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "UAP1"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "ECC 6.0"
+   ]
+  },
+  "F-47": {
+   "t": "Supplier down payment request",
+   "what": "Records a request to pay a supplier in advance. It is a noted item, not a posting.",
+   "how": [
+    "Enter supplier, special G/L indicator for the request and amount.",
+    "Enter the due date.",
+    "Save."
+   ],
+   "why": "Lets the payment run pick up the advance on time.",
+   "changes": [
+    [
+     "Subledger",
+     "A noted item on the supplier account. Noted items do not change balances."
+    ]
+   ],
+   "s": [
+    "NAP2",
+    "LDPA",
+    "LSGL"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "ECC 6.0"
+   ]
+  },
+  "F-48": {
+   "t": "Post supplier down payment",
+   "what": "Posts an advance payment to a supplier with a special G/L indicator.",
+   "how": [
+    "Enter bank, amount and supplier.",
+    "Choose the down payment special G/L indicator.",
+    "Refer to the request if there is one, then post."
+   ],
+   "why": "Advances are shown separately from normal payables, as the balance sheet requires.",
+   "changes": [
+    [
+     "Document",
+     "A payment document."
+    ],
+    [
+     "GL",
+     "Dr down payments made (alternative reconciliation account), Cr bank."
+    ],
+    [
+     "Subledger",
+     "A special G/L item on the supplier, later cleared against the final invoice."
+    ]
+   ],
+   "undo": "Reverse with FB08.",
+   "s": [
+    "NAP2",
+    "LDPA",
+    "LSGL"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "ECC 6.0"
+   ]
+  },
+  "FV60": {
+   "t": "Park supplier invoice",
+   "what": "Saves a supplier invoice without posting it, for completion or approval.",
+   "how": [
+    "Enter the invoice as in FB60.",
+    "Choose Park (or Save as complete).",
+    "Post later from the parked document."
+   ],
+   "why": "Splits entry and approval (four-eyes principle) and stores incomplete invoices.",
+   "changes": [
+    [
+     "Document",
+     "A parked document with its number. No balances, control totals or automatic postings are updated."
+    ],
+    [
+     "Status",
+     "Listed as parked in line item displays."
+    ]
+   ],
+   "undo": "Delete the parked document (exceptional cases only).",
+   "s": [
+    "L_PARK",
+    "BBP"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "FBV0": {
+   "t": "Post parked document",
+   "what": "Opens a parked document, completes it and posts it.",
+   "how": [
+    "Enter the parked document number.",
+    "Check or complete the data.",
+    "Post."
+   ],
+   "why": "Turns an approved parked document into a real posting.",
+   "changes": [
+    [
+     "Document",
+     "A complete FI document with the same number; the parked version is deleted."
+    ],
+    [
+     "GL",
+     "Balances updated."
+    ],
+    [
+     "Subledger",
+     "Open item created."
+    ]
+   ],
+   "undo": "Reverse with FB08.",
+   "s": [
+    "L_PARK",
+    "BBP"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "FB65": {
+   "t": "Enter supplier credit memo",
+   "what": "Posts a credit memo from a supplier without a purchase order.",
+   "how": [
+    "Enter supplier, date and amount.",
+    "Add the G/L lines being credited, and tax.",
+    "Post; optionally refer to the invoice."
+   ],
+   "why": "Records money the supplier gives back, for example a price reduction.",
+   "changes": [
+    [
+     "Document",
+     "An FI journal entry."
+    ],
+    [
+     "GL",
+     "Dr supplier, Cr expense (and input tax)."
+    ],
+    [
+     "Subledger",
+     "A debit item on the supplier, cleared against invoices or paid out."
+    ]
+   ],
+   "undo": "Reverse with FB08.",
+   "s": [
+    "BBP",
+    "UAP1"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "MIR7": {
+   "t": "Park supplier invoice (with PO)",
+   "what": "Saves a PO-based invoice without posting it.",
+   "how": [
+    "Enter the invoice as in MIRO.",
+    "Park it.",
+    "Complete and post it later."
+   ],
+   "why": "Invoice data can be captured before every check is done.",
+   "changes": [
+    [
+     "Document",
+     "A parked invoice document. No accounting document yet."
+    ]
+   ],
+   "s": [
+    "BBP",
+    "L_PARK"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "MIR4": {
+   "t": "Display supplier invoice (logistics)",
+   "what": "Shows a logistics invoice document and links to its accounting documents.",
+   "how": [
+    "Enter invoice number and year.",
+    "Use Follow-on documents to see the FI and CO documents."
+   ],
+   "why": "Traces an invoice to its postings.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "BBP"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "MR8M": {
+   "t": "Cancel supplier invoice (logistics)",
+   "what": "Cancels a posted MIRO invoice by posting a reversal invoice document.",
+   "how": [
+    "Enter invoice number and year.",
+    "Choose the reversal reason.",
+    "Post."
+   ],
+   "why": "Corrects a wrong invoice while keeping the PO history consistent.",
+   "changes": [
+    [
+     "Document",
+     "A reversal invoice and accounting document."
+    ],
+    [
+     "GL",
+     "GR/IR, supplier and variance lines reversed."
+    ],
+    [
+     "Status",
+     "PO history shows the cancellation; the PO is open for invoicing again."
+    ]
+   ],
+   "pre": "The invoice is not cleared; reset a payment first.",
+   "s": [
+    "BBP",
+    "LMIRO"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "FV65": {
+   "t": "Park supplier credit memo",
+   "what": "Saves a supplier credit memo without posting it.",
+   "how": [
+    "Enter the credit memo as in FB65.",
+    "Park it.",
+    "Post it later with FBV0."
+   ],
+   "why": "Same approval split as parking invoices.",
+   "changes": [
+    [
+     "Document",
+     "A parked document. No balances updated."
+    ]
+   ],
+   "s": [
+    "BBP",
+    "L_PARK"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "FBL1H": {
+   "t": "Supplier line item browser",
+   "what": "A newer line item display for suppliers with flexible filters.",
+   "how": [
+    "Choose suppliers and selections.",
+    "Filter and drill down."
+   ],
+   "why": "Analyses supplier items across many accounts.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "BBP"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "ME29N": {
+   "t": "Release purchase order",
+   "what": "Releases (approves) a purchase order that is subject to a release strategy.",
+   "how": [
+    "Open the PO.",
+    "Choose the release code and release.",
+    "Save."
+   ],
+   "why": "Spending needs approval before the order goes to the supplier.",
+   "changes": [
+    [
+     "Status",
+     "Release status updated; the PO can be output and received only after final release."
+    ]
+   ],
+   "undo": "Cancel the release in ME29N.",
+   "s": [
+    "BBP"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "F-44": {
+   "t": "Clear supplier open items",
+   "what": "Clears supplier items that settle each other, such as an invoice and a credit memo.",
+   "how": [
+    "Enter supplier and clearing date.",
+    "Select the items.",
+    "Post if the difference is zero or within tolerance."
+   ],
+   "why": "Keeps supplier accounts tidy and shows the true amount owed.",
+   "changes": [
+    [
+     "Document",
+     "A clearing document."
+    ],
+    [
+     "Subledger",
+     "Items cleared."
+    ]
+   ],
+   "undo": "Reset with FBRA.",
+   "s": [
+    "U_CLS",
+    "LOIC"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "F110S": {
+   "t": "Schedule payment program",
+   "what": "Schedules the automatic payment program to run in the background with saved parameters.",
+   "how": [
+    "Choose or create a variant with the parameters.",
+    "Set the run dates.",
+    "Schedule the job."
+   ],
+   "why": "Regular payment runs without manual start.",
+   "changes": [
+    [
+     "Document",
+     "As F110 when it runs: payment documents."
+    ],
+    [
+     "Subledger",
+     "Supplier items cleared."
+    ]
+   ],
+   "s": [
+    "U_CLS",
+    "LPRUN"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "FBL5N": {
+   "t": "Customer line items",
+   "what": "Lists customer open, cleared or all items, with due dates and dunning data.",
+   "how": [
+    "Enter customers and company code.",
+    "Choose open items at a key date or cleared items.",
+    "Use the layout to sort and total."
+   ],
+   "why": "Shows what customers owe and what is overdue.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "UAR1"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "ECC 6.0"
+   ]
+  },
+  "FD10N": {
+   "t": "Customer balance",
+   "what": "Shows a customer's debits, credits and balance per period.",
+   "how": [
+    "Enter customer, company code and year.",
+    "Drill into a period to see items."
+   ],
+   "why": "Quick check of a customer account.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "UAR1"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "ECC 6.0"
+   ]
+  },
+  "F150": {
+   "t": "Dunning run",
+   "what": "Selects overdue customer items, proposes dunning notices and prints them.",
+   "how": [
+    "Enter run date and identification.",
+    "Set parameters: company codes, accounts, documents.",
+    "Run the proposal; block or change items if needed.",
+    "Print the notices."
+   ],
+   "why": "Reminds customers to pay, with rising dunning levels.",
+   "changes": [
+    [
+     "Status",
+     "Printing writes the dunning date and level to the dunned items and accounts."
+    ],
+    [
+     "Document",
+     "Dunning notices. The run posts no journal entry."
+    ]
+   ],
+   "pre": "Dunning procedure assigned in the customer master.",
+   "undo": "Delete an unprinted proposal and run it again.",
+   "s": [
+    "NAR",
+    "LDUN",
+    "L_DUNRUN"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "ECC 6.0"
+   ]
+  },
+  "FB75": {
+   "t": "Enter customer credit memo",
+   "what": "Posts a credit memo to a customer without SD billing.",
+   "how": [
+    "Enter customer, date and amount.",
+    "Add the revenue lines being reduced, and tax.",
+    "Post."
+   ],
+   "why": "Records a refund or price reduction given to a customer.",
+   "changes": [
+    [
+     "Document",
+     "An FI journal entry."
+    ],
+    [
+     "GL",
+     "Dr revenue (and output tax), Cr customer."
+    ],
+    [
+     "Subledger",
+     "A credit item on the customer."
+    ]
+   ],
+   "undo": "Reverse with FB08.",
+   "s": [
+    "BBP",
+    "UAR1"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "FBL5H": {
+   "t": "Customer line item browser",
+   "what": "A newer line item display for customers with flexible filters.",
+   "how": [
+    "Choose customers and selections.",
+    "Filter and drill down."
+   ],
+   "why": "Analyses customer items across many accounts.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "BBP"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "F-32": {
+   "t": "Clear customer open items",
+   "what": "Clears customer items that settle each other, such as an invoice and a payment on account.",
+   "how": [
+    "Enter customer and clearing date.",
+    "Select the items.",
+    "Post if the difference is zero or within tolerance."
+   ],
+   "why": "Shows what each customer really still owes.",
+   "changes": [
+    [
+     "Document",
+     "A clearing document."
+    ],
+    [
+     "Subledger",
+     "Items cleared."
+    ]
+   ],
+   "undo": "Reset with FBRA.",
+   "s": [
+    "U_CLS",
+    "LOIC"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "EC08": {
+   "t": "Copy chart of depreciation",
+   "what": "Copies a country reference chart of depreciation as the start of your own.",
+   "how": [
+    "Choose the reference chart for your country.",
+    "Copy it to a new key.",
+    "Then remove depreciation areas you don't need."
+   ],
+   "why": "Starts with the country's standard areas and keys.",
+   "changes": [
+    [
+     "Status",
+     "Customising only."
+    ]
+   ],
+   "s": [
+    "UAA"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OAOA": {
+   "t": "Define asset classes",
+   "what": "Creates the asset classes that group assets and give them defaults.",
+   "how": [
+    "Create the class with its number range.",
+    "Assign the account determination.",
+    "Set screen layout and default depreciation terms."
+   ],
+   "why": "The class decides which G/L accounts an asset posts to.",
+   "changes": [
+    [
+     "Status",
+     "Customising only."
+    ]
+   ],
+   "s": [
+    "UAA"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "AO90": {
+   "t": "Asset account determination",
+   "what": "Assigns the G/L accounts for each account determination and depreciation area.",
+   "how": [
+    "Choose chart of accounts and account determination.",
+    "Enter accounts for acquisition and production costs, accumulated depreciation, depreciation expense and gains or losses.",
+    "Save."
+   ],
+   "why": "Connects asset postings to the balance sheet and P&L.",
+   "changes": [
+    [
+     "Status",
+     "Customising only."
+    ]
+   ],
+   "s": [
+    "UAA"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "AS01": {
+   "t": "Create asset",
+   "what": "Creates an asset master record in an asset class.",
+   "how": [
+    "Enter asset class and company code.",
+    "Enter description, cost centre and other time-dependent data.",
+    "Check depreciation terms (key, useful life) per area; save."
+   ],
+   "why": "Every fixed asset needs a master record before it can be capitalised.",
+   "changes": [
+    [
+     "Asset",
+     "New asset master. No values and no journal entry yet."
+    ]
+   ],
+   "undo": "Delete the master while it has no postings.",
+   "s": [
+    "NPA"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "ECC 6.0"
+   ]
+  },
+  "F-90": {
+   "t": "Asset acquisition with supplier (integrated)",
+   "what": "Posts an asset acquisition and the supplier invoice in one document, without a purchase order.",
+   "how": [
+    "Enter supplier line with amount.",
+    "Enter asset line with transaction type and asset value date.",
+    "Post."
+   ],
+   "why": "Capitalises the asset and records the payable in one step.",
+   "changes": [
+    [
+     "Document",
+     "An FI document with supplier and asset lines."
+    ],
+    [
+     "Asset",
+     "Acquisition and production cost (APC) increases. The asset value date sets the capitalisation date and depreciation start."
+    ],
+    [
+     "GL",
+     "Dr asset balance sheet account, Cr supplier."
+    ],
+    [
+     "Subledger",
+     "Supplier open item."
+    ]
+   ],
+   "undo": "Reverse the document.",
+   "s": [
+    "NPA",
+    "L_AAACQ"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "ECC 6.0"
+   ]
+  },
+  "F-92": {
+   "t": "Asset retirement with revenue (to a customer)",
+   "what": "Posts the sale of an asset to a customer and retires the asset in the same step.",
+   "how": [
+    "Enter the customer line with the sale amount.",
+    "Enter the revenue line with Asset retirement selected.",
+    "Enter asset, transaction type, value date, and full or partial retirement; post."
+   ],
+   "why": "Removes the asset from the books and records the sale and its gain or loss.",
+   "changes": [
+    [
+     "Asset",
+     "APC and accumulated depreciation removed (in proportion for partial)."
+    ],
+    [
+     "GL",
+     "Dr customer, Cr revenue from asset sale; the system calculates gain or loss from APC, value adjustments and revenue."
+    ],
+    [
+     "Subledger",
+     "Customer open item."
+    ]
+   ],
+   "s": [
+    "NPA",
+    "L_AARET"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "ECC 6.0"
+   ]
+  },
+  "AB01L": {
+   "t": "Asset posting (S/4HANA general entry)",
+   "what": "The general asset posting transaction in S/4HANA Asset Accounting, which can post for a chosen ledger group.",
+   "how": [
+    "Choose the transaction type.",
+    "Enter asset, amounts and dates.",
+    "Choose a ledger group if the posting applies to one ledger only; post."
+   ],
+   "why": "Posts asset transactions that the dedicated transactions don't cover, per ledger where needed.",
+   "changes": [
+    [
+     "Asset",
+     "Asset values per transaction type."
+    ],
+    [
+     "GL",
+     "Journal entry in the chosen ledgers."
+    ]
+   ],
+   "ed": "The L transactions replace the older classic asset transactions.",
+   "s": [
+    "CTC",
+    "BNAA"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "FAA_CLOSE_FISC_YEARS": {
+   "t": "Asset Accounting year-end close",
+   "what": "Closes the fiscal year in Asset Accounting per depreciation area and ledger.",
+   "how": [
+    "Check depreciation is fully posted.",
+    "Run the year-end close for company code and year.",
+    "Check the log."
+   ],
+   "why": "Locks the year so asset values in the financial statements can't change.",
+   "changes": [
+    [
+     "Status",
+     "The last closed fiscal year is updated; closed years are locked against asset postings."
+    ]
+   ],
+   "pre": "Depreciation posted in full; assets complete and error-free.",
+   "s": [
+    "BNAA",
+    "LAACL"
+   ],
+   "v": [
+    "S/4HANA 2020+"
+   ]
+  },
+  "ABZU": {
+   "t": "Asset write-up",
+   "what": "Posts a write-up that increases an asset's book value.",
+   "how": [
+    "Enter asset, transaction type and value date.",
+    "Enter the amount.",
+    "Post."
+   ],
+   "why": "Corrects excess depreciation or records an allowed revaluation.",
+   "changes": [
+    [
+     "Asset",
+     "Book value increases."
+    ],
+    [
+     "GL",
+     "Asset value adjustment against a write-up income account."
+    ]
+   ],
+   "s": [
+    "J62"
+   ],
+   "v": [
+    "S/4HANA Cloud Public (2608)"
+   ]
+  },
+  "J1IDEPCALPOST": {
+   "t": "India income-tax depreciation (asset blocks)",
+   "what": "Calculates depreciation by block of assets for the Indian Income Tax Act, separate from book depreciation.",
+   "how": [
+    "Enter company code and assessment year.",
+    "Run the report.",
+    "Review the values per block."
+   ],
+   "why": "Indian income tax uses blocks of assets and its own rates, not book depreciation.",
+   "changes": [
+    [
+     "Status",
+     "Not confirmed whether it writes data; it serves the tax computation."
+    ]
+   ],
+   "s": [
+    "J62"
+   ],
+   "v": [
+    "S/4HANA Cloud Public (2608)"
+   ]
+  },
+  "AS02": {
+   "t": "Change asset master",
+   "what": "Changes an asset master record, such as description, cost centre or depreciation terms.",
+   "how": [
+    "Enter the asset.",
+    "Change the fields.",
+    "Save."
+   ],
+   "why": "Keeps asset data correct.",
+   "changes": [
+    [
+     "Asset",
+     "Master data changed. No journal entry."
+    ]
+   ],
+   "s": [
+    "BBP"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "AS03": {
+   "t": "Display asset master",
+   "what": "Shows an asset master record.",
+   "how": [
+    "Enter the asset.",
+    "Read the tabs."
+   ],
+   "why": "Checks asset data.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "BBP"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "AS11": {
+   "t": "Create sub-asset",
+   "what": "Creates a sub-number under an existing main asset.",
+   "how": [
+    "Enter the main asset.",
+    "Enter the sub-asset data.",
+    "Save."
+   ],
+   "why": "Later additions keep their own values and depreciation start but stay under the main asset.",
+   "changes": [
+    [
+     "Asset",
+     "New sub-asset master."
+    ]
+   ],
+   "s": [
+    "BBP"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "ABAVN": {
+   "t": "Asset retirement by scrapping",
+   "what": "Retires an asset without revenue, for example when it is scrapped.",
+   "how": [
+    "Enter asset, transaction type and value date.",
+    "Choose full or partial retirement.",
+    "Post."
+   ],
+   "why": "Removes an asset that no longer exists.",
+   "changes": [
+    [
+     "Asset",
+     "APC and accumulated depreciation removed."
+    ],
+    [
+     "GL",
+     "The remaining book value posts as a loss on retirement."
+    ]
+   ],
+   "s": [
+    "BBP",
+    "L_AARET"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "ABUMN": {
+   "t": "Transfer within company code",
+   "what": "Moves asset values to another asset in the same company code.",
+   "how": [
+    "Enter the sending asset and value date.",
+    "Enter the receiving asset or create a new one.",
+    "Post."
+   ],
+   "why": "Fixes an asset created in the wrong class, splits an asset, or settles an asset under construction.",
+   "changes": [
+    [
+     "Asset",
+     "Values move from sender to receiver (transfer variant 4)."
+    ],
+    [
+     "GL",
+     "Posts only if the two assets use different accounts."
+    ]
+   ],
+   "s": [
+    "BBP",
+    "L_AATRF"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "ABLDT": {
+   "t": "Legacy asset data transfer",
+   "what": "Enters an asset's values from the old system at go-live: cost and accumulated depreciation.",
+   "how": [
+    "Enter the asset (or create it).",
+    "Enter cumulative values and the transfer date.",
+    "Save; check the values."
+   ],
+   "why": "Moves existing assets into SAP without re-posting their history.",
+   "changes": [
+    [
+     "Asset",
+     "Takeover values stored for the asset."
+    ],
+    [
+     "GL",
+     "Not confirmed here how the G/L side is posted; check your release."
+    ]
+   ],
+   "s": [
+    "BBP"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "FI12_HBANK": {
+   "t": "Manage house banks",
+   "what": "Maintains house banks and their bank account IDs.",
+   "how": [
+    "Choose the company code.",
+    "Create the house bank with its bank key.",
+    "Add account IDs that link to bank accounts and G/L accounts."
+   ],
+   "why": "Payments and bank statements must know which bank and account to use.",
+   "changes": [
+    [
+     "Status",
+     "Configuration and master data. No journal entry."
+    ]
+   ],
+   "ed": "Bank accounts themselves live in Bank Account Management in S/4HANA.",
+   "s": [
+    "UHB",
+    "KBH",
+    "LBAM"
+   ],
+   "v": [
+    "S/4HANA 1709–2023"
+   ]
+  },
+  "FLB2": {
+   "t": "Import lockbox file",
+   "what": "Imports the lockbox file from the bank and posts the customer payments in it.",
+   "how": [
+    "Enter the file and lockbox format.",
+    "Run.",
+    "Check the log for items not matched."
+   ],
+   "why": "Lockbox (a US bank service) sends customer payments as a file; SAP matches them to invoices.",
+   "changes": [
+    [
+     "Document",
+     "Payment postings."
+    ],
+    [
+     "Subledger",
+     "Matched customer items cleared; others stay on account."
+    ]
+   ],
+   "s": [
+    "BLBX"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "FLB1": {
+   "t": "Lockbox post-processing",
+   "what": "Works through lockbox payments that could not be applied automatically.",
+   "how": [
+    "Select the lockbox batch.",
+    "Assign each payment to open items.",
+    "Post."
+   ],
+   "why": "Clears what automatic matching missed.",
+   "changes": [
+    [
+     "Subledger",
+     "Customer items cleared."
+    ]
+   ],
+   "s": [
+    "BLBX"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "FF67": {
+   "t": "Manual bank statement",
+   "what": "Enters a bank statement by hand and posts its lines.",
+   "how": [
+    "Enter bank key, account, statement number and opening balance.",
+    "Enter each line with its transaction.",
+    "Post."
+   ],
+   "why": "For banks that don't send electronic statements.",
+   "changes": [
+    [
+     "Document",
+     "Postings created by the posting rules."
+    ],
+    [
+     "Bank",
+     "Statement stored."
+    ]
+   ],
+   "s": [
+    "BBP"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "FEBAN": {
+   "t": "Post-process bank statement",
+   "what": "Edits and posts bank statement items that were not posted or cleared automatically.",
+   "how": [
+    "Select the statement.",
+    "Open an item and assign it.",
+    "Post."
+   ],
+   "why": "Every bank line must end up posted and cleared.",
+   "changes": [
+    [
+     "Document",
+     "Postings for the processed items."
+    ],
+    [
+     "Subledger",
+     "Customer or supplier items cleared."
+    ]
+   ],
+   "s": [
+    "BBP"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "FCHI": {
+   "t": "Cheque lots",
+   "what": "Defines lots of cheque numbers per house bank and account.",
+   "how": [
+    "Choose company code, house bank and account.",
+    "Create the lot with number range.",
+    "Save."
+   ],
+   "why": "Printed cheques must use the bank's numbered stock.",
+   "changes": [
+    [
+     "Status",
+     "Configuration only."
+    ]
+   ],
+   "s": [
+    "BBP",
+    "H_CHK"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "FCHN": {
+   "t": "Cheque register",
+   "what": "Lists issued cheques with payment and encashment data.",
+   "how": [
+    "Choose bank and selections.",
+    "Run."
+   ],
+   "why": "Tracks cheques written.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "BBP",
+    "H_CHK"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "FCH1": {
+   "t": "Display cheque",
+   "what": "Shows a cheque and its payment.",
+   "how": [
+    "Enter house bank, account and cheque number."
+   ],
+   "why": "Answers questions about one cheque.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "BBP",
+    "H_CHK"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "FCH2": {
+   "t": "Display payment document for a cheque",
+   "what": "Shows the payment document behind a cheque.",
+   "how": [
+    "Enter the payment document."
+   ],
+   "why": "Links a cheque to its posting.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "BBP",
+    "H_CHK"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "FCH5": {
+   "t": "Create manual cheque",
+   "what": "Records a hand-written cheque against a payment document.",
+   "how": [
+    "Enter payment document and house bank.",
+    "Enter cheque number.",
+    "Save."
+   ],
+   "why": "Keeps the cheque register complete for cheques not printed by SAP.",
+   "changes": [
+    [
+     "Status",
+     "Cheque record created."
+    ]
+   ],
+   "s": [
+    "BBP",
+    "H_CHK"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "FCH9": {
+   "t": "Void issued cheque",
+   "what": "Marks an issued cheque as void with a void reason.",
+   "how": [
+    "Enter house bank, account and cheque number.",
+    "Choose the void reason.",
+    "Save."
+   ],
+   "why": "Spoilt or lost cheques must not be cashed.",
+   "changes": [
+    [
+     "Status",
+     "The cheque is marked void."
+    ]
+   ],
+   "ed": "Reversing the payment itself is a separate step.",
+   "s": [
+    "BBP",
+    "H_CHK"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "FTR_CREATE": {
+   "t": "Create treasury deal",
+   "what": "Creates a financial transaction in Treasury, such as a loan or money market deal.",
+   "how": [
+    "Choose product type and transaction type.",
+    "Enter partner, amounts, dates and conditions.",
+    "Save; flows are calculated."
+   ],
+   "why": "Records treasury deals so their flows can be posted.",
+   "changes": [
+    [
+     "Status",
+     "A deal with planned flows. Posting happens later (TBB1)."
+    ]
+   ],
+   "s": [
+    "H_TRMIN"
+   ],
+   "v": [
+    "S/4HANA 2025 FPS02 (on-premise)"
+   ]
+  },
+  "FTR_EDIT": {
+   "t": "Change treasury deal",
+   "what": "Changes or settles a treasury deal.",
+   "how": [
+    "Enter the deal.",
+    "Change or settle it.",
+    "Save."
+   ],
+   "why": "Keeps deal data and flows correct.",
+   "changes": [
+    [
+     "Status",
+     "Deal and flows updated."
+    ]
+   ],
+   "s": [
+    "H_TRMIN"
+   ],
+   "v": [
+    "S/4HANA 2025 FPS02 (on-premise)"
+   ]
+  },
+  "TBB1": {
+   "t": "Post treasury flows",
+   "what": "Posts the due flows of treasury deals to Finance.",
+   "how": [
+    "Select company code and date.",
+    "Run as a test.",
+    "Run for real."
+   ],
+   "why": "Moves treasury activity into the ledger.",
+   "changes": [
+    [
+     "Document",
+     "FI documents for the flows."
+    ],
+    [
+     "GL",
+     "Bank, interest and other accounts per account determination."
+    ]
+   ],
+   "s": [
+    "H_TRMIN"
+   ],
+   "v": [
+    "S/4HANA 2025 FPS02 (on-premise)"
+   ]
+  },
+  "FBCJ": {
+   "t": "Cash journal",
+   "what": "Records cash receipts and payments for a cash box and keeps its balance.",
+   "how": [
+    "Choose the cash journal.",
+    "Enter receipts or payments with a business transaction.",
+    "Save, then post."
+   ],
+   "why": "Petty cash needs a simple daily record with a running balance.",
+   "changes": [
+    [
+     "Document",
+     "FI documents for posted entries."
+    ],
+    [
+     "GL",
+     "The cash journal G/L account against expense, revenue, bank, customer or supplier."
+    ]
+   ],
+   "s": [
+    "U_CLS",
+    "K_FBCJ"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "FF.5": {
+   "t": "Import electronic bank statement",
+   "what": "Imports a bank statement file and posts its lines with posting rules.",
+   "how": [
+    "Choose file and format.",
+    "Choose to post immediately.",
+    "Check the log; send open items to FEBAN."
+   ],
+   "why": "Records bank movements and clears matching items automatically.",
+   "changes": [
+    [
+     "Document",
+     "Postings created by the posting rules."
+    ],
+    [
+     "Bank",
+     "Statement stored."
+    ],
+    [
+     "Subledger",
+     "Matching customer or supplier items cleared."
+    ]
+   ],
+   "s": [
+    "U_CLS"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "OBBG": {
+   "t": "Assign country to tax calculation procedure",
+   "what": "Assigns the tax calculation procedure to a country.",
+   "how": [
+    "Find the country.",
+    "Enter the procedure.",
+    "Save."
+   ],
+   "why": "Tax codes in that country use this procedure.",
+   "changes": [
+    [
+     "Status",
+     "Customising only."
+    ]
+   ],
+   "s": [
+    "UGL1"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "J1INCHLN": {
+   "t": "India TDS remittance challan",
+   "what": "Creates the challan for TDS deducted in a period and posts the payment of that tax to the government.",
+   "how": [
+    "Enter company code, section, period and bank.",
+    "Select the deducted items.",
+    "Post the challan."
+   ],
+   "why": "Deducted TDS must be paid to the government by the due date.",
+   "changes": [
+    [
+     "Document",
+     "Challan posting."
+    ],
+    [
+     "Tax",
+     "TDS payable items cleared."
+    ],
+    [
+     "GL",
+     "Dr TDS payable, Cr bank."
+    ]
+   ],
+   "s": [
+    "BBP",
+    "K_CHLN",
+    "K_WHTIN"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "J1INCHLC": {
+   "t": "India TCS challan",
+   "what": "Creates the challan for tax collected at source from customers.",
+   "how": [
+    "Enter company code, section, period and bank.",
+    "Select the items.",
+    "Post."
+   ],
+   "why": "Collected TCS must be paid to the government.",
+   "changes": [
+    [
+     "Document",
+     "Challan posting."
+    ],
+    [
+     "Tax",
+     "TCS payable items cleared."
+    ]
+   ],
+   "s": [
+    "BBP"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "J1INBANK": {
+   "t": "India TDS: update bank challan number",
+   "what": "Adds the bank's challan number and date to the challan after payment.",
+   "how": [
+    "Enter the challan document.",
+    "Enter bank challan number and date.",
+    "Save."
+   ],
+   "why": "Certificates and returns need the bank challan details.",
+   "changes": [
+    [
+     "Tax",
+     "Challan details stored. No journal entry."
+    ]
+   ],
+   "s": [
+    "BBP",
+    "K_WHTIN"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "J1INREV": {
+   "t": "India TDS: reverse challan",
+   "what": "Reverses a TDS challan.",
+   "how": [
+    "Enter the challan document.",
+    "Choose reversal.",
+    "Post."
+   ],
+   "why": "Corrects a wrong challan.",
+   "changes": [
+    [
+     "Document",
+     "Reversal of the challan posting."
+    ],
+    [
+     "Tax",
+     "TDS items open again."
+    ]
+   ],
+   "s": [
+    "BBP"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "J1INJV": {
+   "t": "India TDS: journal voucher",
+   "what": "Posts a TDS correction when tax was not deducted correctly on the original document.",
+   "how": [
+    "Enter supplier, section and amounts.",
+    "Post."
+   ],
+   "why": "Fixes TDS without reversing the invoice.",
+   "changes": [
+    [
+     "Document",
+     "A TDS adjustment posting."
+    ],
+    [
+     "Tax",
+     "TDS items created or adjusted."
+    ]
+   ],
+   "s": [
+    "BBP",
+    "K_WHTIN"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "J1INEMIS": {
+   "t": "India TDS/TCS utility report",
+   "what": "Lists withholding tax items for review.",
+   "how": [
+    "Enter selections.",
+    "Run."
+   ],
+   "why": "Checks TDS before challans and returns.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "BBP",
+    "K_WHTIN"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "FAGLGVTR": {
+   "t": "Balance carryforward",
+   "what": "Carries balances into the new fiscal year.",
+   "how": [
+    "Enter ledger and target fiscal year.",
+    "Run in test mode.",
+    "Run for real; run again if postings to the old year follow."
+   ],
+   "why": "The new year starts with the right opening balances.",
+   "changes": [
+    [
+     "GL",
+     "Balance sheet accounts carry forward; P&L accounts carry to retained earnings. No journal entry document."
+    ],
+    [
+     "Subledger",
+     "Customer and supplier balances carry forward with the leading ledger."
+    ],
+    [
+     "Asset",
+     "Starts the new fiscal year for Asset Accounting."
+    ]
+   ],
+   "s": [
+    "LTECH",
+    "NPA",
+    "LAACL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "ACEPROPOSALRUN": {
+   "t": "Accrual proposal run (purchase order accruals)",
+   "what": "Calculates proposed accruals for purchase orders where goods or services were received but not invoiced.",
+   "how": [
+    "Choose company code and period.",
+    "Run the proposal.",
+    "Review and change amounts."
+   ],
+   "why": "Expenses belong to the period they were incurred in.",
+   "changes": [
+    [
+     "Status",
+     "Proposed accrual amounts. Nothing posted yet."
+    ]
+   ],
+   "s": [
+    "LACR"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "ACEPOSTINGRUN": {
+   "t": "Accrual posting run",
+   "what": "Posts the approved accruals.",
+   "how": [
+    "Choose company code and period.",
+    "Run as test.",
+    "Run for real."
+   ],
+   "why": "Puts the accruals into the ledger for the period.",
+   "changes": [
+    [
+     "Document",
+     "Accrual postings."
+    ],
+    [
+     "GL",
+     "Dr expense, Cr accrued liabilities."
+    ]
+   ],
+   "s": [
+    "LACR"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "FCLOCO": {
+   "t": "Closing cockpit",
+   "what": "Plans and runs the closing tasks in task lists with owners and dependencies.",
+   "how": [
+    "Create a task list from a template for the period.",
+    "Release it.",
+    "Run or monitor each task."
+   ],
+   "why": "Many close steps depend on each other; the cockpit keeps order and status.",
+   "changes": [
+    [
+     "Status",
+     "Task status and logs; tasks themselves post as their programs do."
+    ]
+   ],
+   "s": [
+    "LFCC"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "OKP1": {
+   "t": "Lock CO periods",
+   "what": "Locks Controlling periods per business transaction.",
+   "how": [
+    "Choose controlling area and year.",
+    "Lock transactions per period.",
+    "Save."
+   ],
+   "why": "Stops allocations or plan changes in closed periods.",
+   "changes": [
+    [
+     "Status",
+     "Period lock. No journal entry."
+    ]
+   ],
+   "s": [
+    "LPP",
+    "LTECH"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "F.19": {
+   "t": "GR/IR clearing analysis and reposting",
+   "what": "Analyses the GR/IR account at the key date and reposts open balances to delivered-not-invoiced or invoiced-not-delivered.",
+   "how": [
+    "Enter company code, key date and accounts.",
+    "Run as test.",
+    "Post; the postings reverse on the first day of the next period."
+   ],
+   "why": "The balance sheet must show goods received but not invoiced as a payable, and invoiced but not received as a receivable.",
+   "changes": [
+    [
+     "Document",
+     "Adjustment postings, reversed next period."
+    ],
+    [
+     "GL",
+     "Adjustment account against the target account."
+    ]
+   ],
+   "s": [
+    "J58",
+    "LMMCL"
+   ],
+   "v": [
+    "S/4HANA Cloud Public (2608)"
+   ]
+  },
+  "FAGLF101": {
+   "t": "Regroup receivables and payables",
+   "what": "Reclassifies receivables and payables at the key date, for example suppliers with debit balances, and sorts them by remaining life.",
+   "how": [
+    "Enter company code, key date and sort method.",
+    "Run as test.",
+    "Post; postings reverse on the first day of the next period."
+   ],
+   "why": "Receivables and payables must be shown separately on the balance sheet.",
+   "changes": [
+    [
+     "Document",
+     "Transfer postings, reversed next period."
+    ],
+    [
+     "GL",
+     "Adjustment accounts against target accounts, because reconciliation accounts can't be posted directly."
+    ]
+   ],
+   "ed": "In current S/4HANA releases the program FAGL_CL_REGROUP does this.",
+   "s": [
+    "J58",
+    "L_REGRP"
+   ],
+   "v": [
+    "S/4HANA Cloud Public (2608)"
+   ]
+  },
+  "MR21": {
+   "t": "Change material price",
+   "what": "Changes a material's standard or moving average price and revalues the stock on hand.",
+   "how": [
+    "Enter plant and posting date.",
+    "Enter material and new price.",
+    "Post."
+   ],
+   "why": "Corrects a wrong price or brings stock to a new valuation.",
+   "changes": [
+    [
+     "Document",
+     "A price change document with an accounting document if stock exists."
+    ],
+    [
+     "Stock",
+     "Stock value changes; quantity does not."
+    ],
+    [
+     "GL",
+     "Stock account against a revaluation account from account determination."
+    ]
+   ],
+   "s": [
+    "LAAD2",
+    "LMMCL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "MRN9": {
+   "t": "Balance sheet values by account",
+   "what": "Shows stock values per account for the balance sheet and can post revaluation differences.",
+   "how": [
+    "Enter company code and key date.",
+    "Run.",
+    "Post differences if needed."
+   ],
+   "why": "Revalues stock at the balance sheet date, for example when the standard price isn't updated.",
+   "changes": [
+    [
+     "Document",
+     "Delta postings."
+    ],
+    [
+     "GL",
+     "Delta postings use the BSD and UMD accounts."
+    ]
+   ],
+   "s": [
+    "LMMCL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "MRN9DELTA": {
+   "t": "Check and reverse delta postings",
+   "what": "Checks, analyses and reverses the delta postings made by MRN9.",
+   "how": [
+    "Select company code and key date.",
+    "Check the postings.",
+    "Reverse if needed."
+   ],
+   "why": "Delta postings for the balance sheet are usually reversed after the closing date.",
+   "changes": [
+    [
+     "Document",
+     "Reversals of delta postings."
+    ]
+   ],
+   "s": [
+    "LMMCL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "CK11N": {
+   "t": "Material cost estimate with quantity structure",
+   "what": "Calculates a material's cost from its bill of material and routing.",
+   "how": [
+    "Enter material, plant and costing variant.",
+    "Run the costing.",
+    "Save; mark and release it to update the standard price."
+   ],
+   "why": "Gives the standard cost of produced materials.",
+   "changes": [
+    [
+     "Status",
+     "A saved cost estimate. The standard price changes only on release."
+    ]
+   ],
+   "s": [
+    "LMMCL",
+    "LPCP",
+    "LCV"
+   ],
+   "v": [
+    "S/4HANA (all)"
    ]
   }
  },
@@ -34482,6 +37067,2145 @@
    "v": [
     "S/4HANA (all)",
     "IFRS Accounting Standards (2025–26 editions)",
+    "Illustration (sample amounts)"
+   ]
+  },
+  {
+   "id": "glrev",
+   "node": "gl",
+   "nodes": [
+    "ac-double"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "Expense posted to the wrong account, then reversed and reposted",
+   "situation": "A travel bill of 12,000 was posted to office supplies with FB50. The month is still open. You reverse the document and post it again to travel expenses.",
+   "steps": [
+    {
+     "t": "The wrong posting",
+     "tc": "FB50",
+     "node": "gl",
+     "what": "Office supplies debited instead of travel.",
+     "je": 0
+    },
+    {
+     "t": "Reverse it",
+     "tc": "FB08",
+     "node": "gl",
+     "what": "Reversal reason entered; a mirror document cancels the original.",
+     "je": 1
+    },
+    {
+     "t": "Post it correctly",
+     "tc": "FB50",
+     "node": "gl",
+     "what": "Travel expenses debited.",
+     "je": 2
+    }
+   ],
+   "je": [
+    {
+     "when": "Wrong posting",
+     "lines": [
+      [
+       "Office supplies expense",
+       12000,
+       0
+      ],
+      [
+       "Bank clearing",
+       0,
+       12000
+      ]
+     ]
+    },
+    {
+     "when": "Reversal (FB08)",
+     "lines": [
+      [
+       "Bank clearing",
+       12000,
+       0
+      ],
+      [
+       "Office supplies expense",
+       0,
+       12000
+      ]
+     ]
+    },
+    {
+     "when": "Correct posting",
+     "lines": [
+      [
+       "Travel expense",
+       12000,
+       0
+      ],
+      [
+       "Bank clearing",
+       0,
+       12000
+      ]
+     ]
+    }
+   ],
+   "sim": {
+    "note": "Change the amount. With a normal reversal both the debit and credit totals of office supplies rise; with negative posting (if allowed) the original totals are reduced instead, so the account looks as if nothing was posted.",
+    "inputs": [
+     {
+      "k": "a",
+      "l": "Amount",
+      "v": 12000
+     }
+    ],
+    "entries": [
+     {
+      "when": "Wrong posting",
+      "lines": [
+       [
+        "Office supplies expense",
+        "a",
+        ""
+       ],
+       [
+        "Bank clearing",
+        "",
+        "a"
+       ]
+      ]
+     },
+     {
+      "when": "Reversal",
+      "lines": [
+       [
+        "Bank clearing",
+        "a",
+        ""
+       ],
+       [
+        "Office supplies expense",
+        "",
+        "a"
+       ]
+      ]
+     },
+     {
+      "when": "Correct posting",
+      "lines": [
+       [
+        "Travel expense",
+        "a",
+        ""
+       ],
+       [
+        "Bank clearing",
+        "",
+        "a"
+       ]
+      ]
+     }
+    ]
+   },
+   "changes": [
+    [
+     "FI",
+     "Three documents. Office supplies nets to zero; the original stays visible, marked as reversed."
+    ],
+    [
+     "CO",
+     "The cost centre is credited by the reversal and charged again by the correct posting."
+    ],
+    [
+     "Audit trail",
+     "Nothing is deleted: the reversal document refers to the original."
+    ]
+   ],
+   "errors": [
+    [
+     "\"Document contains cleared items\"",
+     "Reset the clearing with FBRA first, then reverse."
+    ],
+    [
+     "Reversal date in a closed period",
+     "Open the period, or use a reversal reason that allows another posting date."
+    ],
+    [
+     "Document came from MM or SD",
+     "Reverse it in its own transaction, for example MR8M or MIGO."
+    ]
+   ],
+   "interview": [
+    [
+     "What is the difference between a normal reversal and a negative posting?",
+     "A normal reversal posts the opposite side, so both debit and credit totals rise. A negative posting reduces the original totals, which needs to be allowed for the company code and the reversal reason."
+    ],
+    [
+     "Why can't you just delete a wrong document?",
+     "Posted documents stay for the audit trail; they are corrected by reversal."
+    ]
+   ],
+   "s": [
+    "L_REV",
+    "UREV",
+    "LDOC"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "Illustration (sample amounts)"
+   ]
+  },
+  {
+   "id": "apdp",
+   "node": "ap",
+   "nodes": [
+    "bank"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "Supplier asks for a 30% advance",
+   "situation": "A supplier asks for a 30% advance on a 100,000 job. You record a request, pay the advance, post the final invoice, clear the advance against it and pay the rest. (Taxes left out.)",
+   "steps": [
+    {
+     "t": "Down payment request",
+     "tc": "F-47",
+     "node": "ap",
+     "what": "A noted item; no balances change."
+    },
+    {
+     "t": "Pay the advance",
+     "tc": "F-48",
+     "node": "bank",
+     "what": "Posted with the down payment special G/L indicator.",
+     "je": 0
+    },
+    {
+     "t": "Final invoice",
+     "tc": "FB60",
+     "node": "ap",
+     "what": "Full 100,000 owed.",
+     "je": 1
+    },
+    {
+     "t": "Clear the advance against the invoice",
+     "node": "ap",
+     "what": "The special G/L item is transferred to the normal supplier account.",
+     "je": 2
+    },
+    {
+     "t": "Pay the balance",
+     "tc": "F-53",
+     "node": "bank",
+     "what": "70,000 paid; the supplier account is clear.",
+     "je": 3
+    }
+   ],
+   "je": [
+    {
+     "when": "Advance paid",
+     "lines": [
+      [
+       "Down payments made (special G/L)",
+       30000,
+       0
+      ],
+      [
+       "Bank",
+       0,
+       30000
+      ]
+     ]
+    },
+    {
+     "when": "Final invoice",
+     "lines": [
+      [
+       "Service expense",
+       100000,
+       0
+      ],
+      [
+       "Supplier",
+       0,
+       100000
+      ]
+     ]
+    },
+    {
+     "when": "Clear the advance",
+     "lines": [
+      [
+       "Supplier",
+       30000,
+       0
+      ],
+      [
+       "Down payments made (special G/L)",
+       0,
+       30000
+      ]
+     ]
+    },
+    {
+     "when": "Pay the balance",
+     "lines": [
+      [
+       "Supplier",
+       70000,
+       0
+      ],
+      [
+       "Bank",
+       0,
+       70000
+      ]
+     ]
+    }
+   ],
+   "sim": {
+    "note": "Change the invoice amount and the advance percentage.",
+    "inputs": [
+     {
+      "k": "inv",
+      "l": "Invoice amount",
+      "v": 100000
+     },
+     {
+      "k": "p",
+      "l": "Advance %",
+      "v": 30
+     }
+    ],
+    "vars": [
+     [
+      "dp",
+      "inv*p/100"
+     ]
+    ],
+    "entries": [
+     {
+      "when": "Advance paid",
+      "lines": [
+       [
+        "Down payments made (special G/L)",
+        "dp",
+        ""
+       ],
+       [
+        "Bank",
+        "",
+        "dp"
+       ]
+      ]
+     },
+     {
+      "when": "Final invoice",
+      "lines": [
+       [
+        "Service expense",
+        "inv",
+        ""
+       ],
+       [
+        "Supplier",
+        "",
+        "inv"
+       ]
+      ]
+     },
+     {
+      "when": "Clear the advance",
+      "lines": [
+       [
+        "Supplier",
+        "dp",
+        ""
+       ],
+       [
+        "Down payments made (special G/L)",
+        "",
+        "dp"
+       ]
+      ]
+     },
+     {
+      "when": "Pay the balance",
+      "lines": [
+       [
+        "Supplier",
+        "inv-dp",
+        ""
+       ],
+       [
+        "Bank",
+        "",
+        "inv-dp"
+       ]
+      ]
+     }
+    ]
+   },
+   "changes": [
+    [
+     "FI",
+     "The advance sits on an alternative reconciliation account, shown apart from normal payables."
+    ],
+    [
+     "Subledger",
+     "Noted item, then a special G/L item, then cleared."
+    ],
+    [
+     "Bank",
+     "Two payments: advance and balance."
+    ]
+   ],
+   "errors": [
+    [
+     "Payment run doesn't pay the request",
+     "The special G/L indicator for requests isn't allowed in the payment program settings (FBZP)."
+    ],
+    [
+     "Supplier overpaid",
+     "The advance wasn't cleared against the invoice before the balance was paid."
+    ]
+   ],
+   "interview": [
+    [
+     "Does a down payment request change any balance?",
+     "No. It is a noted item; only the down payment itself posts."
+    ],
+    [
+     "Why post advances with a special G/L indicator?",
+     "So they go to a separate reconciliation account and appear apart from normal payables."
+    ]
+   ],
+   "s": [
+    "NAP2",
+    "LDPA",
+    "LSGL",
+    "UAP1"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "Illustration (sample amounts)"
+   ]
+  },
+  {
+   "id": "arshort",
+   "node": "ar",
+   "nodes": [
+    "bank"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "Customer pays a little less than the invoice",
+   "situation": "You invoice 10,000. The customer pays 9,950. Your tolerance allows small differences to be written off; bigger ones stay open as a residual item.",
+   "steps": [
+    {
+     "t": "Customer invoice",
+     "tc": "FB70",
+     "node": "ar",
+     "what": "Open item of 10,000.",
+     "je": 0
+    },
+    {
+     "t": "Incoming payment",
+     "tc": "F-28",
+     "node": "bank",
+     "what": "The 50 difference is inside tolerance and is written off.",
+     "je": 1
+    }
+   ],
+   "je": [
+    {
+     "when": "Invoice",
+     "lines": [
+      [
+       "Customer",
+       10000,
+       0
+      ],
+      [
+       "Revenue",
+       0,
+       10000
+      ]
+     ]
+    },
+    {
+     "when": "Payment (difference written off)",
+     "lines": [
+      [
+       "Bank",
+       9950,
+       0
+      ],
+      [
+       "Payment differences",
+       50,
+       0
+      ],
+      [
+       "Customer",
+       0,
+       10000
+      ]
+     ]
+    }
+   ],
+   "sim": {
+    "note": "Change the amount paid and the tolerance. Inside tolerance the difference is written off; above it a residual item stays open on the customer.",
+    "inputs": [
+     {
+      "k": "inv",
+      "l": "Invoice",
+      "v": 10000
+     },
+     {
+      "k": "paid",
+      "l": "Amount paid",
+      "v": 9950
+     },
+     {
+      "k": "tol",
+      "l": "Tolerance",
+      "v": 100
+     }
+    ],
+    "vars": [
+     [
+      "df",
+      "inv-paid"
+     ]
+    ],
+    "entries": [
+     {
+      "when": "Invoice",
+      "lines": [
+       [
+        "Customer",
+        "inv",
+        ""
+       ],
+       [
+        "Revenue",
+        "",
+        "inv"
+       ]
+      ]
+     },
+     {
+      "when": "Payment, difference written off",
+      "if": "df<=tol",
+      "lines": [
+       [
+        "Bank",
+        "paid",
+        ""
+       ],
+       [
+        "Payment differences",
+        "df",
+        ""
+       ],
+       [
+        "Customer",
+        "",
+        "inv"
+       ]
+      ]
+     },
+     {
+      "when": "Payment, residual item left open",
+      "if": "df>tol",
+      "lines": [
+       [
+        "Bank",
+        "paid",
+        ""
+       ],
+       [
+        "Customer (residual item)",
+        "df",
+        ""
+       ],
+       [
+        "Customer (invoice cleared)",
+        "",
+        "inv"
+       ]
+      ]
+     }
+    ]
+   },
+   "changes": [
+    [
+     "FI",
+     "Invoice cleared; a write-off or a new residual item."
+    ],
+    [
+     "Subledger",
+     "Customer balance is zero, or shows the residual item."
+    ],
+    [
+     "CO",
+     "A write-off to an expense account may need a cost object."
+    ]
+   ],
+   "errors": [
+    [
+     "Difference won't write off",
+     "It is above the user's or customer's tolerance group limits."
+    ],
+    [
+     "Residual item has no reference",
+     "Copy the invoice reference into the residual item text."
+    ]
+   ],
+   "interview": [
+    [
+     "What decides whether a payment difference is written off?",
+     "Tolerance groups for the user and the customer: differences within the limits post automatically to a payment difference account."
+    ],
+    [
+     "What is a residual item?",
+     "The original invoice is cleared and a new open item is created for the unpaid part."
+    ]
+   ],
+   "s": [
+    "LPDIF",
+    "LOIC",
+    "UAR1"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "Illustration (sample amounts)"
+   ]
+  },
+  {
+   "id": "aalife",
+   "node": "aa",
+   "nodes": [
+    "ac-ppe",
+    "ac-disposal"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "Asset bought mid-year, depreciated, then scrapped or sold",
+   "situation": "A machine costing 120,000 is bought in the middle of the year and depreciated straight-line over 5 years. After 18 months it is scrapped, or sold for 90,000.",
+   "steps": [
+    {
+     "t": "Create the asset",
+     "tc": "AS01",
+     "node": "aa",
+     "what": "Master record only."
+    },
+    {
+     "t": "Acquisition with supplier invoice",
+     "tc": "F-90",
+     "node": "aa",
+     "what": "The asset value date starts depreciation.",
+     "je": 0
+    },
+    {
+     "t": "Depreciation runs (18 months)",
+     "node": "aa",
+     "what": "Run monthly with the Schedule Asset Accounting Jobs app; one test run first.",
+     "je": 1
+    },
+    {
+     "t": "Scrap the asset",
+     "tc": "ABAVN",
+     "node": "aa",
+     "what": "Book value becomes a loss. To sell instead, use F-92.",
+     "je": 2
+    }
+   ],
+   "je": [
+    {
+     "when": "Acquisition",
+     "lines": [
+      [
+       "Machines (APC)",
+       120000,
+       0
+      ],
+      [
+       "Supplier",
+       0,
+       120000
+      ]
+     ]
+    },
+    {
+     "when": "Depreciation, 18 months",
+     "lines": [
+      [
+       "Depreciation expense",
+       36000,
+       0
+      ],
+      [
+       "Accumulated depreciation",
+       0,
+       36000
+      ]
+     ]
+    },
+    {
+     "when": "Scrapping",
+     "lines": [
+      [
+       "Accumulated depreciation",
+       36000,
+       0
+      ],
+      [
+       "Loss on asset retirement",
+       84000,
+       0
+      ],
+      [
+       "Machines (APC)",
+       0,
+       120000
+      ]
+     ],
+     "note": "SAP routes retirements through a clearing account for asset retirement; the net effect is shown."
+    }
+   ],
+   "sim": {
+    "note": "Monthly straight-line here is a simplification: the depreciation key and its period control decide the real start and pro-rata rules. A positive gain/loss line is a loss (debit); a negative one shows as a gain (credit).",
+    "inputs": [
+     {
+      "k": "cost",
+      "l": "Acquisition cost",
+      "v": 120000
+     },
+     {
+      "k": "yrs",
+      "l": "Useful life (years)",
+      "v": 5
+     },
+     {
+      "k": "m",
+      "l": "Months held",
+      "v": 18
+     },
+     {
+      "k": "sell",
+      "l": "Retirement",
+      "v": 0,
+      "opts": [
+       [
+        0,
+        "Scrap (ABAVN)"
+       ],
+       [
+        1,
+        "Sell to a customer (F-92)"
+       ]
+      ]
+     },
+     {
+      "k": "price",
+      "l": "Sale price",
+      "v": 90000
+     }
+    ],
+    "vars": [
+     [
+      "ad",
+      "min(cost*m/(yrs*12),cost)"
+     ],
+     [
+      "nbv",
+      "cost-ad"
+     ]
+    ],
+    "entries": [
+     {
+      "when": "Acquisition",
+      "lines": [
+       [
+        "Machines (APC)",
+        "cost",
+        ""
+       ],
+       [
+        "Supplier",
+        "",
+        "cost"
+       ]
+      ]
+     },
+     {
+      "when": "Depreciation to date",
+      "lines": [
+       [
+        "Depreciation expense",
+        "ad",
+        ""
+       ],
+       [
+        "Accumulated depreciation",
+        "",
+        "ad"
+       ]
+      ]
+     },
+     {
+      "when": "Retirement",
+      "lines": [
+       [
+        "Accumulated depreciation",
+        "ad",
+        ""
+       ],
+       [
+        "Customer",
+        "sell*price",
+        ""
+       ],
+       [
+        "Loss (+) or gain (−) on retirement",
+        "nbv-sell*price",
+        ""
+       ],
+       [
+        "Machines (APC)",
+        "",
+        "cost"
+       ]
+      ]
+     }
+    ]
+   },
+   "changes": [
+    [
+     "Asset",
+     "APC 120,000, then accumulated depreciation each period, then both removed at retirement."
+    ],
+    [
+     "FI",
+     "Balance sheet: asset at book value until retirement. P&L: depreciation, then the gain or loss."
+    ],
+    [
+     "CO",
+     "Depreciation charged to the asset's cost centre."
+    ]
+   ],
+   "errors": [
+    [
+     "Depreciation starts in the wrong month",
+     "Check the asset value date and the period control of the depreciation key."
+    ],
+    [
+     "Depreciation run stops",
+     "The test run shows errors such as locked cost centres."
+    ],
+    [
+     "Can't close the year",
+     "Depreciation not fully posted, or assets with errors."
+    ]
+   ],
+   "interview": [
+    [
+     "What drives the start of depreciation?",
+     "The asset value date together with the period control method of the depreciation key."
+    ],
+    [
+     "How is the gain or loss on a sale worked out?",
+     "Sale revenue minus net book value (APC less accumulated depreciation up to the retirement date)."
+    ]
+   ],
+   "s": [
+    "L_AAACQ",
+    "L_AARET",
+    "LAACL",
+    "IFRS_IAS16",
+    "NPA"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "IFRS Accounting Standards (2025–26 editions)",
+    "Illustration (sample amounts)"
+   ]
+  },
+  {
+   "id": "grirclose",
+   "node": "close",
+   "nodes": [
+    "mm",
+    "ac-grir"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "Goods received at year end, invoice next year",
+   "situation": "Goods worth 50,000 arrive on 28 March. The invoice comes on 5 April. The year ends on 31 March, so the open GR/IR credit must show as a payable.",
+   "steps": [
+    {
+     "t": "Goods receipt",
+     "tc": "MIGO",
+     "node": "mm",
+     "what": "Stock in, GR/IR credited.",
+     "je": 0
+    },
+    {
+     "t": "Year-end GR/IR reposting",
+     "tc": "F.19",
+     "node": "close",
+     "what": "Open GR/IR balance shown as delivered, not invoiced.",
+     "je": 1
+    },
+    {
+     "t": "Automatic reversal on 1 April",
+     "node": "close",
+     "what": "The reposting reverses on the first day of the next period.",
+     "je": 2
+    },
+    {
+     "t": "Invoice arrives",
+     "tc": "MIRO",
+     "node": "ap",
+     "what": "GR/IR cleared, supplier credited.",
+     "je": 3
+    }
+   ],
+   "je": [
+    {
+     "when": "Goods receipt, 28 March",
+     "lines": [
+      [
+       "Stock",
+       50000,
+       0
+      ],
+      [
+       "GR/IR clearing",
+       0,
+       50000
+      ]
+     ]
+    },
+    {
+     "when": "Reposting, 31 March",
+     "lines": [
+      [
+       "GR/IR adjustment",
+       50000,
+       0
+      ],
+      [
+       "Goods delivered, not invoiced",
+       0,
+       50000
+      ]
+     ]
+    },
+    {
+     "when": "Reversal, 1 April",
+     "lines": [
+      [
+       "Goods delivered, not invoiced",
+       50000,
+       0
+      ],
+      [
+       "GR/IR adjustment",
+       0,
+       50000
+      ]
+     ]
+    },
+    {
+     "when": "Invoice, 5 April",
+     "lines": [
+      [
+       "GR/IR clearing",
+       50000,
+       0
+      ],
+      [
+       "Supplier",
+       0,
+       50000
+      ]
+     ]
+    }
+   ],
+   "sim": {
+    "note": "Change the value of goods received but not invoiced at year end.",
+    "inputs": [
+     {
+      "k": "a",
+      "l": "Goods received, not invoiced",
+      "v": 50000
+     }
+    ],
+    "entries": [
+     {
+      "when": "Goods receipt",
+      "lines": [
+       [
+        "Stock",
+        "a",
+        ""
+       ],
+       [
+        "GR/IR clearing",
+        "",
+        "a"
+       ]
+      ]
+     },
+     {
+      "when": "Year-end reposting",
+      "lines": [
+       [
+        "GR/IR adjustment",
+        "a",
+        ""
+       ],
+       [
+        "Goods delivered, not invoiced",
+        "",
+        "a"
+       ]
+      ]
+     },
+     {
+      "when": "Reversal next period",
+      "lines": [
+       [
+        "Goods delivered, not invoiced",
+        "a",
+        ""
+       ],
+       [
+        "GR/IR adjustment",
+        "",
+        "a"
+       ]
+      ]
+     },
+     {
+      "when": "Invoice",
+      "lines": [
+       [
+        "GR/IR clearing",
+        "a",
+        ""
+       ],
+       [
+        "Supplier",
+        "",
+        "a"
+       ]
+      ]
+     }
+    ]
+   },
+   "changes": [
+    [
+     "MM",
+     "Stock and PO history show the receipt in March."
+    ],
+    [
+     "FI",
+     "Balance sheet at 31 March shows a 50,000 payable for goods delivered, not invoiced."
+    ],
+    [
+     "Next year",
+     "Reposting reversed; the invoice clears GR/IR as normal."
+    ]
+   ],
+   "errors": [
+    [
+     "GR/IR has old balances",
+     "Quantity or price differences between receipt and invoice; clear or investigate them monthly."
+    ],
+    [
+     "Reposting doubled",
+     "The previous reposting was not reversed."
+    ]
+   ],
+   "interview": [
+    [
+     "Why repost the GR/IR balance at period end?",
+     "GR/IR mixes received-not-invoiced (a payable) and invoiced-not-received (a receivable). The balance sheet needs them shown on the right sides."
+    ],
+    [
+     "Why use an adjustment account instead of posting GR/IR directly?",
+     "The adjustment account sits next to GR/IR, so GR/IR keeps its open items for clearing while the balance sheet shows the target account."
+    ]
+   ],
+   "s": [
+    "LMMCL",
+    "J58",
+    "L_P2PPOST",
+    "LAAD2"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "Illustration (sample amounts)"
+   ]
+  },
+  {
+   "id": "pettycash",
+   "node": "bank",
+   "nodes": [
+    "gl"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "Petty cash: top up and pay small bills",
+   "situation": "The office withdraws 10,000 from the bank for petty cash, then pays 800 for a courier and 450 for stationery. (Taxes left out.)",
+   "steps": [
+    {
+     "t": "Top up the cash box",
+     "tc": "FBCJ",
+     "node": "bank",
+     "what": "Receipt from the bank into the cash journal.",
+     "je": 0
+    },
+    {
+     "t": "Pay the courier",
+     "tc": "FBCJ",
+     "node": "bank",
+     "what": "Cash payment with an expense business transaction.",
+     "je": 1
+    },
+    {
+     "t": "Pay for stationery",
+     "tc": "FBCJ",
+     "node": "bank",
+     "what": "Another payment; the cash journal shows the running balance.",
+     "je": 2
+    }
+   ],
+   "je": [
+    {
+     "when": "Top up",
+     "lines": [
+      [
+       "Petty cash",
+       10000,
+       0
+      ],
+      [
+       "Bank",
+       0,
+       10000
+      ]
+     ]
+    },
+    {
+     "when": "Courier",
+     "lines": [
+      [
+       "Courier expense",
+       800,
+       0
+      ],
+      [
+       "Petty cash",
+       0,
+       800
+      ]
+     ]
+    },
+    {
+     "when": "Stationery",
+     "lines": [
+      [
+       "Stationery expense",
+       450,
+       0
+      ],
+      [
+       "Petty cash",
+       0,
+       450
+      ]
+     ]
+    }
+   ],
+   "sim": {
+    "note": "Change the amounts. The petty cash T-account shows the closing balance.",
+    "inputs": [
+     {
+      "k": "t",
+      "l": "Top up",
+      "v": 10000
+     },
+     {
+      "k": "c",
+      "l": "Courier",
+      "v": 800
+     },
+     {
+      "k": "s",
+      "l": "Stationery",
+      "v": 450
+     }
+    ],
+    "entries": [
+     {
+      "when": "Top up",
+      "lines": [
+       [
+        "Petty cash",
+        "t",
+        ""
+       ],
+       [
+        "Bank",
+        "",
+        "t"
+       ]
+      ]
+     },
+     {
+      "when": "Courier",
+      "lines": [
+       [
+        "Courier expense",
+        "c",
+        ""
+       ],
+       [
+        "Petty cash",
+        "",
+        "c"
+       ]
+      ]
+     },
+     {
+      "when": "Stationery",
+      "lines": [
+       [
+        "Stationery expense",
+        "s",
+        ""
+       ],
+       [
+        "Petty cash",
+        "",
+        "s"
+       ]
+      ]
+     }
+    ]
+   },
+   "changes": [
+    [
+     "FI",
+     "Cash journal G/L account and expense accounts updated when entries are posted."
+    ],
+    [
+     "CO",
+     "Expenses go to a cost centre."
+    ],
+    [
+     "Cash journal",
+     "Running balance per day."
+    ]
+   ],
+   "errors": [
+    [
+     "Entry saved but not in the ledger",
+     "Saved cash journal entries must also be posted."
+    ],
+    [
+     "Balance doesn't match the box",
+     "Count the cash and post the difference."
+    ]
+   ],
+   "interview": [
+    [
+     "What is a business transaction in the cash journal?",
+     "A predefined type (for example expense, bank transfer) that brings the G/L account, so users don't enter accounts."
+    ]
+   ],
+   "s": [
+    "K_FBCJ",
+    "U_CLS"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)",
+    "Illustration (sample amounts)"
+   ]
+  },
+  {
+   "id": "tdsvend",
+   "node": "tax",
+   "nodes": [
+    "ap",
+    "ac-tds"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "India TDS on a consultant's invoice",
+   "situation": "A consultant invoices 100,000. TDS is deducted at invoice time, the consultant is paid the net amount, and the TDS is paid to the government with a challan. (The 10% rate is only an example; the rate depends on the section and the payee. GST left out.)",
+   "steps": [
+    {
+     "t": "Invoice with TDS",
+     "tc": "FB60",
+     "node": "ap",
+     "what": "Withholding tax code deducts TDS.",
+     "je": 0
+    },
+    {
+     "t": "Pay the consultant",
+     "tc": "F-53",
+     "node": "bank",
+     "what": "Net amount paid.",
+     "je": 1
+    },
+    {
+     "t": "Remittance challan",
+     "tc": "J1INCHLN",
+     "node": "tax",
+     "what": "TDS for the period paid to the government.",
+     "je": 2
+    },
+    {
+     "t": "Update the bank challan number",
+     "tc": "J1INBANK",
+     "node": "tax",
+     "what": "Bank challan details stored for certificates and returns."
+    }
+   ],
+   "je": [
+    {
+     "when": "Invoice",
+     "lines": [
+      [
+       "Professional fees",
+       100000,
+       0
+      ],
+      [
+       "Supplier",
+       0,
+       90000
+      ],
+      [
+       "TDS payable",
+       0,
+       10000
+      ]
+     ]
+    },
+    {
+     "when": "Payment",
+     "lines": [
+      [
+       "Supplier",
+       90000,
+       0
+      ],
+      [
+       "Bank",
+       0,
+       90000
+      ]
+     ]
+    },
+    {
+     "when": "Challan",
+     "lines": [
+      [
+       "TDS payable",
+       10000,
+       0
+      ],
+      [
+       "Bank",
+       0,
+       10000
+      ]
+     ]
+    }
+   ],
+   "sim": {
+    "note": "Change the invoice amount and the example rate.",
+    "inputs": [
+     {
+      "k": "a",
+      "l": "Invoice amount",
+      "v": 100000
+     },
+     {
+      "k": "r",
+      "l": "TDS rate % (example)",
+      "v": 10
+     }
+    ],
+    "vars": [
+     [
+      "t",
+      "a*r/100"
+     ]
+    ],
+    "entries": [
+     {
+      "when": "Invoice",
+      "lines": [
+       [
+        "Professional fees",
+        "a",
+        ""
+       ],
+       [
+        "Supplier",
+        "",
+        "a-t"
+       ],
+       [
+        "TDS payable",
+        "",
+        "t"
+       ]
+      ]
+     },
+     {
+      "when": "Payment",
+      "lines": [
+       [
+        "Supplier",
+        "a-t",
+        ""
+       ],
+       [
+        "Bank",
+        "",
+        "a-t"
+       ]
+      ]
+     },
+     {
+      "when": "Challan",
+      "lines": [
+       [
+        "TDS payable",
+        "t",
+        ""
+       ],
+       [
+        "Bank",
+        "",
+        "t"
+       ]
+      ]
+     }
+    ]
+   },
+   "changes": [
+    [
+     "FI",
+     "Expense at gross; supplier at net; TDS payable until the challan."
+    ],
+    [
+     "Tax",
+     "Withholding tax items, then challan and bank challan number."
+    ],
+    [
+     "Compliance",
+     "Certificates and returns use the challan data."
+    ]
+   ],
+   "errors": [
+    [
+     "No TDS deducted",
+     "Withholding tax type or code missing in the supplier master."
+    ],
+    [
+     "Challan error 8I704",
+     "See SAP KBA 1936104 in the sources."
+    ]
+   ],
+   "interview": [
+    [
+     "When is TDS deducted in SAP: invoice or payment?",
+     "It depends on the withholding tax type: some deduct at invoice, some at payment."
+    ],
+    [
+     "What does J1INCHLN post?",
+     "The payment of deducted TDS to the government: TDS payable against bank."
+    ]
+   ],
+   "s": [
+    "K_WHTIN",
+    "K_CHLN",
+    "UAP1"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)",
+    "Illustration (sample amounts)"
+   ]
+  },
+  {
+   "id": "gstsale",
+   "node": "tax",
+   "nodes": [
+    "ar",
+    "ac-gst"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "India GST on a customer invoice: same state or other state",
+   "situation": "You bill 10,000 for services at 18% GST. Inside your state it splits into CGST and SGST; to another state it is IGST.",
+   "steps": [
+    {
+     "t": "Customer invoice with a GST tax code",
+     "tc": "FB70",
+     "node": "ar",
+     "what": "Tax lines are calculated from the tax code.",
+     "je": 0
+    },
+    {
+     "t": "Customer pays",
+     "tc": "F-28",
+     "node": "bank",
+     "what": "Gross amount received.",
+     "je": 1
+    }
+   ],
+   "je": [
+    {
+     "when": "Invoice, same state",
+     "lines": [
+      [
+       "Customer",
+       11800,
+       0
+      ],
+      [
+       "Revenue",
+       0,
+       10000
+      ],
+      [
+       "CGST output",
+       0,
+       900
+      ],
+      [
+       "SGST output",
+       0,
+       900
+      ]
+     ]
+    },
+    {
+     "when": "Payment",
+     "lines": [
+      [
+       "Bank",
+       11800,
+       0
+      ],
+      [
+       "Customer",
+       0,
+       11800
+      ]
+     ]
+    }
+   ],
+   "sim": {
+    "note": "Pick same state or other state, and change the amount or rate.",
+    "inputs": [
+     {
+      "k": "b",
+      "l": "Taxable value",
+      "v": 10000
+     },
+     {
+      "k": "r",
+      "l": "GST rate %",
+      "v": 18
+     },
+     {
+      "k": "x",
+      "l": "Place of supply",
+      "v": 0,
+      "opts": [
+       [
+        0,
+        "Same state (CGST + SGST)"
+       ],
+       [
+        1,
+        "Other state (IGST)"
+       ]
+      ]
+     }
+    ],
+    "vars": [
+     [
+      "g",
+      "b*r/100"
+     ]
+    ],
+    "entries": [
+     {
+      "when": "Invoice",
+      "lines": [
+       [
+        "Customer",
+        "b+g",
+        ""
+       ],
+       [
+        "Revenue",
+        "",
+        "b"
+       ],
+       [
+        "CGST output",
+        "",
+        "(1-x)*g/2"
+       ],
+       [
+        "SGST output",
+        "",
+        "(1-x)*g/2"
+       ],
+       [
+        "IGST output",
+        "",
+        "x*g"
+       ]
+      ]
+     },
+     {
+      "when": "Payment",
+      "lines": [
+       [
+        "Bank",
+        "b+g",
+        ""
+       ],
+       [
+        "Customer",
+        "",
+        "b+g"
+       ]
+      ]
+     }
+    ]
+   },
+   "changes": [
+    [
+     "FI",
+     "Revenue at the taxable value; output tax accounts per GST type."
+    ],
+    [
+     "Tax",
+     "Output GST available for the return."
+    ],
+    [
+     "Subledger",
+     "Customer open item at gross."
+    ]
+   ],
+   "errors": [
+    [
+     "Wrong GST type",
+     "Check the business place and the customer's region (place of supply)."
+    ],
+    [
+     "Tax not calculated",
+     "Condition records or tax code percentages missing."
+    ]
+   ],
+   "interview": [
+    [
+     "When is IGST charged instead of CGST + SGST?",
+     "For supplies between two states; inside one state it is CGST plus SGST."
+    ]
+   ],
+   "s": [
+    "H_TRMIN",
+    "G_FAQ",
+    "K_TAXINN",
+    "UAR1"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "Illustration (sample amounts)"
+   ]
+  },
+  {
+   "id": "apcredit",
+   "node": "ap",
+   "nodes": [
+    "bank"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "Supplier credit note paid together with the invoice",
+   "situation": "A supplier invoices 10,000 for services. After a complaint they send a credit note of 2,000. The payment run pays the net 8,000 and clears both items. (Taxes left out.)",
+   "steps": [
+    {
+     "t": "Supplier invoice",
+     "tc": "FB60",
+     "node": "ap",
+     "what": "Open item of 10,000.",
+     "je": 0
+    },
+    {
+     "t": "Supplier credit memo",
+     "tc": "FB65",
+     "node": "ap",
+     "what": "Debit item of 2,000, with the invoice as reference.",
+     "je": 1
+    },
+    {
+     "t": "Payment run",
+     "tc": "F110",
+     "node": "bank",
+     "what": "Pays 8,000 and clears both items.",
+     "je": 2
+    }
+   ],
+   "je": [
+    {
+     "when": "Invoice",
+     "lines": [
+      [
+       "Service expense",
+       10000,
+       0
+      ],
+      [
+       "Supplier",
+       0,
+       10000
+      ]
+     ]
+    },
+    {
+     "when": "Credit memo",
+     "lines": [
+      [
+       "Supplier",
+       2000,
+       0
+      ],
+      [
+       "Service expense",
+       0,
+       2000
+      ]
+     ]
+    },
+    {
+     "when": "Payment",
+     "lines": [
+      [
+       "Supplier",
+       8000,
+       0
+      ],
+      [
+       "Bank",
+       0,
+       8000
+      ]
+     ]
+    }
+   ],
+   "sim": {
+    "note": "Change the invoice and the credit.",
+    "inputs": [
+     {
+      "k": "i",
+      "l": "Invoice",
+      "v": 10000
+     },
+     {
+      "k": "c",
+      "l": "Credit memo",
+      "v": 2000
+     }
+    ],
+    "entries": [
+     {
+      "when": "Invoice",
+      "lines": [
+       [
+        "Service expense",
+        "i",
+        ""
+       ],
+       [
+        "Supplier",
+        "",
+        "i"
+       ]
+      ]
+     },
+     {
+      "when": "Credit memo",
+      "lines": [
+       [
+        "Supplier",
+        "c",
+        ""
+       ],
+       [
+        "Service expense",
+        "",
+        "c"
+       ]
+      ]
+     },
+     {
+      "when": "Payment",
+      "lines": [
+       [
+        "Supplier",
+        "i-c",
+        ""
+       ],
+       [
+        "Bank",
+        "",
+        "i-c"
+       ]
+      ]
+     }
+    ]
+   },
+   "changes": [
+    [
+     "FI",
+     "Expense reduced by the credit; supplier cleared."
+    ],
+    [
+     "Subledger",
+     "Invoice and credit memo cleared by one payment."
+    ]
+   ],
+   "errors": [
+    [
+     "Credit memo not picked up",
+     "It isn't due yet or not linked to the invoice; check its baseline date and reference."
+    ]
+   ],
+   "interview": [
+    [
+     "How do you settle an invoice against a credit memo without a payment?",
+     "Clear them against each other with F-44; any difference stays as a residual item."
+    ]
+   ],
+   "s": [
+    "UAP1",
+    "BBP",
+    "LPRUN",
+    "U_CLS"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "Illustration (sample amounts)"
+   ]
+  },
+  {
+   "id": "accrual",
+   "node": "close",
+   "nodes": [
+    "gl",
+    "ac-accrual"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "Month-end accrual for a service not yet invoiced",
+   "situation": "Cleaning services for March cost 30,000. The invoice comes in April. March must carry the expense.",
+   "steps": [
+    {
+     "t": "Post the accrual on 31 March",
+     "tc": "FB50",
+     "node": "gl",
+     "what": "Expense and accrued liability.",
+     "je": 0
+    },
+    {
+     "t": "Reverse it on 1 April",
+     "tc": "FB08",
+     "node": "gl",
+     "what": "Reversal reason that allows a different posting date.",
+     "je": 1
+    },
+    {
+     "t": "Post the invoice in April",
+     "tc": "FB60",
+     "node": "ap",
+     "what": "April's expense nets to zero after the reversal.",
+     "je": 2
+    }
+   ],
+   "je": [
+    {
+     "when": "Accrual, 31 March",
+     "lines": [
+      [
+       "Cleaning expense",
+       30000,
+       0
+      ],
+      [
+       "Accrued liabilities",
+       0,
+       30000
+      ]
+     ]
+    },
+    {
+     "when": "Reversal, 1 April",
+     "lines": [
+      [
+       "Accrued liabilities",
+       30000,
+       0
+      ],
+      [
+       "Cleaning expense",
+       0,
+       30000
+      ]
+     ]
+    },
+    {
+     "when": "Invoice, April",
+     "lines": [
+      [
+       "Cleaning expense",
+       30000,
+       0
+      ],
+      [
+       "Supplier",
+       0,
+       30000
+      ]
+     ]
+    }
+   ],
+   "sim": {
+    "note": "Change the accrued and the invoiced amounts. A difference stays in April's expense.",
+    "inputs": [
+     {
+      "k": "a",
+      "l": "Accrued amount",
+      "v": 30000
+     },
+     {
+      "k": "i",
+      "l": "Invoice amount",
+      "v": 30000
+     }
+    ],
+    "entries": [
+     {
+      "when": "Accrual",
+      "lines": [
+       [
+        "Cleaning expense",
+        "a",
+        ""
+       ],
+       [
+        "Accrued liabilities",
+        "",
+        "a"
+       ]
+      ]
+     },
+     {
+      "when": "Reversal",
+      "lines": [
+       [
+        "Accrued liabilities",
+        "a",
+        ""
+       ],
+       [
+        "Cleaning expense",
+        "",
+        "a"
+       ]
+      ]
+     },
+     {
+      "when": "Invoice",
+      "lines": [
+       [
+        "Cleaning expense",
+        "i",
+        ""
+       ],
+       [
+        "Supplier",
+        "",
+        "i"
+       ]
+      ]
+     }
+    ]
+   },
+   "changes": [
+    [
+     "FI",
+     "March P&L carries the expense; the balance sheet shows the accrued liability."
+    ],
+    [
+     "CO",
+     "Cost centre charged in March."
+    ],
+    [
+     "April",
+     "Reversal and invoice cancel out."
+    ]
+   ],
+   "errors": [
+    [
+     "Expense counted twice",
+     "The accrual was not reversed."
+    ],
+    [
+     "Many PO-based accruals",
+     "Use purchase order accruals (accrual proposal and posting runs) instead of manual entries."
+    ]
+   ],
+   "interview": [
+    [
+     "Why reverse an accrual at the start of the next period?",
+     "So the real invoice can post as normal without counting the cost twice."
+    ]
+   ],
+   "s": [
+    "IFRS_CF",
+    "L_REV",
+    "LACR",
+    "UREV"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "IFRS Accounting Standards (2025–26 editions)",
+    "Illustration (sample amounts)"
+   ]
+  },
+  {
+   "id": "pricechg",
+   "node": "inv",
+   "nodes": [
+    "mm",
+    "ac-inv"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "Standard price change revalues the stock",
+   "situation": "200 units are in stock at a standard price of 50. A new cost gives 53. Changing the price revalues the stock on hand.",
+   "steps": [
+    {
+     "t": "Change the price",
+     "tc": "MR21",
+     "node": "inv",
+     "what": "New standard price; the stock is revalued.",
+     "je": 0
+    }
+   ],
+   "je": [
+    {
+     "when": "Price change",
+     "lines": [
+      [
+       "Stock",
+       600,
+       0
+      ],
+      [
+       "Revaluation (price change)",
+       0,
+       600
+      ]
+     ]
+    }
+   ],
+   "sim": {
+    "note": "Change the quantity and prices. A lower price gives a credit to stock and a debit to the revaluation account.",
+    "inputs": [
+     {
+      "k": "q",
+      "l": "Units in stock",
+      "v": 200
+     },
+     {
+      "k": "o",
+      "l": "Old price",
+      "v": 50
+     },
+     {
+      "k": "n",
+      "l": "New price",
+      "v": 53
+     }
+    ],
+    "entries": [
+     {
+      "when": "Price change",
+      "lines": [
+       [
+        "Stock",
+        "q*(n-o)",
+        ""
+       ],
+       [
+        "Revaluation (price change)",
+        "",
+        "q*(n-o)"
+       ]
+      ]
+     }
+    ]
+   },
+   "changes": [
+    [
+     "MM",
+     "Price in the material master; stock quantity unchanged."
+    ],
+    [
+     "FI",
+     "Stock account and revaluation account."
+    ],
+    [
+     "CO",
+     "Revaluation is a gain or expense in the period."
+    ]
+   ],
+   "errors": [
+    [
+     "No accounting document",
+     "There was no stock at the posting date, so only the price changed."
+    ]
+   ],
+   "interview": [
+    [
+     "What happens to stock value when a standard price changes?",
+     "Quantity stays; value is revalued at the new price, and the difference posts to a revaluation account."
+    ]
+   ],
+   "s": [
+    "LAAD2",
+    "LMMCL",
+    "L_IVVAR"
+   ],
+   "v": [
+    "S/4HANA (all)",
     "Illustration (sample amounts)"
    ]
   }

@@ -2,6 +2,14 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 6.1.0 (2026-12-15)
+
+- Finance T-code cards: every T-code on a Finance Run row now has a full card (what it does, how you run it, why the business needs it, what it changes): 94 of 94 Finance T-codes. Codes like FB08, FBRA, F-48, F-92, ABAVN, FBCJ, J1INCHLN and FAGLGVTR included.
+- New topic: Inventory valuation in SAP (price control, valuation area and class, material ledger, period-end revaluation and lowest value determination), linked to the IAS 2 concept, MM, product costing and the close.
+- 11 new Finance scenarios with posting simulators: reversal and repost, supplier advance, customer short payment, asset life from purchase to scrapping or sale, year-end GR/IR reposting, petty cash, India TDS, India GST (same state vs other state), supplier credit note, month-end accrual, standard price change.
+- Where a card can't confirm an effect from a source it says so (for example the G/L side of legacy asset transfer).
+- Sources added: 8 SAP Learning lessons (document reversal, parking, G/L clearing, asset acquisitions, retirements and transfers, regrouping, dunning run).
+
 ## 6.0.0 (2026-12-14)
 
 - New area: Accounting concepts (22 topics). Each one explains the concept from the IFRS / Ind AS text or SAP's own course material, then shows how SAP carries it out, with the T-codes and settings involved.
