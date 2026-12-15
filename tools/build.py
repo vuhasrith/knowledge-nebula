@@ -170,9 +170,10 @@ def content_checks(data):
         if na:
             need(f"{nid} na note", na.get("s"))
         concept_done = bool(t.get("sap"))  # concept topics show "How SAP does it" rows instead
-        if t and not t.get("config") and not concept_done and not na.get("cfg"):
+        sapish = "tcodes" in data  # Configure/Run tabs only exist in SAP-style guides
+        if sapish and t and not t.get("config") and not concept_done and not na.get("cfg"):
             gaps.append(f"{nid}: no Configure data")
-        if t and not t.get("where") and not t.get("apps") and not concept_done and not na.get("run"):
+        if sapish and t and not t.get("where") and not t.get("apps") and not concept_done and not na.get("run"):
             gaps.append(f"{nid}: no Run data")
         for r in t.get("sap", []):
             need(f"{nid} sap row '{r[0]}'", r[2] if len(r) > 2 else [])
