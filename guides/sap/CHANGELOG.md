@@ -2,6 +2,12 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 6.11.0 (2026-12-15)
+
+- Setup steps: SAP Access Control rule sets (functions, access risks, rule generation); Group reporting versions, consolidation units, hierarchies and the accounting consistency check; Project System project profile, coding mask, status profile, settlement rule strategy, network profile, network type parameters and control key; Transportation Management freight unit building rules and logistics integration profile.
+- Project System setup steps are listed without full IMG paths: the source names the settings but not their paths, so they are marked "not confirmed".
+- Sources added: 7 SAP Learning lessons.
+
 ## 6.10.0 (2026-12-15)
 
 - 112 new T-code cards: every configuration T-code in the guide now opens a card (what it sets, how you reach it, why it matters, where in the guide it is set up). 323 cards in total.

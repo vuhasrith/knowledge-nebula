@@ -1,8 +1,17 @@
 {
  "meta": {
-  "guideVersion": "6.10.0",
+  "guideVersion": "6.11.0",
   "lastUpdated": "2026-12-15",
   "changelog": [
+   {
+    "version": "6.11.0",
+    "date": "2026-12-15",
+    "changes": [
+     "Setup steps: SAP Access Control rule sets (functions, access risks, rule generation); Group reporting versions, consolidation units, hierarchies and the accounting consistency check; Project System project profile, coding mask, status profile, settlement rule strategy, network profile, network type parameters and control key; Transportation Management freight unit building rules and logistics integration profile.",
+     "Project System setup steps are listed without full IMG paths: the source names the settings but not their paths, so they are marked \"not confirmed\".",
+     "Sources added: 7 SAP Learning lessons."
+    ]
+   },
    {
     "version": "6.10.0",
     "date": "2026-12-15",
@@ -447,7 +456,7 @@
    "SAP changes quickly. Always check against SAP Help and the SAP Notes for your release before configuring a real system. Tax rates and legal rules (for example India GST) change by notification, so check the official government source too.",
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
-  "contentVersion": "4.8.0",
+  "contentVersion": "4.9.0",
   "appVersion": "6.2.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
@@ -3059,6 +3068,48 @@
   "L_EMSTPL": {
    "label": "SAP Learning: Using email templates and managing general email settings (SAP Emarsys)",
    "url": "https://learning.sap.com/courses/getting-started-with-sap-engagement-cloud-emarsys-edition/using-email-templates-and-managing-general-email-settings_f89a237e-19de-44be-ae8a-d2596af2ec68",
+   "tier": 2,
+   "checked": "2026-12-15"
+  },
+  "L_ACRULE": {
+   "label": "SAP Learning: Building a rule set (SAP Access Control)",
+   "url": "https://learning.sap.com/courses/discovering-the-main-functionalities-of-sap-access-control/building-a-rule-set_b02d61c0-e8aa-48ed-81ae-ea65d320798e",
+   "tier": 2,
+   "checked": "2026-12-15"
+  },
+  "L_GRVER": {
+   "label": "SAP Learning: Creating versions (Group Reporting)",
+   "url": "https://learning.sap.com/courses/configuring-group-reporting/creating-versions_eb19f0f9-613e-4f91-b222-0aa61593a8f1",
+   "tier": 2,
+   "checked": "2026-12-15"
+  },
+  "L_GRCU": {
+   "label": "SAP Learning: Managing consolidation units (Group Reporting)",
+   "url": "https://learning.sap.com/courses/configuring-group-reporting/managing-consolidation-units_f6e709b5-01e1-401e-8461-8deb903e4d3e",
+   "tier": 2,
+   "checked": "2026-12-15"
+  },
+  "L_PSWBSC": {
+   "label": "SAP Learning: Customizing WBS (Project System)",
+   "url": "https://learning.sap.com/courses/carrying-out-the-basic-configuration-of-sap-s-4hana-project-system/customizing-wbs",
+   "tier": 2,
+   "checked": "2026-12-15"
+  },
+  "L_PSNETC": {
+   "label": "SAP Learning: Customizing networks (Project System)",
+   "url": "https://learning.sap.com/courses/carrying-out-the-basic-configuration-of-sap-s-4hana-project-system/customizing-networks",
+   "tier": 2,
+   "checked": "2026-12-15"
+  },
+  "L_PSSRULE": {
+   "label": "SAP Learning: Generating settlement rules (project financials)",
+   "url": "https://learning.sap.com/courses/project-financials-control-in-sap-s-4hana/generating-settlement-rules",
+   "tier": 2,
+   "checked": "2026-12-15"
+  },
+  "L_TMCFG": {
+   "label": "SAP Learning: Configuring Transportation Management (Cloud Public Edition)",
+   "url": "https://learning.sap.com/courses/exploring-sap-s-4hana-cloud-public-edition-transportation-management/configuring-transportation-management_f545aee6-44ac-467c-b97d-4862de439806",
    "tier": 2,
    "checked": "2026-12-15"
   }
@@ -24575,7 +24626,37 @@
     ],
     "work": [],
     "think": "A routing and dispatch system for shipments.",
-    "config": [],
+    "config": [
+     {
+      "g": "Freight units and integration",
+      "rows": [
+       [
+        "Freight unit building rules",
+        "(app) Manage Freight Unit Building Rules",
+        "",
+        "How freight units are cut from orders and deliveries.",
+        [
+         "Cloud editions (public)"
+        ],
+        [
+         "L_TMCFG"
+        ]
+       ],
+       [
+        "Logistics integration profile",
+        "Central Business Configuration › Logistics, Transportation, and Warehousing › Transportation Management › Define Logistics Integration Profile",
+        "",
+        "Plan on requested or confirmed quantities, and which freight unit building rule applies (directly or through a condition).",
+        [
+         "Cloud (configured in Central Business Configuration)"
+        ],
+        [
+         "L_TMCFG"
+        ]
+       ]
+      ]
+     }
+    ],
     "arch": [
      {
       "t": "Embedded TM runs in the same S/4HANA system; side-by-side uses order and delivery-based transportation requirements (OTR/DTR).",
@@ -25539,6 +25620,13 @@
       [
        "L_ACREQ"
       ]
+     ],
+     [
+      "Rule set content",
+      "SAP delivers predefined rule sets for SAP S/4HANA, SAP ERP, SAP CRM and SAP HANA database as a template to adapt and extend.",
+      [
+       "L_ACRULE"
+      ]
      ]
     ],
     "change": null,
@@ -25965,7 +26053,49 @@
       "GRC-AUD"
      ]
     ],
-    "config": [],
+    "config": [
+     {
+      "g": "Rule set (who may not hold which combination)",
+      "rows": [
+       [
+        "Define functions",
+        "(app) Functions",
+        "",
+        "A function groups actions (T-codes, Web Dynpro or Fiori apps, OData services) and permissions (authorization objects and values from SU24); only active items count.",
+        [
+         "On-premise"
+        ],
+        [
+         "L_ACRULE"
+        ]
+       ],
+       [
+        "Define access risks",
+        "(app) Access Risks",
+        "",
+        "Risk type Segregation of Duties, Critical Action or Critical Permission, with risk level, owners, the functions and the rule sets.",
+        [
+         "On-premise"
+        ],
+        [
+         "L_ACRULE"
+        ]
+       ],
+       [
+        "Generate the rules",
+        "(app) Functions or Access Risks list › Generate (or program GRAC_GENERATE_RULE)",
+        "",
+        "A new or changed risk or function is used in analysis only after its rules are generated.",
+        [
+         "On-premise"
+        ],
+        [
+         "L_ACRULE"
+        ]
+       ]
+      ]
+     }
+    ],
     "arch": [
      {
       "t": "SAP Access Control has five parts: Access Risk Analysis (find SoD and critical-access risks), Access Request Management (workflow provisioning), Business Role Management, Emergency Access Management and Periodic Review (user access, SoD and firefighter reviews).",
@@ -25994,6 +26124,13 @@
       "The firefighter controller, using the logs sent from the target system.",
       [
        "L_EAM"
+      ]
+     ],
+     [
+      "What are the three access risk types?",
+      "Segregation of duties, critical action and critical permission.",
+      [
+       "L_ACRULE"
       ]
      ]
     ]
@@ -32230,7 +32367,20 @@
        "LMMCL"
       ]
      ]
-    ]
+    ],
+    "na": {
+     "t": "The settings behind inventory valuation (valuation control, account determination OBYC, Material Ledger) are on the procurement and product costing topics.",
+     "see": [
+      "mm",
+      "pc"
+     ],
+     "s": [
+      "IFRS_IAS2",
+      "LMMCL"
+     ],
+     "run": 0,
+     "cfg": 1
+    }
    }
   },
   {
@@ -32818,6 +32968,102 @@
        "L_PSSET"
       ]
      ]
+    ],
+    "config": [
+     {
+      "g": "Project structure (WBS)",
+      "rows": [
+       [
+        "Project profile",
+        "(Project System customizing: project profile)",
+        "",
+        "General settings (field key, status profile), organisational data (controlling area, company code), scheduling, and controlling settings (planning, budget and settlement profiles).",
+        [
+         "S/4HANA (all)"
+        ],
+        [
+         "L_PSWBSC"
+        ]
+       ],
+       [
+        "Project coding mask",
+        "(Project System customizing: coding mask)",
+        "",
+        "How project numbers look; a mask can be extended later but not reduced once WBS elements exist.",
+        [
+         "S/4HANA (all)"
+        ],
+        [
+         "L_PSWBSC"
+        ]
+       ],
+       [
+        "Status profile",
+        "(Project System customizing: status profile)",
+        "",
+        "User statuses that allow or forbid business transactions; needed before a user status can be set.",
+        [
+         "S/4HANA (all)"
+        ],
+        [
+         "L_PSWBSC"
+        ]
+       ],
+       [
+        "Settlement rule strategy",
+        "(Project System customizing: strategy for settlement rules)",
+        "",
+        "Derives the settlement profile and results analysis key; billing elements get a rule, other WBS elements are set \"do not settle\". Assigned in the project profile.",
+        [
+         "S/4HANA (all)"
+        ],
+        [
+         "L_PSSRULE"
+        ]
+       ]
+      ]
+     },
+     {
+      "g": "Networks",
+      "rows": [
+       [
+        "Network profile",
+        "(Project System customizing: network profile)",
+        "",
+        "Default values for networks and each activity type, such as cost element, work unit and duration.",
+        [
+         "S/4HANA (all)"
+        ],
+        [
+         "L_PSNETC"
+        ]
+       ],
+       [
+        "Parameters for network type",
+        "(Project System customizing: parameters per plant and network type)",
+        "",
+        "Settlement and reduction strategy, cost variants for plan and actual, purchase requisition settings and the change profile. Must exist before networks are created.",
+        [
+         "S/4HANA (all)"
+        ],
+        [
+         "L_PSNETC"
+        ]
+       ],
+       [
+        "Control key",
+        "(Project System customizing: control key)",
+        "",
+        "Activity kind (internal, external, service, cost) and whether it is scheduled, costed and confirmed.",
+        [
+         "S/4HANA (all)"
+        ],
+        [
+         "L_PSNETC"
+        ]
+       ]
+      ]
+     }
     ]
    }
   },
@@ -33034,6 +33280,13 @@
       [
        "L_GRPROC"
       ]
+     ],
+     [
+      "Special versions",
+      "Each consolidation version points to a special version in nine categories (such as exchange rates or FS item attributes). That lets the same actual data be translated, for example, at budget rates in another version.",
+      [
+       "L_GRVER"
+      ]
      ]
     ],
     "where": [
@@ -33079,6 +33332,90 @@
        "L_GRPROC"
       ]
      ]
+    ],
+    "config": [
+     {
+      "g": "Versions",
+      "rows": [
+       [
+        "Create a consolidation version",
+        "(app) Group Reporting configuration › Create Version from Reference Version",
+        "",
+        "Version type (standard, extension, group currency extension), reference version, group currency, run mode and fiscal year variant are fixed at creation.",
+        [
+         "S/4HANA (all)"
+        ],
+        [
+         "L_GRVER"
+        ]
+       ],
+       [
+        "Maintain the version",
+        "(app) Group Reporting configuration › Define Versions",
+        "",
+        "Later settings: preparation ledger, group currency source, plan data integration and the special versions per category (for example exchange rates).",
+        [
+         "S/4HANA (all)"
+        ],
+        [
+         "L_GRVER"
+        ]
+       ]
+      ]
+     },
+     {
+      "g": "Master data",
+      "rows": [
+       [
+        "Create consolidation units",
+        "(app) Define Consolidation Units",
+        "",
+        "Per version and period: local currency, company, currency translation method, tax rate for deferred taxes, and data integration from the universal journal (ACDOCA to ACDOCU) or none.",
+        [
+         "S/4HANA (all)"
+        ],
+        [
+         "L_GRCU"
+        ]
+       ],
+       [
+        "Load many units at once",
+        "(app) Import Consolidation Master Data",
+        "",
+        "Upload, check, then import.",
+        [
+         "S/4HANA (all)"
+        ],
+        [
+         "L_GRCU"
+        ]
+       ],
+       [
+        "Consolidation unit hierarchies",
+        "(app) Manage Global Hierarchies",
+        "",
+        "Time-dependent hierarchies of the consolidation hierarchy types.",
+        [
+         "S/4HANA (all)"
+        ],
+        [
+         "L_GRCU"
+        ]
+       ],
+       [
+        "Check the link to accounting",
+        "(app) Consistency Check of Accounting Integration",
+        "",
+        "Checks for example the mapping of G/L accounts to FS items and of companies to consolidation units.",
+        [
+         "S/4HANA (all)"
+        ],
+        [
+         "L_GRCU"
+        ]
+       ]
+      ]
+     }
     ]
    }
   }
