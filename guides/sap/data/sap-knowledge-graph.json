@@ -1,8 +1,39 @@
 {
  "meta": {
-  "guideVersion": "6.5.0",
+  "guideVersion": "6.8.0",
   "lastUpdated": "2026-12-15",
   "changelog": [
+   {
+    "version": "6.8.0",
+    "date": "2026-12-15",
+    "changes": [
+     "Every T-code on a Run row in the guide now has a card: 40 more for ABAP development (SE11, SE38, SE37, SE24, SE80, SM30, forms), organisational setup (OX15, OX02, OX16, OB13, EC02), business partner (BP, BUCF), system landscape and transports (SCC4, STMS, SE06), roles and users (PFCG, SU01, SU10, PFUD, SU53, SU56), OData and Gateway (SEGW, /IWFND/ services), RFC and IDoc (SM59, WE21, WE20, WE02) and S/4HANA conversion (/SDF/RC_START_CHECK, SNOTE, SPDD, SYCM, ATC, SPAU).",
+     "T-codes containing a slash (V/08, /IWFND/MAINT_SERVICE, /SDF/RC_START_CHECK) are now read as one code.",
+     "Interview practice picks up all new cards and scenarios automatically; the PDF now has every card and scenario of batches 6.0 to 6.8."
+    ]
+   },
+   {
+    "version": "6.7.0",
+    "date": "2026-12-15",
+    "changes": [
+     "New topic: Treasury and cash management (Cash Flow Analyzer, One Exposure, bank account groups and liquidity items, money market deals such as fixed-term deposits).",
+     "New topic: Group reporting (data collection from the universal journal, currency translation, intercompany matching and elimination, investment elimination, Data Monitor and Consolidation Monitor).",
+     "Payroll posting to accounting (posting run, PCP0 card) on SAP HCM for S/4HANA; Spend (SAP Ariba Buying steps, SAP Concur financial posting, SAP Fieldglass contingent workflow) and SAP Sales Cloud lead-to-opportunity now have Run steps.",
+     "4 new scenarios: fixed-term deposit, intercompany sale eliminated in group reporting, payroll posting, expense report from SAP Concur.",
+     "Sources added: 8 SAP Learning lessons."
+    ]
+   },
+   {
+    "version": "6.6.0",
+    "date": "2026-12-15",
+    "changes": [
+     "New topic: Project System (projects, WBS elements and their operative indicators, networks, budget and availability control, period-end and settlement to assets under construction or cost centers), with cards for CJ30, CJB1 and CJB2.",
+     "Warehouse (EWM): goods receipt steps, warehouse tasks and orders, synchronous goods receipt in embedded EWM, Warehouse Management Monitor.",
+     "Transportation Management: freight units, freight orders, planning in the Transportation Cockpit, tendering, freight settlement documents and accruals.",
+     "3 new scenarios: investment project settled to an asset under construction and a cost center, goods receipt through EWM, carrier freight cost with accrual and invoice.",
+     "Sources added: 8 SAP Learning lessons (project structures, WBS, budgeting, settlement, period-end, EWM goods receipt, freight settlement, TM features)."
+    ]
+   },
    {
     "version": "6.5.0",
     "date": "2026-12-15",
@@ -398,8 +429,8 @@
    "SAP changes quickly. Always check against SAP Help and the SAP Notes for your release before configuring a real system. Tax rates and legal rules (for example India GST) change by notification, so check the official government source too.",
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
-  "contentVersion": "4.3.0",
-  "appVersion": "6.1.1",
+  "contentVersion": "4.6.0",
+  "appVersion": "6.1.2",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
    "config": "One needs settings or master data from the other",
@@ -2769,6 +2800,102 @@
   "L_QMGR": {
    "label": "SAP Learning: Performing quality inspection at goods receipt",
    "url": "https://learning.sap.com/learning-journeys/configuring-sap-s-4hana-quality-management/describing-quality-management-at-goods-receipt",
+   "tier": 2,
+   "checked": "2026-12-15"
+  },
+  "L_PSSTR": {
+   "label": "SAP Learning: Creating project structures (project financials control)",
+   "url": "https://learning.sap.com/courses/project-financials-control-in-sap-s-4hana/creating-project-structures-1",
+   "tier": 2,
+   "checked": "2026-12-15"
+  },
+  "L_PSWBS": {
+   "label": "SAP Learning: Creating a work breakdown structure (WBS)",
+   "url": "https://learning.sap.com/courses/exploring-logistics-projects-in-sap-s-4hana/creating-a-work-breakdown-structure-wbs--2",
+   "tier": 2,
+   "checked": "2026-12-15"
+  },
+  "L_PSBUD": {
+   "label": "SAP Learning: Performing budgeting functions (projects)",
+   "url": "https://learning.sap.com/courses/project-financials-control-in-sap-s-4hana/performing-budgeting-functions",
+   "tier": 2,
+   "checked": "2026-12-15"
+  },
+  "L_PSSET": {
+   "label": "SAP Learning: Executing a settlement (projects)",
+   "url": "https://learning.sap.com/courses/project-financials-control-in-sap-s-4hana/executing-a-settlement",
+   "tier": 2,
+   "checked": "2026-12-15"
+  },
+  "L_PSPEC": {
+   "label": "SAP Learning: Executing period-end closing procedures (projects)",
+   "url": "https://learning.sap.com/courses/exploring-logistics-projects-in-sap-s-4hana/executing-period-end-closing-procedures",
+   "tier": 2,
+   "checked": "2026-12-15"
+  },
+  "L_EWMGR": {
+   "label": "SAP Learning: Processing a goods receipt in SAP EWM",
+   "url": "https://learning.sap.com/courses/exploring-business-processes-in-sap-ewm-for-sap-s-4hana-cloud-private-edition/processing-a-goods-receipt-in-sap-ewm",
+   "tier": 2,
+   "checked": "2026-12-15"
+  },
+  "L_TMSET": {
+   "label": "SAP Learning: Settling freight charges",
+   "url": "https://learning.sap.com/courses/business-processes-in-sap-s-4hana-transportation-management/settling-freight-charges",
+   "tier": 2,
+   "checked": "2026-12-15"
+  },
+  "L_TMFF": {
+   "label": "SAP Learning: Transportation Management features and functions",
+   "url": "https://learning.sap.com/courses/business-processes-in-sap-s-4hana-transportation-management/explaining-the-transportation-management-features-and-functions",
+   "tier": 2,
+   "checked": "2026-12-15"
+  },
+  "L_CFA": {
+   "label": "SAP Learning: Working with the Cash Flow Analyzer",
+   "url": "https://learning.sap.com/learning-journeys/overview-of-financials-in-sap-s-4hana/working-with-the-cash-flow-analyzer_eb03a20c-d433-49f3-9538-4a426f54f296",
+   "tier": 2,
+   "checked": "2026-12-15"
+  },
+  "L_MMKT": {
+   "label": "SAP Learning: Money market functions (Treasury)",
+   "url": "https://learning.sap.com/learning-journeys/overview-of-financials-in-sap-s-4hana/using-money-market-functions_b06b71c2-427d-4f9a-9c84-e0ff807202e6",
+   "tier": 2,
+   "checked": "2026-12-15"
+  },
+  "L_GRPROC": {
+   "label": "SAP Learning: Describing consolidation processes (Group Reporting)",
+   "url": "https://learning.sap.com/courses/explaining-corporate-close-with-group-reporting/describing-consolidation-processes_e0a49f1c-8d52-4a07-94dd-b1e932b46b5e",
+   "tier": 2,
+   "checked": "2026-12-15"
+  },
+  "L_PYPOST": {
+   "label": "SAP Learning: Performing a posting run to Financial Accounting (payroll)",
+   "url": "https://learning.sap.com/courses/business-processes-in-hcm-payroll-for-s-4-hana/performing-a-posting-run-to-financial-accounting-fi",
+   "tier": 2,
+   "checked": "2026-12-15"
+  },
+  "L_ARIBUY": {
+   "label": "SAP Learning: Understanding SAP Ariba Buying",
+   "url": "https://learning.sap.com/courses/sap-ariba-procurement-buying/understanding-sap-ariba-buying",
+   "tier": 2,
+   "checked": "2026-12-15"
+  },
+  "L_CONFI": {
+   "label": "SAP Learning: Explaining financial posting (SAP integration with SAP Concur)",
+   "url": "https://learning.sap.com/courses/integrating-sap-with-concur-solutions-expense-edition-ics/explaining-financial-posting",
+   "tier": 2,
+   "checked": "2026-12-15"
+  },
+  "L_FGWF": {
+   "label": "SAP Learning: Exploring the contingent module workflow (SAP Fieldglass)",
+   "url": "https://learning.sap.com/courses/procuring-contingent-workers-using-sap-fieldglass/exploring-the-contingent-module-workflow",
+   "tier": 2,
+   "checked": "2026-12-15"
+  },
+  "L_SCV2": {
+   "label": "SAP Learning: Understanding a sales representative's daily tasks (SAP Sales Cloud Version 2)",
+   "url": "https://learning.sap.com/courses/exploring-sap-sales-cloud-version-2/understanding-the-daily-tasks-of-sales-representatives",
    "tier": 2,
    "checked": "2026-12-15"
   }
@@ -21018,6 +21145,20 @@
       [
        "LEWM"
       ]
+     ],
+     [
+      "Goods receipt in EWM",
+      "An inbound delivery (needed when the PO item's confirmation control asks for one) drives unloading and goods receipt; posting the receipt creates the material and accounting documents in S/4HANA. Putaway warehouse tasks then move the stock to its final bin; confirming a task can post the receipt automatically.",
+      [
+       "L_EWMGR"
+      ]
+     ],
+     [
+      "Warehouse tasks and orders",
+      "A warehouse task moves product or handling units. Tasks are grouped into warehouse orders, executable work packages, by warehouse order creation rules per activity area.",
+      [
+       "L_EWMGR"
+      ]
      ]
     ],
     "change": {
@@ -21033,7 +21174,30 @@
      ],
      "c": "medium"
     },
-    "where": [],
+    "where": [
+     [
+      "Monitor warehouse documents, tasks and stock",
+      "",
+      "Warehouse Management Monitor",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "L_EWMGR"
+      ]
+     ],
+     [
+      "Goods receipt without inbound delivery (embedded EWM only)",
+      "",
+      "Post Goods Movement",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "L_EWMGR"
+      ]
+     ]
+    ],
     "work": [
      {
       "t": "Check compatibility pack use if you still run classic WM on S/4HANA: the final transition period ended in May 2026.",
@@ -21892,6 +22056,13 @@
       [
        "BH4"
       ]
+     ],
+     [
+      "Posting payroll to accounting",
+      "After payroll, a posting run (simulation first, then live) creates payroll posting documents; they are checked, released and posted to accounting.",
+      [
+       "L_PYPOST"
+      ]
      ]
     ],
     "change": {
@@ -21906,7 +22077,19 @@
      ],
      "c": "medium"
     },
-    "where": [],
+    "where": [
+     [
+      "Edit posting run (payroll to accounting)",
+      "PCP0",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "L_PYPOST"
+      ]
+     ]
+    ],
     "work": [
      {
       "t": "Choose deliberately: SuccessFactors is where SAP focuses HR innovation; HCM for S/4HANA is the stable on-premise option.",
@@ -22418,10 +22601,51 @@
       [
        "LARI"
       ]
+     ],
+     [
+      "Buying lifecycle",
+      "Requisition, approval, order through the network, receipt (suppliers can create service entry sheets), invoice and reconciliation. ERP integration through Cloud Integration Gateway, file channel or web services.",
+      [
+       "L_ARIBUY"
+      ]
      ]
     ],
     "change": null,
-    "where": [],
+    "where": [
+     [
+      "Requisition (catalog, contract, spot buy or non-catalog)",
+      "",
+      "SAP Ariba Buying / guided buying",
+      [
+       "Cloud (SaaS)"
+      ],
+      [
+       "L_ARIBUY"
+      ]
+     ],
+     [
+      "Approve requisitions (interface, email or mobile)",
+      "",
+      "SAP Ariba approval rules",
+      [
+       "Cloud (SaaS)"
+      ],
+      [
+       "L_ARIBUY"
+      ]
+     ],
+     [
+      "Purchase order to the supplier and their confirmation, ship notice, invoice",
+      "",
+      "SAP Business Network",
+      [
+       "Cloud (SaaS)"
+      ],
+      [
+       "L_ARIBUY"
+      ]
+     ]
+    ],
     "work": [
      {
       "t": "Direct-material procurement integrates with SAP ERP or S/4HANA for the purchase order process.",
@@ -22628,10 +22852,29 @@
       [
        "LCON"
       ]
+     ],
+     [
+      "Financial posting",
+      "Approved expense reports and cash advances post to SAP when financial integration is enabled for the expense group; accounts are direct or symbolic codes mapped in SAP; cost objects come from the employee to the report and its allocations.",
+      [
+       "L_CONFI"
+      ]
      ]
     ],
     "change": null,
-    "where": [],
+    "where": [
+     [
+      "Post approved expense reports and cash advances to SAP",
+      "",
+      "Financial integration (per expense group)",
+      [
+       "Cloud (SaaS)"
+      ],
+      [
+       "L_CONFI"
+      ]
+     ]
+    ],
     "work": [],
     "think": "An expense app with policy rules and an accounting export.",
     "apps": [],
@@ -22732,10 +22975,51 @@
       [
        "LFG"
       ]
+     ],
+     [
+      "Contingent workflow",
+      "Procure (job posting, suppliers submit job seekers), engage (work order, onboarding, activation), pay (time and expense sheets approved, invoice generated).",
+      [
+       "L_FGWF"
+      ]
      ]
     ],
     "change": null,
-    "where": [],
+    "where": [
+     [
+      "Job posting to suppliers, then candidates",
+      "",
+      "Job Posting",
+      [
+       "Cloud (SaaS)"
+      ],
+      [
+       "L_FGWF"
+      ]
+     ],
+     [
+      "Engage the worker",
+      "",
+      "Work Order",
+      [
+       "Cloud (SaaS)"
+      ],
+      [
+       "L_FGWF"
+      ]
+     ],
+     [
+      "Time, expenses and invoice",
+      "",
+      "Time Sheet / Expense Sheet / Invoice",
+      [
+       "Cloud (SaaS)"
+      ],
+      [
+       "L_FGWF"
+      ]
+     ]
+    ],
     "work": [],
     "think": "A vendor management system for people who are not on payroll.",
     "apps": [],
@@ -22898,10 +23182,40 @@
       [
        "LCX"
       ]
+     ],
+     [
+      "Lead to opportunity",
+      "Leads are qualified, scored by machine learning (0–99) and converted to opportunities; account and contact are created if missing; playbooks guide each phase.",
+      [
+       "L_SCV2"
+      ]
      ]
     ],
     "change": null,
-    "where": [],
+    "where": [
+     [
+      "Qualify and score leads",
+      "",
+      "Leads",
+      [
+       "Cloud (SaaS)"
+      ],
+      [
+       "L_SCV2"
+      ]
+     ],
+     [
+      "Convert a lead to an opportunity",
+      "",
+      "Opportunities",
+      [
+       "Cloud (SaaS)"
+      ],
+      [
+       "L_SCV2"
+      ]
+     ]
+    ],
     "work": [],
     "think": "A CRM for the sales team.",
     "apps": [],
@@ -23257,6 +23571,27 @@
       [
        "LTM"
       ]
+     ],
+     [
+      "Main objects",
+      "Freight unit: the smallest planning unit. Freight order: planned for a carrier. Freight agreement: contract with a carrier. Freight settlement document: verifies the carrier invoice.",
+      [
+       "L_TMFF"
+      ]
+     ],
+     [
+      "Plan, tender, execute",
+      "Freight units are planned onto freight orders in the Transportation Cockpit (manually or by optimisation), offered to carriers by tendering, and executed with status updates.",
+      [
+       "L_TMFF"
+      ]
+     ],
+     [
+      "Freight settlement",
+      "The freight settlement document is posted to MM, which creates a purchase order and service entry sheet for technical reasons: accepting the service posts an accrual. The carrier invoice (manual or evaluated receipt settlement) then posts the payable and clears the accrual.",
+      [
+       "L_TMSET"
+      ]
      ]
     ],
     "change": null,
@@ -23270,6 +23605,28 @@
       ],
       [
        "X_TM5"
+      ]
+     ],
+     [
+      "Plan freight units onto freight orders",
+      "",
+      "Transportation Cockpit",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "L_TMFF"
+      ]
+     ],
+     [
+      "Create and transfer freight settlement documents (job)",
+      "",
+      "Creation and Transfer of Freight Settlement Documents",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "L_TMSET"
       ]
      ]
     ],
@@ -30834,6 +31191,414 @@
      ]
     ]
    }
+  },
+  {
+   "id": "ps",
+   "type": "module",
+   "cluster": "log",
+   "title": "PS · Project System",
+   "short": "Projects",
+   "summary": "Projects as work breakdown structures and networks: plan, budget, collect costs and settle them.",
+   "facts": [],
+   "status": "current",
+   "topic": {
+    "think": "A tree of the work to be done, where every branch can be planned, budgeted, charged and settled.",
+    "why": {
+     "t": "Large jobs such as building a plant, rolling out IT or delivering a customer project need costs, dates and budgets per part of the job. The WBS gives that structure; networks plan the activities.",
+     "s": [
+      "L_PSSTR",
+      "L_PSWBS"
+     ],
+     "v": [
+      "S/4HANA (all)"
+     ],
+     "c": "high"
+    },
+    "how": {
+     "steps": [
+      [
+       "Structure",
+       "Create the project and its WBS in the Project Builder, often from a standard WBS template."
+      ],
+      [
+       "Plan and budget",
+       "Plan costs on planning elements; give the budget (CJ30); availability control warns before it runs out."
+      ],
+      [
+       "Execute",
+       "Commitments and actual costs post to account assignment elements; network activities carry dates, costs and resources."
+      ],
+      [
+       "Period end",
+       "Overhead, results analysis for customer projects, then settlement."
+      ],
+      [
+       "Settle",
+       "Capital costs to assets under construction and later to final assets; other costs to cost centers."
+      ]
+     ],
+     "s": [
+      "L_PSSTR",
+      "L_PSBUD",
+      "L_PSPEC",
+      "L_PSSET"
+     ],
+     "v": [
+      "S/4HANA (all)"
+     ],
+     "c": "high"
+    },
+    "blocks": [
+     [
+      "Operative indicators",
+      "Planning element (costs planned), account assignment element (actual costs posted), billing element (revenues planned or posted); a grouping WBS element carries project stock.",
+      [
+       "L_PSWBS",
+       "L_PSSTR"
+      ]
+     ],
+     [
+      "Networks and activities",
+      "Activities plan dates, costs and resources; assigned to WBS elements, their dates and costs roll up.",
+      [
+       "L_PSSTR"
+      ]
+     ],
+     [
+      "Budget",
+      "Original budget, then supplements, returns and transfers; optional release in stages; unused budget can be carried forward. Availability control warns before the budget is used up.",
+      [
+       "L_PSBUD"
+      ]
+     ],
+     [
+      "Settlement",
+      "Periodic settlement of an investment project debits the asset under construction; full settlement moves it to the final assets. Direct settlement sends each object to its receiver; multi-level settlement goes through the top WBS element. The settlement profile in the project profile proposes allocation and source structures.",
+      [
+       "L_PSSET"
+      ]
+     ],
+     [
+      "Period-end order",
+      "Overhead costing, template allocation, project interest, cost forecast, progress analysis (percentage of completion, earned value), results analysis, incoming orders, then settlement.",
+      [
+       "L_PSPEC"
+      ]
+     ]
+    ],
+    "where": [
+     [
+      "Maintain original budget",
+      "CJ30",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "L_PSBUD"
+      ]
+     ],
+     [
+      "Create / change settlement rules for WBS elements",
+      "CJB1 / CJB2",
+      "Create Settlement Rule",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "L_PSPEC"
+      ]
+     ],
+     [
+      "Build and change the project structure",
+      "",
+      "Project Builder",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "L_PSWBS"
+      ]
+     ]
+    ],
+    "quiz": [
+     [
+      "Which WBS element indicator allows actual costs?",
+      "The account assignment element.",
+      [
+       "L_PSWBS"
+      ]
+     ],
+     [
+      "Where do capital costs of an investment project go at period end?",
+      "Periodic settlement debits the asset under construction; full settlement moves it to the final assets.",
+      [
+       "L_PSSET"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "id": "trm",
+   "type": "module",
+   "cluster": "fin",
+   "title": "Treasury & cash management",
+   "short": "Treasury",
+   "summary": "Cash position, liquidity forecast and treasury deals.",
+   "facts": [],
+   "status": "current",
+   "topic": {
+    "think": "Where is our cash today, where will it be next month, and what do we do with the surplus or gap?",
+    "why": {
+     "t": "Treasurers need today's cash position and a liquidity forecast across all bank accounts, then invest surpluses or borrow, for example with money market deals.",
+     "s": [
+      "L_CFA",
+      "L_MMKT"
+     ],
+     "v": [
+      "S/4HANA (all)"
+     ],
+     "c": "high"
+    },
+    "how": {
+     "steps": [
+      [
+       "Bank accounts",
+       "Manage Bank Accounts: accounts grouped into bank account groups."
+      ],
+      [
+       "Cash flows",
+       "FI, bank statements, MM, SD, Treasury and other sources feed One Exposure from Operations."
+      ],
+      [
+       "Analyse",
+       "Cash Flow Analyzer: actual cash flow, cash position and liquidity forecast by day to year."
+      ],
+      [
+       "Act",
+       "Invest or borrow, for example a fixed-term deposit."
+      ]
+     ],
+     "s": [
+      "L_CFA",
+      "L_MMKT"
+     ],
+     "v": [
+      "S/4HANA (all)"
+     ],
+     "c": "high"
+    },
+    "blocks": [
+     [
+      "One Exposure from Operations",
+      "Single store of cash flows from accounting documents, bank statements, MM, SD, Treasury, loans and contract accounting; other apps read the current version from it.",
+      [
+       "L_CFA"
+      ]
+     ],
+     [
+      "Liquidity items",
+      "Classify cash flows (for example receipts from customers) in a liquidity item hierarchy for reporting.",
+      [
+       "L_CFA"
+      ]
+     ],
+     [
+      "Money market",
+      "Fixed-term deposits (fixed term, usually one month to a few years), deposits at notice (no fixed due date) and commercial paper (no interest during the term; agreed amount repaid at the end).",
+      [
+       "L_MMKT"
+      ]
+     ]
+    ],
+    "where": [
+     [
+      "Bank accounts and bank account groups",
+      "",
+      "Manage Bank Accounts",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "L_CFA"
+      ]
+     ],
+     [
+      "Cash position and liquidity forecast",
+      "",
+      "Cash Flow Analyzer",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "L_CFA"
+      ]
+     ],
+     [
+      "Check single cash flow items",
+      "",
+      "Check Cash Flow Items",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "L_CFA"
+      ]
+     ],
+     [
+      "Liquidity items",
+      "",
+      "Liquidity Item Hierarchy",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "L_CFA"
+      ]
+     ],
+     [
+      "Create a fixed-term deposit",
+      "",
+      "Create Fixed Term Deposit",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "L_MMKT"
+      ]
+     ]
+    ],
+    "quiz": [
+     [
+      "What three views does the Cash Flow Analyzer combine?",
+      "Actual cash flow, cash position details and liquidity forecast.",
+      [
+       "L_CFA"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "id": "grp",
+   "type": "module",
+   "cluster": "fin",
+   "title": "Group reporting (consolidation)",
+   "short": "Group reporting",
+   "summary": "Consolidated statements for a group of companies.",
+   "facts": [],
+   "status": "current",
+   "topic": {
+    "think": "Add up all the companies, then take out what they did with each other.",
+    "why": {
+     "t": "A group reports as one economic entity: intercompany sales, balances and investments must be eliminated.",
+     "s": [
+      "IFRS_10",
+      "L_GRPROC"
+     ],
+     "v": [
+      "S/4HANA (all)",
+      "IFRS Accounting Standards (2025–26 editions)"
+     ],
+     "c": "high"
+    },
+    "how": {
+     "steps": [
+      [
+       "Data collection",
+       "Release data from S/4HANA (ACDOCA) and import from outside sources."
+      ],
+      [
+       "Data preparation",
+       "Net income, currency translation, standardising, validation (Data Monitor)."
+      ],
+      [
+       "Intercompany",
+       "Reconcile, match and eliminate intercompany activity."
+      ],
+      [
+       "Investment eliminations",
+       "Ownership data, investment and equity elimination (Consolidation Monitor)."
+      ],
+      [
+       "Reporting",
+       "Group Data Analysis, Review Booklet, SAP Analytics Cloud."
+      ],
+      [
+       "Balance carryforward",
+       "Open the new year and carry balances forward."
+      ]
+     ],
+     "s": [
+      "L_GRPROC"
+     ],
+     "v": [
+      "S/4HANA (all)"
+     ],
+     "c": "high"
+    },
+    "blocks": [
+     [
+      "Posting levels",
+      "Reported, standardised, eliminated and consolidated data are kept apart, so every adjustment is traceable.",
+      [
+       "L_GRPROC"
+      ]
+     ],
+     [
+      "Two monitors",
+      "The Data Monitor prepares the data (after the period is opened there); the Consolidation Monitor runs eliminations.",
+      [
+       "L_GRPROC"
+      ]
+     ]
+    ],
+    "where": [
+     [
+      "Prepare data for consolidation",
+      "",
+      "Data Monitor",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "L_GRPROC"
+      ]
+     ],
+     [
+      "Run eliminations",
+      "",
+      "Consolidation Monitor",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "L_GRPROC"
+      ]
+     ],
+     [
+      "Group reports",
+      "",
+      "Group Data Analysis / Review Booklet",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "L_GRPROC"
+      ]
+     ]
+    ],
+    "quiz": [
+     [
+      "What does the Consolidation Monitor do that the Data Monitor doesn't?",
+      "Runs consolidation tasks such as intercompany and investment eliminations; the Data Monitor prepares the data.",
+      [
+       "L_GRPROC"
+      ]
+     ]
+    ]
+   }
   }
  ],
  "edges": [
@@ -33535,6 +34300,86 @@
     ],
     "c": "medium"
    }
+  },
+  {
+   "from": "ps",
+   "to": "aa",
+   "label": "settles to",
+   "kind": "flow",
+   "how": {
+    "t": "Capitalizable project costs settle to an asset under construction, then to final assets.",
+    "s": [
+     "L_PSSET"
+    ],
+    "c": "high"
+   }
+  },
+  {
+   "from": "ps",
+   "to": "cca",
+   "label": "settles to",
+   "kind": "flow",
+   "how": {
+    "t": "Costs that are not capitalized settle to a cost center.",
+    "s": [
+     "L_PSSET",
+     "L_PSSTR"
+    ],
+    "c": "high"
+   }
+  },
+  {
+   "from": "ac-capex",
+   "to": "ps",
+   "label": "is collected by",
+   "kind": "concept",
+   "how": {
+    "t": "Investment projects collect capital spending on WBS elements before capitalization.",
+    "s": [
+     "L_PSSTR"
+    ],
+    "c": "medium"
+   }
+  },
+  {
+   "from": "bank",
+   "to": "trm",
+   "label": "feeds",
+   "kind": "flow",
+   "how": {
+    "t": "Bank accounts and bank statements are sources of One Exposure, the base of the cash position.",
+    "s": [
+     "L_CFA"
+    ],
+    "c": "high"
+   }
+  },
+  {
+   "from": "gl",
+   "to": "grp",
+   "label": "is released to",
+   "kind": "flow",
+   "how": {
+    "t": "Company data in the universal journal is released into group reporting.",
+    "s": [
+     "L_GRPROC"
+    ],
+    "c": "high"
+   }
+  },
+  {
+   "from": "ac-consol",
+   "to": "grp",
+   "label": "is done by",
+   "kind": "concept",
+   "how": {
+    "t": "Intercompany and investment eliminations run in the Consolidation Monitor.",
+    "s": [
+     "L_GRPROC",
+     "IFRS_10"
+    ],
+    "c": "high"
+   }
   }
  ],
  "flows": [
@@ -34589,7 +35434,9 @@
     "tax",
     "aa",
     "inv",
-    "close"
+    "close",
+    "trm",
+    "grp"
    ],
    "color": [
     "#2f6fd6",
@@ -34637,7 +35484,8 @@
     "ewm",
     "pm",
     "tm",
-    "ibp"
+    "ibp",
+    "ps"
    ],
    "color": [
     "#0f8f7e",
@@ -39197,6 +40045,1022 @@
    ],
    "v": [
     "S/4HANA Cloud Public (2608)"
+   ]
+  },
+  "CJ30": {
+   "t": "Maintain original budget (project)",
+   "what": "Enters the original budget on a project's WBS elements, overall or by year as the budget profile allows.",
+   "how": [
+    "Enter the project.",
+    "Enter budget values per WBS element.",
+    "Save; availability control now checks against it if active."
+   ],
+   "why": "The approved funds for the project; spending is checked against it.",
+   "changes": [
+    [
+     "Status",
+     "Budget values on the WBS elements; no journal entry."
+    ]
+   ],
+   "pre": "Budget profile in the project profile.",
+   "ed": "Later changes go through supplements, returns or transfers once the original budget is locked.",
+   "s": [
+    "L_PSBUD"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "CJB1": {
+   "t": "Create settlement rules (WBS elements, collective)",
+   "what": "Generates settlement rules for WBS elements, for example to their responsible cost center.",
+   "how": [
+    "Select the project or WBS elements.",
+    "Run as a test.",
+    "Generate the rules."
+   ],
+   "why": "Settlement needs a rule on every object that settles.",
+   "changes": [
+    [
+     "Status",
+     "Settlement rules on the WBS elements."
+    ]
+   ],
+   "s": [
+    "L_PSPEC"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "CJB2": {
+   "t": "Change settlement rules (WBS elements, collective)",
+   "what": "Regenerates or changes settlement rules for WBS elements.",
+   "how": [
+    "Select the WBS elements.",
+    "Run as a test, then for real."
+   ],
+   "why": "Keeps rules in line with the project's receivers.",
+   "changes": [
+    [
+     "Status",
+     "Settlement rules changed."
+    ]
+   ],
+   "s": [
+    "L_PSPEC"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "PCP0": {
+   "t": "Edit posting run (payroll)",
+   "what": "Lists payroll posting runs so you can check, release and post their posting documents.",
+   "how": [
+    "Select the posting run.",
+    "Check the payroll posting documents.",
+    "Release them, then post to accounting."
+   ],
+   "why": "Payroll costs and liabilities reach the books only through the posting run.",
+   "changes": [
+    [
+     "Document",
+     "Accounting documents for payroll when posted."
+    ],
+    [
+     "GL",
+     "Salary expense and payroll liabilities."
+    ],
+    [
+     "CO",
+     "Costs on the employees' cost centers."
+    ]
+   ],
+   "pre": "Payroll run finished; live posting run created.",
+   "s": [
+    "L_PYPOST"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "SE11": {
+   "t": "ABAP Dictionary",
+   "what": "Creates and changes dictionary objects: tables, data elements, domains, views, search helps, lock objects.",
+   "how": [
+    "Choose the object type and name (customer names start with Y or Z).",
+    "Define fields with data elements, technical settings and keys.",
+    "Activate."
+   ],
+   "why": "Every program reads and writes data through dictionary definitions.",
+   "changes": [
+    [
+     "Status",
+     "Development object in the ABAP repository, recorded on a transport request. No business posting."
+    ]
+   ],
+   "s": [
+    "U_ABAPCLS"
+   ],
+   "pre": "Developer key and a package; a transport request for non-local objects.",
+   "v": [
+    "Classic ABAP: ECC and S/4HANA on-premise / Private"
+   ]
+  },
+  "SE16": {
+   "t": "Data Browser",
+   "what": "Shows the contents of a table or view with a selection screen.",
+   "how": [
+    "Enter the table name.",
+    "Fill the selection.",
+    "Run and read or download the rows."
+   ],
+   "why": "Quick look at data when checking a problem.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "U_ABAPCLS"
+   ],
+   "ed": "SE16N is the newer variant; access is usually restricted in production.",
+   "v": [
+    "Classic ABAP: ECC and S/4HANA on-premise / Private"
+   ]
+  },
+  "SE38": {
+   "t": "ABAP Editor",
+   "what": "Creates, edits, checks and runs ABAP report programs.",
+   "how": [
+    "Enter the program name.",
+    "Write or change the code.",
+    "Check, activate and run (F8)."
+   ],
+   "why": "Reports and utilities are written here.",
+   "changes": [
+    [
+     "Status",
+     "Development object in the ABAP repository, recorded on a transport request. No business posting."
+    ]
+   ],
+   "s": [
+    "U_ABAPCLS"
+   ],
+   "v": [
+    "Classic ABAP: ECC and S/4HANA on-premise / Private"
+   ]
+  },
+  "SE37": {
+   "t": "Function Builder",
+   "what": "Creates and tests function modules, including remote-enabled ones used as RFCs and BAPIs.",
+   "how": [
+    "Enter the function module and its function group.",
+    "Define import, export and table parameters and exceptions.",
+    "Write the code, activate, and test with the built-in test tool."
+   ],
+   "why": "Reusable logic that other programs, and remote systems, can call.",
+   "changes": [
+    [
+     "Status",
+     "Development object in the ABAP repository, recorded on a transport request. No business posting."
+    ]
+   ],
+   "s": [
+    "U_ABAPCLS"
+   ],
+   "v": [
+    "Classic ABAP: ECC and S/4HANA on-premise / Private"
+   ]
+  },
+  "SE24": {
+   "t": "Class Builder",
+   "what": "Creates and changes global ABAP classes and interfaces.",
+   "how": [
+    "Enter the class name.",
+    "Define attributes, methods and events.",
+    "Implement the methods and activate."
+   ],
+   "why": "Object-oriented ABAP; modern frameworks are class-based.",
+   "changes": [
+    [
+     "Status",
+     "Development object in the ABAP repository, recorded on a transport request. No business posting."
+    ]
+   ],
+   "s": [
+    "U_ABAPCLS"
+   ],
+   "v": [
+    "Classic ABAP: ECC and S/4HANA on-premise / Private"
+   ]
+  },
+  "SE80": {
+   "t": "Object Navigator",
+   "what": "One workbench for all repository objects of a package, program or function group.",
+   "how": [
+    "Choose a package or object.",
+    "Browse its objects in the tree.",
+    "Open any object in its editor."
+   ],
+   "why": "Development in one place instead of many transactions.",
+   "changes": [
+    [
+     "Status",
+     "Development object in the ABAP repository, recorded on a transport request. No business posting."
+    ]
+   ],
+   "s": [
+    "U_ABAPCLS"
+   ],
+   "v": [
+    "Classic ABAP: ECC and S/4HANA on-premise / Private"
+   ]
+  },
+  "SM30": {
+   "t": "Maintain table entries",
+   "what": "Maintains the entries of a table through its maintenance view.",
+   "how": [
+    "Enter the table or view.",
+    "Choose Maintain.",
+    "Add or change entries and save (a transport request may be asked for)."
+   ],
+   "why": "Customising and control tables are kept this way.",
+   "changes": [
+    [
+     "Status",
+     "Table entries changed; client-dependent customising tables record changes on a request."
+    ]
+   ],
+   "s": [
+    "U_ABAPCLS"
+   ],
+   "pre": "A table maintenance generator exists for the table.",
+   "v": [
+    "Classic ABAP: ECC and S/4HANA on-premise / Private"
+   ]
+  },
+  "SE71": {
+   "t": "SAPscript forms",
+   "what": "Creates and changes SAPscript layout sets for printed output.",
+   "how": [
+    "Enter the form.",
+    "Edit pages, windows and paragraph formats.",
+    "Activate."
+   ],
+   "why": "Older output forms such as invoices and purchase orders.",
+   "changes": [
+    [
+     "Status",
+     "Development object in the ABAP repository, recorded on a transport request. No business posting."
+    ]
+   ],
+   "s": [
+    "U_ABAPCLS"
+   ],
+   "v": [
+    "Classic ABAP: ECC and S/4HANA on-premise / Private"
+   ]
+  },
+  "SMARTFORMS": {
+   "t": "Smart Forms",
+   "what": "Designs forms graphically; activating a form generates a function module that prints it.",
+   "how": [
+    "Create the form and its interface.",
+    "Lay out pages, windows and texts.",
+    "Activate and test through the generated function module."
+   ],
+   "why": "Successor to SAPscript for printed output.",
+   "changes": [
+    [
+     "Status",
+     "Development object in the ABAP repository, recorded on a transport request. No business posting."
+    ]
+   ],
+   "s": [
+    "U_ABAPCLS"
+   ],
+   "v": [
+    "Classic ABAP: ECC and S/4HANA on-premise / Private"
+   ]
+  },
+  "SFP": {
+   "t": "Form Builder (Adobe forms)",
+   "what": "Designs PDF-based forms and their interfaces.",
+   "how": [
+    "Create the interface (the data passed in).",
+    "Create the form and design the layout.",
+    "Activate and test."
+   ],
+   "why": "PDF output and interactive forms.",
+   "changes": [
+    [
+     "Status",
+     "Development object in the ABAP repository, recorded on a transport request. No business posting."
+    ]
+   ],
+   "s": [
+    "U_ABAPCLS"
+   ],
+   "v": [
+    "Classic ABAP: ECC and S/4HANA on-premise / Private"
+   ]
+  },
+  "OX15": {
+   "t": "Define company",
+   "what": "Creates the company: the group unit that company codes are assigned to for consolidation.",
+   "how": [
+    "Copy or create the company.",
+    "Enter name, address and currency.",
+    "Save."
+   ],
+   "why": "Needed when several company codes belong to group entities.",
+   "changes": [
+    [
+     "Status",
+     "Customising or system setting. No business posting."
+    ]
+   ],
+   "s": [
+    "UGL1"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OX02": {
+   "t": "Define company code",
+   "what": "Creates or copies a company code: the legal unit with its own balance sheet.",
+   "how": [
+    "Copy an existing company code (recommended) or create one.",
+    "Enter name, country, currency and language.",
+    "Save; then assign chart of accounts, fiscal year variant and other settings."
+   ],
+   "why": "Every posting is made in a company code.",
+   "changes": [
+    [
+     "Status",
+     "Customising or system setting. No business posting."
+    ]
+   ],
+   "s": [
+    "UGL1"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OX16": {
+   "t": "Assign company code to company",
+   "what": "Links company codes to their company.",
+   "how": [
+    "Choose the company code.",
+    "Enter the company.",
+    "Save."
+   ],
+   "why": "Group structure for consolidation.",
+   "changes": [
+    [
+     "Status",
+     "Customising or system setting. No business posting."
+    ]
+   ],
+   "s": [
+    "UGL1"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OB13": {
+   "t": "Define chart of accounts",
+   "what": "Creates a chart of accounts: the list of G/L accounts with its length and language.",
+   "how": [
+    "Enter key, description, language and account length.",
+    "Set controlling integration.",
+    "Save; assign it to company codes."
+   ],
+   "why": "All company codes using it share account numbers and names.",
+   "changes": [
+    [
+     "Status",
+     "Customising or system setting. No business posting."
+    ]
+   ],
+   "s": [
+    "UGL2"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "EC02": {
+   "t": "Copy, delete, check plant",
+   "what": "Copies a plant with its dependent settings, or deletes or checks one.",
+   "how": [
+    "Choose Copy org. object.",
+    "Enter source and target plant.",
+    "Run; then complete the new plant's data."
+   ],
+   "why": "A new plant is set up fastest by copying.",
+   "changes": [
+    [
+     "Status",
+     "Customising or system setting. No business posting."
+    ]
+   ],
+   "s": [
+    "LPLANT"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "BP": {
+   "t": "Maintain business partner",
+   "what": "Creates and changes business partners in their roles, such as customer and supplier (FI and sales or purchasing).",
+   "how": [
+    "Choose person, organisation or group.",
+    "Choose the role, for example FI customer.",
+    "Enter general data, then company code and sales or purchasing data.",
+    "Save."
+   ],
+   "why": "In S/4HANA the business partner is the single entry point for customers and suppliers.",
+   "changes": [
+    [
+     "Status",
+     "Master data only. No posting."
+    ]
+   ],
+   "s": [
+    "UAR2"
+   ],
+   "pre": "BP groupings, number ranges and customer/vendor integration set up.",
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "BUCF": {
+   "t": "Business partner number ranges",
+   "what": "Defines number range intervals for business partners.",
+   "how": [
+    "Add an interval: number, from and to, external flag.",
+    "Save; assign it to a BP grouping."
+   ],
+   "why": "Partner numbers follow company rules and can match customer and supplier numbers.",
+   "changes": [
+    [
+     "Status",
+     "Customising or system setting. No business posting."
+    ]
+   ],
+   "s": [
+    "UAP2"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "SCC4": {
+   "t": "Client administration",
+   "what": "Sets a client's role (production, test, customising) and whether changes to customising and repository objects are allowed.",
+   "how": [
+    "Open the client.",
+    "Set the client role and change options.",
+    "Save."
+   ],
+   "why": "Protects production from direct changes; development clients allow recorded changes.",
+   "changes": [
+    [
+     "Status",
+     "Customising or system setting. No business posting."
+    ]
+   ],
+   "s": [
+    "LCLR"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "ECC 6.0"
+   ]
+  },
+  "STMS": {
+   "t": "Transport Management System",
+   "what": "Configures the transport domain, routes and import queues, and imports transport requests.",
+   "how": [
+    "Set up the domain controller and systems.",
+    "Define transport routes (for example development → quality → production).",
+    "Import requests from the import queue."
+   ],
+   "why": "Changes move through the landscape in a controlled way.",
+   "changes": [
+    [
+     "Status",
+     "System setting; imports change the target system."
+    ]
+   ],
+   "s": [
+    "L_TMS",
+    "L_TRP"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "ECC 6.0"
+   ]
+  },
+  "SE06": {
+   "t": "Set up Transport Organizer",
+   "what": "Post-installation steps for the Change and Transport Organizer, and system change options.",
+   "how": [
+    "Run the standard installation steps.",
+    "Set the system change option."
+   ],
+   "why": "Prepares a new system to record changes.",
+   "changes": [
+    [
+     "Status",
+     "Customising or system setting. No business posting."
+    ]
+   ],
+   "s": [
+    "L_TMS"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "ECC 6.0"
+   ]
+  },
+  "PFCG": {
+   "t": "Role maintenance",
+   "what": "Creates roles: menus, authorizations (generated profile) and user assignment.",
+   "how": [
+    "Create the role and its menu.",
+    "Maintain authorization values and generate the profile.",
+    "Assign users and run the user comparison."
+   ],
+   "why": "Users get access only through roles.",
+   "changes": [
+    [
+     "Status",
+     "Security setting. No business posting."
+    ]
+   ],
+   "s": [
+    "LAUTH",
+    "L_AUTH"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "ECC 6.0"
+   ]
+  },
+  "SU01": {
+   "t": "User maintenance",
+   "what": "Creates and changes a user: logon data, defaults, roles and profiles.",
+   "how": [
+    "Enter the user ID.",
+    "Maintain address, logon data and user type.",
+    "Assign roles; save."
+   ],
+   "why": "Every person or system that logs on needs a user.",
+   "changes": [
+    [
+     "Status",
+     "Security setting."
+    ]
+   ],
+   "s": [
+    "LAUTH"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "ECC 6.0"
+   ]
+  },
+  "SU10": {
+   "t": "User mass maintenance",
+   "what": "Changes many users at once, for example adding a role or locking them.",
+   "how": [
+    "Select the users.",
+    "Choose the change.",
+    "Save."
+   ],
+   "why": "Large changes without editing each user.",
+   "changes": [
+    [
+     "Status",
+     "Security setting."
+    ]
+   ],
+   "s": [
+    "LAUTH"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "ECC 6.0"
+   ]
+  },
+  "PFUD": {
+   "t": "User master data reconciliation",
+   "what": "Compares users with their roles so the generated profiles are up to date.",
+   "how": [
+    "Select roles or users.",
+    "Run the comparison."
+   ],
+   "why": "After role changes, users get the new authorizations only after the comparison.",
+   "changes": [
+    [
+     "Status",
+     "Security setting."
+    ]
+   ],
+   "s": [
+    "L_AUTH"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "ECC 6.0"
+   ]
+  },
+  "SU53": {
+   "t": "Display last failed authorization check",
+   "what": "Shows the authorization check that last failed for a user.",
+   "how": [
+    "Run it right after the error (for your own user or another user).",
+    "Read the object, field and values that were missing."
+   ],
+   "why": "Fast way to see which authorization a role lacks.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "L_AUTH"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "ECC 6.0"
+   ]
+  },
+  "SU56": {
+   "t": "Display user buffer",
+   "what": "Shows the authorizations currently in a user's buffer.",
+   "how": [
+    "Run it for the user.",
+    "Check whether an authorization is present."
+   ],
+   "why": "Checks whether the user really has the authorization.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "L_AUTH"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "ECC 6.0"
+   ]
+  },
+  "SEGW": {
+   "t": "SAP Gateway Service Builder",
+   "what": "Builds classic OData services: data model, generated runtime classes and implementation.",
+   "how": [
+    "Create a project.",
+    "Define the data model (entities, sets, associations) or import it.",
+    "Generate the runtime artefacts and implement the methods."
+   ],
+   "why": "Exposes SAP data as OData for Fiori apps and other clients.",
+   "changes": [
+    [
+     "Status",
+     "Development object in the ABAP repository, recorded on a transport request. No business posting."
+    ]
+   ],
+   "s": [
+    "LGW"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "ECC 6.0"
+   ]
+  },
+  "/IWFND/MAINT_SERVICE": {
+   "t": "Activate and maintain services (Gateway)",
+   "what": "Registers and activates OData services in the Gateway hub and assigns system aliases.",
+   "how": [
+    "Add the service from the back-end system.",
+    "Activate its ICF node.",
+    "Check the system alias."
+   ],
+   "why": "An OData service is reachable only once registered and active.",
+   "changes": [
+    [
+     "Status",
+     "System setting."
+    ]
+   ],
+   "s": [
+    "L_GW"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "ECC 6.0"
+   ]
+  },
+  "/IWFND/GW_CLIENT": {
+   "t": "Gateway client",
+   "what": "Sends test requests to OData services and shows the responses.",
+   "how": [
+    "Enter the request URI and method.",
+    "Execute.",
+    "Read the response and status."
+   ],
+   "why": "Test a service without a front end.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "L_GW"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "ECC 6.0"
+   ]
+  },
+  "/IWFND/ERROR_LOG": {
+   "t": "Gateway error log",
+   "what": "Shows OData errors with their context, for the hub and the back end.",
+   "how": [
+    "Filter by user or time.",
+    "Open an entry and read the error and call stack."
+   ],
+   "why": "First stop when a Fiori app shows an OData error.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "L_GW"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "ECC 6.0"
+   ]
+  },
+  "/IWFND/V4_ADMIN": {
+   "t": "Activate and maintain services (OData V4)",
+   "what": "Publishes OData V4 service groups.",
+   "how": [
+    "Choose Publish Service Groups.",
+    "Select the group and system alias.",
+    "Publish."
+   ],
+   "why": "OData V4 services are published by service group.",
+   "changes": [
+    [
+     "Status",
+     "System setting."
+    ]
+   ],
+   "s": [
+    "L_GW"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "SM59": {
+   "t": "RFC destinations",
+   "what": "Creates and tests connections to other systems for remote function calls.",
+   "how": [
+    "Choose the connection type (for example 3 for ABAP systems).",
+    "Enter host, system number and logon data.",
+    "Save and run the connection test."
+   ],
+   "why": "RFCs, BAPIs and IDocs all travel over these destinations.",
+   "changes": [
+    [
+     "Status",
+     "System setting."
+    ]
+   ],
+   "s": [
+    "H_IDOC"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "ECC 6.0"
+   ]
+  },
+  "WE21": {
+   "t": "Ports in IDoc processing",
+   "what": "Defines ports, such as transactional RFC ports pointing to an RFC destination.",
+   "how": [
+    "Choose the port type.",
+    "Enter the RFC destination.",
+    "Save."
+   ],
+   "why": "IDocs leave the system through a port.",
+   "changes": [
+    [
+     "Status",
+     "System setting."
+    ]
+   ],
+   "s": [
+    "H_IDOC"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "ECC 6.0"
+   ]
+  },
+  "WE20": {
+   "t": "Partner profiles",
+   "what": "Defines, per partner, which IDoc message types go in or out, through which port and how they are processed.",
+   "how": [
+    "Choose partner type and number.",
+    "Add outbound or inbound parameters: message type, port, IDoc type.",
+    "Save."
+   ],
+   "why": "Without a partner profile no IDoc is sent or processed.",
+   "changes": [
+    [
+     "Status",
+     "System setting."
+    ]
+   ],
+   "s": [
+    "H_IDOC"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "ECC 6.0"
+   ]
+  },
+  "WE02": {
+   "t": "IDoc list",
+   "what": "Displays IDocs with their status, segments and data.",
+   "how": [
+    "Select by date, message type or status.",
+    "Open an IDoc and read its status records."
+   ],
+   "why": "Monitoring and error analysis of interfaces.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "H_IDOC"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "ECC 6.0"
+   ]
+  },
+  "/SDF/RC_START_CHECK": {
+   "t": "Simplification item check",
+   "what": "Runs the simplification item checks for a planned S/4HANA conversion and lists items that need action.",
+   "how": [
+    "Load the latest simplification item catalog.",
+    "Choose the target release and run the relevance and consistency checks.",
+    "Work through the items flagged."
+   ],
+   "why": "Finds the business data and functions that must change before conversion.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed. Fixing items changes data."
+    ]
+   ],
+   "s": [
+    "M_SIC"
+   ],
+   "v": [
+    "ECC 6.0 → S/4HANA"
+   ]
+  },
+  "SNOTE": {
+   "t": "Note Assistant",
+   "what": "Downloads and implements SAP Notes with code corrections.",
+   "how": [
+    "Download the note.",
+    "Check prerequisites.",
+    "Implement and record on a transport request."
+   ],
+   "why": "Applies SAP corrections such as the check framework.",
+   "changes": [
+    [
+     "Status",
+     "Repository change recorded on a transport request."
+    ]
+   ],
+   "s": [
+    "M_SIC"
+   ],
+   "v": [
+    "ECC 6.0 → S/4HANA"
+   ]
+  },
+  "SPDD": {
+   "t": "Modification adjustment (Dictionary)",
+   "what": "During an upgrade or conversion, adjusts modified dictionary objects to the new SAP version.",
+   "how": [
+    "Review each modified object.",
+    "Keep or return to standard.",
+    "Record the decisions on a transport request."
+   ],
+   "why": "Prevents data loss from modified tables during the upgrade.",
+   "changes": [
+    [
+     "Status",
+     "Repository change."
+    ]
+   ],
+   "s": [
+    "M_CCA"
+   ],
+   "v": [
+    "ECC 6.0 → S/4HANA"
+   ]
+  },
+  "SYCM": {
+   "t": "Simplification database",
+   "what": "Imports the simplification database used by custom code checks.",
+   "how": [
+    "Download the database from SAP.",
+    "Import it."
+   ],
+   "why": "Custom code checks need it to find uses of changed objects.",
+   "changes": [
+    [
+     "Status",
+     "Customising or system setting. No business posting."
+    ]
+   ],
+   "s": [
+    "M_CCA"
+   ],
+   "v": [
+    "ECC 6.0 → S/4HANA"
+   ]
+  },
+  "ATC": {
+   "t": "ABAP Test Cockpit",
+   "what": "Runs checks on custom code, such as S/4HANA readiness checks, and lists findings.",
+   "how": [
+    "Choose the check variant.",
+    "Select the objects or packages.",
+    "Run and review findings."
+   ],
+   "why": "Shows what custom code must change for S/4HANA.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "M_CCA"
+   ],
+   "v": [
+    "ECC 6.0 → S/4HANA"
+   ]
+  },
+  "SPAU": {
+   "t": "Modification adjustment (repository)",
+   "what": "After an upgrade, adjusts modified programs and other repository objects.",
+   "how": [
+    "Review each modified object.",
+    "Adopt the modification or reset to standard.",
+    "Record on a transport request."
+   ],
+   "why": "Keeps or drops your modifications against the new SAP code.",
+   "changes": [
+    [
+     "Status",
+     "Repository change."
+    ]
+   ],
+   "s": [
+    "M_CCA"
+   ],
+   "v": [
+    "ECC 6.0 → S/4HANA"
    ]
   }
  },
@@ -45120,6 +46984,1033 @@
    ],
    "v": [
     "S/4HANA (all)",
+    "Illustration (sample amounts)"
+   ]
+  },
+  {
+   "id": "psinv",
+   "node": "ps",
+   "nodes": [
+    "aa",
+    "cca",
+    "ac-capex"
+   ],
+   "level": "Advanced",
+   "cur": "INR",
+   "title": "IT rollout project: part capitalised, part expensed",
+   "situation": "A project buys servers (capitalised) and pays for training (not capitalised). The WBS element for hardware settles to an asset under construction, the training element to the IT cost center.",
+   "steps": [
+    {
+     "t": "Build the project",
+     "node": "ps",
+     "what": "Project Builder: two account assignment WBS elements."
+    },
+    {
+     "t": "Budget",
+     "tc": "CJ30",
+     "node": "ps",
+     "what": "Original budget."
+    },
+    {
+     "t": "Post costs",
+     "tc": "FB60",
+     "node": "ap",
+     "what": "Supplier invoices on the WBS elements.",
+     "je": 0
+    },
+    {
+     "t": "Settlement rules",
+     "tc": "CJB1",
+     "node": "ps",
+     "what": "Hardware → AuC, training → cost center."
+    },
+    {
+     "t": "Period-end settlement",
+     "node": "ps",
+     "what": "Capital part to the AuC (FI document), training to the cost center.",
+     "je": 1
+    }
+   ],
+   "je": [
+    {
+     "when": "Supplier invoices on the project",
+     "lines": [
+      [
+       "Hardware costs (WBS)",
+       800000,
+       0
+      ],
+      [
+       "Training costs (WBS)",
+       150000,
+       0
+      ],
+      [
+       "Supplier",
+       0,
+       950000
+      ]
+     ]
+    },
+    {
+     "when": "Settlement",
+     "lines": [
+      [
+       "Asset under construction",
+       800000,
+       0
+      ],
+      [
+       "IT cost center (training)",
+       150000,
+       0
+      ],
+      [
+       "WBS elements (credit)",
+       0,
+       950000
+      ]
+     ],
+     "note": "The AuC part is an FI posting; the cost center part stays in Controlling."
+    }
+   ],
+   "sim": {
+    "note": "Change the split.",
+    "inputs": [
+     {
+      "k": "h",
+      "l": "Hardware (capital)",
+      "v": 800000
+     },
+     {
+      "k": "t",
+      "l": "Training (expense)",
+      "v": 150000
+     }
+    ],
+    "entries": [
+     {
+      "when": "Supplier invoices",
+      "lines": [
+       [
+        "Hardware costs (WBS)",
+        "h",
+        ""
+       ],
+       [
+        "Training costs (WBS)",
+        "t",
+        ""
+       ],
+       [
+        "Supplier",
+        "",
+        "h+t"
+       ]
+      ]
+     },
+     {
+      "when": "Settlement",
+      "lines": [
+       [
+        "Asset under construction",
+        "h",
+        ""
+       ],
+       [
+        "IT cost center (training)",
+        "t",
+        ""
+       ],
+       [
+        "WBS elements (credit)",
+        "",
+        "h+t"
+       ]
+      ]
+     }
+    ]
+   },
+   "changes": [
+    [
+     "PS",
+     "WBS elements collect costs and end at zero after settlement."
+    ],
+    [
+     "FI",
+     "AuC on the balance sheet."
+    ],
+    [
+     "CO",
+     "Training on the cost center."
+    ]
+   ],
+   "errors": [
+    [
+     "Settlement error: no rule",
+     "Generate rules (CJB1) first."
+    ],
+    [
+     "Budget exceeded",
+     "Availability control: a supplement or transfer is needed."
+    ]
+   ],
+   "interview": [
+    [
+     "Direct or multi-level project settlement?",
+     "Direct sends each object to its own receiver; multi-level settles to the top WBS element first, which then settles."
+    ]
+   ],
+   "s": [
+    "L_PSSET",
+    "L_PSSTR",
+    "L_PSBUD",
+    "L_PSPEC"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "Illustration (sample amounts)"
+   ]
+  },
+  {
+   "id": "ewmgr",
+   "node": "ewm",
+   "nodes": [
+    "mm"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "Goods receipt through the EWM warehouse",
+   "situation": "40 cartons at 1,250 arrive for a purchase order whose items require an inbound delivery.",
+   "steps": [
+    {
+     "t": "Inbound delivery",
+     "node": "ewm",
+     "what": "Created for the PO; distributed to EWM."
+    },
+    {
+     "t": "Post goods receipt",
+     "node": "ewm",
+     "what": "Material and accounting documents in S/4HANA.",
+     "je": 0
+    },
+    {
+     "t": "Putaway warehouse tasks",
+     "node": "ewm",
+     "what": "Grouped into warehouse orders; stock moves from the dock to its bin."
+    },
+    {
+     "t": "Confirm the tasks",
+     "node": "ewm",
+     "what": "Differences need an exception code."
+    }
+   ],
+   "je": [
+    {
+     "when": "Goods receipt",
+     "lines": [
+      [
+       "Stock",
+       50000,
+       0
+      ],
+      [
+       "GR/IR clearing",
+       0,
+       50000
+      ]
+     ]
+    }
+   ],
+   "sim": {
+    "note": "Bin moves inside the warehouse post nothing in accounting.",
+    "inputs": [
+     {
+      "k": "q",
+      "l": "Cartons",
+      "v": 40
+     },
+     {
+      "k": "p",
+      "l": "Price",
+      "v": 1250
+     }
+    ],
+    "entries": [
+     {
+      "when": "Goods receipt",
+      "lines": [
+       [
+        "Stock",
+        "q*p",
+        ""
+       ],
+       [
+        "GR/IR clearing",
+        "",
+        "q*p"
+       ]
+      ]
+     },
+     {
+      "when": "Putaway: no accounting entry",
+      "msg": 1,
+      "if": "q>0",
+      "lines": []
+     }
+    ]
+   },
+   "changes": [
+    [
+     "EWM",
+     "Warehouse tasks and orders; stock moves bin to bin."
+    ],
+    [
+     "MM",
+     "Material document at goods receipt."
+    ],
+    [
+     "FI",
+     "Stock and GR/IR at goods receipt only."
+    ]
+   ],
+   "errors": [
+    [
+     "Goods receipt not possible",
+     "No inbound delivery although the PO item needs one."
+    ]
+   ],
+   "interview": [
+    [
+     "When does EWM stock appear in accounting?",
+     "At goods receipt posting; putaway between bins posts no accounting document."
+    ]
+   ],
+   "s": [
+    "L_EWMGR"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "Illustration (sample amounts)"
+   ]
+  },
+  {
+   "id": "tmfreight",
+   "node": "tm",
+   "nodes": [
+    "ap"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "Carrier freight: accrual, then invoice",
+   "situation": "A carrier moves a freight order for an agreed 18,000. The freight settlement document creates the accrual; the carrier invoice later turns it into a payable.",
+   "steps": [
+    {
+     "t": "Freight order executed",
+     "node": "tm",
+     "what": "Charges calculated from the freight agreement."
+    },
+    {
+     "t": "Freight settlement document",
+     "node": "tm",
+     "what": "Posted to MM: purchase order and service entry sheet; accrual posted.",
+     "je": 0
+    },
+    {
+     "t": "Carrier invoice",
+     "tc": "MIRO",
+     "node": "ap",
+     "what": "Manual or evaluated receipt settlement.",
+     "je": 1
+    }
+   ],
+   "je": [
+    {
+     "when": "Service accepted (accrual)",
+     "lines": [
+      [
+       "Freight expense",
+       18000,
+       0
+      ],
+      [
+       "GR/IR clearing (freight accrual)",
+       0,
+       18000
+      ]
+     ]
+    },
+    {
+     "when": "Carrier invoice",
+     "lines": [
+      [
+       "GR/IR clearing (freight accrual)",
+       18000,
+       0
+      ],
+      [
+       "Carrier",
+       0,
+       18000
+      ]
+     ]
+    }
+   ],
+   "sim": {
+    "note": "Change the freight charge.",
+    "inputs": [
+     {
+      "k": "f",
+      "l": "Freight charge",
+      "v": 18000
+     }
+    ],
+    "entries": [
+     {
+      "when": "Accrual",
+      "lines": [
+       [
+        "Freight expense",
+        "f",
+        ""
+       ],
+       [
+        "GR/IR clearing (freight accrual)",
+        "",
+        "f"
+       ]
+      ]
+     },
+     {
+      "when": "Invoice",
+      "lines": [
+       [
+        "GR/IR clearing (freight accrual)",
+        "f",
+        ""
+       ],
+       [
+        "Carrier",
+        "",
+        "f"
+       ]
+      ]
+     }
+    ]
+   },
+   "changes": [
+    [
+     "TM",
+     "Freight order and settlement document."
+    ],
+    [
+     "MM",
+     "Technical purchase order and service entry sheet."
+    ],
+    [
+     "FI",
+     "Accrual, then payable."
+    ]
+   ],
+   "errors": [
+    [
+     "No accrual",
+     "Freight settlement document not transferred (background job not run)."
+    ]
+   ],
+   "interview": [
+    [
+     "Why does a freight settlement document create a purchase order?",
+     "For technical reasons: the service entry sheet posts the accrual, and invoice verification in MM clears it."
+    ]
+   ],
+   "s": [
+    "L_TMSET",
+    "L_TMFF"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "Illustration (sample amounts)"
+   ]
+  },
+  {
+   "id": "ftd",
+   "node": "trm",
+   "nodes": [
+    "bank"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "Surplus cash put on a fixed-term deposit",
+   "situation": "The Cash Flow Analyzer shows a surplus of 50,00,000 for three months. Treasury places it on a 90-day fixed-term deposit at 7% a year.",
+   "steps": [
+    {
+     "t": "Check the cash position",
+     "node": "trm",
+     "what": "Cash Flow Analyzer, liquidity forecast."
+    },
+    {
+     "t": "Create the deposit",
+     "node": "trm",
+     "what": "Create Fixed Term Deposit.",
+     "je": 0
+    },
+    {
+     "t": "Maturity",
+     "node": "trm",
+     "what": "Principal and interest come back.",
+     "je": 1
+    }
+   ],
+   "je": [
+    {
+     "when": "Deposit placed",
+     "lines": [
+      [
+       "Fixed-term deposit",
+       5000000,
+       0
+      ],
+      [
+       "Bank",
+       0,
+       5000000
+      ]
+     ]
+    },
+    {
+     "when": "Maturity with interest",
+     "lines": [
+      [
+       "Bank",
+       5086301,
+       0
+      ],
+      [
+       "Fixed-term deposit",
+       0,
+       5000000
+      ],
+      [
+       "Interest income",
+       0,
+       86301
+      ]
+     ]
+    }
+   ],
+   "sim": {
+    "note": "Interest = amount × rate × days / 365 (simple interest).",
+    "inputs": [
+     {
+      "k": "a",
+      "l": "Amount",
+      "v": 5000000
+     },
+     {
+      "k": "r",
+      "l": "Rate % a year",
+      "v": 7
+     },
+     {
+      "k": "n",
+      "l": "Days",
+      "v": 90
+     }
+    ],
+    "vars": [
+     [
+      "i",
+      "round(a*r/100*n/365)"
+     ]
+    ],
+    "entries": [
+     {
+      "when": "Deposit placed",
+      "lines": [
+       [
+        "Fixed-term deposit",
+        "a",
+        ""
+       ],
+       [
+        "Bank",
+        "",
+        "a"
+       ]
+      ]
+     },
+     {
+      "when": "Maturity",
+      "lines": [
+       [
+        "Bank",
+        "a+i",
+        ""
+       ],
+       [
+        "Fixed-term deposit",
+        "",
+        "a"
+       ],
+       [
+        "Interest income",
+        "",
+        "i"
+       ]
+      ]
+     }
+    ]
+   },
+   "changes": [
+    [
+     "Treasury",
+     "Deal with its flows in One Exposure."
+    ],
+    [
+     "FI",
+     "Deposit as a financial asset; interest income at maturity."
+    ]
+   ],
+   "errors": [
+    [
+     "Deal not in the forecast",
+     "Flows not yet updated in One Exposure."
+    ]
+   ],
+   "interview": [
+    [
+     "How is a commercial paper different from a fixed-term deposit?",
+     "No interest is paid during the term; the agreed amount is repaid at the end."
+    ]
+   ],
+   "s": [
+    "L_MMKT",
+    "L_CFA"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "Illustration (sample amounts)"
+   ]
+  },
+  {
+   "id": "icelim",
+   "node": "grp",
+   "nodes": [
+    "ac-consol"
+   ],
+   "level": "Advanced",
+   "cur": "INR",
+   "title": "Intercompany sale eliminated in group reporting",
+   "situation": "Company A sells services to its sister company B for 10,00,000. B has not paid yet. In the group accounts the sale, the cost and the balances must disappear.",
+   "steps": [
+    {
+     "t": "Release company data",
+     "node": "grp",
+     "what": "Data Monitor."
+    },
+    {
+     "t": "Match intercompany",
+     "node": "grp",
+     "what": "A's receivable vs B's payable; A's revenue vs B's expense."
+    },
+    {
+     "t": "Eliminate",
+     "node": "grp",
+     "what": "Consolidation Monitor.",
+     "je": 0
+    }
+   ],
+   "je": [
+    {
+     "when": "Elimination entries (group level only)",
+     "lines": [
+      [
+       "Intercompany revenue (A)",
+       1000000,
+       0
+      ],
+      [
+       "Intercompany expense (B)",
+       0,
+       1000000
+      ],
+      [
+       "Intercompany payable (B)",
+       1000000,
+       0
+      ],
+      [
+       "Intercompany receivable (A)",
+       0,
+       1000000
+      ]
+     ]
+    }
+   ],
+   "sim": {
+    "note": "Change the amount.",
+    "inputs": [
+     {
+      "k": "a",
+      "l": "Intercompany amount",
+      "v": 1000000
+     }
+    ],
+    "entries": [
+     {
+      "when": "Elimination",
+      "lines": [
+       [
+        "Intercompany revenue (A)",
+        "a",
+        ""
+       ],
+       [
+        "Intercompany expense (B)",
+        "",
+        "a"
+       ],
+       [
+        "Intercompany payable (B)",
+        "a",
+        ""
+       ],
+       [
+        "Intercompany receivable (A)",
+        "",
+        "a"
+       ]
+      ]
+     }
+    ]
+   },
+   "changes": [
+    [
+     "Group reporting",
+     "Eliminated posting level; company books unchanged."
+    ]
+   ],
+   "errors": [
+    [
+     "Difference in matching",
+     "A and B booked different amounts or dates; reconcile before eliminating."
+    ]
+   ],
+   "interview": [
+    [
+     "Why eliminate intercompany sales?",
+     "The group can't earn revenue from itself; consolidated statements show the group as one entity."
+    ]
+   ],
+   "s": [
+    "L_GRPROC",
+    "L_GRELIM",
+    "IFRS_10"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "Illustration (sample amounts)"
+   ]
+  },
+  {
+   "id": "paypost",
+   "node": "hcm4",
+   "nodes": [
+    "cca",
+    "bank"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "Monthly payroll posted to accounting",
+   "situation": "Gross salaries are 12,00,000. Employee deductions (tax, provident fund) are 1,80,000. Net pay goes to the bank.",
+   "steps": [
+    {
+     "t": "Payroll run",
+     "node": "hcm4",
+     "what": "Results per employee."
+    },
+    {
+     "t": "Posting run, check and release",
+     "tc": "PCP0",
+     "node": "hcm4",
+     "what": "Simulation first, then live.",
+     "je": 0
+    },
+    {
+     "t": "Pay net salaries",
+     "node": "bank",
+     "what": "Bank transfer.",
+     "je": 1
+    }
+   ],
+   "je": [
+    {
+     "when": "Payroll posting",
+     "lines": [
+      [
+       "Salary expense (cost centers)",
+       1200000,
+       0
+      ],
+      [
+       "Deductions payable (tax, PF)",
+       0,
+       180000
+      ],
+      [
+       "Net salaries payable",
+       0,
+       1020000
+      ]
+     ]
+    },
+    {
+     "when": "Payment",
+     "lines": [
+      [
+       "Net salaries payable",
+       1020000,
+       0
+      ],
+      [
+       "Bank",
+       0,
+       1020000
+      ]
+     ]
+    }
+   ],
+   "sim": {
+    "note": "Change gross pay and deductions. Employer contributions are left out.",
+    "inputs": [
+     {
+      "k": "g",
+      "l": "Gross salaries",
+      "v": 1200000
+     },
+     {
+      "k": "x",
+      "l": "Deductions",
+      "v": 180000
+     }
+    ],
+    "entries": [
+     {
+      "when": "Payroll posting",
+      "lines": [
+       [
+        "Salary expense (cost centers)",
+        "g",
+        ""
+       ],
+       [
+        "Deductions payable (tax, PF)",
+        "",
+        "x"
+       ],
+       [
+        "Net salaries payable",
+        "",
+        "g-x"
+       ]
+      ]
+     },
+     {
+      "when": "Payment",
+      "lines": [
+       [
+        "Net salaries payable",
+        "g-x",
+        ""
+       ],
+       [
+        "Bank",
+        "",
+        "g-x"
+       ]
+      ]
+     }
+    ]
+   },
+   "changes": [
+    [
+     "Payroll",
+     "Posting run and documents."
+    ],
+    [
+     "FI",
+     "Expense and liabilities, then payment."
+    ],
+    [
+     "CO",
+     "Salaries on the employees' cost centers."
+    ]
+   ],
+   "errors": [
+    [
+     "Posting run shows errors",
+     "Missing account assignment for a wage type, or a locked cost center; fix and create a new run."
+    ]
+   ],
+   "interview": [
+    [
+     "Why simulate the payroll posting run first?",
+     "To check the posting documents for errors before the live run creates them."
+    ]
+   ],
+   "s": [
+    "L_PYPOST"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)",
+    "Illustration (sample amounts)"
+   ]
+  },
+  {
+   "id": "concurexp",
+   "node": "concur",
+   "nodes": [
+    "ap",
+    "cca"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "Travel expense report from SAP Concur to the books",
+   "situation": "An employee claims hotel 9,000 and taxi 1,500 paid personally. The report is approved and posts to SAP with the employee's cost center.",
+   "steps": [
+    {
+     "t": "Submit and approve the report",
+     "node": "concur",
+     "what": "Expense Processor is the last workflow step."
+    },
+    {
+     "t": "Financial posting to SAP",
+     "node": "concur",
+     "what": "Accounts from direct or symbolic codes.",
+     "je": 0
+    },
+    {
+     "t": "Reimburse the employee",
+     "node": "bank",
+     "what": "Payment.",
+     "je": 1
+    }
+   ],
+   "je": [
+    {
+     "when": "Expense report posted",
+     "lines": [
+      [
+       "Travel expense (cost center)",
+       10500,
+       0
+      ],
+      [
+       "Employee reimbursement payable",
+       0,
+       10500
+      ]
+     ]
+    },
+    {
+     "when": "Reimbursement",
+     "lines": [
+      [
+       "Employee reimbursement payable",
+       10500,
+       0
+      ],
+      [
+       "Bank",
+       0,
+       10500
+      ]
+     ]
+    }
+   ],
+   "sim": {
+    "note": "Change the amounts.",
+    "inputs": [
+     {
+      "k": "h",
+      "l": "Hotel",
+      "v": 9000
+     },
+     {
+      "k": "t",
+      "l": "Taxi",
+      "v": 1500
+     }
+    ],
+    "entries": [
+     {
+      "when": "Expense report posted",
+      "lines": [
+       [
+        "Travel expense (cost center)",
+        "h+t",
+        ""
+       ],
+       [
+        "Employee reimbursement payable",
+        "",
+        "h+t"
+       ]
+      ]
+     },
+     {
+      "when": "Reimbursement",
+      "lines": [
+       [
+        "Employee reimbursement payable",
+        "h+t",
+        ""
+       ],
+       [
+        "Bank",
+        "",
+        "h+t"
+       ]
+      ]
+     }
+    ]
+   },
+   "changes": [
+    [
+     "Concur",
+     "Report status posted."
+    ],
+    [
+     "FI",
+     "Expense and amount owed to the employee."
+    ],
+    [
+     "CO",
+     "Employee's cost center."
+    ]
+   ],
+   "errors": [
+    [
+     "\"Reports Financial Posting Failed\"",
+     "Expense Processors correct the report; it is reposted after full approval."
+    ],
+    [
+     "Tax posting fails",
+     "Tax reclaim code missing."
+    ]
+   ],
+   "interview": [
+    [
+     "What must be the last step of the Concur approval workflow for posting?",
+     "The Expense Processor step."
+    ]
+   ],
+   "s": [
+    "L_CONFI"
+   ],
+   "v": [
+    "Cloud (SaaS)",
     "Illustration (sample amounts)"
    ]
   }

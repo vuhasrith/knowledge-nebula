@@ -2,6 +2,28 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 6.8.0 (2026-12-15)
+
+- Every T-code on a Run row in the guide now has a card: 40 more for ABAP development (SE11, SE38, SE37, SE24, SE80, SM30, forms), organisational setup (OX15, OX02, OX16, OB13, EC02), business partner (BP, BUCF), system landscape and transports (SCC4, STMS, SE06), roles and users (PFCG, SU01, SU10, PFUD, SU53, SU56), OData and Gateway (SEGW, /IWFND/ services), RFC and IDoc (SM59, WE21, WE20, WE02) and S/4HANA conversion (/SDF/RC_START_CHECK, SNOTE, SPDD, SYCM, ATC, SPAU).
+- T-codes containing a slash (V/08, /IWFND/MAINT_SERVICE, /SDF/RC_START_CHECK) are now read as one code.
+- Interview practice picks up all new cards and scenarios automatically; the PDF now has every card and scenario of batches 6.0 to 6.8.
+
+## 6.7.0 (2026-12-15)
+
+- New topic: Treasury and cash management (Cash Flow Analyzer, One Exposure, bank account groups and liquidity items, money market deals such as fixed-term deposits).
+- New topic: Group reporting (data collection from the universal journal, currency translation, intercompany matching and elimination, investment elimination, Data Monitor and Consolidation Monitor).
+- Payroll posting to accounting (posting run, PCP0 card) on SAP HCM for S/4HANA; Spend (SAP Ariba Buying steps, SAP Concur financial posting, SAP Fieldglass contingent workflow) and SAP Sales Cloud lead-to-opportunity now have Run steps.
+- 4 new scenarios: fixed-term deposit, intercompany sale eliminated in group reporting, payroll posting, expense report from SAP Concur.
+- Sources added: 8 SAP Learning lessons.
+
+## 6.6.0 (2026-12-15)
+
+- New topic: Project System (projects, WBS elements and their operative indicators, networks, budget and availability control, period-end and settlement to assets under construction or cost centers), with cards for CJ30, CJB1 and CJB2.
+- Warehouse (EWM): goods receipt steps, warehouse tasks and orders, synchronous goods receipt in embedded EWM, Warehouse Management Monitor.
+- Transportation Management: freight units, freight orders, planning in the Transportation Cockpit, tendering, freight settlement documents and accruals.
+- 3 new scenarios: investment project settled to an asset under construction and a cost center, goods receipt through EWM, carrier freight cost with accrual and invoice.
+- Sources added: 8 SAP Learning lessons (project structures, WBS, budgeting, settlement, period-end, EWM goods receipt, freight settlement, TM features).
+
 ## 6.5.0 (2026-12-15)
 
 - Production, Quality and Maintenance T-code cards: every T-code on their Run rows now has a card (MD04, MD01N, MF60, CO27, CO11N, CO03, QP03, CO99).

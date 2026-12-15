@@ -90,7 +90,9 @@ def eval_expr(src, names):
 
 
 def split_codes(x):
-    return [k.strip() for k in str(x or "").replace(",", "/").split("/") if k.strip()]
+    """Codes in a row are separated by " / " (spaces around) or commas; V/08 and /IWFND/... stay whole."""
+    import re
+    return [k.strip() for k in re.split(r"\s+/\s+|,", str(x or "")) if k.strip()]
 
 
 def coverage(data):
