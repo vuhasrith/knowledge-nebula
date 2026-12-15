@@ -2,6 +2,15 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 6.2.0 (2026-12-15)
+
+- New topic: Internal orders (order types, statuses, budget and availability control, settlement, investment orders with assets under construction). The internal order material and its configuration steps moved here from Cost center accounting, which is now named for what it covers.
+- Controlling T-code cards: every T-code on a Controlling Run row now has a card: cost centers (KS01–KS03), assessment and distribution cycles (KSU1, KSU2, KSU5, KSV1, KSV2, KSV5), activity allocation (KB21N), profit centers (KE51–KE53, FAGLSKF), costing run and price update (CK40N, CK24), variance calculation (KKS1H), billing release (VFX3), internal orders (KO01, KO02, KO22, KOB1N, KO88).
+- Asset Accounting: Asset Explorer (AW01N) and asset under construction distribution and settlement (AIAB, AIBU) added with cards, so Finance stays fully covered.
+- 2 new accounting concepts: Capital vs revenue spending, and Standard costing and variances.
+- 7 new Controlling scenarios with posting simulators: trade fair on a budgeted internal order, building an office through an asset under construction, IT cost sharing by headcount, maintenance hours at a set rate, new standard cost, production variance, one sale in Margin Analysis.
+- Sources added: SAP Help on order settlement and 5 SAP Learning lessons (internal order master data, budgeting, mark and release, costing runs, assets under construction).
+
 ## 6.1.1 (2026-12-15)
 
 - Map engine 6.1: areas laid out as a flat galaxy disc spaced by size, so they no longer overlap; area names never sit on top of each other; only area names show at the overview.

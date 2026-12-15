@@ -1,8 +1,20 @@
 {
  "meta": {
-  "guideVersion": "6.1.1",
+  "guideVersion": "6.2.0",
   "lastUpdated": "2026-12-15",
   "changelog": [
+   {
+    "version": "6.2.0",
+    "date": "2026-12-15",
+    "changes": [
+     "New topic: Internal orders (order types, statuses, budget and availability control, settlement, investment orders with assets under construction). The internal order material and its configuration steps moved here from Cost center accounting, which is now named for what it covers.",
+     "Controlling T-code cards: every T-code on a Controlling Run row now has a card: cost centers (KS01–KS03), assessment and distribution cycles (KSU1, KSU2, KSU5, KSV1, KSV2, KSV5), activity allocation (KB21N), profit centers (KE51–KE53, FAGLSKF), costing run and price update (CK40N, CK24), variance calculation (KKS1H), billing release (VFX3), internal orders (KO01, KO02, KO22, KOB1N, KO88).",
+     "Asset Accounting: Asset Explorer (AW01N) and asset under construction distribution and settlement (AIAB, AIBU) added with cards, so Finance stays fully covered.",
+     "2 new accounting concepts: Capital vs revenue spending, and Standard costing and variances.",
+     "7 new Controlling scenarios with posting simulators: trade fair on a budgeted internal order, building an office through an asset under construction, IT cost sharing by headcount, maintenance hours at a set rate, new standard cost, production variance, one sale in Margin Analysis.",
+     "Sources added: SAP Help on order settlement and 5 SAP Learning lessons (internal order master data, budgeting, mark and release, costing runs, assets under construction)."
+    ]
+   },
    {
     "version": "6.1.1",
     "date": "2026-12-15",
@@ -355,8 +367,8 @@
    "SAP changes quickly. Always check against SAP Help and the SAP Notes for your release before configuring a real system. Tax rates and legal rules (for example India GST) change by notification, so check the official government source too.",
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
-  "contentVersion": "3.9.0",
-  "appVersion": "6.1.0",
+  "contentVersion": "4.0.0",
+  "appVersion": "6.1.1",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
    "config": "One needs settings or master data from the other",
@@ -2570,6 +2582,42 @@
   "L_DUNRUN": {
    "label": "SAP Learning: Running the dunning program",
    "url": "https://learning.sap.com/courses/configuring-additional-settings-in-financial-accounting-in-sap-s-4hana/running-the-dunning-program",
+   "tier": 2,
+   "checked": "2026-12-15"
+  },
+  "H_KO88": {
+   "label": "SAP Help (SAP R/3 4.6C library): Settling the order",
+   "url": "https://help.sap.com/saphelp_46c/helpdata/en/5e/8c5721c07e11d4b3650050dadfb01d/content.htm",
+   "tier": 1,
+   "checked": "2026-12-15"
+  },
+  "L_IOBUD": {
+   "label": "SAP Learning: Budgeting and availability control on internal orders",
+   "url": "https://learning.sap.com/courses/cost-center-and-internal-order-accounting-in-sap-s-4hana/budgeting-and-availability-control-on-internal-orders",
+   "tier": 2,
+   "checked": "2026-12-15"
+  },
+  "L_IOMD": {
+   "label": "SAP Learning: Maintaining internal order master data",
+   "url": "https://learning.sap.com/courses/cost-center-and-internal-order-accounting-in-sap-s-4hana/maintaining-internal-order-master-data",
+   "tier": 2,
+   "checked": "2026-12-15"
+  },
+  "L_MARK": {
+   "label": "SAP Learning: Understanding mark and release",
+   "url": "https://learning.sap.com/courses/product-cost-planning-in-sap-s-4hana/understanding-mark-and-release",
+   "tier": 2,
+   "checked": "2026-12-15"
+  },
+  "L_CRUN": {
+   "label": "SAP Learning: Using costing runs in product cost planning",
+   "url": "https://learning.sap.com/courses/product-cost-planning-in-sap-s-4hana/using-costing-runs-in-product-cost-planning",
+   "tier": 2,
+   "checked": "2026-12-15"
+  },
+  "L_AUC": {
+   "label": "SAP Learning: Representing, distributing and settling assets under construction",
+   "url": "https://learning.sap.com/courses/configuring-asset-accounting-in-sap-s4hana/representing-distributing-and-settling-assets-under-construction",
    "tier": 2,
    "checked": "2026-12-15"
   }
@@ -8952,6 +9000,13 @@
        "R_ANLZ",
        "U_PN"
       ]
+     ],
+     [
+      "Assets under construction",
+      "An asset being built is held on its own balance sheet item as an AuC, as a normal asset (summary settlement) or with line item management. Line items are distributed to final assets and settled; standard settlement profile AI.",
+      [
+       "L_AUC"
+      ]
      ]
     ],
     "change": {
@@ -9223,6 +9278,29 @@
       ],
       [
        "BBP"
+      ]
+     ],
+     [
+      "Asset Explorer (values per area and year)",
+      "AW01N",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "NPA"
+      ]
+     ],
+     [
+      "Distribute and settle an asset under construction (line items)",
+      "AIAB / AIBU",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "L_AUC",
+       "NPA"
       ]
      ]
     ],
@@ -11949,7 +12027,7 @@
    "id": "cca",
    "type": "module",
    "cluster": "ctrl",
-   "title": "Cost centers & internal orders",
+   "title": "Cost center accounting",
    "summary": "Where overhead costs arise.",
    "topic": {
     "why": {
@@ -11999,13 +12077,6 @@
       ]
      ],
      [
-      "Internal order",
-      "Collects costs of an internal activity for a period or event.",
-      [
-       "LMGA"
-      ]
-     ],
-     [
       "Overhead cost controlling",
       "Plans, allocates and monitors costs not traceable to a product.",
       [
@@ -12014,9 +12085,24 @@
      ],
      [
       "Key tables",
-      "CSKS holds cost center master data, and AUFK holds internal order master data.",
+      "CSKS holds cost center master data.",
       [
        "U_PN"
+      ]
+     ],
+     [
+      "Assessment vs distribution",
+      "Assessment moves costs on a secondary assessment cost element (category 42) and summarises them; distribution moves primary costs and keeps the original cost element. Both run as cycles with segments, senders, receivers and a receiver rule such as a statistical key figure.",
+      [
+       "LALLOC",
+       "LCCPEC"
+      ]
+     ],
+     [
+      "Activity allocation",
+      "A sender cost center charges an activity type (for example machine hours) to receivers: quantity × planned rate, on a category 43 cost element.",
+      [
+       "LOKKP"
       ]
      ]
     ],
@@ -12046,8 +12132,8 @@
       ]
      ],
      [
-      "Allocation cycles (S/4HANA)",
-      "KSU1-KSU5 / KSV1-KSV5",
+      "Create / change allocation cycles (assessment KSU, distribution KSV)",
+      "KSU1 / KSU2 / KSV1 / KSV2",
       "Manage Allocations (F3338)",
       [
        "S/4HANA (all)"
@@ -12145,85 +12231,6 @@
         ],
         [
          "LALLOC",
-         "NPA"
-        ]
-       ]
-      ]
-     },
-     {
-      "g": "Internal orders",
-      "rows": [
-       [
-        "Activate order management in controlling area",
-        "Controlling > Internal Orders > Activate Order Management in Controlling Area",
-        "OKKP",
-        "Switches internal orders on.",
-        [
-         "On-premise & private (IMG)"
-        ],
-        [
-         "NPA"
-        ]
-       ],
-       [
-        "Define order types",
-        "Controlling > Internal Orders > Order Master Data > Define Order Types",
-        "KOT2",
-        "The order type sets the settlement profile, planning and budget profiles.",
-        [
-         "On-premise & private (IMG)"
-        ],
-        [
-         "NPA",
-         "LIO1"
-        ]
-       ],
-       [
-        "Maintain settlement profiles",
-        "Controlling > Internal Orders > Actual Postings > Settlement > Maintain Settlement Profiles",
-        "OKO7",
-        "Allowed receivers, allocation structure, document type and retention.",
-        [
-         "On-premise & private (IMG)"
-        ],
-        [
-         "NPA",
-         "LSETP"
-        ]
-       ],
-       [
-        "Number ranges for settlement documents",
-        "Controlling > Internal Orders > Actual Postings > Settlement > Maintain Number Ranges for Settlement Documents",
-        "KO8N",
-        "Numbering for settlement.",
-        [
-         "On-premise & private (IMG)"
-        ],
-        [
-         "NPA"
-        ]
-       ],
-       [
-        "Planning profiles for overall planning",
-        "Controlling > Internal Orders > Planning > Manual Planning > Maintain Planning Profiles for Overall Planning",
-        "OKOS",
-        "How overall plans are entered.",
-        [
-         "On-premise & private (IMG)"
-        ],
-        [
-         "NPA"
-        ]
-       ],
-       [
-        "Budget profile",
-        "Controlling > Internal Orders > Budgeting and Availability Control > Maintain Budget Profile",
-        "OKOB",
-        "Budget timeframe and availability control.",
-        [
-         "On-premise & private (IMG)"
-        ],
-        [
          "NPA"
         ]
        ]
@@ -29827,6 +29834,447 @@
      ]
     ]
    }
+  },
+  {
+   "id": "io",
+   "type": "module",
+   "cluster": "ctrl",
+   "title": "Internal orders",
+   "short": "Internal orders",
+   "summary": "Temporary cost collectors for jobs, events and investments, with budgets and settlement.",
+   "facts": [],
+   "status": "current",
+   "topic": {
+    "think": "A bucket that collects the costs of one job for a while, then is emptied to where the cost really belongs.",
+    "why": {
+     "t": "Some costs belong to a job rather than a department: a trade fair, a repair, a building project. An internal order collects them, can be budgeted, and is settled to cost centers, assets or the P&L.",
+     "s": [
+      "LMGA",
+      "LIO1"
+     ],
+     "v": [
+      "S/4HANA (all)"
+     ],
+     "c": "high"
+    },
+    "how": {
+     "steps": [
+      [
+       "Order type",
+       "Brings number range, settlement profile, planning and budget profiles and the status profile."
+      ],
+      [
+       "Create and release",
+       "Created orders take plans; Released orders take actual postings."
+      ],
+      [
+       "Budget",
+       "Optional: availability control checks every posting against the budget."
+      ],
+      [
+       "Post costs",
+       "Invoices, goods issues and allocations carry the order as account assignment."
+      ],
+      [
+       "Settle",
+       "Periodic or full settlement moves the costs to the receivers in the settlement rule."
+      ],
+      [
+       "Complete",
+       "Technically complete, then Closed when nothing more will post."
+      ]
+     ],
+     "s": [
+      "L_IOMD",
+      "L_IOBUD",
+      "LIO2"
+     ],
+     "v": [
+      "S/4HANA (all)"
+     ],
+     "c": "high"
+    },
+    "blocks": [
+     [
+      "Order type",
+      "Controls the order: number range, settlement profile, planning and budget profiles, status profile and whether it is a real or statistical order.",
+      [
+       "L_IOMD",
+       "NPA"
+      ]
+     ],
+     [
+      "Statuses",
+      "Created, Released, Technically complete and Closed decide which business transactions are allowed.",
+      [
+       "L_IOMD"
+      ]
+     ],
+     [
+      "Settlement",
+      "The settlement rule names receivers (cost center, asset, G/L account, profitability segment, another order) with percentages or amounts. Periodic settlement runs each month; full settlement settles everything. Only settlement to an external receiver such as an asset creates a financial accounting document.",
+      [
+       "LIO2",
+       "H_KO88"
+      ]
+     ],
+     [
+      "Budget and availability control",
+      "The budget profile sets the time frame; availability control compares assigned values (actuals and commitments) with the budget and can warn, e-mail or stop the posting above tolerances.",
+      [
+       "L_IOBUD"
+      ]
+     ],
+     [
+      "Investment orders and assets under construction",
+      "An investment order collects capital spending; it settles to an asset under construction (AuC) and, when the asset is ready, to the final asset.",
+      [
+       "NPA",
+       "L_AUC"
+      ]
+     ],
+     [
+      "Key tables",
+      "AUFK holds internal order master data.",
+      [
+       "U_PN"
+      ]
+     ]
+    ],
+    "config": [
+     {
+      "g": "Internal orders",
+      "rows": [
+       [
+        "Activate order management in controlling area",
+        "Controlling > Internal Orders > Activate Order Management in Controlling Area",
+        "OKKP",
+        "Switches internal orders on.",
+        [
+         "On-premise & private (IMG)"
+        ],
+        [
+         "NPA"
+        ]
+       ],
+       [
+        "Define order types",
+        "Controlling > Internal Orders > Order Master Data > Define Order Types",
+        "KOT2",
+        "The order type sets the settlement profile, planning and budget profiles.",
+        [
+         "On-premise & private (IMG)"
+        ],
+        [
+         "NPA",
+         "LIO1"
+        ]
+       ],
+       [
+        "Maintain settlement profiles",
+        "Controlling > Internal Orders > Actual Postings > Settlement > Maintain Settlement Profiles",
+        "OKO7",
+        "Allowed receivers, allocation structure, document type and retention.",
+        [
+         "On-premise & private (IMG)"
+        ],
+        [
+         "NPA",
+         "LSETP"
+        ]
+       ],
+       [
+        "Number ranges for settlement documents",
+        "Controlling > Internal Orders > Actual Postings > Settlement > Maintain Number Ranges for Settlement Documents",
+        "KO8N",
+        "Numbering for settlement.",
+        [
+         "On-premise & private (IMG)"
+        ],
+        [
+         "NPA"
+        ]
+       ],
+       [
+        "Planning profiles for overall planning",
+        "Controlling > Internal Orders > Planning > Manual Planning > Maintain Planning Profiles for Overall Planning",
+        "OKOS",
+        "How overall plans are entered.",
+        [
+         "On-premise & private (IMG)"
+        ],
+        [
+         "NPA"
+        ]
+       ],
+       [
+        "Budget profile",
+        "Controlling > Internal Orders > Budgeting and Availability Control > Maintain Budget Profile",
+        "OKOB",
+        "Budget timeframe and availability control.",
+        [
+         "On-premise & private (IMG)"
+        ],
+        [
+         "NPA"
+        ]
+       ]
+      ]
+     }
+    ],
+    "where": [
+     [
+      "Create internal order",
+      "KO01",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "LIO1",
+       "NPA"
+      ]
+     ],
+     [
+      "Change order, status and settlement rule",
+      "KO02",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "L_IOMD",
+       "NPA"
+      ]
+     ],
+     [
+      "Enter or change the budget",
+      "KO22",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "L_IOBUD"
+      ]
+     ],
+     [
+      "Actual line items on orders",
+      "KOB1N",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "NPA"
+      ]
+     ],
+     [
+      "Settle an order",
+      "KO88",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "H_KO88",
+       "NPA"
+      ]
+     ]
+    ],
+    "quiz": [
+     [
+      "Which order status allows actual postings?",
+      "Released. Created allows planning only; Technically complete and Closed restrict further postings.",
+      [
+       "L_IOMD"
+      ]
+     ],
+     [
+      "When does order settlement create an FI document?",
+      "Only when a receiver is external to Controlling, such as an asset or a G/L account.",
+      [
+       "LIO2"
+      ]
+     ],
+     [
+      "What does availability control compare?",
+      "Assigned values (actuals plus commitments) with the budget, using tolerances for warnings and errors.",
+      [
+       "L_IOBUD"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ac-capex",
+   "type": "concept",
+   "cluster": "acct",
+   "title": "Capital vs revenue spending",
+   "short": "Capital spending",
+   "summary": "Which costs become an asset and which hit the P&L now.",
+   "facts": [],
+   "status": "current",
+   "topic": {
+    "why": {
+     "t": "Under IAS 16 the cost of property, plant and equipment includes its purchase price and the costs directly needed to bring it to working condition. Those costs go to the balance sheet and are depreciated over the useful life; running costs such as repairs go to the P&L when they arise. Depreciation starts when the asset is available for use.",
+     "s": [
+      "IFRS_IAS16"
+     ],
+     "v": [
+      "IFRS Accounting Standards (2025–26 editions)"
+     ],
+     "c": "medium"
+    },
+    "how": {
+     "steps": [
+      [
+       "Collect",
+       "Costs of building or buying the asset are gathered (investment order, AuC)."
+      ],
+      [
+       "Capitalise",
+       "When ready, they move to the final asset."
+      ],
+      [
+       "Depreciate",
+       "From the date it is available for use."
+      ]
+     ],
+     "s": [
+      "IFRS_IAS16",
+      "L_AUC"
+     ]
+    },
+    "blocks": [
+     [
+      "Asset under construction",
+      "Holds costs while the asset is being built; it is not yet depreciated because the asset isn't ready for use.",
+      [
+       "IFRS_IAS16",
+       "L_AUC"
+      ]
+     ]
+    ],
+    "sap": [
+     [
+      "Investment order + AuC",
+      "Order settles to the AuC each month, then to the final asset.",
+      [
+       "NPA",
+       "LIO2"
+      ],
+      "KO88"
+     ],
+     [
+      "AuC with line items",
+      "Distribute line items and settle.",
+      [
+       "L_AUC"
+      ],
+      "AIAB / AIBU"
+     ]
+    ],
+    "quiz": [
+     [
+      "Is a repair to an existing machine capital or revenue spending?",
+      "Normally revenue spending: it keeps the machine working and goes to the P&L.",
+      [
+       "IFRS_IAS16"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ac-stdcost",
+   "type": "concept",
+   "cluster": "acct",
+   "title": "Standard costing and variances",
+   "short": "Standard costing",
+   "summary": "Plan a cost per unit, then explain the difference to actual.",
+   "facts": [],
+   "status": "current",
+   "topic": {
+    "why": {
+     "t": "A standard cost per unit is set in advance from materials and operations. Stock is valued at it, and the difference between actual and standard is a variance that shows where production went off plan.",
+     "s": [
+      "LPCP",
+      "LVAR",
+      "IFRS_IAS2"
+     ],
+     "v": [
+      "S/4HANA (all)"
+     ],
+     "c": "medium"
+    },
+    "how": {
+     "steps": [
+      [
+       "Plan",
+       "Cost estimate from BOM and routing."
+      ],
+      [
+       "Value",
+       "Stock and goods receipts at standard."
+      ],
+      [
+       "Explain",
+       "Variances by category after delivery."
+      ],
+      [
+       "Settle",
+       "Variance to the P&L."
+      ]
+     ],
+     "s": [
+      "LPCP",
+      "L_MARK",
+      "LVAR",
+      "LSETL"
+     ]
+    },
+    "blocks": [
+     [
+      "Variance categories",
+      "Input price, quantity and resource-usage variances on the input side; lot-size and output price variances on the output side.",
+      [
+       "HKKS",
+       "LVAR"
+      ]
+     ]
+    ],
+    "sap": [
+     [
+      "Cost estimate and price update",
+      "Cost, mark and release.",
+      [
+       "LPCP",
+       "L_MARK"
+      ],
+      "CK11N / CK24"
+     ],
+     [
+      "Variance calculation",
+      "After delivery, then settlement.",
+      [
+       "HKKS",
+       "LVAR"
+      ],
+      "KKS1H"
+     ]
+    ],
+    "quiz": [
+     [
+      "Why does a standard price give a variance at all?",
+      "Stock is valued at the planned cost; whatever the order actually cost beyond (or below) that is the variance.",
+      [
+       "LVAR"
+      ]
+     ]
+    ]
+   }
   }
  ],
  "edges": [
@@ -32419,6 +32867,115 @@
     ],
     "c": "high"
    }
+  },
+  {
+   "from": "co",
+   "to": "io",
+   "label": "includes",
+   "kind": "structure",
+   "how": {
+    "t": "Internal orders sit in the controlling area next to cost centers; order management must be activated there.",
+    "s": [
+     "NPA",
+     "LMGA"
+    ],
+    "c": "medium"
+   }
+  },
+  {
+   "from": "io",
+   "to": "cca",
+   "label": "settles to",
+   "kind": "flow",
+   "how": {
+    "t": "Overhead orders settle to cost centers; this internal settlement stays in Controlling.",
+    "s": [
+     "LIO2"
+    ],
+    "c": "high"
+   }
+  },
+  {
+   "from": "io",
+   "to": "aa",
+   "label": "settles to",
+   "kind": "flow",
+   "how": {
+    "t": "Investment orders settle to an asset under construction and later to the final asset, which creates an FI document.",
+    "s": [
+     "LIO2",
+     "NPA"
+    ],
+    "c": "high"
+   }
+  },
+  {
+   "from": "io",
+   "to": "pa",
+   "label": "settles to",
+   "kind": "flow",
+   "how": {
+    "t": "An order can settle to a profitability segment, so its costs show in margin reports.",
+    "s": [
+     "LIO2"
+    ],
+    "c": "medium"
+   }
+  },
+  {
+   "from": "ac-costalloc",
+   "to": "io",
+   "label": "is done by",
+   "kind": "concept",
+   "how": {
+    "t": "Internal orders collect costs of a job or event before they are passed on by settlement.",
+    "s": [
+     "LMGA",
+     "LIO2"
+    ],
+    "c": "medium"
+   }
+  },
+  {
+   "from": "ac-capex",
+   "to": "aa",
+   "label": "is done by",
+   "kind": "concept",
+   "how": {
+    "t": "Capitalised costs become asset values; depreciation starts when the asset is capitalised and ready.",
+    "s": [
+     "IFRS_IAS16",
+     "L_AUC"
+    ],
+    "c": "medium"
+   }
+  },
+  {
+   "from": "ac-capex",
+   "to": "io",
+   "label": "is collected by",
+   "kind": "concept",
+   "how": {
+    "t": "Investment orders collect capital spending before it is capitalised.",
+    "s": [
+     "NPA"
+    ],
+    "c": "medium"
+   }
+  },
+  {
+   "from": "ac-stdcost",
+   "to": "pc",
+   "label": "is done by",
+   "kind": "concept",
+   "how": {
+    "t": "Product costing sets standard costs and calculates variances.",
+    "s": [
+     "LPCP",
+     "LVAR"
+    ],
+    "c": "medium"
+   }
   }
  ],
  "flows": [
@@ -33493,6 +34050,7 @@
    "learn": [
     "co",
     "cca",
+    "io",
     "pca",
     "pc",
     "pa"
@@ -33728,7 +34286,9 @@
     "ac-costalloc",
     "ac-margin",
     "ac-consol",
-    "ac-indas"
+    "ac-indas",
+    "ac-capex",
+    "ac-stdcost"
    ]
   }
  ],
@@ -36372,6 +36932,675 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ]
+  },
+  "KS01": {
+   "t": "Create cost center",
+   "what": "Creates a cost center for a controlling area, valid from a date.",
+   "how": [
+    "Enter controlling area, cost center number and valid-from date.",
+    "Basic data: name, person responsible, cost center category, hierarchy area, company code, profit center.",
+    "Save."
+   ],
+   "why": "Every department or site that collects overhead needs a cost center, and every cost center must sit in the standard hierarchy.",
+   "changes": [
+    [
+     "Status",
+     "Master data only. No posting."
+    ]
+   ],
+   "pre": "Controlling area and its standard hierarchy exist (OKKP).",
+   "undo": "Change it with KS02, or lock it for postings.",
+   "ed": "In S/4HANA the Fiori app Manage Cost Centers does the same.",
+   "s": [
+    "LCCMD",
+    "LCCC",
+    "BBP"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "KS02": {
+   "t": "Change cost center",
+   "what": "Changes a cost center's data, such as person responsible, profit center or posting locks.",
+   "how": [
+    "Enter the cost center and the period the change applies from.",
+    "Change the fields; set lock indicators to stop actual or plan postings.",
+    "Save."
+   ],
+   "why": "Organisations change: managers move, departments switch profit centers, old cost centers are locked.",
+   "changes": [
+    [
+     "Status",
+     "Master data only. Time-dependent fields change from the date entered."
+    ]
+   ],
+   "s": [
+    "LCCMD",
+    "LCCC",
+    "BBP"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "KS03": {
+   "t": "Display cost center",
+   "what": "Shows a cost center's master data.",
+   "how": [
+    "Enter controlling area and cost center.",
+    "Read basic data, control and history."
+   ],
+   "why": "Checks the settings behind a posting error, for example a lock or the wrong profit center.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "LCCMD",
+    "BBP"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "KSU1": {
+   "t": "Create assessment cycle",
+   "what": "Defines an assessment cycle: segments that move costs from sender cost centers to receivers on an assessment cost element.",
+   "how": [
+    "Enter controlling area, cycle name and start date.",
+    "Add a segment: senders, assessment cost element, receivers.",
+    "Choose the receiver rule, for example statistical key figure such as headcount, or fixed percentages.",
+    "Save."
+   ],
+   "why": "Shared costs such as rent or IT are passed to the departments that use them.",
+   "changes": [
+    [
+     "Status",
+     "Customising-like master data. Nothing posts until the cycle is run (KSU5)."
+    ]
+   ],
+   "ed": "In S/4HANA the Manage Allocations app creates universal allocation cycles, which cover these classic cycles.",
+   "s": [
+    "CTC",
+    "LALLOC",
+    "LCCPEC",
+    "UFIO"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "KSU2": {
+   "t": "Change assessment cycle",
+   "what": "Changes the senders, receivers, rules or cost element of an assessment cycle.",
+   "how": [
+    "Open the cycle and start date.",
+    "Change or add segments.",
+    "Save; run a test with KSU5 before the real run."
+   ],
+   "why": "Headcounts, departments and rules change over the year.",
+   "changes": [
+    [
+     "Status",
+     "Cycle definition only. Nothing posts."
+    ]
+   ],
+   "s": [
+    "CTC",
+    "LALLOC",
+    "UFIO"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "KSU5": {
+   "t": "Run assessment",
+   "what": "Executes assessment cycles for a period: credits the senders and debits the receivers on an assessment cost element.",
+   "how": [
+    "Enter period, fiscal year and cycle.",
+    "Run as a test first and check the sender and receiver list.",
+    "Remove the test flag and run."
+   ],
+   "why": "Month-end: overheads collected on service cost centers move to the departments that consumed them.",
+   "changes": [
+    [
+     "CO",
+     "A CO posting in the universal journal (ACDOCA) on a secondary cost element; the G/L balance sheet total does not change. Assessment uses a secondary cost element (category 42), so the original cost elements are summarised."
+    ]
+   ],
+   "pre": "Cycle defined; period not locked for the business transaction in the CO period lock.",
+   "undo": "Reverse the cycle run in the same transaction, then rerun.",
+   "ed": "Fiori: Run Allocations.",
+   "s": [
+    "LCCPEC",
+    "LALLOC",
+    "UFIO"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "KSV1": {
+   "t": "Create distribution cycle",
+   "what": "Defines a distribution cycle: segments that pass primary costs from senders to receivers keeping the original cost elements.",
+   "how": [
+    "Enter controlling area, cycle name and start date.",
+    "Add a segment: senders, the primary cost elements to distribute, receivers and receiver rule.",
+    "Save."
+   ],
+   "why": "When receivers must see the original cost type, for example electricity, distribution is used instead of assessment.",
+   "changes": [
+    [
+     "Status",
+     "Cycle definition only. Nothing posts until run (KSV5)."
+    ]
+   ],
+   "ed": "Covered by universal allocation (Manage Allocations) in S/4HANA.",
+   "s": [
+    "CTC",
+    "LALLOC",
+    "UFIO"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "KSV2": {
+   "t": "Change distribution cycle",
+   "what": "Changes the segments of a distribution cycle.",
+   "how": [
+    "Open the cycle and start date.",
+    "Change senders, receivers or rule.",
+    "Save; test with KSV5."
+   ],
+   "why": "Keeps the distribution rules in line with the organisation.",
+   "changes": [
+    [
+     "Status",
+     "Cycle definition only. Nothing posts."
+    ]
+   ],
+   "s": [
+    "CTC",
+    "LALLOC",
+    "UFIO"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "KSV5": {
+   "t": "Run distribution",
+   "what": "Executes distribution cycles for a period: moves primary costs from senders to receivers on the same primary cost elements.",
+   "how": [
+    "Enter period, fiscal year and cycle.",
+    "Run as a test and check the result list.",
+    "Run for real."
+   ],
+   "why": "Month-end allocation where the receiver must keep the original cost element.",
+   "changes": [
+    [
+     "CO",
+     "CO postings in the universal journal on the original primary cost elements: sender credited, receivers debited."
+    ]
+   ],
+   "pre": "Cycle defined; CO period open.",
+   "undo": "Reverse the run in the same transaction.",
+   "ed": "Fiori: Run Allocations.",
+   "s": [
+    "LCCPEC",
+    "LALLOC",
+    "UFIO"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "KB21N": {
+   "t": "Enter direct activity allocation",
+   "what": "Charges a quantity of an activity type from a sender cost center to a receiver, valued at the activity price.",
+   "how": [
+    "Enter sender cost center and activity type.",
+    "Enter the receiver (cost center, order) and the quantity, for example 40 hours.",
+    "Post: value = quantity × activity rate."
+   ],
+   "why": "Internal services such as maintenance hours or IT support are charged to the users at a set rate.",
+   "changes": [
+    [
+     "CO",
+     "A CO posting in the universal journal (ACDOCA) on a secondary cost element; the G/L balance sheet total does not change. It uses the activity type's allocation cost element (category 43): sender credited, receiver debited."
+    ]
+   ],
+   "pre": "Activity type exists and a rate is planned for the period (Manage Cost Rates).",
+   "undo": "Reverse the allocation document; it posts the mirror entry.",
+   "ed": "Fiori: Manage Direct Activity Allocation.",
+   "s": [
+    "LOKKP",
+    "CTC",
+    "UAPL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "KE51": {
+   "t": "Create profit center",
+   "what": "Creates a profit center: a management area that is reported with its own result.",
+   "how": [
+    "Enter controlling area, profit center and valid-from date.",
+    "Name, person responsible, standard hierarchy node, company code assignment.",
+    "Save and activate."
+   ],
+   "why": "Profit centers give an internal result by region, product line or business area.",
+   "changes": [
+    [
+     "Status",
+     "Master data only."
+    ]
+   ],
+   "pre": "Profit center standard hierarchy defined.",
+   "undo": "Change with KE52 or lock it.",
+   "s": [
+    "LPCA1",
+    "BBP"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "KE52": {
+   "t": "Change profit center",
+   "what": "Changes a profit center's master data or company code assignment.",
+   "how": [
+    "Enter the profit center.",
+    "Change the fields.",
+    "Save."
+   ],
+   "why": "Organisational changes.",
+   "changes": [
+    [
+     "Status",
+     "Master data only."
+    ]
+   ],
+   "s": [
+    "LPCA1",
+    "BBP"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "KE53": {
+   "t": "Display profit center",
+   "what": "Shows a profit center's master data.",
+   "how": [
+    "Enter the profit center.",
+    "Read the data."
+   ],
+   "why": "Checks the assignment behind a posting.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "LPCA1",
+    "BBP"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "FAGLSKF": {
+   "t": "Enter statistical key figures (profit center)",
+   "what": "Posts values of a statistical key figure, such as employees or floor space, to profit centers.",
+   "how": [
+    "Enter the key figure and period.",
+    "Enter a value per profit center.",
+    "Post."
+   ],
+   "why": "Ratios such as revenue per employee, and allocation keys for profit center reports.",
+   "changes": [
+    [
+     "Status",
+     "A statistical quantity only; no amount is posted."
+    ]
+   ],
+   "s": [
+    "LPCA1"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "CK40N": {
+   "t": "Edit costing run",
+   "what": "Costs many materials in one run: selection, BOM explosion, costing, analysis, marking and release.",
+   "how": [
+    "Create the run: costing variant, costing date and plant.",
+    "Run the steps in order: selection, structure explosion, costing, analysis.",
+    "Mark and release from the same screen when the results are right."
+   ],
+   "why": "Standard costs for a whole plant are set once a year or quarter, not one material at a time.",
+   "changes": [
+    [
+     "Status",
+     "Saved cost estimates. The standard price changes only at release."
+    ],
+    [
+     "Stock",
+     "At release the stock is revalued at the new standard price."
+    ]
+   ],
+   "pre": "Costing variant, BOMs, routings and activity rates exist.",
+   "s": [
+    "L_CRUN",
+    "LCV"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "CK24": {
+   "t": "Price update: mark and release",
+   "what": "Marks a cost estimate as the future standard price, then releases it as the current standard price.",
+   "how": [
+    "Mark: enter the period and company code; the cost estimate becomes the future price.",
+    "Release: in the same period, release it; the standard price changes.",
+    "Read the log for errors."
+   ],
+   "why": "Puts new standard costs live at the start of a period, with the stock revalued.",
+   "changes": [
+    [
+     "Status",
+     "Mark: future price in the material master, cost estimate status changes. Release: current standard price updated."
+    ],
+    [
+     "Stock",
+     "Release revalues the stock on hand at the new price."
+    ],
+    [
+     "GL",
+     "Release posts the revaluation difference between stock and a revaluation account."
+    ]
+   ],
+   "pre": "Marking allowed for the company code and period; the period is open in MM (MMPV); a material can be released once per period.",
+   "undo": "A material can be released only once per period, so a wrong price is fixed by a new estimate released in a later period (or MR21).",
+   "s": [
+    "L_MARK",
+    "LMMCL",
+    "LCV"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "KKS1H": {
+   "t": "Variance calculation (collective, product cost by order)",
+   "what": "Calculates and explains production variances for many orders: target costs against actual costs.",
+   "how": [
+    "Enter plant, period and target cost version.",
+    "Run in test, then for real.",
+    "Read the categories: input price, quantity, resource-usage, lot-size and output variances."
+   ],
+   "why": "Shows why manufacturing cost more or less than standard before the variance settles to the P&L.",
+   "changes": [
+    [
+     "Status",
+     "Variance results stored on the orders for reporting. Nothing posts to FI until settlement."
+    ]
+   ],
+   "pre": "Orders delivered (status DLV) or technically complete; WIP calculated first.",
+   "s": [
+    "HKKS",
+    "LVAR"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "VFX3": {
+   "t": "Release billing documents for accounting",
+   "what": "Lists billing documents that did not reach accounting, shows the error and lets you release them again.",
+   "how": [
+    "Select by sales organisation, date or billing type.",
+    "Read the incompletion or posting error log.",
+    "Fix the cause (for example account determination) and release."
+   ],
+   "why": "Revenue that stays in SD never reaches the books or Margin Analysis.",
+   "changes": [
+    [
+     "Document",
+     "On release: the FI journal entry for the billing document."
+    ],
+    [
+     "GL",
+     "Customer and revenue lines."
+    ],
+    [
+     "CO",
+     "Revenue reaches Margin Analysis with its market segment."
+    ]
+   ],
+   "pre": "The posting error (for example missing revenue account) is fixed.",
+   "s": [
+    "LSDPA",
+    "X_BIL2"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "KO01": {
+   "t": "Create internal order",
+   "what": "Creates an internal order under an order type, to collect costs of a job, event or investment.",
+   "how": [
+    "Choose the order type (it brings settlement, planning and budget profiles).",
+    "Enter company code, description and responsible cost center.",
+    "Release the order so it can take actual postings; save."
+   ],
+   "why": "Costs of a trade fair, a repair or a construction job are collected in one place and later settled.",
+   "changes": [
+    [
+     "Status",
+     "Master data. Status Created or Released; no posting."
+    ]
+   ],
+   "pre": "Order types defined (KOT2); order management active in the controlling area.",
+   "undo": "Set deletion flag, or close it (status Closed).",
+   "s": [
+    "LIO1",
+    "L_IOMD",
+    "NPA"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "KO02": {
+   "t": "Change internal order",
+   "what": "Changes an internal order: master data, status, and the settlement rule.",
+   "how": [
+    "Enter the order.",
+    "Change fields or the status (Release, Technically complete, Close).",
+    "Settlement rule: enter receivers and percentages (cost center, asset, G/L account, profitability segment).",
+    "Save."
+   ],
+   "why": "Settlement needs a rule; for an investment order the final asset is added here before the final settlement.",
+   "changes": [
+    [
+     "Status",
+     "Master data and status only."
+    ]
+   ],
+   "s": [
+    "L_IOMD",
+    "LIO2",
+    "NPA"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "KO22": {
+   "t": "Change budget (internal order)",
+   "what": "Enters or changes the budget on an internal order; availability control then checks postings against it.",
+   "how": [
+    "Enter the order.",
+    "Enter the overall or annual budget.",
+    "Save; availability control is activated for the order."
+   ],
+   "why": "Stops a project from overspending: postings above the tolerance trigger a warning or an error.",
+   "changes": [
+    [
+     "Status",
+     "Budget values on the order; no journal entry."
+    ]
+   ],
+   "pre": "A budget profile on the order type (OKOB) and tolerances for availability control.",
+   "s": [
+    "L_IOBUD"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "KOB1N": {
+   "t": "Internal order actual line items",
+   "what": "Lists the actual postings on internal orders with document, cost element and amount.",
+   "how": [
+    "Enter the order or order group and the posting date range.",
+    "Read the lines; drill into the source document."
+   ],
+   "why": "Checks what was charged before settlement and reconciles the order.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "NPA"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "KO88": {
+   "t": "Actual settlement: order",
+   "what": "Settles the costs collected on one order to the receivers in its settlement rule.",
+   "how": [
+    "Enter the order, settlement period and fiscal year.",
+    "Choose processing type: automatic (periodic) or full settlement.",
+    "Run as a test, read the log, then run for real."
+   ],
+   "why": "Orders only collect costs for a time; settlement moves them to where they belong: a cost center, an asset, the P&L.",
+   "changes": [
+    [
+     "CO",
+     "The order is credited and the receivers debited on the settlement cost element."
+    ],
+    [
+     "GL",
+     "Only for external receivers (asset, G/L account) does settlement create a financial accounting document."
+    ],
+    [
+     "Asset",
+     "With an asset under construction or final asset as receiver, the asset value rises."
+    ]
+   ],
+   "pre": "Settlement rule on the order; order released or technically complete; period open.",
+   "undo": "Reverse the settlement in the same transaction, then settle again.",
+   "s": [
+    "H_KO88",
+    "LIO2",
+    "NPA"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "AW01N": {
+   "t": "Asset Explorer",
+   "what": "Shows an asset's planned and posted values per depreciation area and year, with the documents behind them.",
+   "how": [
+    "Enter company code and asset number.",
+    "Choose the depreciation area and fiscal year.",
+    "Read planned values, posted values and transactions; drill into a document."
+   ],
+   "why": "Checks capitalisation, depreciation and settlement on an asset in one screen.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "NPA"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "AIAB": {
+   "t": "Distribute asset under construction (line items)",
+   "what": "Builds the distribution rule for an asset under construction managed with line items: which line items go to which final asset.",
+   "how": [
+    "Enter company code and the AuC.",
+    "Select the line items for one receiver.",
+    "Enter the distribution rule: final asset (or other receiver) and percentage or amount.",
+    "Save."
+   ],
+   "why": "One construction job can produce several assets; each cost line must go to the right one.",
+   "changes": [
+    [
+     "Status",
+     "The distribution rule only; nothing posts until AIBU."
+    ]
+   ],
+   "pre": "AuC with line item management; final asset created (AS01); settlement profile assigned (standard profile AI).",
+   "s": [
+    "L_AUC",
+    "NPA"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "AIBU": {
+   "t": "Settle asset under construction",
+   "what": "Settles the distributed AuC line items to the final assets.",
+   "how": [
+    "Enter company code and the AuC.",
+    "Enter posting date and settlement period.",
+    "Run as a test, check, then post."
+   ],
+   "why": "When construction finishes, its cost becomes a fixed asset that starts depreciating.",
+   "changes": [
+    [
+     "Asset",
+     "The AuC is credited, the final asset debited with acquisition values (current-year and prior-year items use different transaction types)."
+    ],
+    [
+     "GL",
+     "Balance moves from the AuC account to the final asset's balance sheet account."
+    ]
+   ],
+   "pre": "Distribution rule in AIAB.",
+   "undo": "Reverse the settlement document (AIST).",
+   "s": [
+    "L_AUC",
+    "NPA"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
    ]
   }
  },
@@ -39212,6 +40441,1187 @@
     "LAAD2",
     "LMMCL",
     "L_IVVAR"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "Illustration (sample amounts)"
+   ]
+  },
+  {
+   "id": "ioovh",
+   "node": "io",
+   "nodes": [
+    "cca",
+    "ac-costalloc"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "Trade fair costs on an internal order with a budget",
+   "situation": "Marketing runs a trade fair with a budget of 100,000. All fair costs are posted to an internal order, availability control watches the budget, and at month end the order is settled to the marketing cost center.",
+   "steps": [
+    {
+     "t": "Create and release the order",
+     "tc": "KO01",
+     "node": "io",
+     "what": "Order type brings the settlement and budget profiles."
+    },
+    {
+     "t": "Enter the budget",
+     "tc": "KO22",
+     "node": "io",
+     "what": "100,000; availability control now checks every posting."
+    },
+    {
+     "t": "Post supplier invoices to the order",
+     "tc": "FB60",
+     "node": "ap",
+     "what": "Stand rental and printing, 90,000, account assignment = the order.",
+     "je": 0
+    },
+    {
+     "t": "Check the order",
+     "tc": "KOB1N",
+     "node": "io",
+     "what": "Line items and budget consumption."
+    },
+    {
+     "t": "Settlement rule and settlement",
+     "tc": "KO88",
+     "node": "io",
+     "what": "100% to the marketing cost center.",
+     "je": 1
+    }
+   ],
+   "je": [
+    {
+     "when": "Supplier invoices (FI)",
+     "lines": [
+      [
+       "Marketing expense (on the order)",
+       90000,
+       0
+      ],
+      [
+       "Supplier",
+       0,
+       90000
+      ]
+     ]
+    },
+    {
+     "when": "Settlement to the cost center (CO only)",
+     "lines": [
+      [
+       "Marketing cost center (settlement cost element)",
+       90000,
+       0
+      ],
+      [
+       "Internal order (credit)",
+       0,
+       90000
+      ]
+     ],
+     "note": "Internal settlement: no financial accounting document, G/L totals unchanged."
+    }
+   ],
+   "sim": {
+    "note": "Change the costs and the budget. The tolerances here (warning above 100%, error above 110%) are sample settings; you set your own in the budget profile tolerances.",
+    "inputs": [
+     {
+      "k": "c",
+      "l": "Costs posted",
+      "v": 90000
+     },
+     {
+      "k": "b",
+      "l": "Budget",
+      "v": 100000
+     }
+    ],
+    "entries": [
+     {
+      "when": "Supplier invoices (FI)",
+      "if": "c<=b*1.1",
+      "lines": [
+       [
+        "Marketing expense (on the order)",
+        "c",
+        ""
+       ],
+       [
+        "Supplier",
+        "",
+        "c"
+       ]
+      ]
+     },
+     {
+      "when": "Availability control: within budget",
+      "if": "c<=b",
+      "msg": 1,
+      "lines": []
+     },
+     {
+      "when": "Availability control: WARNING, over budget",
+      "if": "min(c-b-0.001,b*1.1-c)>=0",
+      "msg": 1,
+      "lines": []
+     },
+     {
+      "when": "Availability control: ERROR. The posting is blocked, so nothing posts and nothing settles until the budget is raised (KO22)",
+      "if": "c>b*1.1",
+      "msg": 1,
+      "lines": []
+     },
+     {
+      "when": "Settlement (CO only)",
+      "if": "c<=b*1.1",
+      "lines": [
+       [
+        "Marketing cost center (settlement cost element)",
+        "c",
+        ""
+       ],
+       [
+        "Internal order (credit)",
+        "",
+        "c"
+       ]
+      ]
+     }
+    ]
+   },
+   "changes": [
+    [
+     "FI",
+     "Only the supplier invoices post to the G/L."
+    ],
+    [
+     "CO",
+     "Costs first on the order, then on the cost center after settlement. The order balance is zero."
+    ],
+    [
+     "Budget",
+     "Assigned value (actuals and commitments) is compared with the budget at each posting."
+    ]
+   ],
+   "errors": [
+    [
+     "Posting blocked with a budget error",
+     "The order is over the error tolerance: raise the budget (KO22) or get a supplement approved."
+    ],
+    [
+     "Settlement says no settlement rule",
+     "Enter the receiver in KO02 first."
+    ],
+    [
+     "Postings refused on the order",
+     "Order status is Created, not Released, or it is Technically Complete / Closed for that transaction."
+    ]
+   ],
+   "interview": [
+    [
+     "Does settling an internal order to a cost center create an FI document?",
+     "No. Internal settlement stays in Controlling; only external settlement (asset, G/L account) creates a financial accounting document."
+    ],
+    [
+     "What does availability control check?",
+     "Assigned value (actual costs plus commitments) against the budget, with tolerances that give a warning, an e-mail or an error."
+    ]
+   ],
+   "s": [
+    "LIO1",
+    "LIO2",
+    "L_IOBUD",
+    "L_IOMD",
+    "H_KO88"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "Illustration (sample amounts)"
+   ]
+  },
+  {
+   "id": "auc",
+   "node": "io",
+   "nodes": [
+    "aa",
+    "ac-capex"
+   ],
+   "level": "Advanced",
+   "cur": "INR",
+   "title": "Building an office: investment order, asset under construction, final asset",
+   "situation": "You build a small office. Cement 10,000, steel 15,000, bricks 5,000 and labour 10,000 are charged to an investment order. Each month the order settles to an asset under construction (AuC); when the office is ready the AuC becomes the final building asset.",
+   "steps": [
+    {
+     "t": "Create the investment order",
+     "tc": "KO01",
+     "node": "io",
+     "what": "Investment order type; an AuC is created for it."
+    },
+    {
+     "t": "Post the costs to the order",
+     "tc": "FB60",
+     "node": "ap",
+     "what": "Materials and labour, 40,000.",
+     "je": 0
+    },
+    {
+     "t": "Check the order and the AuC",
+     "tc": "KOB1N",
+     "node": "io",
+     "what": "Order shows 40,000; AuC still empty (AW01N)."
+    },
+    {
+     "t": "Month-end settlement",
+     "tc": "KO88",
+     "node": "io",
+     "what": "Order settles to the AuC.",
+     "je": 1
+    },
+    {
+     "t": "Create the final asset",
+     "tc": "AS01",
+     "node": "aa",
+     "what": "Asset class Buildings."
+    },
+    {
+     "t": "Change the settlement rule",
+     "tc": "KO02",
+     "node": "io",
+     "what": "Receiver = the final asset."
+    },
+    {
+     "t": "Final settlement",
+     "tc": "KO88",
+     "node": "io",
+     "what": "The AuC value moves to the building.",
+     "je": 2
+    },
+    {
+     "t": "Check",
+     "tc": "AW01N",
+     "node": "aa",
+     "what": "Building capitalised; depreciation planned from now."
+    }
+   ],
+   "je": [
+    {
+     "when": "Costs on the order",
+     "lines": [
+      [
+       "Construction costs (on the order)",
+       40000,
+       0
+      ],
+      [
+       "Supplier",
+       0,
+       40000
+      ]
+     ]
+    },
+    {
+     "when": "Settlement to the AuC (external, FI document)",
+     "lines": [
+      [
+       "Asset under construction",
+       40000,
+       0
+      ],
+      [
+       "Construction costs (settlement credit)",
+       0,
+       40000
+      ]
+     ]
+    },
+    {
+     "when": "Final settlement to the building",
+     "lines": [
+      [
+       "Buildings",
+       40000,
+       0
+      ],
+      [
+       "Asset under construction",
+       0,
+       40000
+      ]
+     ]
+    }
+   ],
+   "sim": {
+    "note": "Change the cost lines. Everything that is directly needed to build the office is capitalised; the P&L nets to zero.",
+    "inputs": [
+     {
+      "k": "m",
+      "l": "Materials (cement, steel, bricks)",
+      "v": 30000
+     },
+     {
+      "k": "l",
+      "l": "Labour",
+      "v": 10000
+     }
+    ],
+    "vars": [
+     [
+      "t",
+      "m+l"
+     ]
+    ],
+    "entries": [
+     {
+      "when": "Costs on the order",
+      "lines": [
+       [
+        "Construction costs (on the order)",
+        "t",
+        ""
+       ],
+       [
+        "Supplier",
+        "",
+        "t"
+       ]
+      ]
+     },
+     {
+      "when": "Settlement to the AuC",
+      "lines": [
+       [
+        "Asset under construction",
+        "t",
+        ""
+       ],
+       [
+        "Construction costs (settlement credit)",
+        "",
+        "t"
+       ]
+      ]
+     },
+     {
+      "when": "Final settlement",
+      "lines": [
+       [
+        "Buildings",
+        "t",
+        ""
+       ],
+       [
+        "Asset under construction",
+        "",
+        "t"
+       ]
+      ]
+     }
+    ]
+   },
+   "changes": [
+    [
+     "FI",
+     "Costs move from the P&L to the balance sheet: first the AuC account, then buildings."
+    ],
+    [
+     "CO",
+     "The order collects the costs and ends with a zero balance."
+    ],
+    [
+     "Assets",
+     "AuC is not depreciated; the final asset starts depreciating when capitalised."
+    ]
+   ],
+   "errors": [
+    [
+     "Settlement refuses the asset receiver",
+     "The settlement profile on the order type doesn't allow fixed assets as receivers."
+    ],
+    [
+     "Costs stay on the order",
+     "Settlement not run, or the period was locked."
+    ]
+   ],
+   "interview": [
+    [
+     "Why use an asset under construction?",
+     "An asset being built is shown apart on the balance sheet and is not depreciated; when it is ready it is capitalised to the final asset."
+    ],
+    [
+     "When does an AuC with line item management settle with AIAB/AIBU instead?",
+     "When costs post straight to the AuC: you distribute its line items to final assets (AIAB) and settle them (AIBU)."
+    ]
+   ],
+   "s": [
+    "NPA",
+    "L_AUC",
+    "LIO2",
+    "H_KO88",
+    "IFRS_IAS16"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "Illustration (sample amounts)"
+   ]
+  },
+  {
+   "id": "alloc",
+   "node": "cca",
+   "nodes": [
+    "ac-costalloc"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "Sharing IT costs by headcount: assessment vs distribution",
+   "situation": "The IT cost center collected 120,000 this month. It is shared by headcount: Sales 30, Production 50, Admin 20. You can assess it (one assessment cost element) or distribute it (original cost elements kept).",
+   "steps": [
+    {
+     "t": "Enter headcount as a statistical key figure",
+     "node": "cca",
+     "what": "Receiver rule for the cycle."
+    },
+    {
+     "t": "Define the cycle",
+     "tc": "KSU1",
+     "node": "cca",
+     "what": "Sender IT, receivers Sales, Production, Admin."
+    },
+    {
+     "t": "Run the assessment",
+     "tc": "KSU5",
+     "node": "cca",
+     "what": "Test run first, then live.",
+     "je": 0
+    }
+   ],
+   "je": [
+    {
+     "when": "Assessment (CO only)",
+     "lines": [
+      [
+       "Sales cost center (assessment element)",
+       36000,
+       0
+      ],
+      [
+       "Production cost center (assessment element)",
+       60000,
+       0
+      ],
+      [
+       "Admin cost center (assessment element)",
+       24000,
+       0
+      ],
+      [
+       "IT cost center (credit)",
+       0,
+       120000
+      ]
+     ],
+     "note": "With distribution the same split posts on each original primary cost element instead."
+    }
+   ],
+   "sim": {
+    "note": "Change the cost and the headcounts.",
+    "inputs": [
+     {
+      "k": "c",
+      "l": "IT cost",
+      "v": 120000
+     },
+     {
+      "k": "s",
+      "l": "Sales headcount",
+      "v": 30
+     },
+     {
+      "k": "p",
+      "l": "Production headcount",
+      "v": 50
+     },
+     {
+      "k": "a",
+      "l": "Admin headcount",
+      "v": 20
+     }
+    ],
+    "vars": [
+     [
+      "h",
+      "s+p+a"
+     ]
+    ],
+    "entries": [
+     {
+      "when": "Assessment",
+      "lines": [
+       [
+        "Sales cost center",
+        "round(c*s/h)",
+        ""
+       ],
+       [
+        "Production cost center",
+        "round(c*p/h)",
+        ""
+       ],
+       [
+        "Admin cost center",
+        "c-round(c*s/h)-round(c*p/h)",
+        ""
+       ],
+       [
+        "IT cost center (credit)",
+        "",
+        "c"
+       ]
+      ]
+     }
+    ]
+   },
+   "changes": [
+    [
+     "CO",
+     "IT cost center balance falls to zero; receivers carry their share."
+    ],
+    [
+     "FI",
+     "No change in G/L totals."
+    ]
+   ],
+   "errors": [
+    [
+     "Receiver gets nothing",
+     "No statistical key figure value for that receiver in the period."
+    ],
+    [
+     "Run refused",
+     "The period is locked for allocations in the CO period lock."
+    ]
+   ],
+   "interview": [
+    [
+     "Assessment or distribution: what is the difference?",
+     "Assessment summarises costs on a secondary assessment cost element (category 42); distribution keeps the original primary cost elements."
+    ],
+    [
+     "Can you rerun a cycle?",
+     "Yes: reverse the run and execute it again, for example after correcting headcounts."
+    ]
+   ],
+   "s": [
+    "LALLOC",
+    "LCCPEC",
+    "CTC"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "Illustration (sample amounts)"
+   ]
+  },
+  {
+   "id": "actalloc",
+   "node": "cca",
+   "nodes": [
+    "ac-costalloc"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "Maintenance hours charged to production at a set rate",
+   "situation": "The maintenance team worked 40 hours for the production cost center. The planned rate for maintenance hours is 750.",
+   "steps": [
+    {
+     "t": "Plan the activity rate",
+     "node": "cca",
+     "what": "Manage Cost Rates – Plan: 750 per hour."
+    },
+    {
+     "t": "Charge the hours",
+     "tc": "KB21N",
+     "node": "cca",
+     "what": "40 h from maintenance to production.",
+     "je": 0
+    }
+   ],
+   "je": [
+    {
+     "when": "Direct activity allocation (CO only)",
+     "lines": [
+      [
+       "Production cost center (activity cost element)",
+       30000,
+       0
+      ],
+      [
+       "Maintenance cost center (credit)",
+       0,
+       30000
+      ]
+     ]
+    }
+   ],
+   "sim": {
+    "note": "Value = quantity × rate.",
+    "inputs": [
+     {
+      "k": "q",
+      "l": "Hours",
+      "v": 40
+     },
+     {
+      "k": "r",
+      "l": "Rate per hour",
+      "v": 750
+     }
+    ],
+    "entries": [
+     {
+      "when": "Activity allocation",
+      "lines": [
+       [
+        "Production cost center",
+        "q*r",
+        ""
+       ],
+       [
+        "Maintenance cost center (credit)",
+        "",
+        "q*r"
+       ]
+      ]
+     }
+    ]
+   },
+   "changes": [
+    [
+     "CO",
+     "Secondary cost element of category 43 on both cost centers; quantity recorded too."
+    ],
+    [
+     "FI",
+     "No change in G/L totals."
+    ]
+   ],
+   "errors": [
+    [
+     "No price found",
+     "No rate planned for the activity type, cost center and period."
+    ]
+   ],
+   "interview": [
+    [
+     "Which cost element category does activity allocation use?",
+     "Category 43, internal activity allocation."
+    ]
+   ],
+   "s": [
+    "LOKKP",
+    "CTC"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "Illustration (sample amounts)"
+   ]
+  },
+  {
+   "id": "stdcost",
+   "node": "pc",
+   "nodes": [
+    "inv",
+    "ac-stdcost"
+   ],
+   "level": "Advanced",
+   "cur": "INR",
+   "title": "New standard cost for a finished product",
+   "situation": "A finished product has a standard price of 500. The new cost estimate gives 520. 1,000 units are in stock when you release it.",
+   "steps": [
+    {
+     "t": "Cost the product",
+     "tc": "CK11N",
+     "node": "pc",
+     "what": "BOM and routing give 520."
+    },
+    {
+     "t": "Mark",
+     "tc": "CK24",
+     "node": "pc",
+     "what": "520 becomes the future price."
+    },
+    {
+     "t": "Release",
+     "tc": "CK24",
+     "node": "pc",
+     "what": "520 becomes the standard price; stock revalued.",
+     "je": 0
+    }
+   ],
+   "je": [
+    {
+     "when": "Release",
+     "lines": [
+      [
+       "Finished goods stock",
+       20000,
+       0
+      ],
+      [
+       "Revaluation (price change)",
+       0,
+       20000
+      ]
+     ]
+    }
+   ],
+   "sim": {
+    "note": "Change the quantity and prices.",
+    "inputs": [
+     {
+      "k": "q",
+      "l": "Units in stock",
+      "v": 1000
+     },
+     {
+      "k": "o",
+      "l": "Old standard",
+      "v": 500
+     },
+     {
+      "k": "n",
+      "l": "New standard",
+      "v": 520
+     }
+    ],
+    "entries": [
+     {
+      "when": "Release",
+      "lines": [
+       [
+        "Finished goods stock",
+        "q*(n-o)",
+        ""
+       ],
+       [
+        "Revaluation (price change)",
+        "",
+        "q*(n-o)"
+       ]
+      ]
+     }
+    ]
+   },
+   "changes": [
+    [
+     "MM",
+     "Standard price in the material master."
+    ],
+    [
+     "FI",
+     "Stock and revaluation accounts."
+    ],
+    [
+     "CO",
+     "Cost estimate status changes from marked to released."
+    ]
+   ],
+   "errors": [
+    [
+     "Release not allowed",
+     "The material was already released in this period, or the MM period isn't open."
+    ],
+    [
+     "Mark not allowed",
+     "Marking allowance missing for the company code and period."
+    ]
+   ],
+   "interview": [
+    [
+     "What do mark and release each do?",
+     "Mark sets the future standard price; release makes it the current standard price and revalues stock."
+    ]
+   ],
+   "s": [
+    "L_MARK",
+    "LPCP",
+    "LMMCL"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "Illustration (sample amounts)"
+   ]
+  },
+  {
+   "id": "prodvar",
+   "node": "pc",
+   "nodes": [
+    "pp",
+    "ac-stdcost"
+   ],
+   "level": "Advanced",
+   "cur": "INR",
+   "title": "Production order cost more than standard",
+   "situation": "1,000 units at a standard of 100 were produced. The order consumed raw material of 70,000 and machine and labour hours of 35,000, so actual costs were 105,000.",
+   "steps": [
+    {
+     "t": "Issue raw material to the order",
+     "node": "pp",
+     "what": "Goods issue: 70,000.",
+     "je": 0
+    },
+    {
+     "t": "Confirm operations",
+     "node": "pp",
+     "what": "Activities charged from the work centre cost center: 35,000.",
+     "je": 1
+    },
+    {
+     "t": "Goods receipt of the product",
+     "node": "pp",
+     "what": "1,000 × 100 credited to the order.",
+     "je": 2
+    },
+    {
+     "t": "Calculate variances",
+     "tc": "KKS1H",
+     "node": "pc",
+     "what": "Order delivered: variance 5,000."
+    },
+    {
+     "t": "Settle the order",
+     "node": "pc",
+     "what": "Variance to the P&L.",
+     "je": 3
+    }
+   ],
+   "je": [
+    {
+     "when": "Goods issue",
+     "lines": [
+      [
+       "Raw material consumption (on the order)",
+       70000,
+       0
+      ],
+      [
+       "Raw material stock",
+       0,
+       70000
+      ]
+     ]
+    },
+    {
+     "when": "Activities (CO only)",
+     "lines": [
+      [
+       "Production order (activity cost element)",
+       35000,
+       0
+      ],
+      [
+       "Production cost center (credit)",
+       0,
+       35000
+      ]
+     ]
+    },
+    {
+     "when": "Goods receipt",
+     "lines": [
+      [
+       "Finished goods stock",
+       100000,
+       0
+      ],
+      [
+       "Inventory change (factory output)",
+       0,
+       100000
+      ]
+     ]
+    },
+    {
+     "when": "Settlement of the variance",
+     "lines": [
+      [
+       "Price difference (production variance)",
+       5000,
+       0
+      ],
+      [
+       "Inventory change (factory output)",
+       0,
+       5000
+      ]
+     ]
+    }
+   ],
+   "sim": {
+    "note": "Change the costs. A negative variance (cheaper than standard) flips the settlement lines.",
+    "inputs": [
+     {
+      "k": "m",
+      "l": "Raw material",
+      "v": 70000
+     },
+     {
+      "k": "a",
+      "l": "Activities",
+      "v": 35000
+     },
+     {
+      "k": "q",
+      "l": "Units",
+      "v": 1000
+     },
+     {
+      "k": "p",
+      "l": "Standard price",
+      "v": 100
+     }
+    ],
+    "vars": [
+     [
+      "v",
+      "m+a-q*p"
+     ]
+    ],
+    "entries": [
+     {
+      "when": "Goods issue",
+      "lines": [
+       [
+        "Raw material consumption",
+        "m",
+        ""
+       ],
+       [
+        "Raw material stock",
+        "",
+        "m"
+       ]
+      ]
+     },
+     {
+      "when": "Activities (CO only)",
+      "lines": [
+       [
+        "Production order",
+        "a",
+        ""
+       ],
+       [
+        "Production cost center (credit)",
+        "",
+        "a"
+       ]
+      ]
+     },
+     {
+      "when": "Goods receipt",
+      "lines": [
+       [
+        "Finished goods stock",
+        "q*p",
+        ""
+       ],
+       [
+        "Inventory change",
+        "",
+        "q*p"
+       ]
+      ]
+     },
+     {
+      "when": "Settlement",
+      "lines": [
+       [
+        "Price difference (production variance)",
+        "v",
+        ""
+       ],
+       [
+        "Inventory change",
+        "",
+        "v"
+       ]
+      ]
+     }
+    ]
+   },
+   "changes": [
+    [
+     "FI",
+     "Stock at standard; the variance reaches the P&L only at settlement."
+    ],
+    [
+     "CO",
+     "Order balance becomes zero after settlement; variance categories kept for reporting."
+    ],
+    [
+     "MM",
+     "Finished goods valued at the standard price."
+    ]
+   ],
+   "errors": [
+    [
+     "No variance calculated",
+     "The order isn't delivered (DLV) or technically complete; WIP is calculated instead."
+    ]
+   ],
+   "interview": [
+    [
+     "When are variances calculated on a production order?",
+     "Only when the order is fully delivered or technically complete; before that the balance is work in process."
+    ]
+   ],
+   "s": [
+    "LVAR",
+    "LSETL",
+    "HKKS"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "Illustration (sample amounts)"
+   ]
+  },
+  {
+   "id": "copa",
+   "node": "pa",
+   "nodes": [
+    "sd",
+    "ac-margin"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "One sale seen in Margin Analysis",
+   "situation": "You sell goods that cost 30,000 for 50,000. Goods issue posts cost of goods sold; billing posts revenue. Both reach Margin Analysis with the customer, product and region.",
+   "steps": [
+    {
+     "t": "Goods issue",
+     "node": "sd",
+     "what": "COGS at goods issue, with its market segment.",
+     "je": 0
+    },
+    {
+     "t": "Billing",
+     "node": "sd",
+     "what": "Revenue and receivable.",
+     "je": 1
+    },
+    {
+     "t": "If billing did not post",
+     "tc": "VFX3",
+     "node": "pa",
+     "what": "Fix the error and release to accounting."
+    }
+   ],
+   "je": [
+    {
+     "when": "Goods issue",
+     "lines": [
+      [
+       "Cost of goods sold",
+       30000,
+       0
+      ],
+      [
+       "Finished goods stock",
+       0,
+       30000
+      ]
+     ]
+    },
+    {
+     "when": "Billing",
+     "lines": [
+      [
+       "Customer",
+       50000,
+       0
+      ],
+      [
+       "Revenue",
+       0,
+       50000
+      ]
+     ]
+    }
+   ],
+   "sim": {
+    "note": "Margin = revenue − cost of goods sold.",
+    "inputs": [
+     {
+      "k": "r",
+      "l": "Revenue",
+      "v": 50000
+     },
+     {
+      "k": "c",
+      "l": "Cost of goods sold",
+      "v": 30000
+     }
+    ],
+    "entries": [
+     {
+      "when": "Goods issue",
+      "lines": [
+       [
+        "Cost of goods sold",
+        "c",
+        ""
+       ],
+       [
+        "Finished goods stock",
+        "",
+        "c"
+       ]
+      ]
+     },
+     {
+      "when": "Billing",
+      "lines": [
+       [
+        "Customer",
+        "r",
+        ""
+       ],
+       [
+        "Revenue",
+        "",
+        "r"
+       ]
+      ]
+     }
+    ]
+   },
+   "changes": [
+    [
+     "FI",
+     "Revenue, receivable, COGS and stock in the universal journal."
+    ],
+    [
+     "Margin Analysis",
+     "Same journal lines carry customer, product and sales organisation, so margin by segment is reported straight away."
+    ]
+   ],
+   "errors": [
+    [
+     "Billing stuck in SD",
+     "Account determination or posting period error: fix and release with VFX3."
+    ]
+   ],
+   "interview": [
+    [
+     "How does COGS get its market segment in Margin Analysis?",
+     "The goods issue line carries the profitability characteristics derived from the sales order item."
+    ]
+   ],
+   "s": [
+    "LSDPA",
+    "LMGA"
    ],
    "v": [
     "S/4HANA (all)",
