@@ -2,6 +2,11 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 6.10.0 (2026-12-15)
+
+- 112 new T-code cards: every configuration T-code in the guide now opens a card (what it sets, how you reach it, why it matters, where in the guide it is set up). 323 cards in total.
+- The cards are built from the guide's already sourced configuration steps and keep their sources and validity tags; customizing cards add the transport step.
+
 ## 6.9.0 (2026-12-15)
 
 - Run and Configure steps for the platform and cloud topics: SAP Fiori launchpad spaces and pages, SAP BTP entitlements, SAP HANA cockpit, SuccessFactors Admin Center and permissions, Employee Central hiring, Recruiting requisitions, Performance Management set-up, Integration Suite monitoring, API proxies, Datasphere, SAP Analytics Cloud planning models, BW/4HANA process chains, IBP Excel add-in, Access Control requests and risk analysis, ABAP Cloud projects, RAP, journal entry apps, migration cockpit, SAP Activate, Service Cloud case types, Commerce Backoffice, Emarsys templates, Business Network, key-user extensibility, Joule activation.

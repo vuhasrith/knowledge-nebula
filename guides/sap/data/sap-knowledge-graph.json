@@ -1,8 +1,16 @@
 {
  "meta": {
-  "guideVersion": "6.9.0",
+  "guideVersion": "6.10.0",
   "lastUpdated": "2026-12-15",
   "changelog": [
+   {
+    "version": "6.10.0",
+    "date": "2026-12-15",
+    "changes": [
+     "112 new T-code cards: every configuration T-code in the guide now opens a card (what it sets, how you reach it, why it matters, where in the guide it is set up). 323 cards in total.",
+     "The cards are built from the guide's already sourced configuration steps and keep their sources and validity tags; customizing cards add the transport step."
+    ]
+   },
    {
     "version": "6.9.0",
     "date": "2026-12-15",
@@ -439,7 +447,7 @@
    "SAP changes quickly. Always check against SAP Help and the SAP Notes for your release before configuring a real system. Tax rates and legal rules (for example India GST) change by notification, so check the official government source too.",
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
-  "contentVersion": "4.7.0",
+  "contentVersion": "4.8.0",
   "appVersion": "6.2.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
@@ -42559,6 +42567,2762 @@
    ],
    "v": [
     "SAP BW/4HANA"
+   ]
+  },
+  "/IWFND/ROUTING": {
+   "t": "System alias to the back end (hub deployment)",
+   "what": "Points the front-end server at the back end that implements the service.",
+   "how": [
+    "Run /IWFND/ROUTING on the front-end (hub) server.",
+    "Assign the system alias (pointing to the back-end RFC destination) to the service.",
+    "Save; embedded deployments do not need this step."
+   ],
+   "why": "A Fiori app can only call its OData service once the service reaches the right back-end system.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: OData services & SAP Gateway › Activate an OData service for Fiori.",
+   "s": [
+    "L_GW",
+    "L_TRP"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "ECC 6.0"
+   ]
+  },
+  "ACEIMG": {
+   "t": "Accrual item types for purchase orders",
+   "what": "Which PO items generate accruals and how.",
+   "how": [
+    "Run ACEIMG, or in the IMG (SPRO): Financial Accounting › General Ledger Accounting › Business Transactions › Accruals Management › Applications of the Accrual Engine › Purchase Order Accruals › Transfer of Purchase Orders from MM to the Accrual Engine › Define Accrual Item Types and Methods for MM Purchase Order Items.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Accrual settings decide which purchase order items create accruals at period end.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: Period-end & year-end close › Accruals.",
+   "s": [
+    "LACR",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "AFAMA": {
+   "t": "Maintain depreciation key",
+   "what": "Combines the calculation methods.",
+   "how": [
+    "Run AFAMA, or in the IMG (SPRO): Financial Accounting › Asset Accounting › Depreciation › Valuation Methods › Depreciation Key › Maintain Depreciation Key.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "These settings decide how depreciation is calculated in each depreciation area.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: Asset Accounting › Valuation.",
+   "s": [
+    "NPA",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "AFAMP": {
+   "t": "Maintain period control methods",
+   "what": "When depreciation starts and stops for acquisitions, additions, retirements and transfers (for example from the month of acquisition).",
+   "how": [
+    "Run AFAMP, or in the IMG (SPRO): Financial Accounting › Asset Accounting › Depreciation › Valuation Methods › Depreciation Key › Calculation Methods › Maintain Period Control Methods.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "These settings decide how depreciation is calculated in each depreciation area.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: Asset Accounting › Valuation.",
+   "s": [
+    "BBPC",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "AFAMS": {
+   "t": "Define multi-level methods",
+   "what": "Rates that change by period of useful life, with the base value they apply to.",
+   "how": [
+    "Run AFAMS, or in the IMG (SPRO): Financial Accounting › Asset Accounting › Depreciation › Valuation Methods › Depreciation Key › Calculation Methods › Define Multi-Level Methods.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "These settings decide how depreciation is calculated in each depreciation area.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: Asset Accounting › Valuation.",
+   "s": [
+    "BBPC",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "AS08": {
+   "t": "Number range intervals",
+   "what": "Asset numbers per company code.",
+   "how": [
+    "Run AS08, or in the IMG (SPRO): Financial Accounting › Asset Accounting › Organizational Structures › Asset Classes › Define Number Range Interval.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Asset Accounting needs its structure per company code before any asset can be created.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: Asset Accounting › Organizational structures.",
+   "s": [
+    "NPA",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "EC01": {
+   "t": "Create or copy a company code",
+   "what": "The legal entity with its own balance sheet. Copying brings the settings of a reference company code.",
+   "how": [
+    "Run EC01, or in the IMG (SPRO): Enterprise Structure › Definition › Financial Accounting › Edit, Copy, Delete, Check Company Code.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "The company code is the legal entity every financial posting belongs to; it must exist before anything is posted.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: Organisational structure › Define the finance units.",
+   "s": [
+    "NXCC",
+    "LORGFI",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "EC07": {
+   "t": "Define shipping point",
+   "what": "Every delivery is processed by exactly one shipping point.",
+   "how": [
+    "Run EC07, or in the IMG (SPRO): Enterprise Structure › Definition › Logistics Execution › Define, copy, delete, check shipping point.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Sales and shipping need their organizational units and assignments before any order or delivery.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: SD · Sales › Organizational units.",
+   "s": [
+    "NSD",
+    "X_SDORG",
+    "X_EC07",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "FAA_CMP_LDT": {
+   "t": "Transfer date and additional parameters",
+   "what": "The cut-over date for legacy assets.",
+   "how": [
+    "Run FAA_CMP_LDT, or in the IMG (SPRO): Financial Accounting › Asset Accounting › Asset Data Transfer › Parameters for Data Transfer › Define Transfer Date and Additional Parameters.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Legacy assets are taken over as of a transfer date, which must be set first.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: Asset Accounting › Migration.",
+   "s": [
+    "NPA",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "FAGL3KEH": {
+   "t": "Assign default profit center to accounts",
+   "what": "Fallback profit center for certain accounts.",
+   "how": [
+    "Run FAGL3KEH, or in the IMG (SPRO): Financial Accounting › General Ledger Accounting › Master Data › Profit Center › Assign Default Profit Center to Accounts.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Every relevant posting needs a profit center for segment and profit center reporting.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: Profit center accounting › Profit center setup.",
+   "s": [
+    "LPCA1",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "FBCJC0": {
+   "t": "Set up cash journal",
+   "what": "Each cash journal: company code, its four-digit ID, the G/L cash account, currency and document types.",
+   "how": [
+    "Run FBCJC0, or in the IMG (SPRO): Financial Accounting › Bank Accounting › Business Transactions › Cash Journal › Set Up Cash Journal.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Petty cash is recorded in the cash journal, which needs its journals, numbering and business transactions.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: Bank & cash › Cash journal.",
+   "s": [
+    "BBPC",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "FBCJC1": {
+   "t": "Number ranges for cash journal documents",
+   "what": "Internal numbering of cash journal entries per company code (separate from the FI document number).",
+   "how": [
+    "Run FBCJC1, or in the IMG (SPRO): Financial Accounting › Bank Accounting › Business Transactions › Cash Journal › Define Number Range Intervals for Cash Journal Documents.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Petty cash is recorded in the cash journal, which needs its journals, numbering and business transactions.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: Bank & cash › Cash journal.",
+   "s": [
+    "BBPC",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "FBCJC2": {
+   "t": "Maintain business transactions",
+   "what": "Named transactions (for example expense, revenue, bank transfer) with their offset G/L account and tax code, so users pick a transaction instead of an account.",
+   "how": [
+    "Run FBCJC2, or in the IMG (SPRO): Financial Accounting › Bank Accounting › Business Transactions › Cash Journal › Create, Change, Delete Business Transactions.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Petty cash is recorded in the cash journal, which needs its journals, numbering and business transactions.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: Bank & cash › Cash journal.",
+   "s": [
+    "BBPC",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "FBMP": {
+   "t": "Define dunning procedures",
+   "what": "Up to 9 levels, interval, grace days, charges, interest and forms.",
+   "how": [
+    "Run FBMP, or in the IMG (SPRO): Financial Accounting › Accounts Receivable and Accounts Payable › Business Transactions › Dunning › Dunning Procedure › Define Dunning Procedures.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Dunning reminds customers of overdue items in a controlled, level-by-level way.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: Accounts Receivable › Dunning.",
+   "s": [
+    "NAR",
+    "LDUN",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "FTXP": {
+   "t": "Define tax codes",
+   "what": "Rates per tax code; a code can hold several rates, for example deductible and non-deductible parts. One tax code per rate and direction. In Cloud: SSCUI 101016. Each code also needs its G/L accounts (OB40, or SSCUI 101871 in Cloud).",
+   "how": [
+    "Run FTXP, or in the IMG (SPRO): Financial Accounting › Financial Accounting Global Settings › Tax on Sales/Purchases › Calculation › Define Tax Codes for Sales and Purchases.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Tax on invoices is calculated through the tax procedure and posted to tax accounts; these settings decide both.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: Tax on sales & purchases › Tax setup; Tax on sales & purchases › India GST set-up (checked against SAP Knowledge Base Articles).",
+   "s": [
+    "NTAX",
+    "LTAXC",
+    "K_GSTRATE",
+    "K_FTXP",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)",
+    "S/4HANA (all)"
+   ]
+  },
+  "KO8N": {
+   "t": "Number ranges for settlement documents",
+   "what": "Numbering for settlement.",
+   "how": [
+    "Run KO8N, or in the IMG (SPRO): Controlling › Internal Orders › Actual Postings › Settlement › Maintain Number Ranges for Settlement Documents.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Internal orders need order types, profiles and numbering before orders can be created, planned, budgeted and settled.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: Internal orders › Internal orders.",
+   "s": [
+    "NPA",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "KOT2": {
+   "t": "Define order types",
+   "what": "The order type sets the settlement profile, planning and budget profiles.",
+   "how": [
+    "Run KOT2, or in the IMG (SPRO): Controlling › Internal Orders › Order Master Data › Define Order Types.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Internal orders need order types, profiles and numbering before orders can be created, planned, budgeted and settled.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: Internal orders › Internal orders.",
+   "s": [
+    "NPA",
+    "LIO1",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OAB7": {
+   "t": "Document type for depreciation",
+   "what": "Document type of the depreciation run.",
+   "how": [
+    "Run OAB7, or in the IMG (SPRO): Financial Accounting › Asset Accounting › Integration with General Ledger Accounting › Post Depreciation to General Ledger Accounting › Specify Document Type for Posting of Depreciation.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Decides how and how often asset values and depreciation post to the general ledger.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: Asset Accounting › Integration with the General Ledger.",
+   "s": [
+    "NPA",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OABC": {
+   "t": "Transfer of APC values",
+   "what": "Which areas copy acquisition values from another area.",
+   "how": [
+    "Run OABC, or in the IMG (SPRO): Financial Accounting › Asset Accounting › General Valuation › Depreciation Areas › Specify Transfer of APC Values.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "These settings decide how depreciation is calculated in each depreciation area.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: Asset Accounting › Valuation.",
+   "s": [
+    "NPA",
+    "BNAA",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OABD": {
+   "t": "Transfer of depreciation terms",
+   "what": "Which areas copy useful life and key from another area.",
+   "how": [
+    "Run OABD, or in the IMG (SPRO): Financial Accounting › Asset Accounting › General Valuation › Depreciation Areas › Specify Transfer of Depreciation Terms.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "These settings decide how depreciation is calculated in each depreciation area.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: Asset Accounting › Valuation.",
+   "s": [
+    "NPA",
+    "BNAA",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OAOB": {
+   "t": "Assign chart of depreciation to company code",
+   "what": "One chart per company code.",
+   "how": [
+    "Run OAOB, or in the IMG (SPRO): Financial Accounting › Asset Accounting › Organizational Structures › Assign Chart of Depreciation to Company Code.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Asset Accounting needs its structure per company code before any asset can be created.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: Asset Accounting › Organizational structures.",
+   "s": [
+    "NPA",
+    "LAA1",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OAYR": {
+   "t": "Intervals and posting rules",
+   "what": "How often depreciation posts per area.",
+   "how": [
+    "Run OAYR, or in the IMG (SPRO): Financial Accounting › Asset Accounting › Integration with General Ledger Accounting › Post Depreciation to General Ledger Accounting › Specify Intervals and Posting Rules.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Decides how and how often asset values and depreciation post to the general ledger.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: Asset Accounting › Integration with the General Ledger.",
+   "s": [
+    "NPA",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OAYZ": {
+   "t": "Depreciation areas in the asset class",
+   "what": "Default useful life and depreciation key per area.",
+   "how": [
+    "Run OAYZ, or in the IMG (SPRO): Financial Accounting › Asset Accounting › General Valuation › Determine Depreciation Areas in the Asset Class.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "These settings decide how depreciation is calculated in each depreciation area.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: Asset Accounting › Valuation.",
+   "s": [
+    "NPA",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OB10": {
+   "t": "Define lockboxes for house banks",
+   "what": "The lockbox numbers the bank sends files for.",
+   "how": [
+    "Run OB10, or in the IMG (SPRO): Financial Accounting › Bank Accounting › Bank Accounts › Define Lockboxes for House Banks.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Lockbox files from US banks can clear customer payments automatically once these settings exist.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: Bank & cash › Lockbox (US).",
+   "s": [
+    "BLBX",
+    "ULB",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OB17": {
+   "t": "Define dunning keys",
+   "what": "Limit the dunning level of single items.",
+   "how": [
+    "Run OB17, or in the IMG (SPRO): Financial Accounting › Accounts Receivable and Accounts Payable › Business Transactions › Dunning › Basic Settings for Dunning › Define Dunning Keys.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Dunning reminds customers of overdue items in a controlled, level-by-level way.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: Accounts Receivable › Dunning.",
+   "s": [
+    "NAR",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OB18": {
+   "t": "Define dunning block reasons",
+   "what": "Stop items or customers from being dunned.",
+   "how": [
+    "Run OB18, or in the IMG (SPRO): Financial Accounting › Accounts Receivable and Accounts Payable › Business Transactions › Dunning › Basic Settings for Dunning › Define Dunning Block Reasons.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Dunning reminds customers of overdue items in a controlled, level-by-level way.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: Accounts Receivable › Dunning.",
+   "s": [
+    "NAR",
+    "LDUN",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OB28": {
+   "t": "Validation in accounting documents",
+   "what": "Assign a validation to a company code and call-up point (header, line item, complete document) and activate it.",
+   "how": [
+    "Run OB28. The full IMG path is not confirmed in this guide.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Rules that check or fill fields at posting stop wrong entries before they reach the ledger.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: General Ledger › Validations and substitutions.",
+   "s": [
+    "K_OB28",
+    "L_VAL",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OB29": {
+   "t": "Maintain fiscal year variant",
+   "what": "Up to 16 periods, for example 12 normal plus 4 special.",
+   "how": [
+    "Run OB29, or in the IMG (SPRO): Financial Accounting › Financial Accounting Global Settings › Ledgers › Fiscal Year and Posting Periods › Maintain Fiscal Year Variant.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Every posting is assigned to a fiscal year and period, so the fiscal calendar must be set before posting.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: General Ledger › Fiscal year and posting periods.",
+   "s": [
+    "NGL",
+    "LFYV",
+    "BBPC",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OB37": {
+   "t": "Assign company code to fiscal year variant",
+   "what": "Which fiscal year variant (for example April to March) each company code uses.",
+   "how": [
+    "Run OB37, or in the IMG (SPRO): Financial Accounting › Financial Accounting Global Settings › Ledgers › Fiscal Year and Posting Periods › Assign Company Code to a Fiscal Year Variant.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Every posting is assigned to a fiscal year and period, so the fiscal calendar must be set before posting.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: General Ledger › Fiscal year and posting periods.",
+   "s": [
+    "BBPC",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OB40": {
+   "t": "Define tax accounts",
+   "what": "Links each account key in the procedure to a G/L account.",
+   "how": [
+    "Run OB40, or in the IMG (SPRO): Financial Accounting › Financial Accounting Global Settings › Tax on Sales/Purchases › Posting › Define Tax Accounts.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Tax on invoices is calculated through the tax procedure and posted to tax accounts; these settings decide both.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: Tax on sales & purchases › Tax setup.",
+   "s": [
+    "NTAX",
+    "LBILLAD",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OB41": {
+   "t": "Define posting keys",
+   "what": "The two-digit key on each line: debit or credit, account type (G/L, customer, vendor, asset, material) and which fields show.",
+   "how": [
+    "Run OB41, or in the IMG (SPRO): Financial Accounting › Financial Accounting Global Settings › Document › Define Posting Keys.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "These settings govern every accounting document of the company code: its type, number range and line items.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: FI · Financial Accounting › Company code global settings.",
+   "s": [
+    "BBPC",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OB46": {
+   "t": "Define interest calculation types",
+   "what": "The interest indicator and its type: S for balance interest, P for item interest. Which interest method a customer uses.",
+   "how": [
+    "Run OB46, or in the IMG (SPRO): Financial Accounting › General Ledger Accounting › Business Transactions › Bank Account Interest Calculation › Interest Calculation Global Settings › Define Interest Calculation Types.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Interest on G/L balances needs indicators, terms, rates and accounts before the interest run can post.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: General Ledger › Interest calculation for G/L balances; Accounts Receivable › Interest on arrears.",
+   "s": [
+    "NINT",
+    "NAR",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OB53": {
+   "t": "Define retained earnings account",
+   "what": "Where P&L balances are carried at year end.",
+   "how": [
+    "Run OB53, or in the IMG (SPRO): Financial Accounting › General Ledger Accounting › Master Data › G/L Accounts › Preparations › Define Retained Earnings Account.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Account groups, retained earnings and financial statement versions shape how accounts are created and reported.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: General Ledger › G/L account master data.",
+   "s": [
+    "NGL",
+    "LTECH",
+    "BBPC",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OB58": {
+   "t": "Define financial statement versions",
+   "what": "The hierarchy that groups G/L accounts into balance sheet and P&L lines for reporting.",
+   "how": [
+    "Run OB58, or in the IMG (SPRO): Financial Accounting › General Ledger Accounting › Master Data › G/L Accounts › Define Financial Statement Versions.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Account groups, retained earnings and financial statement versions shape how accounts are created and reported.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: General Ledger › G/L account master data.",
+   "s": [
+    "BBPC",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OB61": {
+   "t": "Define dunning areas",
+   "what": "Dun separately by area, for example by division.",
+   "how": [
+    "Run OB61, or in the IMG (SPRO): Financial Accounting › Accounts Receivable and Accounts Payable › Business Transactions › Dunning › Basic Settings for Dunning › Define Dunning Areas.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Dunning reminds customers of overdue items in a controlled, level-by-level way.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: Accounts Receivable › Dunning.",
+   "s": [
+    "NAR",
+    "LDUN",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OB62": {
+   "t": "Assign company code to chart of accounts",
+   "what": "The operating chart each company code posts with (and an optional country chart).",
+   "how": [
+    "Run OB62, or in the IMG (SPRO): Financial Accounting › General Ledger Accounting › Master Data › G/L Accounts › Preparations › Assign Company Code to Chart of Accounts.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Account groups, retained earnings and financial statement versions shape how accounts are created and reported.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: General Ledger › G/L account master data.",
+   "s": [
+    "BBPC",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OB81": {
+   "t": "Define time-dependent terms",
+   "what": "Debit and credit interest terms per indicator, each pointing to a reference rate (both are needed). Rates and premiums that apply from a date.",
+   "how": [
+    "Run OB81, or in the IMG (SPRO): Financial Accounting › General Ledger Accounting › Business Transactions › Bank Account Interest Calculation › Interest Calculation › Define Time-Dependent Terms.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Interest on G/L balances needs indicators, terms, rates and accounts before the interest run can post.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: General Ledger › Interest calculation for G/L balances; Accounts Receivable › Interest on arrears.",
+   "s": [
+    "NINT",
+    "H_INT",
+    "NAR",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OB83": {
+   "t": "Enter interest values",
+   "what": "The actual percentage for each reference rate from a date. The actual rate values by date.",
+   "how": [
+    "Run OB83, or in the IMG (SPRO): Financial Accounting › General Ledger Accounting › Business Transactions › Bank Account Interest Calculation › Interest Calculation › Enter Interest Values.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Interest on G/L balances needs indicators, terms, rates and accounts before the interest run can post.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: General Ledger › Interest calculation for G/L balances; Accounts Receivable › Interest on arrears.",
+   "s": [
+    "NINT",
+    "NAR",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OBA0": {
+   "t": "Tolerance groups for G/L accounts",
+   "what": "How large a difference is allowed when clearing G/L open items.",
+   "how": [
+    "Run OBA0, or in the IMG (SPRO): Financial Accounting › General Ledger Accounting › Business Transactions › Open Item Clearing › Clearing Differences › Define Tolerance Groups for G/L Accounts.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Clearing limits and cross-company rules keep open items and intercompany entries under control.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: General Ledger › Clearing, reversal and cross-company.",
+   "s": [
+    "NCLR",
+    "NGL",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OBA3": {
+   "t": "Tolerances for customers and suppliers",
+   "what": "Differences accepted automatically when clearing.",
+   "how": [
+    "Run OBA3, or in the IMG (SPRO): Financial Accounting › Accounts Receivable and Accounts Payable › Business Transactions › Open Item Clearing › Clearing Differences › Define Tolerances for Customers and Suppliers.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Tolerances decide which small differences are written off automatically when clearing.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: Accounts Payable › Payment differences and tolerances.",
+   "s": [
+    "NAP1",
+    "LPDIF",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OBA4": {
+   "t": "Tolerance groups for employees",
+   "what": "Per-user posting and clearing limits.",
+   "how": [
+    "Run OBA4, or in the IMG (SPRO): Financial Accounting › General Ledger Accounting › Business Transactions › Open Item Clearing › Clearing Differences › Define Tolerance Groups for Employees.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Clearing limits and cross-company rules keep open items and intercompany entries under control.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: General Ledger › Clearing, reversal and cross-company.",
+   "s": [
+    "NGL",
+    "NAP1",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OBA7": {
+   "t": "Define document types",
+   "what": "Each document type controls its number range, reversal type and allowed account types. If a document type names no rate type, the average rate M is used.",
+   "how": [
+    "Run OBA7, or in the IMG (SPRO): Financial Accounting › Financial Accounting Global Settings › Document › Document Types › Define Document Types.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "These settings govern every accounting document of the company code: its type, number range and line items.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: FI · Financial Accounting › Company code global settings; Period-end & year-end close › Currencies and valuation.",
+   "s": [
+    "NGL",
+    "LDOC",
+    "BBPC",
+    "NFX",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OBAA": {
+   "t": "Prepare account balance interest calculation",
+   "what": "Frequency, settlement day and calendar type for the indicator.",
+   "how": [
+    "Run OBAA, or in the IMG (SPRO): Financial Accounting › General Ledger Accounting › Business Transactions › Bank Account Interest Calculation › Interest Calculation Global Settings › Prepare Account Balance Interest Calculation.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Interest on G/L balances needs indicators, terms, rates and accounts before the interest run can post.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: General Ledger › Interest calculation for G/L balances.",
+   "s": [
+    "NINT",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OBAC": {
+   "t": "Define reference interest rates",
+   "what": "Named rates, such as a bank's base rate, with currency and start date.",
+   "how": [
+    "Run OBAC, or in the IMG (SPRO): Financial Accounting › General Ledger Accounting › Business Transactions › Bank Account Interest Calculation › Interest Calculation › Define Reference Interest Rates.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Interest on G/L balances needs indicators, terms, rates and accounts before the interest run can post.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: General Ledger › Interest calculation for G/L balances; Accounts Receivable › Interest on arrears.",
+   "s": [
+    "NINT",
+    "H_INT",
+    "NAR",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OBAX": {
+   "t": "Control parameters and posting data",
+   "what": "File format (BAI2 recommended) and posting rules.",
+   "how": [
+    "Run OBAX, or in the IMG (SPRO): Financial Accounting › Bank Accounting › Business Transactions › Payment Transactions › Lockbox.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Lockbox files from US banks can clear customer payments automatically once these settings exist.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: Bank & cash › Lockbox (US).",
+   "s": [
+    "BLBX",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OBAY": {
+   "t": "Control parameters and posting data",
+   "what": "File format (BAI2 recommended) and posting rules.",
+   "how": [
+    "Run OBAY, or in the IMG (SPRO): Financial Accounting › Bank Accounting › Business Transactions › Payment Transactions › Lockbox.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Lockbox files from US banks can clear customer payments automatically once these settings exist.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: Bank & cash › Lockbox (US).",
+   "s": [
+    "BLBX",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OBB8": {
+   "t": "Maintain terms of payment",
+   "what": "Baseline date, day limits and up to three cash discount periods.",
+   "how": [
+    "Run OBB8, or in the IMG (SPRO): Financial Accounting › Accounts Receivable and Accounts Payable › Business Transactions › Incoming Invoices/Credit Memos › Maintain Terms of Payment.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Payment terms set due dates and cash discount for every invoice that uses them.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: Accounts Payable › Payment terms and cash discount.",
+   "s": [
+    "NTOP",
+    "LPT",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OBB9": {
+   "t": "Terms of payment for installments",
+   "what": "Installments that add up to 100%.",
+   "how": [
+    "Run OBB9, or in the IMG (SPRO): Financial Accounting › Accounts Receivable and Accounts Payable › Business Transactions › Incoming Invoices/Credit Memos › Define Terms of Payment for Installment Payments.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Payment terms set due dates and cash discount for every invoice that uses them.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: Accounts Payable › Payment terms and cash discount.",
+   "s": [
+    "NTOP",
+    "LPT",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OBBH": {
+   "t": "Substitution in accounting documents",
+   "what": "Assign a substitution to a company code and call-up point and activate it.",
+   "how": [
+    "Run OBBH. The full IMG path is not confirmed in this guide.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Rules that check or fill fields at posting stop wrong entries before they reach the ledger.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: General Ledger › Validations and substitutions.",
+   "s": [
+    "K_OB28",
+    "L_SUB",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OBBS": {
+   "t": "Translation ratios",
+   "what": "Ratio per rate type and currency pair. Keep it constant over the years, or translations go wrong.",
+   "how": [
+    "Run OBBS, or in the IMG (SPRO): SAP NetWeaver › General Settings › Currencies › Define Translation Ratios for Currency Translation.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Exchange rate settings decide how foreign currency amounts are translated and valued.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: Period-end & year-end close › Currencies and valuation.",
+   "s": [
+    "NFX",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OBCL": {
+   "t": "Input tax indicator for non-taxable acquisitions",
+   "what": "The tax code used when an asset acquisition carries no input tax. Default codes when a tax-relevant account is posted without tax.",
+   "how": [
+    "Run OBCL, or in the IMG (SPRO): Financial Accounting › Asset Accounting › Integration with General Ledger Accounting › Assign Input Tax Indicator for Non-Taxable Acquisitions.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Decides how and how often asset values and depreciation post to the general ledger.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: Asset Accounting › Integration with the General Ledger; Tax on sales & purchases › Tax setup.",
+   "s": [
+    "BBPC",
+    "NTAX",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OBCN": {
+   "t": "Check and change settings for tax processing",
+   "what": "Processing keys behind each tax condition: whether tax is non-deductible, posted to its own account, or allowed to differ.",
+   "how": [
+    "Run OBCN, or in the IMG (SPRO): Financial Accounting › Financial Accounting Global Settings › Tax on Sales/Purchases › Basic Settings › Check and Change Settings for Tax Processing.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Tax on invoices is calculated through the tax procedure and posted to tax accounts; these settings decide both.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: Tax on sales & purchases › Tax setup.",
+   "s": [
+    "BBPC",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OBD2": {
+   "t": "Customer account groups",
+   "what": "Customer account groups and their field status; in S/4HANA each BP grouping is mapped to one.",
+   "how": [
+    "Run OBD2, or in the IMG (SPRO): Financial Accounting › Accounts Receivable and Accounts Payable › Customer Accounts › Master Data › Preparations for Creating Customer Master Data › Define Account Groups with Screen Layout (Customers).",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "In S/4HANA customers and suppliers are business partners; these settings decide numbering and field control of their account data.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: Business Partner › Customer/vendor integration (CVI).",
+   "s": [
+    "BBPC",
+    "L_TRP"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "ECC 6.0"
+   ]
+  },
+  "OBD3": {
+   "t": "Vendor account groups",
+   "what": "Controls the vendor number range and field status.",
+   "how": [
+    "Run OBD3, or in the IMG (SPRO): Financial Accounting › Accounts Receivable and Accounts Payable › Vendor Accounts › Master Data › Preparations for Creating Vendor Master Data › Define Account Groups with Screen Layout (Vendors).",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "In S/4HANA customers and suppliers are business partners; these settings decide numbering and field control of their account data.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: Business Partner › Customer/vendor integration (CVI).",
+   "s": [
+    "NAP2",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OBD4": {
+   "t": "Define account group",
+   "what": "Controls G/L number ranges and the field status of the company code segment.",
+   "how": [
+    "Run OBD4, or in the IMG (SPRO): Financial Accounting › General Ledger Accounting › G/L Accounts › Master Data › Preparations › Define Account Group.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Account groups, retained earnings and financial statement versions shape how accounts are created and reported.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: General Ledger › G/L account master data.",
+   "s": [
+    "NGL",
+    "LGLA",
+    "BBPC",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OBV1": {
+   "t": "Account determination for item interest (AR)",
+   "what": "Where interest income posts.",
+   "how": [
+    "Run OBV1, or in the IMG (SPRO): Financial Accounting › Accounts Receivable and Accounts Payable › Business Transactions › Interest Calculation › Interest Posting › Account Determination for Item Interest Calculation (AR).",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Interest on late payments needs indicators, rates and accounts before it can be calculated and posted.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: Accounts Receivable › Interest on arrears.",
+   "s": [
+    "NAR",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OBV2": {
+   "t": "Accounts for interest posting",
+   "what": "Account symbols (for example interest paid, and the G/L account itself) mapped to G/L accounts, plus the document type.",
+   "how": [
+    "Run OBV2, or in the IMG (SPRO): Financial Accounting › General Ledger Accounting › Business Transactions › Bank Account Interest Calculation › Interest Posting › Prepare G/L Account Balance Interest Calculation.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Interest on G/L balances needs indicators, terms, rates and accounts before the interest run can post.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: General Ledger › Interest calculation for G/L balances.",
+   "s": [
+    "NINT",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OBXR": {
+   "t": "Customer reconciliation account for down payments",
+   "what": "Special G/L indicator A posts here instead of the normal receivables account.",
+   "how": [
+    "Run OBXR, or in the IMG (SPRO): Financial Accounting › Accounts Receivable and Accounts Payable › Business Transactions › Down Payment Received › Define Reconciliation Accounts for Customer Down Payments.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Down payments received must be kept apart from normal receivables in the balance sheet.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: Accounts Receivable › Customer down payments.",
+   "s": [
+    "NAR",
+    "LSGL",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OBXU": {
+   "t": "Accounts for cash discount taken",
+   "what": "Where vendor cash discount is posted.",
+   "how": [
+    "Run OBXU, or in the IMG (SPRO): Financial Accounting › Accounts Receivable and Accounts Payable › Business Transactions › Outgoing Payments › Outgoing Payments Global Settings › Define Accounts for Cash Discount Taken.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Payment terms set due dates and cash discount for every invoice that uses them.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: Accounts Payable › Payment terms and cash discount.",
+   "s": [
+    "NAP1",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OBY6": {
+   "t": "Enter global parameters",
+   "what": "Chart of accounts, fiscal year variant, field status variant, posting period variant and other company code defaults.",
+   "how": [
+    "Run OBY6, or in the IMG (SPRO): Financial Accounting › Financial Accounting Global Settings › Global Parameters for Company Code › Enter Global Parameters.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "These settings govern every accounting document of the company code: its type, number range and line items.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: FI · Financial Accounting › Company code global settings.",
+   "s": [
+    "NTOP",
+    "NGL",
+    "LORGFI",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OBYA": {
+   "t": "Prepare cross-company code transactions",
+   "what": "The clearing accounts used when one entry posts to two company codes.",
+   "how": [
+    "Run OBYA, or in the IMG (SPRO): Financial Accounting › General Ledger Accounting › Business Transactions › Prepare Cross-Company Code Transactions.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Clearing limits and cross-company rules keep open items and intercompany entries under control.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: General Ledger › Clearing, reversal and cross-company.",
+   "s": [
+    "NXCC",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OBYC": {
+   "t": "Configure automatic postings",
+   "what": "G/L account per transaction key (BSX, WRX, GBB, PRD...), valuation class and grouping code; includes a simulation.",
+   "how": [
+    "Run OBYC, or in the IMG (SPRO): Materials Management › Valuation and Account Assignment › Account Determination › Account Determination Without Wizard › Configure Automatic Postings.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Every goods movement and invoice posts to G/L accounts found through these settings.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: MM · Procurement & inventory › Valuation and account determination (MM → FI).",
+   "s": [
+    "NMM",
+    "X_AGC",
+    "LAAD3",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OBYN": {
+   "t": "Bank subaccounts for bills presented",
+   "what": "Accounts for bills presented to the bank.",
+   "how": [
+    "Run OBYN, or in the IMG (SPRO): Financial Accounting › Bank Accounting › Business Transactions › Bill of Exchange Transactions › Bill of Exchange Receivable › Present Bill of Exchange Receivable at Bank › Define Bank Subaccounts.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Bills presented to the bank need their own accounts until the bank pays.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: Bank & cash › Bills of exchange.",
+   "s": [
+    "NBOE",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OBYR": {
+   "t": "Alternative reconciliation account for down payments",
+   "what": "Down payments post to a special reconciliation account instead of the normal payables account.",
+   "how": [
+    "Run OBYR, or in the IMG (SPRO): Financial Accounting › Accounts Receivable and Accounts Payable › Business Transactions › Down Payment Made › Define Alternative Reconciliation Account for Down Payments.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Down payments must be kept apart from normal payables in the balance sheet.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: Accounts Payable › Down payments and special G/L.",
+   "s": [
+    "NAP2",
+    "LSGL",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OBYZ": {
+   "t": "Define tax procedure",
+   "what": "Steps, condition types and account keys that calculate tax.",
+   "how": [
+    "Run OBYZ, or in the IMG (SPRO): Financial Accounting › Financial Accounting Global Settings › Tax on Sales/Purchases › Basic Settings › Check Calculation Procedure.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Tax on invoices is calculated through the tax procedure and posted to tax accounts; these settings decide both.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: Tax on sales & purchases › Tax setup.",
+   "s": [
+    "NTAX",
+    "LTAXC",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OKB9": {
+   "t": "Default account assignment",
+   "what": "Automatically assigns a cost center to postings on certain cost accounts.",
+   "how": [
+    "Run OKB9, or in the IMG (SPRO): Controlling › Cost Center Accounting › Actual Postings › Manual Actual Postings › Manage Default Account Assignments.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Basic Controlling settings decide how costs reach cost objects.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: CO · Controlling › Controlling basics.",
+   "s": [
+    "NCLR",
+    "NINT",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OKKN": {
+   "t": "Costing variants",
+   "what": "Costing type, valuation variant, date control, quantity structure and transfer control.",
+   "how": [
+    "Run OKKN. The full IMG path is not confirmed in this guide.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "The costing variant controls how standard costs are calculated.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: Product costing › Cost estimates.",
+   "s": [
+    "LCV",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OKKP": {
+   "t": "Maintain controlling area",
+   "what": "The boundary for cost allocations. Its currency and chart of accounts must suit every company code assigned to it. Every cost center must belong to the standard hierarchy. Switches internal orders on.",
+   "how": [
+    "Run OKKP, or in the IMG (SPRO): Enterprise Structure › Definition › Controlling › Maintain Controlling Area.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Controlling needs its own boundary for cost flows before cost centers or orders can be created.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: Organisational structure › Define the controlling units; CO · Controlling › Controlling basics; Cost center accounting › Master data; Internal orders › Internal orders.",
+   "s": [
+    "NGL",
+    "LOKKP",
+    "LCCMD",
+    "NPA",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OKO6": {
+   "t": "Allocation structures",
+   "what": "Maps source cost elements to assessment cost elements.",
+   "how": [
+    "Run OKO6, or in the IMG (SPRO): Controlling › Cost Center Accounting › Actual Postings › Period-End Closing › Assessment › Define Allocation Structures.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Cost center structures and allocation structures are needed for cost reporting and period-end allocations.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: Cost center accounting › Master data.",
+   "s": [
+    "LALLOC",
+    "NPA",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OKO7": {
+   "t": "Maintain settlement profiles",
+   "what": "Allowed receivers, allocation structure, document type and retention.",
+   "how": [
+    "Run OKO7, or in the IMG (SPRO): Controlling › Internal Orders › Actual Postings › Settlement › Maintain Settlement Profiles.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Internal orders need order types, profiles and numbering before orders can be created, planned, budgeted and settled.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: Internal orders › Internal orders.",
+   "s": [
+    "NPA",
+    "LSETP",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OKOB": {
+   "t": "Budget profile",
+   "what": "Budget timeframe and availability control.",
+   "how": [
+    "Run OKOB, or in the IMG (SPRO): Controlling › Internal Orders › Budgeting and Availability Control › Maintain Budget Profile.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Internal orders need order types, profiles and numbering before orders can be created, planned, budgeted and settled.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: Internal orders › Internal orders.",
+   "s": [
+    "NPA",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OKOS": {
+   "t": "Planning profiles for overall planning",
+   "what": "How overall plans are entered.",
+   "how": [
+    "Run OKOS, or in the IMG (SPRO): Controlling › Internal Orders › Planning › Manual Planning › Maintain Planning Profiles for Overall Planning.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Internal orders need order types, profiles and numbering before orders can be created, planned, budgeted and settled.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: Internal orders › Internal orders.",
+   "s": [
+    "NPA",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OLMB": {
+   "t": "Plant parameters",
+   "what": "Plant-level inventory settings.",
+   "how": [
+    "Run OLMB, or in the IMG (SPRO): Materials Management › Inventory Management and Physical Inventory › Plant Parameters.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "These settings control goods movements, their documents and their limits.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: MM · Procurement & inventory › Inventory management.",
+   "s": [
+    "NMM",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OMBP": {
+   "t": "Allow freezing book inventory by storage location",
+   "what": "Whether book inventory can be frozen at storage location level.",
+   "how": [
+    "Run OMBP. The full IMG path is not confirmed in this guide.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "These settings control goods movements, their documents and their limits.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: MM · Procurement & inventory › Inventory management.",
+   "s": [
+    "L_PI",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OMBS": {
+   "t": "Record reason for goods movements",
+   "what": "Reason mandatory, optional or not allowed per movement type, and which reasons exist.",
+   "how": [
+    "Run OMBS. The full IMG path is not confirmed in this guide.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "These settings control goods movements, their documents and their limits.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: MM · Procurement & inventory › Inventory management.",
+   "s": [
+    "L_CANC",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OMBT": {
+   "t": "Number assignment for material documents",
+   "what": "Material document numbering.",
+   "how": [
+    "Run OMBT, or in the IMG (SPRO): Materials Management › Inventory Management and Physical Inventory › Number Assignment › Define Number Assignment for Material and Phys. Inv. Docs.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "These settings control goods movements, their documents and their limits.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: MM · Procurement & inventory › Inventory management.",
+   "s": [
+    "NMM",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OMBZ": {
+   "t": "Allow reversal of GR despite invoices",
+   "what": "Whether a goods receipt can still be reversed after the invoice is posted.",
+   "how": [
+    "Run OMBZ. The full IMG path is not confirmed in this guide.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "These settings control goods movements, their documents and their limits.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: MM · Procurement & inventory › Inventory management.",
+   "s": [
+    "L_CANC",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OMC0": {
+   "t": "GR tolerance limits",
+   "what": "Warning and error limits at goods receipt.",
+   "how": [
+    "Run OMC0, or in the IMG (SPRO): Materials Management › Inventory Management and Physical Inventory › Goods Receipt › Set Tolerance Limits.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "These settings control goods movements, their documents and their limits.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: MM · Procurement & inventory › Inventory management.",
+   "s": [
+    "NMM",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OME4": {
+   "t": "Create purchasing groups",
+   "what": "Buyers or buyer teams.",
+   "how": [
+    "Run OME4, or in the IMG (SPRO): Materials Management › Purchasing › Create Purchasing Groups.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Purchasing groups say which buyer is responsible for a purchase.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: MM · Procurement & inventory › Purchasing.",
+   "s": [
+    "NMM",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OMJ2": {
+   "t": "Tolerances for physical inventory differences",
+   "what": "Per user group: the largest difference per document and per item that may be posted.",
+   "how": [
+    "Run OMJ2. The full IMG path is not confirmed in this guide.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "These settings control goods movements, their documents and their limits.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: MM · Procurement & inventory › Inventory management.",
+   "s": [
+    "L_PI",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OMR6": {
+   "t": "Tolerance limits for invoice block",
+   "what": "Keys such as DQ (quantity) and PP (price); beyond them the whole invoice is blocked for payment.",
+   "how": [
+    "Run OMR6, or in the IMG (SPRO): Materials Management › Logistics Invoice Verification › Invoice Block › Set Tolerance Limits.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Tolerances and checks decide which supplier invoices are blocked for payment.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: MM · Procurement & inventory › Invoice verification.",
+   "s": [
+    "NMM",
+    "X_IVV",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OMRF": {
+   "t": "Activate stochastic block / item amount check",
+   "what": "OMRF switches on the random (stochastic) block and OMRH the item amount check per company code; the detailed values are set in OMRG and OMRI.",
+   "how": [
+    "Run OMRF, or in the IMG (SPRO): Materials Management › Logistics Invoice Verification › Invoice Block › Stochastic Block / Item Amount Check.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Tolerances and checks decide which supplier invoices are blocked for payment.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: MM · Procurement & inventory › Invoice verification.",
+   "s": [
+    "X_IVB",
+    "X_IVBLK",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OMRH": {
+   "t": "Activate stochastic block / item amount check",
+   "what": "OMRF switches on the random (stochastic) block and OMRH the item amount check per company code; the detailed values are set in OMRG and OMRI.",
+   "how": [
+    "Run OMRH, or in the IMG (SPRO): Materials Management › Logistics Invoice Verification › Invoice Block › Stochastic Block / Item Amount Check.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Tolerances and checks decide which supplier invoices are blocked for payment.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: MM · Procurement & inventory › Invoice verification.",
+   "s": [
+    "X_IVB",
+    "X_IVBLK",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OMS2": {
+   "t": "Material type attributes",
+   "what": "Views, number range and valuation per material type.",
+   "how": [
+    "Run OMS2, or in the IMG (SPRO): Logistics - General › Material Master › Basic Settings › Material Types › Define Attributes of Material Types.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Material types and groups control which data a material needs and how it is valued and reported.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: Material master › Material master basics; MM · Procurement & inventory › Valuation and account determination (MM → FI).",
+   "s": [
+    "NMM",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OMSF": {
+   "t": "Define material groups",
+   "what": "Groups materials for purchasing and reporting.",
+   "how": [
+    "Run OMSF, or in the IMG (SPRO): Logistics - General › Material Master › Settings for Key Fields › Define Material Groups.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Material types and groups control which data a material needs and how it is valued and reported.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: Material master › Material master basics.",
+   "s": [
+    "NMM",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OMSY": {
+   "t": "Maintain company codes for MM (posting periods)",
+   "what": "The current MM period per company code.",
+   "how": [
+    "Run OMSY, or in the IMG (SPRO): Logistics - General › Material Master › Basic Settings › Maintain Company Codes for Materials Management.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Purchasing and stock need their organizational units and assignments before any purchase or movement.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: MM · Procurement & inventory › Organizational units.",
+   "s": [
+    "NMM",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OMWD": {
+   "t": "Group together valuation areas",
+   "what": "Plants that share account determination.",
+   "how": [
+    "Run OMWD, or in the IMG (SPRO): Materials Management › Valuation and Account Assignment › Account Determination › Account Determination Without Wizard › Group Together Valuation Areas.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Every goods movement and invoice posts to G/L accounts found through these settings.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: MM · Procurement & inventory › Valuation and account determination (MM → FI).",
+   "s": [
+    "NMM",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OMWM": {
+   "t": "Define valuation control",
+   "what": "Switches on valuation grouping codes.",
+   "how": [
+    "Run OMWM, or in the IMG (SPRO): Materials Management › Valuation and Account Assignment › Account Determination › Account Determination Without Wizard › Define Valuation Control.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Every goods movement and invoice posts to G/L accounts found through these settings.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: MM · Procurement & inventory › Valuation and account determination (MM → FI).",
+   "s": [
+    "NMM",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OMX1": {
+   "t": "Activate Material Ledger for valuation areas",
+   "what": "Material Ledger values inventory in up to three currencies or valuations.",
+   "how": [
+    "Run OMX1, or in the IMG (SPRO): Controlling › Product Cost Controlling › Actual Costing/Material Ledger › Activate Material Ledger for Valuation Areas.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "The Material Ledger values inventory in several currencies and supports actual costing.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: Product costing › Material Ledger.",
+   "s": [
+    "NMM",
+    "LPLANT",
+    "LML",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OMX2": {
+   "t": "Assign currency types / material ledger types",
+   "what": "Which currencies the ledger carries.",
+   "how": [
+    "Run OMX2, or in the IMG (SPRO): Controlling › Product Cost Controlling › Actual Costing/Material Ledger › Assign Currency Types and Define Material Ledger Types.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "The Material Ledger values inventory in several currencies and supports actual costing.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: Product costing › Material Ledger.",
+   "s": [
+    "NMM",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OMX3": {
+   "t": "Assign material ledger types to valuation area",
+   "what": "Links the type to each plant.",
+   "how": [
+    "Run OMX3, or in the IMG (SPRO): Controlling › Product Cost Controlling › Actual Costing/Material Ledger › Assign Material Ledger Types to Valuation Area.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "The Material Ledger values inventory in several currencies and supports actual costing.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: Product costing › Material Ledger.",
+   "s": [
+    "NMM",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OVK3": {
+   "t": "Tax relevance for customers / materials (SD)",
+   "what": "Tax classifications SD uses to find the tax condition. Customer tax classification.",
+   "how": [
+    "Run OVK3, or in the IMG (SPRO): Sales and Distribution › Basic Functions › Taxes › Maintain Tax Relevance for Customers / Materials.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Tax on invoices is calculated through the tax procedure and posted to tax accounts; these settings decide both.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: Tax on sales & purchases › Tax setup; SD · Sales › Taxes and revenue posting (SD → FI).",
+   "s": [
+    "NSD",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OVK4": {
+   "t": "Tax relevance for customers / materials (SD)",
+   "what": "Tax classifications SD uses to find the tax condition. Material tax classification.",
+   "how": [
+    "Run OVK4, or in the IMG (SPRO): Sales and Distribution › Basic Functions › Taxes › Maintain Tax Relevance for Customers / Materials.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Tax on invoices is calculated through the tax procedure and posted to tax accounts; these settings decide both.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: Tax on sales & purchases › Tax setup; SD · Sales › Taxes and revenue posting (SD → FI).",
+   "s": [
+    "NSD",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OVKK": {
+   "t": "Pricing procedure determination",
+   "what": "Sales area + document pricing procedure + customer pricing procedure → procedure.",
+   "how": [
+    "Run OVKK, or in the IMG (SPRO): Sales and Distribution › Basic Functions › Pricing › Pricing Control › Define And Assign Pricing Procedures.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Pricing procedures decide how prices, discounts and taxes are calculated on sales documents.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: SD · Sales › Pricing.",
+   "s": [
+    "NSD",
+    "X_PRC1",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OVL2": {
+   "t": "Shipping point determination",
+   "what": "Shipping point from shipping condition, loading group and plant.",
+   "how": [
+    "Run OVL2, or in the IMG (SPRO): Logistics Execution › Shipping › Basic Shipping Functions › Shipping Point and Goods Receiving Point Determination › Assign Shipping Points.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Sales and shipping need their organizational units and assignments before any order or delivery.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: SD · Sales › Organizational units.",
+   "s": [
+    "NSD",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OVX3": {
+   "t": "Assign sales organization to company code",
+   "what": "Decides whose books receive revenue and receivables from this sales organization.",
+   "how": [
+    "Run OVX3, or in the IMG (SPRO): Enterprise Structure › Assignment › Sales and Distribution › Assign sales organization to company code.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Logistics units and their assignments decide which company code's books each purchase, stock movement and sale ends up in.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: Organisational structure › Define the logistics units; SD · Sales › Organizational units.",
+   "s": [
+    "NSD",
+    "LORGSD",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OVX5": {
+   "t": "Define sales organization",
+   "what": "The unit responsible for selling.",
+   "how": [
+    "Run OVX5, or in the IMG (SPRO): Enterprise Structure › Definition › Sales and Distribution › Define, copy, delete, check sales organization.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Logistics units and their assignments decide which company code's books each purchase, stock movement and sale ends up in.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: Organisational structure › Define the logistics units; SD · Sales › Organizational units.",
+   "s": [
+    "NSD",
+    "LORGSD",
+    "X_SDORG",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OVX6": {
+   "t": "Assign sales organization / channel to plant",
+   "what": "Which plants may deliver for the distribution chain.",
+   "how": [
+    "Run OVX6, or in the IMG (SPRO): Enterprise Structure › Assignment › Sales and Distribution › Assign sales organization - distribution channel – plant.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Sales and shipping need their organizational units and assignments before any order or delivery.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: SD · Sales › Organizational units.",
+   "s": [
+    "NSD",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OVXB": {
+   "t": "Define division",
+   "what": "Product line grouping.",
+   "how": [
+    "Run OVXB, or in the IMG (SPRO): Enterprise Structure › Definition › Logistics - General › Define, copy, delete, check division.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Sales and shipping need their organizational units and assignments before any order or delivery.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: SD · Sales › Organizational units.",
+   "s": [
+    "NSD",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OVXC": {
+   "t": "Assign shipping point to plant",
+   "what": "Where deliveries leave from.",
+   "how": [
+    "Run OVXC, or in the IMG (SPRO): Enterprise Structure › Assignment › Logistics Execution › Assign shipping point to plant.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Logistics units and their assignments decide which company code's books each purchase, stock movement and sale ends up in.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: Organisational structure › Define the logistics units.",
+   "s": [
+    "NSD",
+    "X_OVXC",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OVXG": {
+   "t": "Set up sales area",
+   "what": "Sales organization + distribution channel + division.",
+   "how": [
+    "Run OVXG, or in the IMG (SPRO): Enterprise Structure › Assignment › Sales and Distribution › Set up sales area.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Logistics units and their assignments decide which company code's books each purchase, stock movement and sale ends up in.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: Organisational structure › Define the logistics units; SD · Sales › Organizational units.",
+   "s": [
+    "NSD",
+    "X_SDORG",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OVXI": {
+   "t": "Define distribution channel",
+   "what": "How products reach customers.",
+   "how": [
+    "Run OVXI, or in the IMG (SPRO): Enterprise Structure › Definition › Sales and Distribution › Define, copy, delete, check distribution channel.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Sales and shipping need their organizational units and assignments before any order or delivery.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: SD · Sales › Organizational units.",
+   "s": [
+    "NSD",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OX08": {
+   "t": "Maintain purchasing organization",
+   "what": "The unit that negotiates with suppliers.",
+   "how": [
+    "Run OX08, or in the IMG (SPRO): Enterprise Structure › Definition › Materials Management › Maintain purchasing organization.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Logistics units and their assignments decide which company code's books each purchase, stock movement and sale ends up in.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: Organisational structure › Define the logistics units; MM · Procurement & inventory › Organizational units.",
+   "s": [
+    "NMM",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OX09": {
+   "t": "Maintain storage location",
+   "what": "Places inside the plant where stock is kept.",
+   "how": [
+    "Run OX09, or in the IMG (SPRO): Enterprise Structure › Definition › Materials Management › Maintain storage location.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Purchasing and stock need their organizational units and assignments before any purchase or movement.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: MM · Procurement & inventory › Organizational units.",
+   "s": [
+    "NMM",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OX10": {
+   "t": "Define plant",
+   "what": "Where goods are made, stored or valued.",
+   "how": [
+    "Run OX10, or in the IMG (SPRO): Enterprise Structure › Definition › Logistics - General › Define, copy, delete, check plant.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Logistics units and their assignments decide which company code's books each purchase, stock movement and sale ends up in.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: Organisational structure › Define the logistics units; MM · Procurement & inventory › Organizational units.",
+   "s": [
+    "NMM",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OX17": {
+   "t": "Assign purchasing organization to plant",
+   "what": "Which plants a purchasing organization may buy for.",
+   "how": [
+    "Run OX17, or in the IMG (SPRO): Enterprise Structure › Assignment › Materials Management › Assign purchasing organization to plant.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Logistics units and their assignments decide which company code's books each purchase, stock movement and sale ends up in.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: Organisational structure › Define the logistics units; MM · Procurement & inventory › Organizational units.",
+   "s": [
+    "NMM",
+    "LPLANT",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OX18": {
+   "t": "Assign plant to company code",
+   "what": "Every stock value in the plant lands in this company code's books.",
+   "how": [
+    "Run OX18, or in the IMG (SPRO): Enterprise Structure › Assignment › Logistics - General › Assign plant to company code.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Logistics units and their assignments decide which company code's books each purchase, stock movement and sale ends up in.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: Organisational structure › Define the logistics units; MM · Procurement & inventory › Organizational units.",
+   "s": [
+    "NMM",
+    "LPLANT",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "V/08": {
+   "t": "Define pricing procedure",
+   "what": "Steps, condition types, subtotals and requirements.",
+   "how": [
+    "Run V/08, or in the IMG (SPRO): Sales and Distribution › Basic Functions › Pricing › Pricing Control › Define And Assign Pricing Procedures.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Pricing procedures decide how prices, discounts and taxes are calculated on sales documents.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: SD · Sales › Pricing.",
+   "s": [
+    "NSD",
+    "X_PRC1",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "VK11": {
+   "t": "Condition records",
+   "what": "Records per region, partner and HSN/material, valid from a date. A rate change means closing old records the day before and creating new ones.",
+   "how": [
+    "Run VK11 (or the app Set Tax Rates - Purchasing / Set Material Prices - Sales), choose the condition type and key combination.",
+    "Enter the records with their validity dates and save.",
+    "For a rate change, end the old records the day before and create new ones."
+   ],
+   "why": "GST is calculated from tax codes and condition records, so both must match the current rates.",
+   "changes": [
+    [
+     "Status",
+     "Condition records (master data). Nothing posts until a document uses them."
+    ]
+   ],
+   "ed": "Set up under: Tax on sales & purchases › India GST set-up (checked against SAP Knowledge Base Articles).",
+   "s": [
+    "K_GSTRATE"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "VOFM": {
+   "t": "Copying requirements",
+   "what": "ABAP routines checked before data is copied (header, item, schedule line).",
+   "how": [
+    "Run VOFM, or in the IMG (SPRO): Sales and Distribution › System Adaptations › Routines › Define Copying Requirements.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Copy control decides what is copied from one sales document to the next.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: SD · Sales › Sales documents.",
+   "s": [
+    "X_CPY",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "XDN1": {
+   "t": "Customer number ranges",
+   "what": "Number intervals that customer account groups draw from.",
+   "how": [
+    "Run XDN1, or in the IMG (SPRO): Financial Accounting › Accounts Receivable and Accounts Payable › Customer Accounts › Master Data › Preparations for Creating Customer Master Data › Create Number Ranges for Customer Accounts.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "In S/4HANA customers and suppliers are business partners; these settings decide numbering and field control of their account data.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: Business Partner › Customer/vendor integration (CVI).",
+   "s": [
+    "BBPC",
+    "L_TRP"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "ECC 6.0"
+   ]
+  },
+  "XKN1": {
+   "t": "Vendor number ranges",
+   "what": "Number intervals for vendor accounts.",
+   "how": [
+    "Run XKN1, or in the IMG (SPRO): Financial Accounting › Accounts Receivable and Accounts Payable › Vendor Accounts › Master Data › Preparations for Creating Vendor Master Data › Create Number Ranges for Vendor Accounts.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "In S/4HANA customers and suppliers are business partners; these settings decide numbering and field control of their account data.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: Business Partner › Customer/vendor integration (CVI).",
+   "s": [
+    "NAP2",
+    "L_TRP"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
    ]
   }
  },
