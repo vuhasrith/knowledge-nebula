@@ -2,6 +2,20 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 7.3.0 (2026-12-15)
+
+- GST business place: full IMG path (Cross-Application Components › General Application Functions › Business Place), Public Cloud activities 101326 and 101871, error FF709, and the 22 Sep 2025 rate change.
+- COGS split: confirmed IMG path and the steps inside the one activity (SAP Learning), Public Cloud activity 102617, category-01 rule.
+- Goods receipt reversal: confirmed OMBZ path, set per movement type.
+- Employee Central: Business Integration Builder path confirmed, the four SAP integration flows, ECS4HCM add-on.
+- SAP Ariba: Configure tab (managed gateway SPRO node, master data export program), document flow both ways, gateway name change.
+- SAP Concur: Configure tab (Concur Integration Setup / CTE_SETUP, financial posting with document type KR and employee vendor), new CTE_SETUP card.
+- SAP Fieldglass: Configure tab from SAP's scope item 22K set-up guide (communication arrangements; a 2018 guide, so check the current scope item). There is no SPRO node for it.
+- SAP Sales Cloud V2: Configure tab (communication system and communication configuration).
+- SAP Emarsys renamed SAP Engagement Cloud (SAP News, 19 Feb 2026); Configure tab for its Commerce Cloud, Customer Data Cloud/Platform and Sales Cloud connections.
+- Treasury: Configure tab (Transaction Manager IMG area, link to accounting, Public Cloud activity 103014), flow types, borrowed and syndicated loans, flow table VTBFHAPO.
+- Sources: the user's research report, with each SAP Learning page, SAP KBA and SAP News item opened and checked before use. Two report details did not match their source and were not used (KBA 3803037 is about error FCO_SFIN080, not FCO_SFIN096).
+
 ## 7.2.0 (2026-12-15)
 
 - 22 setup steps now show a full IMG path (General Ledger validations and substitutions, tax procedure and tax codes, costing variants, MM physical inventory and movement reasons, SD item and schedule line categories, PP order types, foreign currency valuation accounts, Project System profiles, coding mask, status profile and network settings). They come from Claude's own SAP knowledge and carry an "unverified" badge.

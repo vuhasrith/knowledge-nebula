@@ -1,8 +1,25 @@
 {
  "meta": {
-  "guideVersion": "7.2.0",
+  "guideVersion": "7.3.0",
   "lastUpdated": "2026-12-15",
   "changelog": [
+   {
+    "version": "7.3.0",
+    "date": "2026-12-15",
+    "changes": [
+     "GST business place: full IMG path (Cross-Application Components › General Application Functions › Business Place), Public Cloud activities 101326 and 101871, error FF709, and the 22 Sep 2025 rate change.",
+     "COGS split: confirmed IMG path and the steps inside the one activity (SAP Learning), Public Cloud activity 102617, category-01 rule.",
+     "Goods receipt reversal: confirmed OMBZ path, set per movement type.",
+     "Employee Central: Business Integration Builder path confirmed, the four SAP integration flows, ECS4HCM add-on.",
+     "SAP Ariba: Configure tab (managed gateway SPRO node, master data export program), document flow both ways, gateway name change.",
+     "SAP Concur: Configure tab (Concur Integration Setup / CTE_SETUP, financial posting with document type KR and employee vendor), new CTE_SETUP card.",
+     "SAP Fieldglass: Configure tab from SAP's scope item 22K set-up guide (communication arrangements; a 2018 guide, so check the current scope item). There is no SPRO node for it.",
+     "SAP Sales Cloud V2: Configure tab (communication system and communication configuration).",
+     "SAP Emarsys renamed SAP Engagement Cloud (SAP News, 19 Feb 2026); Configure tab for its Commerce Cloud, Customer Data Cloud/Platform and Sales Cloud connections.",
+     "Treasury: Configure tab (Transaction Manager IMG area, link to accounting, Public Cloud activity 103014), flow types, borrowed and syndicated loans, flow table VTBFHAPO.",
+     "Sources: the user's research report, with each SAP Learning page, SAP KBA and SAP News item opened and checked before use. Two report details did not match their source and were not used (KBA 3803037 is about error FCO_SFIN080, not FCO_SFIN096)."
+    ]
+   },
    {
     "version": "7.2.0",
     "date": "2026-12-15",
@@ -486,7 +503,7 @@
    "SAP changes quickly. Always check against SAP Help and the SAP Notes for your release before configuring a real system. Tax rates and legal rules (for example India GST) change by notification, so check the official government source too.",
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
-  "contentVersion": "5.1.0",
+  "contentVersion": "5.2.0",
   "appVersion": "7.2.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
@@ -3153,6 +3170,156 @@
    "label": "Claude's own SAP knowledge (not yet checked against an SAP source)",
    "url": "",
    "tier": 5,
+   "checked": "2026-12-15"
+  },
+  "L_COGS": {
+   "label": "SAP Learning: Valuating deliveries with cost component split (COGS split)",
+   "url": "https://learning.sap.com/courses/detailing-profitability-accounting-for-discrete-industries/valuating-deliveries-with-cost-component-split_af4be247-b1bc-4e07-8ee8-3a01e3a092fe",
+   "tier": 2,
+   "checked": "2026-12-15"
+  },
+  "K_3678131": {
+   "label": "SAP Knowledge Base Article 3678131: Error FCO_SFIN162 when changing COGS split configuration (SSCUI 102617 Define Accounts for Splitting the Cost of Goods Sold)",
+   "url": "https://userapps.support.sap.com/sap/support/knowledge/en/3678131",
+   "tier": 1,
+   "checked": "2026-12-15"
+  },
+  "K_3803037": {
+   "label": "SAP Knowledge Base Article 3803037: Error FCO_SFIN080 in SSCUI 102617: COGS split target account needs cost element category 01",
+   "url": "https://userapps.support.sap.com/sap/support/knowledge/en/3803037",
+   "tier": 1,
+   "checked": "2026-12-15"
+  },
+  "K_3668574": {
+   "label": "SAP Knowledge Base Article 3668574: Deletion not supported in SSCUI 101326 Define Business Places for Goods and Services Tax for India",
+   "url": "https://userapps.support.sap.com/sap/support/knowledge/en/3668574",
+   "tier": 1,
+   "checked": "2026-12-15"
+  },
+  "K_2420891": {
+   "label": "SAP Knowledge Base Article 2420891: GST India: maintenance of business-place-wise G/L determination (error FF709)",
+   "url": "https://userapps.support.sap.com/sap/support/knowledge/en/2420891",
+   "tier": 1,
+   "checked": "2026-12-15"
+  },
+  "K_3653105": {
+   "label": "SAP Knowledge Base Article 3653105: GST rate changes from 22 September 2025, S/4HANA Cloud (activity 101871 Define and Assign G/L Accounts)",
+   "url": "https://userapps.support.sap.com/sap/support/knowledge/en/3653105",
+   "tier": 1,
+   "checked": "2026-12-15"
+  },
+  "K_3434920": {
+   "label": "SAP Knowledge Base Article 3434920: Change document type for financial transactions (SSCUI 103014 Define Account Determination for Treasury and Risk Management)",
+   "url": "https://userapps.support.sap.com/sap/support/knowledge/en/3434920",
+   "tier": 1,
+   "checked": "2026-12-15"
+  },
+  "K_3388878": {
+   "label": "SAP Knowledge Base Article 3388878: Treasury: interest adjustment, reversal of transactions and flows (flow types 1105, 1120, 1901)",
+   "url": "https://userapps.support.sap.com/sap/support/knowledge/en/3388878",
+   "tier": 1,
+   "checked": "2026-12-15"
+  },
+  "K_3694927": {
+   "label": "SAP Knowledge Base Article 3694927: Behaviour of flow type 1150 capitalized interest in investment transactions (also 1200 nominal interest)",
+   "url": "https://userapps.support.sap.com/sap/support/knowledge/en/3694927",
+   "tier": 1,
+   "checked": "2026-12-15"
+  },
+  "K_3774289": {
+   "label": "SAP Knowledge Base Article 3774289: Syndicated loan migration: facility (product category 560) and drawings (550), S/4HANA Cloud Public",
+   "url": "https://userapps.support.sap.com/sap/support/knowledge/en/3774289",
+   "tier": 1,
+   "checked": "2026-12-15"
+  },
+  "L_ECBIB": {
+   "label": "SAP Learning: Accessing Customizing in SAP S/4HANA (Employee Central integration)",
+   "url": "https://learning.sap.com/courses/sap-successfactors-employee-central-integration-with-sap-hcm-for-sap-s-4hana-ko/accessing-customizing-in-sap-s-4hana",
+   "tier": 2,
+   "checked": "2026-12-15"
+  },
+  "L_ECFLOW": {
+   "label": "SAP Learning: Setting up integration packages and iFlows (Employee Central to S/4HANA)",
+   "url": "https://learning.sap.com/courses/sap-successfactors-employee-central-integration-with-sap-hcm-for-sap-s-4hana-ko/setting-up-integration-packages-and-iflows",
+   "tier": 2,
+   "checked": "2026-12-15"
+  },
+  "L_ECS4": {
+   "label": "SAP Learning: Basic steps in SuccessFactors, Cloud Integration and S/4HANA (ECS4HCM add-on)",
+   "url": "https://learning.sap.com/courses/sap-successfactors-employee-central-integration-with-sap-hcm-for-sap-s-4hana-ko/completing-the-basic-steps-in-sap-successfactors-sap-cloud-integration-and-sap-s-4hana-to-prepare-for-integration",
+   "tier": 2,
+   "checked": "2026-12-15"
+  },
+  "L_ARISPRO": {
+   "label": "SAP Learning: Navigating to the managed gateway add-on through SPRO",
+   "url": "https://learning.sap.com/learning-journeys/sap-integration-suite-managed-gateway-for-spend-management-and-sap-business-network-overview/navigating-to-addon-through-spro_d09f36ec-2d77-4679-be09-0886e658db26",
+   "tier": 2,
+   "checked": "2026-12-15"
+  },
+  "L_ARIMD": {
+   "label": "SAP Learning: Introducing SAP Ariba Procurement master data integration",
+   "url": "https://learning.sap.com/courses/configure-sap-ariba-procurement-master-data-integration/introducing-sap-ariba-procurement-master-data-integration",
+   "tier": 2,
+   "checked": "2026-12-15"
+  },
+  "L_ARITX": {
+   "label": "SAP Learning: SAP Ariba Procurement transaction data flows",
+   "url": "https://learning.sap.com/courses/configuring-sap-ariba-procurement-transaction-data-integration/understanding-sap-ariba-procurement-transaction-data-flows_c3a7e782-44c5-4f45-a035-5dd0ceda03a8",
+   "tier": 2,
+   "checked": "2026-12-15"
+  },
+  "A_205637": {
+   "label": "SAP Ariba support announcement 205637: Cloud Integration Gateway renamed; older integration options end of support 31 Dec 2023",
+   "url": "https://support.ariba.com/item/view/205637",
+   "tier": 1,
+   "checked": "2026-12-15"
+  },
+  "L_CONFP": {
+   "label": "SAP Learning: Setting up financial posting (SAP integration with SAP Concur)",
+   "url": "https://learning.sap.com/courses/integrating-sap-with-concur-solutions-expense-edition-ics/setting-up-financial-posting",
+   "tier": 2,
+   "checked": "2026-12-15"
+  },
+  "L_CONCO": {
+   "label": "SAP Learning: Explaining cost object replication (SAP integration with SAP Concur)",
+   "url": "https://learning.sap.com/courses/integrating-sap-with-concur-solutions-expense-edition-ics/explaining-cost-object-replication_b03e1822-d26b-46e7-9295-517839cb8941",
+   "tier": 2,
+   "checked": "2026-12-15"
+  },
+  "H_22K": {
+   "label": "SAP set-up instructions: Service Procurement Integration (scope item 22K), S/4HANA Cloud 1808 (Aug 2018)",
+   "url": "https://api.sap.com/odata/1.0/catalog.svc/Files('970216e3b00c416391346e669dce7b25')/$value",
+   "tier": 1,
+   "checked": "2026-12-15"
+  },
+  "L_FGDC": {
+   "label": "SAP Learning: Exploring data connectors (SAP Fieldglass administration)",
+   "url": "https://learning.sap.com/courses/exploring-sap-fieldglass-administration/exploring-data-connectors_e00a38bd-0eb6-4445-a02f-65888c7c5b60",
+   "tier": 2,
+   "checked": "2026-12-15"
+  },
+  "L_SCCOM": {
+   "label": "SAP Learning: Technical communication settings in SAP Sales Cloud and Service Cloud Version 2",
+   "url": "https://learning.sap.com/courses/integrating-sap-sales-and-service-cloud-version-2-with-sap-s-4hana-private-cloud/preparing-technical-communication-settings-in-sap-sales-cloud-and-sap-service-cloud-version-2_c9b81d8b-9229-419a-a599-4642ae858c58",
+   "tier": 2,
+   "checked": "2026-12-15"
+  },
+  "N_ENGC": {
+   "label": "SAP News (19 Feb 2026): SAP Emarsys renamed SAP Engagement Cloud",
+   "url": "https://news.sap.com/2026/02/sap-engagement-cloud-advances-enterprise-engagement-strategy/",
+   "tier": 1,
+   "checked": "2026-12-15"
+  },
+  "R_TRMH": {
+   "label": "SAP S/4HANA Treasury customizing handbook (SAP course material, third-party upload; cited in the user's research report, not opened here)",
+   "url": "https://www.scribd.com/document/721422028/Customizing-SHANA-Treasury",
+   "tier": 4,
+   "checked": "2026-12-15"
+  },
+  "X_VTB": {
+   "label": "sapdatasheet.org (third-party ABAP dictionary mirror): table VTBFHAPO Transaction Flow",
+   "url": "https://www.sapdatasheet.org/abap/tabl/vtbfhapo.html",
+   "tier": 4,
    "checked": "2026-12-15"
   }
  },
@@ -12012,6 +12179,20 @@
       [
        "D_EINV"
       ]
+     ],
+     [
+      "Error FF709 in FB60 or MIRO",
+      "GST needs G/L account determination per business place (chart of accounts + transaction key). If an entry is missing, invoice entry stops with FF709 \"Error in account determination\".",
+      [
+       "K_2420891"
+      ]
+     ],
+     [
+      "GST rates change",
+      "From 22 September 2025 many rates changed (for example 18% to 5%, so CGST and SGST each go from 9% to 2.5%). Amounts in this guide are illustrations, not current rates. Intrastate tax splits into CGST + SGST, interstate is IGST.",
+      [
+       "K_3653105"
+      ]
      ]
     ],
     "where": [
@@ -12310,7 +12491,7 @@
        ],
        [
         "Business places with GSTIN",
-        "(Business place maintenance, view J_1BBRANCV)",
+        "Cross-Application Components > General Application Functions > Business Place > Define Business Places",
         "",
         "One business place per state registration, with its GSTIN and region. Plants outside India can't have one.",
         [
@@ -12359,6 +12540,30 @@
         ],
         [
          "K_GSTRATE"
+        ]
+       ],
+       [
+        "Business places (S/4HANA Cloud Public)",
+        "Configuration activity 101326 › Define Business Places for Goods and Services Tax for India",
+        "",
+        "Same data in Public Cloud. SAP notes that deleting entries in this activity is not supported.",
+        [
+         "Cloud editions (public)"
+        ],
+        [
+         "K_3668574"
+        ]
+       ],
+       [
+        "Tax G/L accounts for new tax codes (Public)",
+        "Configuration activity 101871 › Define and Assign G/L Accounts",
+        "",
+        "Assign tax G/L accounts to new tax codes, for example after the rate change of 22 September 2025.",
+        [
+         "Cloud editions (public)"
+        ],
+        [
+         "K_3653105"
         ]
        ]
       ]
@@ -14242,6 +14447,15 @@
       [
        "LMGA"
       ]
+     ],
+     [
+      "COGS split in practice",
+      "The split happens when the goods issue posts and uses the material cost estimate. Material Ledger is needed only for the actual-cost split strategy. Target accounts are primary cost elements (category 1). Check results in Manage COGS Splits (F5274).",
+      [
+       "L_COGS",
+       "K_3803037",
+       "FAL"
+      ]
      ]
     ],
     "change": {
@@ -14316,15 +14530,29 @@
       "rows": [
        [
         "Accounts for splitting the cost of goods sold",
-        "(Margin Analysis configuration)",
+        "Financial Accounting > General Ledger Accounting > Periodic Processing > Integration > Materials Management > Define Accounts for Splitting the Cost of Goods Sold",
         "",
-        "Splits COGS into fixed and variable parts by cost component.",
+        "One activity holds it all: a splitting profile for the controlling area, source accounts (goods issue accounts from MM account determination), a strategy sequence (for example the current standard cost estimate), one target account per cost component with one marked Default, optional offsetting accounts, activation per company code with a valid-from date, and optional document types.",
         [
          "On-premise & private (IMG)"
         ],
         [
+         "L_COGS",
          "LACT",
          "LMA2"
+        ]
+       ],
+       [
+        "COGS split (S/4HANA Cloud Public)",
+        "Configuration activity 102617 › Define Accounts for Splitting the Cost of Goods Sold",
+        "",
+        "Target accounts must have cost element category 01, otherwise saving fails with FCO_SFIN080.",
+        [
+         "Cloud editions (public)"
+        ],
+        [
+         "K_3678131",
+         "K_3803037"
         ]
        ]
       ]
@@ -15091,9 +15319,9 @@
        ],
        [
         "Allow reversal of GR despite invoices",
-        "(Materials Management > Inventory Management and Physical Inventory > Goods Receipt)",
+        "Materials Management > Inventory Management and Physical Inventory > Goods Receipt > Allow Reversal of GR Despite Invoices",
         "OMBZ",
-        "Whether a goods receipt can still be reversed after the invoice is posted.",
+        "Per movement type: whether a goods receipt can still be reversed after the invoice is posted. Reversal movement type = original + 1 (101 → 102, 122 → 123).",
         [
          "On-premise & private (IMG)"
         ],
@@ -22479,6 +22707,20 @@
       [
        "L_ECHIRE"
       ]
+     ],
+     [
+      "Four integration flows",
+      "SAP's package has four iFlows: (1) employee master data and org assignments together, (2) confirmations back to Employee Central, (3) organizational objects, (4) generic data through the OData API.",
+      [
+       "L_ECFLOW"
+      ]
+     ],
+     [
+      "Add-on: ECS4HCM",
+      "For SAP HCM for S/4HANA (release 2022 or later, component S4HCM) the integration add-on is ECS4HCM (SFSF EC S4 HCM INTEGRATION). SAP Cloud Integration is the only middleware for it. The older ERP add-on is PA_SE_IN.",
+      [
+       "L_ECS4"
+      ]
      ]
     ],
     "change": null,
@@ -22524,26 +22766,40 @@
       "rows": [
        [
         "Activate the replication web services",
-        "(Inbound and outbound services listed in SAP Help)",
+        "Not an IMG step: activate the inbound and outbound web services that SAP Help lists, then import their metadata under Personnel Management > Integration with SuccessFactors Employee Central > Business Integration Builder",
         "",
         "Inbound lets S/4HANA request data through Cloud Integration; outbound sends confirmations.",
         [
          "On-premise & private (IMG)"
         ],
         [
-         "L_ECREP"
+         "L_ECREP",
+         "L_ECBIB"
+        ]
+       ],
+       [
+        "Import web service metadata",
+        "Personnel Management > Integration with SuccessFactors Employee Central > Business Integration Builder > Import Metadata for Web Service-Based Data Transfer from Employee Central",
+        "",
+        "Lets S/4HANA know the fields Employee Central sends.",
+        [
+         "On-premise & private (IMG)"
+        ],
+        [
+         "L_ECBIB"
         ]
        ],
        [
         "Enable the new infotype framework",
-        "(Business Integration Builder Customizing: Employee Organizational Assignment / Organizational Objects)",
+        "Personnel Management > Integration with SuccessFactors Employee Central > Business Integration Builder > Data Replication from Employee Central > Employee Data > Employee Organizational Assignment (or Organizational Objects) > Enable Use of New Infotype Framework When Processing Replicated Org. Data",
         "",
         "Required for org data replication; dynamic actions are not supported with it.",
         [
          "On-premise & private (IMG)"
         ],
         [
-         "L_ECREP"
+         "L_ECREP",
+         "L_ECBIB"
         ]
        ],
        [
@@ -22560,26 +22816,28 @@
        ],
        [
         "Map fields and values",
-        "(Business Integration Builder: field, value and repetitive structure mapping)",
+        "Personnel Management > Integration with SuccessFactors Employee Central > Business Integration Builder: field mapping, value mapping and repetitive structure mapping",
         "",
         "EC fields to infotype fields; picklists to value help; pay components to Basic Pay (0008) with repetitive structure mapping.",
         [
          "On-premise & private (IMG)"
         ],
         [
-         "L_ECMAP"
+         "L_ECMAP",
+         "L_ECBIB"
         ]
        ],
        [
         "Choose the full transmission start date",
-        "(Transformation template groups)",
+        "Personnel Management > Integration with SuccessFactors Employee Central > Business Integration Builder: transformation template groups",
         "",
         "Earliest date replicated; moving it into the past needs a full load (ECPAO_EE_ORG_REPL_QUERY, RH_SFIOM_ORG_OBJ_REPL_QUERY).",
         [
          "On-premise & private (IMG)"
         ],
         [
-         "L_ECREP"
+         "L_ECREP",
+         "L_ECBIB"
         ]
        ]
       ]
@@ -23595,9 +23853,23 @@
      ],
      [
       "Buying lifecycle",
-      "Requisition, approval, order through the network, receipt (suppliers can create service entry sheets), invoice and reconciliation. ERP integration through Cloud Integration Gateway, file channel or web services.",
+      "Requisition, approval, order through the network, receipt (suppliers can create service entry sheets), invoice and reconciliation. ERP integration through the managed gateway (formerly Cloud Integration Gateway), file channel or web services.",
       [
        "L_ARIBUY"
+      ]
+     ],
+     [
+      "Documents between Ariba and S/4HANA",
+      "Approved requisitions become purchase orders in Ariba and are created in S/4HANA, which returns the PO number. Goods receipts come either from Ariba or from S/4HANA (never both). Reconciled invoices go to S/4HANA, which can send payment remittance back.",
+      [
+       "L_ARITX"
+      ]
+     ],
+     [
+      "Name change",
+      "Cloud Integration Gateway is now SAP Integration Suite, managed gateway for spend management and SAP Business Network. The older Ariba Cloud Integration add-on and Integration Toolkit ended support on 31 Dec 2023.",
+      [
+       "A_205637"
       ]
      ]
     ],
@@ -23649,7 +23921,38 @@
     ],
     "think": "A procurement SaaS with a supplier marketplace attached.",
     "apps": [],
-    "config": [],
+    "config": [
+     {
+      "g": "Connect S/4HANA to SAP Ariba (managed gateway add-on)",
+      "rows": [
+       [
+        "Open the add-on settings",
+        "Integration with Other SAP Components > SAP Integration Suite, managed gateway for spend management and SAP Business Network",
+        "",
+        "Entry point for the add-on in SPRO. Older releases show it as SAP Ariba Cloud Integration Gateway.",
+        [
+         "On-premise & private (IMG)"
+        ],
+        [
+         "L_ARISPRO",
+         "A_205637"
+        ]
+       ],
+       [
+        "Send required master data to Ariba",
+        "Program ARBCIG_MASTER_DATA_EXPORT (scheduled in the background)",
+        "",
+        "G/L accounts, cost centers, internal orders, WBS elements, tax codes, account assignment categories, company codes, plants, purchasing orgs, payment terms, supplier data and more. Full loads first, then incremental loads.",
+        [
+         "S/4HANA (all)"
+        ],
+        [
+         "L_ARIMD"
+        ]
+       ]
+      ]
+     }
+    ],
     "arch": [
      {
       "t": "All S/4HANA to Ariba integration runs through SAP Integration Suite, managed gateway for spend management and SAP Business Network. The buyer installs an add-on in S/4HANA; master data (suppliers, materials, contracts, accounts, cost centres, org data) is synchronized and business documents follow the process.",
@@ -23873,6 +24176,15 @@
       [
        "L_CONFI"
       ]
+     ],
+     [
+      "What the posting looks like",
+      "A supplier-type document (usually type KR): debits to the expense accounts mapped per expense type, credit to the employee as a vendor. Only fully approved reports are pulled by SAP.",
+      [
+       "L_CONFP",
+       "L_CONFI",
+       "L_ICS"
+      ]
      ]
     ],
     "change": null,
@@ -23892,7 +24204,50 @@
     "work": [],
     "think": "An expense app with policy rules and an accounting export.",
     "apps": [],
-    "config": [],
+    "config": [
+     {
+      "g": "Post Concur expenses to S/4HANA",
+      "rows": [
+       [
+        "Run the integration setup",
+        "Concur Integration Setup (transaction CTE_SETUP; an app in S/4HANA Cloud)",
+        "CTE_SETUP",
+        "Guided setup of the connection, master data and cost object replication, and financial posting. Not an SPRO activity.",
+        [
+         "S/4HANA (all)"
+        ],
+        [
+         "FAL",
+         "L_CONFP"
+        ]
+       ],
+       [
+        "Financial posting import",
+        "Concur Integration Setup › Financial Posting › Set Up Import",
+        "CTE_SETUP",
+        "Document types to import (expense report, cash advance), SAP document type (KR is most common), posting date, company code from OrgUnit2, employee vendor found through Custom17 = Vendor Account ID.",
+        [
+         "S/4HANA (all)"
+        ],
+        [
+         "L_CONFP"
+        ]
+       ],
+       [
+        "Cost objects",
+        "Concur Integration Setup › cost object replication",
+        "CTE_SETUP",
+        "Cost centers and WBS elements (all editions); internal orders only in SAP ERP and S/4HANA, not S/4HANA Cloud.",
+        [
+         "S/4HANA (all)"
+        ],
+        [
+         "L_CONCO"
+        ]
+       ]
+      ]
+     }
+    ],
     "arch": [
      {
       "t": "Integration with SAP Concur Solutions (ICS) is built into the SAP system, not a separate connector. It sends employees and cost objects to Concur, then periodically pulls fully approved expense reports and posts them; a failed posting is reported back so the processor can fix GL or cost object data in Concur.",
@@ -23996,6 +24351,13 @@
       [
        "L_FGWF"
       ]
+     ],
+     [
+      "Three kinds of data",
+      "Access data (who the user is, single sign-on), master data (business units, sites, cost centers) and transactional data (job postings, work orders, invoices, statements of work).",
+      [
+       "L_FGDC"
+      ]
      ]
     ],
     "change": null,
@@ -24037,7 +24399,73 @@
     "work": [],
     "think": "A vendor management system for people who are not on payroll.",
     "apps": [],
-    "config": [],
+    "config": [
+     {
+      "g": "Connect S/4HANA Cloud to Fieldglass (scope item 22K, 2018 guide)",
+      "rows": [
+       [
+        "Purchasing master data",
+        "Communication Arrangements › SAP_COM_0074 (Fieldglass Integration)",
+        "",
+        "Purchasing organizations, plants, cost centers and internal orders go to Fieldglass.",
+        [
+         "S/4HANA Cloud"
+        ],
+        [
+         "H_22K"
+        ]
+       ],
+       [
+        "Suppliers",
+        "Communication Arrangements › SAP_COM_0008 (Business Partner, Customer and Supplier Integration)",
+        "",
+        "Supplier business partners.",
+        [
+         "S/4HANA Cloud"
+        ],
+        [
+         "H_22K"
+        ]
+       ],
+       [
+        "WBS elements",
+        "Communication Arrangements › SAP_COM_0111 (Fieldglass Integration)",
+        "",
+        "Project WBS elements for cost assignment.",
+        [
+         "S/4HANA Cloud"
+        ],
+        [
+         "H_22K"
+        ]
+       ],
+       [
+        "Finance master data",
+        "Communication Arrangements › SAP_COM_0179 (Fieldglass Integration)",
+        "",
+        "Company codes and G/L accounts.",
+        [
+         "S/4HANA Cloud"
+        ],
+        [
+         "H_22K"
+        ]
+       ],
+       [
+        "Requisition and PO status",
+        "Communication Arrangements › SAP_COM_0239 / SAP_COM_0238",
+        "",
+        "Status of purchase requisitions and purchase orders back to Fieldglass.",
+        [
+         "S/4HANA Cloud"
+        ],
+        [
+         "H_22K"
+        ]
+       ]
+      ]
+     }
+    ],
     "arch": [
      {
       "t": "Fieldglass exchanges master data (business units, cost centres, sites), transactions (work orders, time sheets, invoices) and access data. Bulk loads go by scheduled SFTP files through its connector; urgent events (terminations, invoices, access changes) go in real time through SOAP or REST APIs.",
@@ -24217,6 +24645,14 @@
       [
        "L_SCV2"
       ]
+     ],
+     [
+      "Sales order accounting stays in S/4HANA",
+      "Quotes and orders are created in S/4HANA; delivery, billing and postings happen there. On billing, India GST splits into CGST + SGST (same state) or IGST (other state).",
+      [
+       "L_CXINT",
+       "K_3653105"
+      ]
      ]
     ],
     "change": null,
@@ -24247,7 +24683,37 @@
     "work": [],
     "think": "A CRM for the sales team.",
     "apps": [],
-    "config": [],
+    "config": [
+     {
+      "g": "Connect Sales Cloud Version 2 to S/4HANA",
+      "rows": [
+       [
+        "Communication system",
+        "Settings › All Settings › Integration › Communication Systems",
+        "",
+        "Display ID = the S/4HANA logical system ID; activate Inbound (generated user, password or certificate) and Outbound (Cloud Integration host, authentication).",
+        [
+         "Cloud (SaaS)"
+        ],
+        [
+         "L_SCCOM"
+        ]
+       ],
+       [
+        "Communication configuration",
+        "Settings › All Settings › Integration › Communication Configuration",
+        "",
+        "Copy a template such as \"Integrate Master Data with SAP S/4HANA\" and assign the communication system. Value mapping groups follow when it is activated. (V2 has no communication arrangements: those belong to S/4HANA Cloud Public.)",
+        [
+         "Cloud (SaaS)"
+        ],
+        [
+         "L_SCCOM"
+        ]
+       ]
+      ]
+     }
+    ],
     "arch": [
      {
       "t": "Sales Cloud V2 with S/4HANA: accounts and contacts sync both ways; products flow from S/4HANA; the cloud CRM calls S/4HANA in real time for price, tax, availability and credit; quotes and orders are created in S/4HANA from the CRM, and sales orders sync both ways.",
@@ -24444,14 +24910,15 @@
    "id": "emarsys",
    "type": "module",
    "cluster": "cx",
-   "title": "SAP Emarsys",
-   "short": "Emarsys",
+   "title": "SAP Engagement Cloud (formerly Emarsys)",
+   "short": "Engagement Cloud",
    "summary": "Marketing automation.",
    "topic": {
     "why": {
-     "t": "SAP Emarsys Customer Engagement runs targeted, personalised marketing campaigns.",
+     "t": "SAP Engagement Cloud, called SAP Emarsys until February 2026, runs targeted, personalised marketing campaigns.",
      "s": [
-      "LCX"
+      "LCX",
+      "N_ENGC"
      ],
      "v": [
       "Cloud (SaaS)"
@@ -24465,6 +24932,13 @@
       "Campaigns tailored to each customer.",
       [
        "LCX"
+      ]
+     ],
+     [
+      "New name",
+      "On 19 Feb 2026 SAP renamed SAP Emarsys to SAP Engagement Cloud; capabilities did not change. Many documents still use the old name.",
+      [
+       "N_ENGC"
       ]
      ]
     ],
@@ -24485,7 +24959,61 @@
     "work": [],
     "think": "A marketing automation tool.",
     "apps": [],
-    "config": [],
+    "config": [
+     {
+      "g": "Connect Engagement Cloud to other SAP CX products",
+      "rows": [
+       [
+        "SAP Commerce Cloud",
+        "Commerce Cloud: activate the integration extensions › Engagement Cloud: turn on Web Extend › Backoffice: enable contact sync, then real-time events",
+        "",
+        "Contacts, products and events in near real time. Product sync replaces local product data.",
+        [
+         "Cloud (SaaS)"
+        ],
+        [
+         "L_EMS"
+        ]
+       ],
+       [
+        "SAP Customer Data Cloud",
+        "Customer Data Cloud integration settings: Try to Match by Email + Engagement Cloud API credentials",
+        "",
+        "Contacts, consents and subscriptions. Cannot run beside Customer Data Platform.",
+        [
+         "Cloud (SaaS)"
+        ],
+        [
+         "L_EMS"
+        ]
+       ],
+       [
+        "SAP Customer Data Platform",
+        "Customer Data Platform connection with an Engagement Cloud API user",
+        "",
+        "Merged contacts and email activity. Use either CDP or CDC, not both.",
+        [
+         "Cloud (SaaS)"
+        ],
+        [
+         "L_EMS"
+        ]
+       ],
+       [
+        "Sales Cloud (B2B)",
+        "SAP Account Engagement add-on",
+        "",
+        "Accounts and contacts from Sales Cloud for B2B campaigns; fewer features with Sales Cloud V2.",
+        [
+         "Cloud (SaaS)"
+        ],
+        [
+         "L_EMS"
+        ]
+       ]
+      ]
+     }
+    ],
     "arch": [
      {
       "t": "SAP Emarsys receives contacts, products and consent from Commerce Cloud plus real-time events (carts, orders, registrations, opt-ins); contacts are matched by email, then by customer ID. B2B accounts and contacts come from Sales Cloud through the Account Engagement add-on.",
@@ -33343,6 +33871,29 @@
       [
        "L_MMKT"
       ]
+     ],
+     [
+      "Flow types drive postings",
+      "Each cash flow of a deal has a flow type, and postings are made per flow. SAP examples: 1105 principal increase, 1120 final repayment, 1150 capitalized interest, 1200 nominal interest, 1901 charges. Projects may copy and renumber them, so read your own customizing. Post due flows with Post Flows (TBB1).",
+      [
+       "K_3388878",
+       "K_3694927",
+       "FAL"
+      ]
+     ],
+     [
+      "Borrowed loans",
+      "A company's own bank loan is a Transaction Manager deal. A syndicated loan is a facility (product category 560, fees only) with drawings as interest rate instruments (550) that carry the loan flows.",
+      [
+       "K_3774289"
+      ]
+     ],
+     [
+      "Where flows are stored",
+      "Table VTBFHAPO (Transaction Flow) holds one row per flow with company code (BUKRS), deal number (RFHA) and flow type (SFHAZBA).",
+      [
+       "X_VTB"
+      ]
      ]
     ],
     "where": [
@@ -33416,6 +33967,49 @@
      "FIN-FSCM-CLM",
      "FIN-FSCM-CM",
      "TR"
+    ],
+    "config": [
+     {
+      "g": "Treasury Transaction Manager",
+      "rows": [
+       [
+        "Product, transaction, flow and update types",
+        "Financial Supply Chain Management > Treasury and Risk Management > Transaction Manager",
+        "",
+        "Per product category: product types, transaction types, flow types, condition types and update types, then account determination, accrual/deferral and key date valuation.",
+        [
+         "On-premise & private (IMG)"
+        ],
+        [
+         "R_TRMH"
+        ]
+       ],
+       [
+        "Link to accounting",
+        "Financial Supply Chain Management > Treasury and Risk Management > Transaction Manager > General Settings > Accounting > Link to Other Accounting Components",
+        "",
+        "How treasury flows become G/L postings.",
+        [
+         "On-premise & private (IMG)"
+        ],
+        [
+         "R_TRMH"
+        ]
+       ],
+       [
+        "Account determination (Public Cloud)",
+        "Configuration activity 103014 › Define Account Determination for Treasury and Risk Management",
+        "",
+        "Which G/L accounts each treasury flow posts to.",
+        [
+         "Cloud editions (public)"
+        ],
+        [
+         "K_3434920"
+        ]
+       ]
+      ]
+     }
     ]
    }
   },
@@ -46088,6 +46682,31 @@
    "s": [
     "L_PSNETC",
     "CK"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "CTE_SETUP": {
+   "t": "Concur Integration Setup",
+   "what": "Guided setup for SAP Integration with SAP Concur Solutions: connection, replication of employees and cost objects, and financial posting import.",
+   "how": [
+    "Run CTE_SETUP (or the Concur Integration Setup app in S/4HANA Cloud).",
+    "Under Financial Posting choose Set Up Import: pick document types, SAP document type (KR), posting date and company code mapping.",
+    "Set vendor determination (Custom17 = Vendor Account ID), check the cost object mapping, then post a test report."
+   ],
+   "why": "Approved expense reports post to S/4HANA without re-keying.",
+   "changes": [
+    [
+     "Status",
+     "Integration settings only. No business posting."
+    ]
+   ],
+   "ed": "Set up under: SAP Concur › Post Concur expenses to S/4HANA.",
+   "s": [
+    "FAL",
+    "L_CONFP",
+    "L_CONCO"
    ],
    "v": [
     "S/4HANA (all)"
