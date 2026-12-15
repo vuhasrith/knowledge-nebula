@@ -1,8 +1,39 @@
 {
  "meta": {
-  "guideVersion": "6.2.0",
+  "guideVersion": "6.5.0",
   "lastUpdated": "2026-12-15",
   "changelog": [
+   {
+    "version": "6.5.0",
+    "date": "2026-12-15",
+    "changes": [
+     "Production, Quality and Maintenance T-code cards: every T-code on their Run rows now has a card (MD04, MD01N, MF60, CO27, CO11N, CO03, QP03, CO99).",
+     "New blocks: production order steps, MRP Live planning results, inspection lot creation at goods receipt, technical completion of maintenance orders.",
+     "3 new scenarios: MRP from forecast to planned orders and requisitions (with a shortage check), goods receipt into quality inspection with accept or reject, corrective maintenance from breakdown to settlement.",
+     "Sources added: 4 SAP Learning lessons (MRP Live, production order processing, maintenance confirmation and completion, quality inspection at goods receipt)."
+    ]
+   },
+   {
+    "version": "6.4.0",
+    "date": "2026-12-15",
+    "changes": [
+     "Sales T-code cards: every T-code on a Sales Run row now has a card (VA01, VL01N, VL10, VL06O, VF01, VF04, VF06, VF11, VKOA).",
+     "Sales topic: new blocks on the condition technique (pricing procedure, condition types, access sequences, condition records), delivery control, SAP Credit Management, customer returns and Advanced Returns Management, credit memo requests, and SAP Revenue Accounting and Reporting (IFRS 15 / ASC 606); Run rows for the credit, returns and credit memo apps.",
+     "4 new scenarios: order to cash with posting simulator, order blocked by the credit check (with a credit check simulator), customer return with credit memo, wrong invoice cancelled and billed again.",
+     "Sources added: 7 SAP Learning lessons (credit management operations, customer returns, condition technique, revenue accounting, delivery control, shipping, credit memo requests)."
+    ]
+   },
+   {
+    "version": "6.3.0",
+    "date": "2026-12-15",
+    "changes": [
+     "Materials Management T-code cards: every T-code on the procurement, inventory and material master Run rows now has a card (ME59N, MMBE, ME23N, MB5T, MB52, MB5B, MM02, MM50, MM17, FLETS).",
+     "New Run rows with cards: info records (ME11–ME13), source lists (ME01, ME05), contracts and scheduling agreements (ME31K–ME33K, ME31L), requisition release (ME54N, ME55), Subcontracting Cockpit (ME2ON), consignment stock and settlement (MB54, MRKO), cancelled material documents (MBSM), plus the physical inventory and stock transfer apps.",
+     "Materials Management topic: new blocks on movement types and reversals, transfer postings, special stocks (consignment, subcontracting), physical inventory and outline agreements; 4 configuration steps (physical inventory tolerances, freeze book inventory, reason for movement, GR reversal despite invoices).",
+     "5 new scenarios with posting simulators: goods issue to a cost center and scrapping, year-end stock count difference, supplier consignment, moving stock between plants, return to supplier.",
+     "Sources added: 9 SAP Learning lessons (physical inventory, differences, subcontracting, contracts, info records, source lists, cancellations and returns, consignment, transfer postings)."
+    ]
+   },
    {
     "version": "6.2.0",
     "date": "2026-12-15",
@@ -367,7 +398,7 @@
    "SAP changes quickly. Always check against SAP Help and the SAP Notes for your release before configuring a real system. Tax rates and legal rules (for example India GST) change by notification, so check the official government source too.",
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
-  "contentVersion": "4.0.0",
+  "contentVersion": "4.3.0",
   "appVersion": "6.1.1",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
@@ -2618,6 +2649,126 @@
   "L_AUC": {
    "label": "SAP Learning: Representing, distributing and settling assets under construction",
    "url": "https://learning.sap.com/courses/configuring-asset-accounting-in-sap-s4hana/representing-distributing-and-settling-assets-under-construction",
+   "tier": 2,
+   "checked": "2026-12-15"
+  },
+  "L_PI": {
+   "label": "SAP Learning: Conducting physical inventory",
+   "url": "https://learning.sap.com/courses/inventory-management-and-physical-inventory-in-sap-s-4hana/conducting-physical-inventory",
+   "tier": 2,
+   "checked": "2026-12-15"
+  },
+  "L_PIDIFF": {
+   "label": "SAP Learning: Analyzing and posting differences (physical inventory)",
+   "url": "https://learning.sap.com/courses/exploring-foundations-of-physical-inventory-in-sap-s-4hana-cloud-private-edition/analyzing-and-posting-differences",
+   "tier": 2,
+   "checked": "2026-12-15"
+  },
+  "L_SUBC": {
+   "label": "SAP Learning: Working with subcontracting",
+   "url": "https://learning.sap.com/courses/purchasing-in-sap-s-4hana/working-with-subcontracting",
+   "tier": 2,
+   "checked": "2026-12-15"
+  },
+  "L_CONTR": {
+   "label": "SAP Learning: Working with contracts",
+   "url": "https://learning.sap.com/courses/purchasing-in-sap-s-4hana/working-with-contracts",
+   "tier": 2,
+   "checked": "2026-12-15"
+  },
+  "L_INFO": {
+   "label": "SAP Learning: Working with purchasing info records",
+   "url": "https://learning.sap.com/courses/purchasing-in-sap-s-4hana/working-with-purchasing-info-records-1",
+   "tier": 2,
+   "checked": "2026-12-15"
+  },
+  "L_SL": {
+   "label": "SAP Learning: Maintaining source lists",
+   "url": "https://learning.sap.com/courses/purchasing-in-sap-s-4hana/maintaining-source-lists",
+   "tier": 2,
+   "checked": "2026-12-15"
+  },
+  "L_CANC": {
+   "label": "SAP Learning: Posting cancellations, return deliveries and returns",
+   "url": "https://learning.sap.com/courses/inventory-management-and-physical-inventory-in-sap-s-4hana/posting-cancellations-return-deliveries-and-returns",
+   "tier": 2,
+   "checked": "2026-12-15"
+  },
+  "L_CONS": {
+   "label": "SAP Learning: Performing the process of vendor consignment",
+   "url": "https://learning.sap.com/courses/inventory-management-and-physical-inventory-in-sap-s-4hana/performing-the-process-of-vendor-consignment",
+   "tier": 2,
+   "checked": "2026-12-15"
+  },
+  "L_TP": {
+   "label": "SAP Learning: Performing transfer postings",
+   "url": "https://learning.sap.com/courses/inventory-management-and-physical-inventory-in-sap-s-4hana/performing-transfer-postings",
+   "tier": 2,
+   "checked": "2026-12-15"
+  },
+  "L_CRMOPS": {
+   "label": "SAP Learning: Executing the main SAP Credit Management operations",
+   "url": "https://learning.sap.com/courses/detailing-credit-management-processes-in-accounts-receivable/executing-the-main-sap-credit-management-operations",
+   "tier": 2,
+   "checked": "2026-12-15"
+  },
+  "L_RET": {
+   "label": "SAP Learning: Managing customer returns",
+   "url": "https://learning.sap.com/learning-journeys/exploring-functions-and-innovations-in-sap-s-4hana-sales/managing-customer-returns_f224d287-07ad-41fe-9897-2eb2ee4b33dc",
+   "tier": 2,
+   "checked": "2026-12-15"
+  },
+  "L_COND": {
+   "label": "SAP Learning: Introducing the condition technique (pricing)",
+   "url": "https://learning.sap.com/courses/configuring-pricing-in-sap-s-4hana-sales/introducing-the-condition-technique",
+   "tier": 2,
+   "checked": "2026-12-15"
+  },
+  "L_RAR": {
+   "label": "SAP Learning: Analyze the revenue accounting and reporting process",
+   "url": "https://learning.sap.com/courses/discover-the-capabilities-of-sap-solutions-for-qtc-management-private-cloud-for-solution-architects/analyze-the-revenue-accounting-and-reporting-process",
+   "tier": 2,
+   "checked": "2026-12-15"
+  },
+  "L_DLVC": {
+   "label": "SAP Learning: Controlling delivery documents",
+   "url": "https://learning.sap.com/courses/configuring-delivery-processing-in-sap-s-4hana-sales/controlling-delivery-documents",
+   "tier": 2,
+   "checked": "2026-12-15"
+  },
+  "L_SHIP": {
+   "label": "SAP Learning: Executing the shipping process",
+   "url": "https://learning.sap.com/courses/executing-basic-erp-processes-with-sap-s-4hana/executing-the-shipping-process",
+   "tier": 2,
+   "checked": "2026-12-15"
+  },
+  "L_CMR": {
+   "label": "SAP Learning: Managing credit memo requests",
+   "url": "https://learning.sap.com/courses/sap-s-4hana-cloud-public-edition-sales/managing-credit-memo-requests_c54cdf57-a581-46e5-82fc-349ec405e041",
+   "tier": 2,
+   "checked": "2026-12-15"
+  },
+  "L_MRPI": {
+   "label": "SAP Learning: Planning using MRP Live",
+   "url": "https://learning.sap.com/courses/consumption-based-planning-and-forecasting-in-sap-cloud-erp/planning-selected-materials-interactively",
+   "tier": 2,
+   "checked": "2026-12-15"
+  },
+  "L_PORD": {
+   "label": "SAP Learning: Executing the various steps of production order processing",
+   "url": "https://learning.sap.com/courses/manage-production-orders-in-sap-s-4hana-manufacturing/executing-the-various-steps-of-production-order-processing",
+   "tier": 2,
+   "checked": "2026-12-15"
+  },
+  "L_PMCONF": {
+   "label": "SAP Learning: Confirmation and completion (asset management)",
+   "url": "https://learning.sap.com/courses/customizing-in-sap-s-4hana-asset-management/confirmation-and-completion",
+   "tier": 2,
+   "checked": "2026-12-15"
+  },
+  "L_QMGR": {
+   "label": "SAP Learning: Performing quality inspection at goods receipt",
+   "url": "https://learning.sap.com/learning-journeys/configuring-sap-s-4hana-quality-management/describing-quality-management-at-goods-receipt",
    "tier": 2,
    "checked": "2026-12-15"
   }
@@ -13531,6 +13682,47 @@
        "U_PN",
        "K_MATDOC"
       ]
+     ],
+     [
+      "Movement types and reversals",
+      "Each movement type controls quantity and value updates, the accounts and the entry screen. Its reversal is the movement type plus one: 101→102, 122→123, 561→562. Examples: 201 issue to cost center, 221 to project, 241 to asset, 551 scrapping, 309 material to material, 321 quality inspection to unrestricted.",
+      [
+       "X_MVT",
+       "L_CANC",
+       "X_UGI",
+       "L_TP"
+      ]
+     ],
+     [
+      "Transfers",
+      "Stock-to-stock transfers change stock type or storage location. Between plants: one-step 301, or two-step 303 then 305; with a stock transport order 351 then 101 and the goods sit in stock in transit. FI is posted only if the plants are in different valuation areas.",
+      [
+       "L_TP",
+       "X_STO"
+      ]
+     ],
+     [
+      "Special stocks",
+      "Supplier consignment (K) is supplier-owned and not valuated until withdrawn; settled with MRKO. Subcontracting uses item category L: you provide components, and the goods receipt posts their consumption automatically.",
+      [
+       "L_CONS",
+       "L_SUBC"
+      ]
+     ],
+     [
+      "Physical inventory",
+      "Create a document per plant and storage location, enter counts, post differences. A shortage goes to an expense account, a surplus to a revenue account; tolerances per user group cap the difference you may post.",
+      [
+       "L_PI",
+       "L_PIDIFF"
+      ]
+     ],
+     [
+      "Outline agreements",
+      "Quantity contracts track a target per item, value contracts a target value in the header; release orders draw them down. Scheduling agreements use delivery schedule lines instead of separate orders.",
+      [
+       "L_CONTR"
+      ]
      ]
     ],
     "where": [
@@ -13682,6 +13874,149 @@
       ],
       [
        "BBP"
+      ]
+     ],
+     [
+      "Purchasing info records",
+      "ME11 / ME12 / ME13",
+      "Manage Purchasing Info Records",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "L_INFO"
+      ]
+     ],
+     [
+      "Source lists (maintain / generate)",
+      "ME01 / ME05",
+      "Manage Source Lists",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "L_SL"
+      ]
+     ],
+     [
+      "Contracts (create / change / display)",
+      "ME31K / ME32K / ME33K",
+      "Manage Purchase Contracts",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "L_CONTR"
+      ]
+     ],
+     [
+      "Scheduling agreement",
+      "ME31L",
+      "Manage Purchase Scheduling Agreements",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "L_CONTR"
+      ]
+     ],
+     [
+      "Release purchase requisitions (single / collective)",
+      "ME54N / ME55",
+      "Release Purchase Requisition(s)",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "X_PRREL"
+      ]
+     ],
+     [
+      "Subcontracting stocks by supplier",
+      "ME2ON",
+      "Subcontracting Cockpit",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "L_SUBC"
+      ]
+     ],
+     [
+      "Consignment stock",
+      "MB54",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "L_CONS"
+      ]
+     ],
+     [
+      "Settle consignment withdrawals",
+      "MRKO",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "L_CONS"
+      ]
+     ],
+     [
+      "Cancelled material documents",
+      "MBSM",
+      "Display Cancelled Material Documents",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "L_CANC"
+      ]
+     ],
+     [
+      "Physical inventory documents (create, count, differences)",
+      "",
+      "Manage Physical Inventory Documents (F0379A)",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "L_PIDIFF"
+      ]
+     ],
+     [
+      "Post physical inventory differences with a reason",
+      "",
+      "Post Differences for Physical Inventory Documents",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "L_PIDIFF"
+      ]
+     ],
+     [
+      "Stock-to-stock and storage location transfers",
+      "",
+      "Transfer Stock – In-Plant",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "L_TP"
+      ]
+     ],
+     [
+      "Transfers between plants",
+      "",
+      "Transfer Stock – Cross-Plant",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "X_STO"
       ]
      ]
     ],
@@ -13889,6 +14224,54 @@
         ],
         [
          "NMM"
+        ]
+       ],
+       [
+        "Tolerances for physical inventory differences",
+        "(Materials Management > Inventory Management and Physical Inventory > Physical Inventory > Define Tolerances for Physical Inventory Differences)",
+        "OMJ2",
+        "Per user group: the largest difference per document and per item that may be posted.",
+        [
+         "On-premise & private (IMG)"
+        ],
+        [
+         "L_PI"
+        ]
+       ],
+       [
+        "Allow freezing book inventory by storage location",
+        "(Materials Management > Inventory Management and Physical Inventory > Physical Inventory)",
+        "OMBP",
+        "Whether book inventory can be frozen at storage location level.",
+        [
+         "On-premise & private (IMG)"
+        ],
+        [
+         "L_PI"
+        ]
+       ],
+       [
+        "Record reason for goods movements",
+        "(Materials Management > Inventory Management and Physical Inventory > Movement Types > Record Reason for Goods Movements)",
+        "OMBS",
+        "Reason mandatory, optional or not allowed per movement type, and which reasons exist.",
+        [
+         "On-premise & private (IMG)"
+        ],
+        [
+         "L_CANC"
+        ]
+       ],
+       [
+        "Allow reversal of GR despite invoices",
+        "(Materials Management > Inventory Management and Physical Inventory > Goods Receipt)",
+        "OMBZ",
+        "Whether a goods receipt can still be reversed after the invoice is posted.",
+        [
+         "On-premise & private (IMG)"
+        ],
+        [
+         "L_CANC"
         ]
        ]
       ]
@@ -14134,6 +14517,27 @@
       "In MATDOC. MKPF and MSEG no longer hold the data. The matching accounting document is in BKPF/BSEG and ACDOCA.",
       [
        "K_MATDOC"
+      ]
+     ],
+     [
+      "What is the reversal movement type of 122?",
+      "123: the reversal is the original movement type plus one.",
+      [
+       "L_CANC"
+      ]
+     ],
+     [
+      "When does a stock transfer between plants post to FI?",
+      "Only when the plants belong to different valuation areas.",
+      [
+       "X_STO"
+      ]
+     ],
+     [
+      "How is supplier consignment stock settled?",
+      "With MRKO, without a supplier invoice, at the consignment info record price on the withdrawal date.",
+      [
+       "L_CONS"
       ]
      ]
     ],
@@ -15965,6 +16369,50 @@
       [
        "BD9"
       ]
+     ],
+     [
+      "Condition technique (pricing)",
+      "The pricing procedure lists the allowed condition types; each condition type has an access sequence that searches condition tables in order for a valid condition record. The procedure is found from sales area, document pricing procedure (order type) and customer pricing procedure.",
+      [
+       "L_COND"
+      ]
+     ],
+     [
+      "Delivery control",
+      "The delivery type comes from the order type through copy control. Delivery relevance is set on the schedule line for normal items; each schedule line category carries a movement type (goods issue, or goods receipt for returns).",
+      [
+       "L_DLVC"
+      ]
+     ],
+     [
+      "Post goods issue",
+      "Reduces stock quantity and value, creates the material and accounting documents, posts the value change in the Material Ledger and puts the delivery on the billing due list.",
+      [
+       "L_SHIP"
+      ]
+     ],
+     [
+      "SAP Credit Management",
+      "Each business partner has a credit account with limits per credit segment. A failed credit check blocks the order and opens a documented credit decision that the credit analyst can release, recheck or reject.",
+      [
+       "L_CRMOPS",
+       "X_CRM"
+      ]
+     ],
+     [
+      "Returns",
+      "A standard returns order (RE) expects a returns delivery and leads to a credit memo. Advanced Returns Management adds inspection, refund determination and automatic follow-up documents; in S/4HANA it is always on.",
+      [
+       "L_RET"
+      ]
+     ],
+     [
+      "Revenue Accounting and Reporting",
+      "SAP RAR turns orders into revenue contracts with performance obligations, allocates the price by standalone selling prices and recognises revenue over time or at fulfilment, decoupled from billing, for IFRS 15 and ASC 606.",
+      [
+       "L_RAR",
+       "IFRS_15"
+      ]
      ]
     ],
     "where": [
@@ -16196,6 +16644,61 @@
       ],
       [
        "BD9"
+      ]
+     ],
+     [
+      "Credit accounts and limits",
+      "",
+      "Manage Credit Accounts",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "L_CRMOPS"
+      ]
+     ],
+     [
+      "Release or reject credit-blocked orders",
+      "",
+      "Manage Documented Credit Decisions",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "L_CRMOPS"
+      ]
+     ],
+     [
+      "Approve credit limit requests",
+      "",
+      "Manage Credit Limit Requests",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "L_CRMOPS"
+      ]
+     ],
+     [
+      "Customer returns",
+      "",
+      "Manage Customer Returns",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "L_RET"
+      ]
+     ],
+     [
+      "Credit memo requests",
+      "",
+      "Manage Credit Memo Requests - Version 2",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "L_CMR"
       ]
      ]
     ],
@@ -16557,6 +17060,27 @@
       "The Shipping Specialist (picking and goods issue in Manage Outbound Deliveries).",
       [
        "BD9"
+      ]
+     ],
+     [
+      "In which order does SAP look for a price?",
+      "The condition type's access sequence searches condition tables in order, until it finds a valid condition record.",
+      [
+       "L_COND"
+      ]
+     ],
+     [
+      "What happens at post goods issue?",
+      "Stock quantity and value fall, material and accounting documents are created (COGS), and the delivery becomes due for billing.",
+      [
+       "L_SHIP"
+      ]
+     ],
+     [
+      "What does SAP RAR allocate the transaction price by?",
+      "Standalone selling prices of the performance obligations.",
+      [
+       "L_RAR"
       ]
      ]
     ],
@@ -17825,6 +18349,20 @@
       [
        "BJ5"
       ]
+     ],
+     [
+      "Production order steps",
+      "Release the order (needed before goods issues, confirmations and goods receipts), pick and stage components, confirm yield, scrap, rework and time per operation, then post the goods receipt of the product.",
+      [
+       "L_PORD"
+      ]
+     ],
+     [
+      "What MRP Live creates",
+      "Planned orders for in-house production; for bought materials purchase requisitions, or delivery schedule lines when a valid scheduling agreement exists. Materials are planned by low-level code from 0; classic MRP takes over materials MRP Live can't plan.",
+      [
+       "L_MRPI"
+      ]
      ]
     ],
     "change": {
@@ -18247,6 +18785,13 @@
       "Goods receipt, backflush and actual cost determination slow confirmation down, so they can run later as jobs (F5255).",
       [
        "BJ5"
+      ]
+     ],
+     [
+      "What must happen before goods issues and confirmations can post to a production order?",
+      "The order must be released.",
+      [
+       "L_PORD"
       ]
      ]
     ],
@@ -19170,6 +19715,13 @@
       [
        "1FM"
       ]
+     ],
+     [
+      "Inspection at goods receipt",
+      "An inspection lot is created at goods receipt when QM is active for the movement type (for example 101) and an inspection type of origin 01 is active in the material's QM view. Origin 01 is stock-relevant: the usage decision can post the stock.",
+      [
+       "L_QMGR"
+      ]
      ]
     ],
     "where": [
@@ -19722,6 +20274,13 @@
       "Employee reports the problem; Maintenance Planner turns it into a malfunction report, creates and releases the order; Purchaser buys external parts and services; Warehouse Clerk receives goods; Maintenance Technician confirms the work; Accounts Payable Accountant posts the supplier invoice.",
       [
        "BH1"
+      ]
+     ],
+     [
+      "Technical completion",
+      "TECO ends the order from a maintenance view; it stays open for business postings such as invoices and late confirmations, then is settled and closed.",
+      [
+       "L_PMCONF"
       ]
      ]
     ],
@@ -37602,6 +38161,1043 @@
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
    ]
+  },
+  "MM02": {
+   "t": "Change material",
+   "what": "Changes the data in a material's views (basic data, purchasing, MRP, accounting and so on).",
+   "how": [
+    "Enter the material and choose the views.",
+    "Enter the organisational levels the views need (plant, storage location, valuation area).",
+    "Change the fields and save."
+   ],
+   "why": "Master data changes over time: a new supplier lead time, a new valuation class, a new unit.",
+   "changes": [
+    [
+     "Status",
+     "Master data only. No posting. Accounting view changes such as the price are made with MR21, not here, once stock exists."
+    ]
+   ],
+   "s": [
+    "LMAT"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "ECC 6.0"
+   ]
+  },
+  "MM50": {
+   "t": "Extend material views",
+   "what": "Lists materials that still lack views for an organisational level, so you can extend them.",
+   "how": [
+    "Choose the maintenance status (view) and the organisational level, such as a plant.",
+    "Run the list.",
+    "Select materials and extend them."
+   ],
+   "why": "A material created for one plant must be extended before another plant can buy, store or sell it.",
+   "changes": [
+    [
+     "Status",
+     "Master data only. No posting."
+    ]
+   ],
+   "s": [
+    "LMAT"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "ECC 6.0"
+   ]
+  },
+  "MM17": {
+   "t": "Mass maintenance of materials",
+   "what": "Changes one or more fields for many materials at once.",
+   "how": [
+    "Choose the tables and fields to change.",
+    "Select the materials.",
+    "Enter the new values, check, and save."
+   ],
+   "why": "Saves editing hundreds of records one by one, for example a new purchasing group for a whole product line.",
+   "changes": [
+    [
+     "Status",
+     "Master data only. No posting."
+    ]
+   ],
+   "pre": "Authorisation for mass maintenance; test on a few records first.",
+   "s": [
+    "LMAT"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "ECC 6.0"
+   ]
+  },
+  "FLETS": {
+   "t": "Activate extended material number",
+   "what": "Switches on the 40-character material number in an S/4HANA system.",
+   "how": [
+    "Check that interfaces and custom code can handle 40 characters.",
+    "Activate the extended material number in the settings."
+   ],
+   "why": "S/4HANA allows material numbers up to 40 characters, against 18 in SAP ERP.",
+   "changes": [
+    [
+     "Status",
+     "System setting. No posting."
+    ]
+   ],
+   "pre": "Impact on interfaces, IDocs and partner systems checked first.",
+   "s": [
+    "X_MATS"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "ME59N": {
+   "t": "Automatic creation of purchase orders from requisitions",
+   "what": "Turns released, sourced purchase requisitions into purchase orders in one run.",
+   "how": [
+    "Select requisitions by purchasing group, plant, supplier or date.",
+    "Choose how to split them into purchase orders.",
+    "Run as a test, then create the orders."
+   ],
+   "why": "High-volume buying: MRP creates requisitions, this run converts them without a buyer touching each one.",
+   "changes": [
+    [
+     "Document",
+     "Purchase orders created; the requisitions are marked as ordered."
+    ]
+   ],
+   "pre": "Requisitions released and assigned to a source of supply; automatic purchase order allowed for the material and supplier.",
+   "undo": "Change or delete the purchase order.",
+   "s": [
+    "LPOC"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "ECC 6.0"
+   ]
+  },
+  "MMBE": {
+   "t": "Stock overview",
+   "what": "Shows a material's stock by company code, plant, storage location, batch and stock type, including special stocks.",
+   "how": [
+    "Enter material and, if needed, plant.",
+    "Expand the tree to storage location and stock types.",
+    "Drill into special stocks such as consignment."
+   ],
+   "why": "Answers \"where is my stock and can I use it?\" in one screen.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "X_GRM",
+    "L_CONS"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "ME23N": {
+   "t": "Display purchase order",
+   "what": "Shows a purchase order, with its purchase order history: goods receipts, invoices and their documents.",
+   "how": [
+    "Open the order.",
+    "Choose the item and the Purchase Order History tab.",
+    "Drill into material and accounting documents."
+   ],
+   "why": "Checks what was received and invoiced before paying or clearing GR/IR.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "X_GRM"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "MB5T": {
+   "t": "Stock in transit",
+   "what": "Lists stock in transit from stock transport orders, by issuing or receiving plant.",
+   "how": [
+    "Enter plants and material.",
+    "Run the report.",
+    "Follow up overdue items."
+   ],
+   "why": "Goods issued but not yet received are still company stock; they must be tracked and received.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "ed": "Fiori: Overdue Materials – Stock in Transit.",
+   "s": [
+    "X_STO",
+    "UAPL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "MB52": {
+   "t": "Warehouse stocks of material",
+   "what": "Lists current stock by material, plant and storage location with quantities and values.",
+   "how": [
+    "Select materials, plants and storage locations.",
+    "Run and sort or total."
+   ],
+   "why": "Stock lists for counts, reviews and reconciliation with the stock accounts.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "BBP",
+    "X_STO"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "MB5B": {
+   "t": "Stocks for posting date",
+   "what": "Shows opening stock, receipts, issues and closing stock between two posting dates.",
+   "how": [
+    "Enter material, plant and the date range.",
+    "Choose storage location or valuated stock.",
+    "Run and read the movements."
+   ],
+   "why": "Reconstructs the stock on a past date, for example at month end for an audit.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "BBP"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "ME11": {
+   "t": "Create purchasing info record",
+   "what": "Records a supplier–material relationship: price, delivery time and other purchasing data, for a purchasing organisation or one of its plants.",
+   "how": [
+    "Enter supplier, material, purchasing organisation and, if needed, plant; choose the info category (for example consignment).",
+    "Enter general and purchasing data.",
+    "Enter conditions such as the gross price, and save."
+   ],
+   "why": "Purchase orders take the price and data from it as default; it is also a source of supply.",
+   "changes": [
+    [
+     "Status",
+     "Master data only. No posting."
+    ]
+   ],
+   "ed": "Info records can also be created or updated from a quotation, order or outline agreement (InfoUpdate indicator); conditions are never updated that way.",
+   "s": [
+    "L_INFO",
+    "L_CONS"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "ME12": {
+   "t": "Change purchasing info record",
+   "what": "Changes an info record and its conditions.",
+   "how": [
+    "Enter supplier, material and purchasing organisation.",
+    "Change data or conditions.",
+    "Save."
+   ],
+   "why": "Prices and lead times change.",
+   "changes": [
+    [
+     "Status",
+     "Master data only. No posting."
+    ]
+   ],
+   "s": [
+    "L_INFO"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "ME13": {
+   "t": "Display purchasing info record",
+   "what": "Shows an info record and its conditions.",
+   "how": [
+    "Enter supplier, material and purchasing organisation.",
+    "Read the data."
+   ],
+   "why": "Checks the default price behind a purchase order.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "L_INFO"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "ME01": {
+   "t": "Maintain source list",
+   "what": "Lists the allowed (or blocked) sources of supply for a material in a plant: info records or outline agreement items, with validity.",
+   "how": [
+    "Enter material and plant.",
+    "Add lines: supplier, purchasing organisation, contract item if any, validity dates.",
+    "Set Fix for the preferred source, Blk to block one, and the MRP indicator if planning should use it.",
+    "Save."
+   ],
+   "why": "Controls who may supply what; MRP and requisitions then pick the right source automatically.",
+   "changes": [
+    [
+     "Status",
+     "Master data only. No posting."
+    ]
+   ],
+   "s": [
+    "L_SL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "ME05": {
+   "t": "Generate source lists",
+   "what": "Creates source list records automatically from existing info records or outline agreements.",
+   "how": [
+    "Select materials and plants.",
+    "Choose the sources to use.",
+    "Run as a test, then generate."
+   ],
+   "why": "Builds many source lists at once.",
+   "changes": [
+    [
+     "Status",
+     "Master data only. No posting."
+    ]
+   ],
+   "s": [
+    "L_SL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "ME31K": {
+   "t": "Create contract",
+   "what": "Creates a long-term agreement with a supplier: a quantity contract (target per item) or value contract (target value in the header).",
+   "how": [
+    "Choose the agreement type, supplier, purchasing organisation and validity.",
+    "Enter items with target quantities, or a target value.",
+    "Enter conditions and save."
+   ],
+   "why": "Better prices for committed volumes; each purchase against it is a release order.",
+   "changes": [
+    [
+     "Status",
+     "Outline agreement. No posting."
+    ]
+   ],
+   "s": [
+    "L_CONTR"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "ME32K": {
+   "t": "Change contract",
+   "what": "Changes a contract, its conditions, or its plant-specific data and exclusions.",
+   "how": [
+    "Open the contract.",
+    "Change items, conditions or validity.",
+    "Save."
+   ],
+   "why": "Renegotiated terms.",
+   "changes": [
+    [
+     "Status",
+     "Outline agreement only."
+    ]
+   ],
+   "s": [
+    "L_CONTR",
+    "L_SL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "ME33K": {
+   "t": "Display contract",
+   "what": "Shows a contract and its release documentation.",
+   "how": [
+    "Open the contract.",
+    "Check the release orders against the target."
+   ],
+   "why": "Shows how much of the contract is used.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "L_CONTR"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "ME31L": {
+   "t": "Create scheduling agreement",
+   "what": "Creates a long-term agreement where deliveries are called off through delivery schedule lines instead of separate orders.",
+   "how": [
+    "Choose the agreement type, supplier and validity.",
+    "Enter items and target quantities.",
+    "Maintain delivery schedule lines (or let planning create them)."
+   ],
+   "why": "Repetitive supply, for example production parts delivered every week.",
+   "changes": [
+    [
+     "Status",
+     "Outline agreement. No posting."
+    ]
+   ],
+   "s": [
+    "L_CONTR"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "ME54N": {
+   "t": "Release purchase requisition (individual)",
+   "what": "Releases (approves) a blocked purchase requisition with your release code.",
+   "how": [
+    "Open the requisition.",
+    "Check the release strategy and status.",
+    "Release with your release code, or reset the release."
+   ],
+   "why": "Spending above set limits needs approval before it can become a purchase order.",
+   "changes": [
+    [
+     "Status",
+     "Release indicator changes; the requisition can now be converted."
+    ]
+   ],
+   "pre": "Release strategy found for the requisition; authorisation for the release code.",
+   "undo": "Reset the release.",
+   "ed": "Fiori: Release Purchase Requisition. Flexible workflow is the newer alternative.",
+   "s": [
+    "X_PRREL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "ME55": {
+   "t": "Collective release of purchase requisitions",
+   "what": "Releases many requisitions at once for one release code.",
+   "how": [
+    "Enter the release code and selection criteria.",
+    "Select the requisitions.",
+    "Release and save."
+   ],
+   "why": "Approvers clear their queue in one go.",
+   "changes": [
+    [
+     "Status",
+     "Release indicators change."
+    ]
+   ],
+   "s": [
+    "X_PRREL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "ME2ON": {
+   "t": "Subcontracting stocks by supplier (Subcontracting Cockpit)",
+   "what": "Shows the stock of components held at each subcontractor and the requirements for them.",
+   "how": [
+    "Select supplier, material and plant.",
+    "Read stock and requirements per subcontractor.",
+    "Provide missing components from here."
+   ],
+   "why": "Components at a subcontractor are still your stock; the cockpit shows what they need next.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed. Provisions started from here post as goods movements."
+    ]
+   ],
+   "s": [
+    "L_SUBC"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "MB54": {
+   "t": "Display consignment stocks",
+   "what": "Lists supplier consignment stock held in your plants.",
+   "how": [
+    "Select supplier, material and plant.",
+    "Read quantities and values at the consignment price."
+   ],
+   "why": "Shows what supplier-owned stock you hold and will owe for when used.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "L_CONS"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "MRKO": {
+   "t": "Consignment and pipeline settlement",
+   "what": "Settles withdrawals from supplier consignment (and pipeline) stock with the supplier, without an invoice from them.",
+   "how": [
+    "Select company code, plant, supplier and posting dates.",
+    "Display the withdrawals.",
+    "Settle: a settlement document posts, and a KONS message can tell the supplier."
+   ],
+   "why": "You pay only for what you used; the settlement replaces the supplier invoice.",
+   "changes": [
+    [
+     "Document",
+     "Settlement document in accounting."
+    ],
+    [
+     "Subledger",
+     "Supplier credited with the amount owed."
+    ],
+    [
+     "GL",
+     "The consignment liability is cleared."
+    ]
+   ],
+   "pre": "Withdrawals posted; consignment info record prices valid on the withdrawal date.",
+   "s": [
+    "L_CONS"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "MBSM": {
+   "t": "Display cancelled material documents",
+   "what": "Lists material documents that have been cancelled (reversed).",
+   "how": [
+    "Select by material, plant and date.",
+    "Read the original and reversal documents."
+   ],
+   "why": "Audit of reversed goods movements.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "L_CANC"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "VA01": {
+   "t": "Create sales order",
+   "what": "Creates a sales document such as a standard order: customer, materials, quantities, prices from pricing, delivery dates from availability.",
+   "how": [
+    "Choose the order type and sales area (sales organisation, distribution channel, division).",
+    "Enter sold-to and ship-to party, customer reference, materials and quantities.",
+    "Check pricing, schedule lines and any credit or incompletion messages.",
+    "Save."
+   ],
+   "why": "The order is the customer's commitment; delivery, billing and revenue all follow from it.",
+   "changes": [
+    [
+     "Document",
+     "A sales document. No accounting entry."
+    ],
+    [
+     "Status",
+     "Requirements passed to MRP; credit exposure updated; a credit block may stop follow-on documents."
+    ]
+   ],
+   "pre": "Customer (business partner) and material extended to the sales area; pricing records exist.",
+   "undo": "Reject items with a reason for rejection, or delete the order if nothing follows it.",
+   "ed": "Fiori: Manage Sales Orders / Create Sales Documents.",
+   "s": [
+    "LVA",
+    "L_COND",
+    "L_CRMOPS",
+    "UFIO"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "ECC 6.0"
+   ]
+  },
+  "VL01N": {
+   "t": "Create outbound delivery",
+   "what": "Creates an outbound delivery from a sales order for a shipping point, with the items and quantities due.",
+   "how": [
+    "Enter shipping point, selection date and the sales order.",
+    "Check items, quantities and the delivery type (derived from the order type).",
+    "Save; then pick, pack and post goods issue."
+   ],
+   "why": "The delivery starts the physical shipping work: picking, packing and goods issue.",
+   "changes": [
+    [
+     "Document",
+     "Outbound delivery. No accounting entry yet."
+    ],
+    [
+     "Status",
+     "Order delivery status updated."
+    ]
+   ],
+   "pre": "Order not blocked for delivery; schedule lines relevant for delivery and stock available.",
+   "undo": "Delete the delivery before goods issue.",
+   "s": [
+    "USDP",
+    "L_DLVC",
+    "L_SHIP"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "ECC 6.0"
+   ]
+  },
+  "VL10": {
+   "t": "Delivery due list",
+   "what": "Lists sales order items due for shipping and creates deliveries for them in one go.",
+   "how": [
+    "Enter shipping point and the delivery creation date range.",
+    "Select the due items.",
+    "Create deliveries in the background or one by one."
+   ],
+   "why": "Shipping teams create the day's deliveries in bulk.",
+   "changes": [
+    [
+     "Document",
+     "Outbound deliveries."
+    ]
+   ],
+   "s": [
+    "X_DLV1"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "ECC 6.0"
+   ]
+  },
+  "VL06O": {
+   "t": "Outbound delivery monitor",
+   "what": "Lists outbound deliveries by status so you can pick, post goods issue or follow up.",
+   "how": [
+    "Choose the worklist (for picking, for goods issue, all deliveries).",
+    "Select deliveries.",
+    "Post goods issue for the selected deliveries."
+   ],
+   "why": "One cockpit for all deliveries waiting for work.",
+   "changes": [
+    [
+     "Status",
+     "Monitor only, until you post goods issue from it."
+    ],
+    [
+     "Stock",
+     "Goods issue reduces stock quantity and value."
+    ],
+    [
+     "GL",
+     "Goods issue posts cost of goods sold against the stock account."
+    ]
+   ],
+   "s": [
+    "BD9",
+    "L_SHIP"
+   ],
+   "v": [
+    "S/4HANA Cloud Public (2608)"
+   ]
+  },
+  "VF01": {
+   "t": "Create billing document",
+   "what": "Creates an invoice (or credit or debit memo) from a delivery or an order and posts it to accounting.",
+   "how": [
+    "Enter the delivery or order number.",
+    "Check billing type, date and prices.",
+    "Save: the accounting document is created unless an error holds it back."
+   ],
+   "why": "Turns a shipped order into revenue and a receivable.",
+   "changes": [
+    [
+     "Document",
+     "Billing document and its FI journal entry."
+    ],
+    [
+     "Subledger",
+     "Customer open item."
+    ],
+    [
+     "GL",
+     "Revenue (account from VKOA via the account key) and output tax."
+    ],
+    [
+     "CO",
+     "Revenue reaches Margin Analysis with the market segment."
+    ]
+   ],
+   "pre": "Delivery-related items: goods issue posted. No billing block.",
+   "undo": "Cancel with VF11.",
+   "s": [
+    "LBILL",
+    "X_BIL2",
+    "LSDPA"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "ECC 6.0"
+   ]
+  },
+  "VF04": {
+   "t": "Maintain billing due list",
+   "what": "Lists orders and deliveries due for billing and bills them together.",
+   "how": [
+    "Select by sales organisation, billing date and document type.",
+    "Display the due list.",
+    "Bill individually or collectively."
+   ],
+   "why": "Daily billing of everything shipped, with combined invoices where allowed.",
+   "changes": [
+    [
+     "Document",
+     "Billing documents and their FI journal entries."
+    ]
+   ],
+   "s": [
+    "LBILL"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "ECC 6.0"
+   ]
+  },
+  "VF06": {
+   "t": "Billing due list in the background",
+   "what": "Schedules the billing due list as a background job.",
+   "how": [
+    "Create a variant of the selection.",
+    "Schedule the job.",
+    "Check the log."
+   ],
+   "why": "Billing runs every night without a user.",
+   "changes": [
+    [
+     "Document",
+     "Billing documents and FI postings when the job runs."
+    ]
+   ],
+   "s": [
+    "X_BIL2"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "VF11": {
+   "t": "Cancel billing document",
+   "what": "Cancels a billing document with a cancellation document that reverses its accounting entry.",
+   "how": [
+    "Enter the billing document.",
+    "Check the cancellation.",
+    "Save."
+   ],
+   "why": "A wrong invoice is reversed and the order or delivery becomes due for billing again.",
+   "changes": [
+    [
+     "Document",
+     "Cancellation billing document and its reversing FI entry."
+    ],
+    [
+     "Subledger",
+     "Customer open item cleared against the cancellation."
+    ],
+    [
+     "GL",
+     "Revenue and tax reversed."
+    ]
+   ],
+   "pre": "Period open.",
+   "s": [
+    "X_BIL2"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "VKOA": {
+   "t": "Revenue account determination",
+   "what": "Assigns G/L accounts for SD postings by chart of accounts, sales organisation, account assignment groups and account key.",
+   "how": [
+    "Choose the key combination (for example customer group / material group / account key).",
+    "Enter the G/L account per account key such as ERL (revenue) or ERS (discounts).",
+    "Save."
+   ],
+   "why": "Every billing document finds its revenue, discount and other accounts automatically.",
+   "changes": [
+    [
+     "Status",
+     "Customising only. No posting."
+    ]
+   ],
+   "s": [
+    "USD"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "MD04": {
+   "t": "Stock/requirements list",
+   "what": "Shows the live supply and demand of a material in a plant: stock, requirements, planned orders, requisitions and orders, with the projected available quantity.",
+   "how": [
+    "Enter material and plant.",
+    "Read the elements in date order and the available quantity after each.",
+    "Open an element to change or convert it, for example a planned order."
+   ],
+   "why": "The planner's main screen: will we run short, and what is already on the way?",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed. Changes or conversions started from it create their own documents."
+    ]
+   ],
+   "ed": "MRP Live no longer creates static MRP lists, so this live list is the view to use. Fiori: Monitor Stock/Requirements List, Manage Material Coverage.",
+   "s": [
+    "LMRPL",
+    "L_MRPI"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "ECC 6.0"
+   ]
+  },
+  "MD01N": {
+   "t": "MRP Live",
+   "what": "Runs material requirements planning on SAP HANA for a plant or a selection of materials.",
+   "how": [
+    "Enter plants or materials and the planning scope (for example changed BOM components).",
+    "Choose regenerative planning and the planning mode if needed.",
+    "Run; materials are planned by low-level code, starting at 0."
+   ],
+   "why": "Turns demand into supply proposals: planned orders for in-house production, requisitions or schedule lines for bought materials.",
+   "changes": [
+    [
+     "Document",
+     "Planned orders, purchase requisitions or scheduling agreement schedule lines."
+    ],
+    [
+     "Status",
+     "No stock or accounting change."
+    ]
+   ],
+   "pre": "MRP data in the material master; the material is in the planning file.",
+   "ed": "Fiori: Schedule MRP Runs. Not supported: optimum lot sizing and forecast-based planning (MRP type VV); classic MRP takes over for materials MRP Live can't plan.",
+   "s": [
+    "L_MRPI",
+    "LMRPL",
+    "X_MRPL1",
+    "UAPL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "MF60": {
+   "t": "Stage materials for production",
+   "what": "Lists components needed by production orders and moves them to the production supply area or storage location.",
+   "how": [
+    "Select by plant, supply area or order.",
+    "Check the missing quantities.",
+    "Post the staging transfer."
+   ],
+   "why": "Components must be at the line before the order starts.",
+   "changes": [
+    [
+     "Stock",
+     "Transfer between storage locations; no change in value."
+    ]
+   ],
+   "s": [
+    "BJ5"
+   ],
+   "v": [
+    "S/4HANA Cloud Public (2608)"
+   ]
+  },
+  "CO27": {
+   "t": "Pick components for production orders",
+   "what": "Picks the components of production orders and posts their goods issue to the order.",
+   "how": [
+    "Select orders by plant and date.",
+    "Check the pick quantities.",
+    "Post the goods issue."
+   ],
+   "why": "Records what production actually took from stock.",
+   "changes": [
+    [
+     "Stock",
+     "Components leave stock."
+    ],
+    [
+     "GL",
+     "Stock credited; consumption debited."
+    ],
+    [
+     "CO",
+     "Material costs on the production order."
+    ]
+   ],
+   "pre": "Order released.",
+   "s": [
+    "BJ5",
+    "X_GIPO"
+   ],
+   "v": [
+    "S/4HANA Cloud Public (2608)"
+   ]
+  },
+  "CO11N": {
+   "t": "Confirm production order operation",
+   "what": "Confirms an operation: yield, scrap, rework and the time used.",
+   "how": [
+    "Enter the order and operation.",
+    "Enter yield, scrap and activity times.",
+    "Save; backflushed components and automatic goods receipt can post at the same time."
+   ],
+   "why": "Shows progress and charges the work centre's activities to the order.",
+   "changes": [
+    [
+     "CO",
+     "Activity costs from the work centre's cost center to the order."
+    ],
+    [
+     "Status",
+     "Operation partly or finally confirmed."
+    ],
+    [
+     "Stock",
+     "Only if backflush or automatic goods receipt is set up."
+    ]
+   ],
+   "pre": "Order released.",
+   "undo": "Cancel the confirmation.",
+   "ed": "Fiori: Confirm Production Operation.",
+   "s": [
+    "BJ5",
+    "L_PORD"
+   ],
+   "v": [
+    "S/4HANA Cloud Public (2608)"
+   ]
+  },
+  "CO03": {
+   "t": "Display production order",
+   "what": "Shows a production order: header, operations, components, status and costs.",
+   "how": [
+    "Enter the order.",
+    "Check status, components, operations and serial numbers."
+   ],
+   "why": "Answers where the order stands and what it cost.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "BJ5"
+   ],
+   "v": [
+    "S/4HANA Cloud Public (2608)"
+   ]
+  },
+  "QP03": {
+   "t": "Display inspection plan",
+   "what": "Shows an inspection plan: the operations and characteristics a material is inspected for, with sampling.",
+   "how": [
+    "Enter material and plant or the plan group.",
+    "Read operations, characteristics and sampling procedures."
+   ],
+   "why": "Explains what the inspector must check on a lot.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "1FM"
+   ],
+   "v": [
+    "S/4HANA Cloud Public (2608)"
+   ]
+  },
+  "CO99": {
+   "t": "Set status Closed (orders, collective)",
+   "what": "Sets many orders to Closed once they are complete and have no balance.",
+   "how": [
+    "Select orders (for example technically complete maintenance orders) by plant and period.",
+    "Run as a test.",
+    "Close them."
+   ],
+   "why": "Closed orders can take no more postings, which tidies the close.",
+   "changes": [
+    [
+     "Status",
+     "Order status Closed; no posting."
+    ]
+   ],
+   "pre": "Orders settled and with zero balance.",
+   "s": [
+    "BF7"
+   ],
+   "v": [
+    "S/4HANA Cloud Public (2608)"
+   ]
   }
  },
  "scenarios": [
@@ -41622,6 +43218,1905 @@
    "s": [
     "LSDPA",
     "LMGA"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "Illustration (sample amounts)"
+   ]
+  },
+  {
+   "id": "gi201",
+   "node": "mm",
+   "nodes": [
+    "cca",
+    "ac-cogs"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "Issuing stock to a cost center and scrapping damaged stock",
+   "situation": "Maintenance takes 20 filters (moving average price 150) for its own use. The same week 5 damaged filters are scrapped.",
+   "steps": [
+    {
+     "t": "Goods issue to a cost center (movement type 201)",
+     "tc": "MIGO",
+     "node": "mm",
+     "what": "Goods Issue, reference Other; the cost center is required.",
+     "je": 0
+    },
+    {
+     "t": "Scrapping (movement type 551)",
+     "tc": "MIGO",
+     "node": "mm",
+     "what": "Can come from unrestricted, quality or blocked stock; consumption statistics are not updated.",
+     "je": 1
+    }
+   ],
+   "je": [
+    {
+     "when": "Goods issue 201",
+     "lines": [
+      [
+       "Consumption expense (cost center)",
+       3000,
+       0
+      ],
+      [
+       "Stock",
+       0,
+       3000
+      ]
+     ]
+    },
+    {
+     "when": "Scrapping 551",
+     "lines": [
+      [
+       "Scrapping expense",
+       750,
+       0
+      ],
+      [
+       "Stock",
+       0,
+       750
+      ]
+     ],
+     "note": "A different consumption account from 201, set through the account grouping of the movement type."
+    }
+   ],
+   "sim": {
+    "note": "Change quantities and price. Stock is credited at the material's valuation price.",
+    "inputs": [
+     {
+      "k": "q",
+      "l": "Units to cost center",
+      "v": 20
+     },
+     {
+      "k": "s",
+      "l": "Units scrapped",
+      "v": 5
+     },
+     {
+      "k": "p",
+      "l": "Price",
+      "v": 150
+     }
+    ],
+    "entries": [
+     {
+      "when": "Goods issue 201",
+      "lines": [
+       [
+        "Consumption expense (cost center)",
+        "q*p",
+        ""
+       ],
+       [
+        "Stock",
+        "",
+        "q*p"
+       ]
+      ]
+     },
+     {
+      "when": "Scrapping 551",
+      "lines": [
+       [
+        "Scrapping expense",
+        "s*p",
+        ""
+       ],
+       [
+        "Stock",
+        "",
+        "s*p"
+       ]
+      ]
+     }
+    ]
+   },
+   "changes": [
+    [
+     "MM",
+     "Two material documents; stock quantity falls by 25."
+    ],
+    [
+     "FI",
+     "Stock account credited; two different expense accounts debited."
+    ],
+    [
+     "CO",
+     "The 201 issue charges the cost center."
+    ]
+   ],
+   "errors": [
+    [
+     "\"Account assignment missing\"",
+     "Movement type 201 needs a cost center."
+    ],
+    [
+     "\"Deficit of stock\"",
+     "Not enough unrestricted stock; for 201 only unrestricted stock can be issued."
+    ]
+   ],
+   "interview": [
+    [
+     "Why is scrapping a separate movement type from 201?",
+     "It posts to a different expense account and doesn't update consumption statistics, so planning isn't distorted."
+    ],
+    [
+     "What is the reversal movement type of 201?",
+     "The original movement type plus one: 202."
+    ]
+   ],
+   "s": [
+    "X_UGI",
+    "X_MVT",
+    "L_CANC"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "Illustration (sample amounts)"
+   ]
+  },
+  {
+   "id": "pidiff",
+   "node": "inv",
+   "nodes": [
+    "mm"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "Year-end stock count finds a difference",
+   "situation": "The book shows 500 units at 40. The count finds a different quantity. The difference is posted and the stock account follows the count.",
+   "steps": [
+    {
+     "t": "Create the physical inventory document",
+     "node": "mm",
+     "what": "Per plant and storage location; optional posting block."
+    },
+    {
+     "t": "Enter the count",
+     "node": "mm",
+     "what": "Count date sets book quantity and period. Zero is entered with the Zero Count flag."
+    },
+    {
+     "t": "Check the difference list",
+     "node": "mm",
+     "what": "Counted vs book quantity and value; recount if needed."
+    },
+    {
+     "t": "Post the difference",
+     "node": "inv",
+     "what": "Material and accounting document; tolerances per user group apply.",
+     "je": 0
+    }
+   ],
+   "je": [
+    {
+     "when": "Shortage of 12 units",
+     "lines": [
+      [
+       "Expense from physical inventory",
+       480,
+       0
+      ],
+      [
+       "Stock",
+       0,
+       480
+      ]
+     ]
+    }
+   ],
+   "sim": {
+    "note": "Change the counted quantity. A shortage credits stock; a surplus debits it against revenue from physical inventory. The valuation price does not change.",
+    "inputs": [
+     {
+      "k": "b",
+      "l": "Book quantity",
+      "v": 500
+     },
+     {
+      "k": "c",
+      "l": "Counted quantity",
+      "v": 488
+     },
+     {
+      "k": "p",
+      "l": "Price",
+      "v": 40
+     }
+    ],
+    "entries": [
+     {
+      "when": "Shortage",
+      "if": "c<b",
+      "lines": [
+       [
+        "Expense from physical inventory",
+        "(b-c)*p",
+        ""
+       ],
+       [
+        "Stock",
+        "",
+        "(b-c)*p"
+       ]
+      ]
+     },
+     {
+      "when": "Surplus",
+      "if": "c>b",
+      "lines": [
+       [
+        "Stock",
+        "(c-b)*p",
+        ""
+       ],
+       [
+        "Revenue from physical inventory",
+        "",
+        "(c-b)*p"
+       ]
+      ]
+     },
+     {
+      "when": "No difference: post it anyway to complete the count",
+      "if": "c==b",
+      "msg": 1,
+      "lines": []
+     }
+    ]
+   },
+   "changes": [
+    [
+     "MM",
+     "Book quantity set to the count; the document is complete only after the difference posting."
+    ],
+    [
+     "FI",
+     "Stock account and the physical inventory expense or revenue account."
+    ]
+   ],
+   "errors": [
+    [
+     "Posting refused",
+     "The difference is above the tolerance for your user group (document or item limit)."
+    ],
+    [
+     "Goods movements blocked",
+     "The posting block is set until the difference is posted."
+    ]
+   ],
+   "interview": [
+    [
+     "Must you post an item with no difference?",
+     "Yes. The count is complete only once the difference posting is made, even if it is zero."
+    ],
+    [
+     "What does Freeze Book Inventory do?",
+     "Keeps the book quantity used for the difference as it was when the document was created, even if goods move before the count is entered."
+    ]
+   ],
+   "s": [
+    "L_PI",
+    "L_PIDIFF"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "Illustration (sample amounts)"
+   ]
+  },
+  {
+   "id": "consign",
+   "node": "mm",
+   "nodes": [
+    "ap"
+   ],
+   "level": "Advanced",
+   "cur": "INR",
+   "title": "Supplier consignment: use now, pay for what you used",
+   "situation": "A supplier keeps 1,000 bolts in your warehouse, still their property. You use 300 at the info record price of 8 and settle monthly.",
+   "steps": [
+    {
+     "t": "Consignment info record",
+     "tc": "ME11",
+     "node": "mm",
+     "what": "Info category Consignment, price 8."
+    },
+    {
+     "t": "Purchase order with item category K",
+     "tc": "ME21N",
+     "node": "mm",
+     "what": "No price on the order."
+    },
+    {
+     "t": "Goods receipt to consignment stock",
+     "tc": "MIGO",
+     "node": "mm",
+     "what": "Special stock K, not valuated: no accounting document."
+    },
+    {
+     "t": "Withdraw for use",
+     "tc": "MIGO",
+     "node": "mm",
+     "what": "A liability to the supplier arises.",
+     "je": 0
+    },
+    {
+     "t": "Check stock",
+     "tc": "MB54",
+     "node": "mm",
+     "what": "700 left, still supplier-owned."
+    },
+    {
+     "t": "Monthly settlement",
+     "tc": "MRKO",
+     "node": "ap",
+     "what": "No supplier invoice needed.",
+     "je": 1
+    }
+   ],
+   "je": [
+    {
+     "when": "Withdrawal",
+     "lines": [
+      [
+       "Consumption expense",
+       2400,
+       0
+      ],
+      [
+       "Liabilities from consignment stores",
+       0,
+       2400
+      ]
+     ]
+    },
+    {
+     "when": "Settlement (MRKO)",
+     "lines": [
+      [
+       "Liabilities from consignment stores",
+       2400,
+       0
+      ],
+      [
+       "Supplier",
+       0,
+       2400
+      ]
+     ]
+    }
+   ],
+   "sim": {
+    "note": "Change the quantity used and the price.",
+    "inputs": [
+     {
+      "k": "q",
+      "l": "Units withdrawn",
+      "v": 300
+     },
+     {
+      "k": "p",
+      "l": "Consignment price",
+      "v": 8
+     }
+    ],
+    "entries": [
+     {
+      "when": "Withdrawal",
+      "lines": [
+       [
+        "Consumption expense",
+        "q*p",
+        ""
+       ],
+       [
+        "Liabilities from consignment stores",
+        "",
+        "q*p"
+       ]
+      ]
+     },
+     {
+      "when": "Settlement (MRKO)",
+      "lines": [
+       [
+        "Liabilities from consignment stores",
+        "q*p",
+        ""
+       ],
+       [
+        "Supplier",
+        "",
+        "q*p"
+       ]
+      ]
+     }
+    ]
+   },
+   "changes": [
+    [
+     "MM",
+     "Consignment stock (special stock K) at storage location level; not valuated until withdrawn."
+    ],
+    [
+     "FI",
+     "Liability at withdrawal, moved to the supplier at settlement."
+    ],
+    [
+     "Supplier",
+     "A KONS message can tell them what was settled."
+    ]
+   ],
+   "errors": [
+    [
+     "Price missing at withdrawal",
+     "No valid consignment info record for that date."
+    ],
+    [
+     "Issue refused from quality stock",
+     "Only unrestricted consignment stock can be consumed; move it first."
+    ]
+   ],
+   "interview": [
+    [
+     "When does a liability arise in consignment?",
+     "Only when you withdraw the stock or transfer it to own stock (movement type 411 K)."
+    ],
+    [
+     "How is consignment settled?",
+     "With MRKO, without a supplier invoice, at the info record price on the withdrawal date."
+    ]
+   ],
+   "s": [
+    "L_CONS",
+    "L_PI"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "Illustration (sample amounts)"
+   ]
+  },
+  {
+   "id": "plantxfer",
+   "node": "mm",
+   "nodes": [
+    "inv"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "Moving stock between two plants",
+   "situation": "Plant A sends 100 units to plant B, in the same company code. Each plant is its own valuation area. The issuing plant's price is 60.",
+   "steps": [
+    {
+     "t": "Remove from plant A (303)",
+     "tc": "MIGO",
+     "node": "mm",
+     "what": "Receiving plant entered; valuation happens here, at the issuing plant's price.",
+     "je": 0
+    },
+    {
+     "t": "Put away in plant B (305)",
+     "tc": "MIGO",
+     "node": "mm",
+     "what": "From stock in transfer to unrestricted stock."
+    },
+    {
+     "t": "Or: stock transport order",
+     "tc": "MB5T",
+     "node": "mm",
+     "what": "With an order the goods sit in stock in transit (351, then 101) and MB5T tracks them."
+    }
+   ],
+   "je": [
+    {
+     "when": "Removal 303 (valuated)",
+     "lines": [
+      [
+       "Stock (plant B)",
+       6000,
+       0
+      ],
+      [
+       "Stock (plant A)",
+       0,
+       6000
+      ]
+     ],
+     "note": "No FI posting if both plants are in the same valuation area."
+    }
+   ],
+   "sim": {
+    "note": "Change quantity and price.",
+    "inputs": [
+     {
+      "k": "q",
+      "l": "Units",
+      "v": 100
+     },
+     {
+      "k": "p",
+      "l": "Issuing plant price",
+      "v": 60
+     }
+    ],
+    "entries": [
+     {
+      "when": "Removal 303",
+      "lines": [
+       [
+        "Stock (plant B)",
+        "q*p",
+        ""
+       ],
+       [
+        "Stock (plant A)",
+        "",
+        "q*p"
+       ]
+      ]
+     }
+    ]
+   },
+   "changes": [
+    [
+     "MM",
+     "Plant A stock falls at removal; plant B shows stock in transfer until putaway."
+    ],
+    [
+     "FI",
+     "Only when the plants are different valuation areas; across company codes two documents and a clearing account."
+    ],
+    [
+     "MRP",
+     "Plant stock changes are taken into account."
+    ]
+   ],
+   "errors": [
+    [
+     "Plant B can't see the stock",
+     "Putaway (305) not posted yet."
+    ]
+   ],
+   "interview": [
+    [
+     "One-step or two-step transfer: which movement types?",
+     "One-step 301; two-step 303 removal and 305 putaway."
+    ],
+    [
+     "Stock in transfer vs stock in transit?",
+     "Stock in transfer without a stock transport order; stock in transit with one."
+    ]
+   ],
+   "s": [
+    "X_STO"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "Illustration (sample amounts)"
+   ]
+  },
+  {
+   "id": "retsup",
+   "node": "mm",
+   "nodes": [
+    "ac-grir"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "Returning faulty goods to the supplier",
+   "situation": "You received 50 units at 200 against a purchase order. 10 are faulty and go back before the invoice arrives.",
+   "steps": [
+    {
+     "t": "Goods receipt (101)",
+     "tc": "MIGO",
+     "node": "mm",
+     "what": "Stock and GR/IR.",
+     "je": 0
+    },
+    {
+     "t": "Return delivery (122)",
+     "tc": "MIGO",
+     "node": "mm",
+     "what": "Reference the material document; a reason for movement can be required.",
+     "je": 1
+    },
+    {
+     "t": "Invoice for 40",
+     "tc": "MIRO",
+     "node": "ap",
+     "what": "GR-based quantities: 40 are due.",
+     "je": 2
+    }
+   ],
+   "je": [
+    {
+     "when": "Goods receipt",
+     "lines": [
+      [
+       "Stock",
+       10000,
+       0
+      ],
+      [
+       "GR/IR clearing",
+       0,
+       10000
+      ]
+     ]
+    },
+    {
+     "when": "Return delivery",
+     "lines": [
+      [
+       "GR/IR clearing",
+       2000,
+       0
+      ],
+      [
+       "Stock",
+       0,
+       2000
+      ]
+     ]
+    },
+    {
+     "when": "Invoice",
+     "lines": [
+      [
+       "GR/IR clearing",
+       8000,
+       0
+      ],
+      [
+       "Supplier",
+       0,
+       8000
+      ]
+     ]
+    }
+   ],
+   "sim": {
+    "note": "Change the quantities and price.",
+    "inputs": [
+     {
+      "k": "r",
+      "l": "Received",
+      "v": 50
+     },
+     {
+      "k": "x",
+      "l": "Returned",
+      "v": 10
+     },
+     {
+      "k": "p",
+      "l": "PO price",
+      "v": 200
+     }
+    ],
+    "entries": [
+     {
+      "when": "Goods receipt",
+      "lines": [
+       [
+        "Stock",
+        "r*p",
+        ""
+       ],
+       [
+        "GR/IR clearing",
+        "",
+        "r*p"
+       ]
+      ]
+     },
+     {
+      "when": "Return delivery",
+      "lines": [
+       [
+        "GR/IR clearing",
+        "x*p",
+        ""
+       ],
+       [
+        "Stock",
+        "",
+        "x*p"
+       ]
+      ]
+     },
+     {
+      "when": "Invoice",
+      "lines": [
+       [
+        "GR/IR clearing",
+        "(r-x)*p",
+        ""
+       ],
+       [
+        "Supplier",
+        "",
+        "(r-x)*p"
+       ]
+      ]
+     }
+    ]
+   },
+   "changes": [
+    [
+     "MM",
+     "Return shows in the PO history; with Via Delivery an outbound delivery is created."
+    ],
+    [
+     "FI",
+     "GR/IR nets to zero after the invoice."
+    ]
+   ],
+   "errors": [
+    [
+     "Reversal refused after invoice",
+     "Reversal of a GR despite invoices is controlled in Customizing (OMBZ)."
+    ]
+   ],
+   "interview": [
+    [
+     "Cancellation (102) or return delivery (122)?",
+     "Cancellation corrects a wrong entry; a return delivery records goods that really went back, with a reason, and shows in the PO history."
+    ]
+   ],
+   "s": [
+    "L_CANC",
+    "LAAD2",
+    "L_P2PPOST"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "Illustration (sample amounts)"
+   ]
+  },
+  {
+   "id": "o2c",
+   "node": "sd",
+   "nodes": [
+    "ar",
+    "ac-rev",
+    "ac-cogs"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "Order to cash: from sales order to customer payment",
+   "situation": "A customer orders 10 bikes at 25,000 each, plus 18% GST. Each bike costs 15,000. You deliver, bill and receive the money.",
+   "steps": [
+    {
+     "t": "Sales order",
+     "tc": "VA01",
+     "node": "sd",
+     "what": "Pricing finds 25,000; credit check passes."
+    },
+    {
+     "t": "Outbound delivery",
+     "tc": "VL01N",
+     "node": "sd",
+     "what": "Shipping point and delivery type from the order."
+    },
+    {
+     "t": "Pick and post goods issue",
+     "tc": "VL06O",
+     "node": "sd",
+     "what": "Stock and cost of goods sold.",
+     "je": 0
+    },
+    {
+     "t": "Billing",
+     "tc": "VF01",
+     "node": "sd",
+     "what": "Invoice; FI document posted.",
+     "je": 1
+    },
+    {
+     "t": "Incoming payment",
+     "tc": "F-28",
+     "node": "ar",
+     "what": "Customer open item cleared.",
+     "je": 2
+    }
+   ],
+   "je": [
+    {
+     "when": "Goods issue",
+     "lines": [
+      [
+       "Cost of goods sold",
+       150000,
+       0
+      ],
+      [
+       "Finished goods stock",
+       0,
+       150000
+      ]
+     ]
+    },
+    {
+     "when": "Billing",
+     "lines": [
+      [
+       "Customer",
+       295000,
+       0
+      ],
+      [
+       "Revenue",
+       0,
+       250000
+      ],
+      [
+       "Output GST",
+       0,
+       45000
+      ]
+     ]
+    },
+    {
+     "when": "Payment",
+     "lines": [
+      [
+       "Bank",
+       295000,
+       0
+      ],
+      [
+       "Customer",
+       0,
+       295000
+      ]
+     ]
+    }
+   ],
+   "sim": {
+    "note": "Change quantity, price, cost and tax rate.",
+    "inputs": [
+     {
+      "k": "q",
+      "l": "Quantity",
+      "v": 10
+     },
+     {
+      "k": "p",
+      "l": "Price",
+      "v": 25000
+     },
+     {
+      "k": "c",
+      "l": "Unit cost",
+      "v": 15000
+     },
+     {
+      "k": "t",
+      "l": "Tax %",
+      "v": 18
+     }
+    ],
+    "vars": [
+     [
+      "r",
+      "q*p"
+     ],
+     [
+      "tx",
+      "round(q*p*t/100)"
+     ]
+    ],
+    "entries": [
+     {
+      "when": "Goods issue",
+      "lines": [
+       [
+        "Cost of goods sold",
+        "q*c",
+        ""
+       ],
+       [
+        "Finished goods stock",
+        "",
+        "q*c"
+       ]
+      ]
+     },
+     {
+      "when": "Billing",
+      "lines": [
+       [
+        "Customer",
+        "r+tx",
+        ""
+       ],
+       [
+        "Revenue",
+        "",
+        "r"
+       ],
+       [
+        "Output GST",
+        "",
+        "tx"
+       ]
+      ]
+     },
+     {
+      "when": "Payment",
+      "lines": [
+       [
+        "Bank",
+        "r+tx",
+        ""
+       ],
+       [
+        "Customer",
+        "",
+        "r+tx"
+       ]
+      ]
+     }
+    ]
+   },
+   "changes": [
+    [
+     "SD",
+     "Order, delivery and billing linked in the document flow."
+    ],
+    [
+     "MM",
+     "Material document at goods issue; stock falls."
+    ],
+    [
+     "FI",
+     "COGS at goods issue, revenue and tax at billing, cash at payment."
+    ],
+    [
+     "CO",
+     "Revenue and COGS in Margin Analysis."
+    ]
+   ],
+   "errors": [
+    [
+     "Billing not posted to accounting",
+     "Usually revenue account determination (VKOA) or a closed period; fix and release with VFX3."
+    ],
+    [
+     "Delivery can't be created",
+     "Credit block, delivery block, or no stock on the date."
+    ]
+   ],
+   "interview": [
+    [
+     "When is cost of goods sold posted in SD?",
+     "At post goods issue, which also creates the material document and updates stock."
+    ],
+    [
+     "What drives the revenue account at billing?",
+     "Revenue account determination (VKOA): account key from the pricing procedure plus account assignment groups."
+    ]
+   ],
+   "s": [
+    "L_SHIP",
+    "LBILL",
+    "USD",
+    "LSDPA"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "Illustration (sample amounts)"
+   ]
+  },
+  {
+   "id": "credblk",
+   "node": "sd",
+   "nodes": [
+    "ar"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "Order blocked by the credit check",
+   "situation": "A customer has a credit limit of 5,00,000 and already owes 4,20,000. A new order of 1,50,000 arrives.",
+   "steps": [
+    {
+     "t": "Sales order",
+     "tc": "VA01",
+     "node": "sd",
+     "what": "Automatic credit check fails: the order gets a credit block."
+    },
+    {
+     "t": "Documented credit decision",
+     "node": "ar",
+     "what": "Credit analyst releases, rechecks or rejects in Manage Documented Credit Decisions."
+    },
+    {
+     "t": "Or raise the limit",
+     "node": "ar",
+     "what": "Credit limit request, approved in Manage Credit Limit Requests."
+    }
+   ],
+   "je": [],
+   "sim": {
+    "note": "Change the numbers. The check compares credit exposure plus the new order with the limit.",
+    "inputs": [
+     {
+      "k": "l",
+      "l": "Credit limit",
+      "v": 500000
+     },
+     {
+      "k": "e",
+      "l": "Current exposure",
+      "v": 420000
+     },
+     {
+      "k": "o",
+      "l": "New order",
+      "v": 150000
+     }
+    ],
+    "entries": [
+     {
+      "when": "Credit check passes: the order can be delivered",
+      "if": "e+o<=l",
+      "msg": 1,
+      "lines": []
+     },
+     {
+      "when": "Credit check fails: order blocked, a documented credit decision is created for the credit analyst",
+      "if": "e+o>l",
+      "msg": 1,
+      "lines": []
+     }
+    ]
+   },
+   "changes": [
+    [
+     "SD",
+     "Credit status on the order; delivery blocked until release."
+    ],
+    [
+     "FI",
+     "Nothing posts."
+    ],
+    [
+     "Credit Management",
+     "A documented credit decision (case) with status Blocked."
+    ]
+   ],
+   "errors": [
+    [
+     "Released order blocked again",
+     "A later change raised the value and the check ran again."
+    ]
+   ],
+   "interview": [
+    [
+     "What can a credit analyst do with a blocked order?",
+     "Release it, recheck it, or reject it with a reason and note, in Manage Documented Credit Decisions."
+    ]
+   ],
+   "s": [
+    "L_CRMOPS",
+    "X_CRM"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "Illustration (sample amounts)"
+   ]
+  },
+  {
+   "id": "sdret",
+   "node": "sd",
+   "nodes": [
+    "ar",
+    "ac-rev"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "Customer returns goods and gets a credit",
+   "situation": "A customer returns 2 bikes billed at 25,000 each (cost 15,000). After inspection the goods go back to stock and the customer gets a credit memo (tax left out).",
+   "steps": [
+    {
+     "t": "Returns order",
+     "node": "sd",
+     "what": "Manage Customer Returns: refund action Credit."
+    },
+    {
+     "t": "Returns delivery and goods receipt",
+     "node": "sd",
+     "what": "Goods come back; inspection decides stock or scrap.",
+     "je": 0
+    },
+    {
+     "t": "Credit memo",
+     "node": "sd",
+     "what": "Billing reduces the customer's open items.",
+     "je": 1
+    }
+   ],
+   "je": [
+    {
+     "when": "Returned goods into stock",
+     "lines": [
+      [
+       "Finished goods stock",
+       30000,
+       0
+      ],
+      [
+       "Cost of goods sold",
+       0,
+       30000
+      ]
+     ],
+     "note": "Shown at cost; the value used for returns depends on the valuation settings."
+    },
+    {
+     "when": "Credit memo",
+     "lines": [
+      [
+       "Revenue (sales returns)",
+       50000,
+       0
+      ],
+      [
+       "Customer",
+       0,
+       50000
+      ]
+     ]
+    }
+   ],
+   "sim": {
+    "note": "Change the numbers.",
+    "inputs": [
+     {
+      "k": "q",
+      "l": "Units returned",
+      "v": 2
+     },
+     {
+      "k": "p",
+      "l": "Price",
+      "v": 25000
+     },
+     {
+      "k": "c",
+      "l": "Unit cost",
+      "v": 15000
+     }
+    ],
+    "entries": [
+     {
+      "when": "Returned goods into stock",
+      "lines": [
+       [
+        "Finished goods stock",
+        "q*c",
+        ""
+       ],
+       [
+        "Cost of goods sold",
+        "",
+        "q*c"
+       ]
+      ]
+     },
+     {
+      "when": "Credit memo",
+      "lines": [
+       [
+        "Revenue (sales returns)",
+        "q*p",
+        ""
+       ],
+       [
+        "Customer",
+        "",
+        "q*p"
+       ]
+      ]
+     }
+    ]
+   },
+   "changes": [
+    [
+     "SD",
+     "Returns order, returns delivery and credit memo in the document flow."
+    ],
+    [
+     "MM",
+     "Goods receipt of the returned goods."
+    ],
+    [
+     "FI",
+     "Customer credited; revenue and cost reversed."
+    ]
+   ],
+   "errors": [
+    [
+     "No credit memo created",
+     "Billing block on the returns order not removed, or the refund action was replacement."
+    ]
+   ],
+   "interview": [
+    [
+     "What does a standard returns order (RE) do?",
+     "Expects a returns delivery for the goods and leads to a credit memo that corrects the customer's open items."
+    ],
+    [
+     "What does Advanced Returns Management add?",
+     "Inspection, refund determination and automatic follow-up documents; in S/4HANA it is always on."
+    ]
+   ],
+   "s": [
+    "L_RET",
+    "L_CMR",
+    "L_DLVC"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "Illustration (sample amounts)"
+   ]
+  },
+  {
+   "id": "bilcanc",
+   "node": "sd",
+   "nodes": [
+    "ar"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "Wrong invoice cancelled and billed again",
+   "situation": "An invoice of 59,000 (50,000 + 18% GST) went out with the wrong price. You cancel it and bill again at 48,000.",
+   "steps": [
+    {
+     "t": "Cancel the invoice",
+     "tc": "VF11",
+     "node": "sd",
+     "what": "Cancellation document reverses the FI entry.",
+     "je": 0
+    },
+    {
+     "t": "Correct the price on the order",
+     "node": "sd",
+     "what": "New pricing."
+    },
+    {
+     "t": "Bill again",
+     "tc": "VF01",
+     "node": "sd",
+     "what": "New invoice.",
+     "je": 1
+    }
+   ],
+   "je": [
+    {
+     "when": "Cancellation",
+     "lines": [
+      [
+       "Revenue",
+       50000,
+       0
+      ],
+      [
+       "Output GST",
+       9000,
+       0
+      ],
+      [
+       "Customer",
+       0,
+       59000
+      ]
+     ]
+    },
+    {
+     "when": "New invoice",
+     "lines": [
+      [
+       "Customer",
+       56640,
+       0
+      ],
+      [
+       "Revenue",
+       0,
+       48000
+      ],
+      [
+       "Output GST",
+       0,
+       8640
+      ]
+     ]
+    }
+   ],
+   "sim": {
+    "note": "Change the prices.",
+    "inputs": [
+     {
+      "k": "a",
+      "l": "Wrong net amount",
+      "v": 50000
+     },
+     {
+      "k": "b",
+      "l": "Correct net amount",
+      "v": 48000
+     },
+     {
+      "k": "t",
+      "l": "Tax %",
+      "v": 18
+     }
+    ],
+    "entries": [
+     {
+      "when": "Cancellation",
+      "lines": [
+       [
+        "Revenue",
+        "a",
+        ""
+       ],
+       [
+        "Output GST",
+        "round(a*t/100)",
+        ""
+       ],
+       [
+        "Customer",
+        "",
+        "a+round(a*t/100)"
+       ]
+      ]
+     },
+     {
+      "when": "New invoice",
+      "lines": [
+       [
+        "Customer",
+        "b+round(b*t/100)",
+        ""
+       ],
+       [
+        "Revenue",
+        "",
+        "b"
+       ],
+       [
+        "Output GST",
+        "",
+        "round(b*t/100)"
+       ]
+      ]
+     }
+    ]
+   },
+   "changes": [
+    [
+     "SD",
+     "Cancelled billing document; the delivery is due for billing again."
+    ],
+    [
+     "FI",
+     "Reversal and new posting; the original and its cancellation clear on the customer."
+    ]
+   ],
+   "errors": [
+    [
+     "Cancellation refused",
+     "Posting period closed, or the invoice is already cleared by a payment (reset clearing first)."
+    ]
+   ],
+   "interview": [
+    [
+     "Why cancel instead of editing a posted invoice?",
+     "A posted billing document has an accounting document; it is reversed by a cancellation so the audit trail stays."
+    ]
+   ],
+   "s": [
+    "X_BIL2",
+    "LBILL"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "Illustration (sample amounts)"
+   ]
+  },
+  {
+   "id": "mrpplan",
+   "node": "pp",
+   "nodes": [
+    "mm"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "MRP turns a forecast into planned orders and requisitions",
+   "situation": "Demand for a bike is 120 next month. 30 are in stock. The bike is made in-house; its frame is bought.",
+   "steps": [
+    {
+     "t": "Enter planned independent requirements",
+     "node": "pp",
+     "what": "Maintain PIRs: 120."
+    },
+    {
+     "t": "Run MRP Live",
+     "tc": "MD01N",
+     "node": "pp",
+     "what": "Net requirement 90 for the bike; BOM explosion gives 90 frames."
+    },
+    {
+     "t": "Check the result",
+     "tc": "MD04",
+     "node": "pp",
+     "what": "Planned order for 90 bikes; purchase requisition for 90 frames (no planned orders for bought materials)."
+    },
+    {
+     "t": "Convert the planned order",
+     "node": "pp",
+     "what": "Becomes a production order."
+    },
+    {
+     "t": "Convert the requisition",
+     "tc": "ME59N",
+     "node": "mm",
+     "what": "Becomes a purchase order."
+    }
+   ],
+   "je": [],
+   "sim": {
+    "note": "Net requirement = demand − stock (safety stock and lot sizes left out).",
+    "inputs": [
+     {
+      "k": "d",
+      "l": "Demand",
+      "v": 120
+     },
+     {
+      "k": "s",
+      "l": "Stock",
+      "v": 30
+     }
+    ],
+    "entries": [
+     {
+      "when": "Stock covers the demand: no proposal",
+      "if": "s>=d",
+      "msg": 1,
+      "lines": []
+     },
+     {
+      "when": "Shortage: MRP proposes a planned order for the bike and a requisition for the frames",
+      "if": "s<d",
+      "msg": 1,
+      "lines": []
+     }
+    ]
+   },
+   "changes": [
+    [
+     "PP",
+     "Planned order (in-house)."
+    ],
+    [
+     "MM",
+     "Purchase requisition (external)."
+    ],
+    [
+     "FI",
+     "Nothing posts."
+    ]
+   ],
+   "errors": [
+    [
+     "Material not planned",
+     "Not in the planning file, or MRP type is not set."
+    ],
+    [
+     "Planned order for a bought part",
+     "Not with MRP Live: it creates requisitions or schedule lines for external procurement."
+    ]
+   ],
+   "interview": [
+    [
+     "What does MRP Live create for externally procured materials?",
+     "Purchase requisitions, or delivery schedule lines when a valid scheduling agreement exists; never planned orders."
+    ],
+    [
+     "Name two things MRP Live doesn't support.",
+     "Optimum lot sizing and forecast-based planning (MRP type VV)."
+    ]
+   ],
+   "s": [
+    "L_MRPI",
+    "LMRPL",
+    "BJ5"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "Illustration (sample amounts)"
+   ]
+  },
+  {
+   "id": "qmgr",
+   "node": "qm",
+   "nodes": [
+    "mm"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "Goods receipt into quality inspection, then accept or reject",
+   "situation": "100 units arrive at 300 each. The material has inspection type 01 active, so the receipt goes to quality inspection stock and an inspection lot is created.",
+   "steps": [
+    {
+     "t": "Goods receipt",
+     "tc": "MIGO",
+     "node": "mm",
+     "what": "Stock in quality inspection; inspection lot created automatically.",
+     "je": 0
+    },
+    {
+     "t": "Inspect and record results",
+     "node": "qm",
+     "what": "Record Inspection Results; inspection plan from QP03."
+    },
+    {
+     "t": "Usage decision",
+     "node": "qm",
+     "what": "Accept: stock to unrestricted. Reject: blocked, returned or scrapped."
+    }
+   ],
+   "je": [
+    {
+     "when": "Goods receipt (quality inspection stock is valuated)",
+     "lines": [
+      [
+       "Stock",
+       30000,
+       0
+      ],
+      [
+       "GR/IR clearing",
+       0,
+       30000
+      ]
+     ]
+    }
+   ],
+   "sim": {
+    "note": "Choose the usage decision. Moving stock from quality inspection to unrestricted changes no value; scrapping does.",
+    "inputs": [
+     {
+      "k": "q",
+      "l": "Units",
+      "v": 100
+     },
+     {
+      "k": "p",
+      "l": "Price",
+      "v": 300
+     },
+     {
+      "k": "ud",
+      "l": "Usage decision",
+      "v": 0,
+      "opts": [
+       [
+        0,
+        "Accept"
+       ],
+       [
+        1,
+        "Reject and scrap"
+       ]
+      ]
+     }
+    ],
+    "entries": [
+     {
+      "when": "Goods receipt",
+      "lines": [
+       [
+        "Stock",
+        "q*p",
+        ""
+       ],
+       [
+        "GR/IR clearing",
+        "",
+        "q*p"
+       ]
+      ]
+     },
+     {
+      "when": "Accepted: transfer to unrestricted stock, no accounting entry",
+      "if": "ud==0",
+      "msg": 1,
+      "lines": []
+     },
+     {
+      "when": "Rejected and scrapped",
+      "if": "ud==1",
+      "lines": [
+       [
+        "Scrapping expense",
+        "q*p",
+        ""
+       ],
+       [
+        "Stock",
+        "",
+        "q*p"
+       ]
+      ]
+     }
+    ]
+   },
+   "changes": [
+    [
+     "MM",
+     "Stock type changes with the usage decision."
+    ],
+    [
+     "QM",
+     "Inspection lot with results and usage decision."
+    ],
+    [
+     "FI",
+     "Only the receipt and any scrapping post."
+    ]
+   ],
+   "errors": [
+    [
+     "No inspection lot",
+     "QM not active for the movement type, or no inspection type for origin 01 active in the material's QM view."
+    ]
+   ],
+   "interview": [
+    [
+     "When is an inspection lot created at goods receipt?",
+     "When QM is active for the movement type and an inspection type of origin 01 is active in the material master."
+    ]
+   ],
+   "s": [
+    "L_QMGR",
+    "X_QM4",
+    "X_QM5",
+    "1FM",
+    "X_UGI"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "Illustration (sample amounts)"
+   ]
+  },
+  {
+   "id": "pmcorr",
+   "node": "pm",
+   "nodes": [
+    "cca",
+    "io"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "A pump breaks: corrective maintenance from report to settlement",
+   "situation": "A pump fails. A technician spends 6 hours at 900 per hour and uses a spare seal worth 2,500 from stock. Costs settle to the plant's cost center.",
+   "steps": [
+    {
+     "t": "Report the malfunction",
+     "node": "pm",
+     "what": "Request Maintenance / notification."
+    },
+    {
+     "t": "Create and release the order",
+     "node": "pm",
+     "what": "Planner turns it into a maintenance order."
+    },
+    {
+     "t": "Issue the spare part to the order",
+     "node": "pm",
+     "what": "Seal from stock.",
+     "je": 0
+    },
+    {
+     "t": "Confirm time",
+     "node": "pm",
+     "what": "Perform Maintenance Jobs: 6 hours.",
+     "je": 1
+    },
+    {
+     "t": "Technically complete",
+     "node": "pm",
+     "what": "TECO: no cost flow; order stays open for late invoices."
+    },
+    {
+     "t": "Settle and close",
+     "tc": "CO99",
+     "node": "pm",
+     "what": "Costs to the cost center, then status Closed.",
+     "je": 2
+    }
+   ],
+   "je": [
+    {
+     "when": "Spare part issued",
+     "lines": [
+      [
+       "Maintenance materials (on the order)",
+       2500,
+       0
+      ],
+      [
+       "Stock",
+       0,
+       2500
+      ]
+     ]
+    },
+    {
+     "when": "Time confirmed (CO only)",
+     "lines": [
+      [
+       "Maintenance order (activity)",
+       5400,
+       0
+      ],
+      [
+       "Maintenance cost center (credit)",
+       0,
+       5400
+      ]
+     ]
+    },
+    {
+     "when": "Settlement (CO only)",
+     "lines": [
+      [
+       "Plant cost center",
+       7900,
+       0
+      ],
+      [
+       "Maintenance order (credit)",
+       0,
+       7900
+      ]
+     ]
+    }
+   ],
+   "sim": {
+    "note": "Change hours, rate and parts.",
+    "inputs": [
+     {
+      "k": "h",
+      "l": "Hours",
+      "v": 6
+     },
+     {
+      "k": "r",
+      "l": "Rate",
+      "v": 900
+     },
+     {
+      "k": "m",
+      "l": "Parts",
+      "v": 2500
+     }
+    ],
+    "entries": [
+     {
+      "when": "Spare part issued",
+      "lines": [
+       [
+        "Maintenance materials (on the order)",
+        "m",
+        ""
+       ],
+       [
+        "Stock",
+        "",
+        "m"
+       ]
+      ]
+     },
+     {
+      "when": "Time confirmed",
+      "lines": [
+       [
+        "Maintenance order (activity)",
+        "h*r",
+        ""
+       ],
+       [
+        "Maintenance cost center (credit)",
+        "",
+        "h*r"
+       ]
+      ]
+     },
+     {
+      "when": "Settlement",
+      "lines": [
+       [
+        "Plant cost center",
+        "m+h*r",
+        ""
+       ],
+       [
+        "Maintenance order (credit)",
+        "",
+        "m+h*r"
+       ]
+      ]
+     }
+    ]
+   },
+   "changes": [
+    [
+     "PM",
+     "Notification and order with history on the equipment."
+    ],
+    [
+     "MM",
+     "Spare part leaves stock."
+    ],
+    [
+     "CO",
+     "Order collects costs, then settles to the cost center."
+    ]
+   ],
+   "errors": [
+    [
+     "Order can't be closed",
+     "Balance not zero: settle first."
+    ],
+    [
+     "No rate for the hours",
+     "Cost rate not planned (Manage Cost Rates - Plan)."
+    ]
+   ],
+   "interview": [
+    [
+     "What does technical completion (TECO) do to a maintenance order?",
+     "Ends it from a maintenance view; it stays open for business postings such as invoices or late confirmations."
+    ]
+   ],
+   "s": [
+    "X_EAM2",
+    "X_EAM5",
+    "L_PMCONF",
+    "BH1",
+    "BF7"
    ],
    "v": [
     "S/4HANA (all)",

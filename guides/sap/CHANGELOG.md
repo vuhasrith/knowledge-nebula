@@ -2,6 +2,28 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 6.5.0 (2026-12-15)
+
+- Production, Quality and Maintenance T-code cards: every T-code on their Run rows now has a card (MD04, MD01N, MF60, CO27, CO11N, CO03, QP03, CO99).
+- New blocks: production order steps, MRP Live planning results, inspection lot creation at goods receipt, technical completion of maintenance orders.
+- 3 new scenarios: MRP from forecast to planned orders and requisitions (with a shortage check), goods receipt into quality inspection with accept or reject, corrective maintenance from breakdown to settlement.
+- Sources added: 4 SAP Learning lessons (MRP Live, production order processing, maintenance confirmation and completion, quality inspection at goods receipt).
+
+## 6.4.0 (2026-12-15)
+
+- Sales T-code cards: every T-code on a Sales Run row now has a card (VA01, VL01N, VL10, VL06O, VF01, VF04, VF06, VF11, VKOA).
+- Sales topic: new blocks on the condition technique (pricing procedure, condition types, access sequences, condition records), delivery control, SAP Credit Management, customer returns and Advanced Returns Management, credit memo requests, and SAP Revenue Accounting and Reporting (IFRS 15 / ASC 606); Run rows for the credit, returns and credit memo apps.
+- 4 new scenarios: order to cash with posting simulator, order blocked by the credit check (with a credit check simulator), customer return with credit memo, wrong invoice cancelled and billed again.
+- Sources added: 7 SAP Learning lessons (credit management operations, customer returns, condition technique, revenue accounting, delivery control, shipping, credit memo requests).
+
+## 6.3.0 (2026-12-15)
+
+- Materials Management T-code cards: every T-code on the procurement, inventory and material master Run rows now has a card (ME59N, MMBE, ME23N, MB5T, MB52, MB5B, MM02, MM50, MM17, FLETS).
+- New Run rows with cards: info records (ME11–ME13), source lists (ME01, ME05), contracts and scheduling agreements (ME31K–ME33K, ME31L), requisition release (ME54N, ME55), Subcontracting Cockpit (ME2ON), consignment stock and settlement (MB54, MRKO), cancelled material documents (MBSM), plus the physical inventory and stock transfer apps.
+- Materials Management topic: new blocks on movement types and reversals, transfer postings, special stocks (consignment, subcontracting), physical inventory and outline agreements; 4 configuration steps (physical inventory tolerances, freeze book inventory, reason for movement, GR reversal despite invoices).
+- 5 new scenarios with posting simulators: goods issue to a cost center and scrapping, year-end stock count difference, supplier consignment, moving stock between plants, return to supplier.
+- Sources added: 9 SAP Learning lessons (physical inventory, differences, subcontracting, contracts, info records, source lists, cancellations and returns, consignment, transfer postings).
+
 ## 6.2.0 (2026-12-15)
 
 - New topic: Internal orders (order types, statuses, budget and availability control, settlement, investment orders with assets under construction). The internal order material and its configuration steps moved here from Cost center accounting, which is now named for what it covers.
