@@ -43,6 +43,8 @@ def load_data():
     ui = data["meta"].setdefault("ui", {})
     ui.setdefault("home", "../../index.html")
     ui.setdefault("homeText", "Knowledge Nebula")
+    # readers can send corrections to this repository (issues)
+    data["meta"].setdefault("repo", "vuhasrith/knowledge-nebula")
     return data
 
 

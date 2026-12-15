@@ -2,6 +2,12 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 6.1.1 (2026-12-15)
+
+- Map engine 6.1: areas laid out as a flat galaxy disc spaced by size, so they no longer overlap; area names never sit on top of each other; only area names show at the overview.
+- Navigation: a where-you-are trail under the title (Knowledge Nebula › guide › area › topic), tap an area name to fly to it, an area button in every topic, and moving to and from the Knowledge Nebula zooms out and flies in.
+- Suggest a correction on any topic, T-code card or scenario. It is saved on your device, shown next to the original as your note, and can be sent to the guide owner as a GitHub issue to be checked against a source.
+
 ## 6.1.0 (2026-12-15)
 
 - Finance T-code cards: every T-code on a Finance Run row now has a full card (what it does, how you run it, why the business needs it, what it changes): 94 of 94 Finance T-codes. Codes like FB08, FBRA, F-48, F-92, ABAVN, FBCJ, J1INCHLN and FAGLGVTR included.

@@ -328,6 +328,18 @@ body.v3 #stage{background:#0b1424}
 .lbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--soft);border-left:5px solid var(--cc);border-radius:12px;padding:8px 10px;margin:0 48px 12px 0;font-size:14px;font-weight:700}.lbar span{margin-right:auto}
 @media(max-width:820px){#note3{bottom:70px}}
 @media(max-height:500px){#jcard{max-height:calc(100dvh - 130px);padding:10px 14px}#jcard h4{font-size:16px}#jcard p{font-size:13px}#jcard table{display:none}#jcard .nav{margin-top:6px}#jcard .nav button{min-height:40px}header .sub{display:none}#hint{display:none}}
+#crumbs{display:flex;gap:2px;align-items:center;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;font-size:12.5px;margin-top:3px;white-space:nowrap;max-width:100%}
+#crumbs::-webkit-scrollbar{display:none}
+#crumbs a,#crumbs button{background:none;border:0;padding:2px 4px;font:inherit;font-weight:700;color:inherit;opacity:.88;cursor:pointer;text-decoration:underline;text-underline-offset:2px;border-radius:6px;min-height:28px}
+#crumbs .sep{opacity:.5;padding:0 1px}#crumbs b{font-weight:800;padding:2px 4px}
+.lb.cl{pointer-events:auto;cursor:pointer;padding:2px 6px;border-radius:8px}.lb.cl:hover{text-decoration:underline}
+.fixb{margin:16px 0 4px}
+.myfix{border:1px dashed #d97706;background:rgba(245,158,11,.09);border-radius:12px;padding:10px 12px;margin:12px 0}
+.myfix h4{margin:0 0 6px;font-size:13px}.myfix ul{margin:0;padding-left:18px}.myfix li{margin:6px 0;font-size:13.5px}.myfix .m{font-size:12px;opacity:.75}
+.myfix .btn{font-size:12px;padding:4px 10px;min-height:30px;margin:4px 6px 0 0}
+#fix label{display:block;font-weight:700;margin:12px 0 4px;font-size:13px}
+#fix select,#fix textarea,#fix input{width:100%;box-sizing:border-box;font:inherit;font-size:14px;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink)}
+#fix textarea{min-height:110px}#fix .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 </style>
 </head>
 <body>
@@ -335,6 +347,7 @@ body.v3 #stage{background:#0b1424}
  <div class="brand">
   <h1 id="ttl">__TITLE__</h1>
   <div class="sub"><span id="ver"></span> · <button id="logbtn">Change log</button> · <button id="abtbtn">About</button> · <button id="setbtn">Settings</button><span id="tixw" hidden> · <button id="tixbtn">T-codes</button></span><span id="homel"></span></div>
+  <nav id="crumbs" aria-label="Where you are"></nav>
  </div>
  <div class="ctrl">
   <a class="btn home" id="homeb" href="#" hidden></a>
@@ -355,7 +368,7 @@ body.v3 #stage{background:#0b1424}
 </header>
 
 <div id="stage"><canvas id="gl" aria-label="3D map of topics. Use the topic search or the topic list in each panel to move around." role="img"></canvas><div id="labels" aria-hidden="true"></div><svg id="svg" role="img" aria-label="Map of topics"><g id="world"><g id="cls"></g><g id="edges"></g><g id="jl"></g><g id="parts"></g><g id="nodes"></g></g></svg></div>
-<div id="hint">Drag to turn the map, pinch or scroll to zoom, tap a topic to read it, or choose Process to follow a journey.</div><div id="note3" role="status"></div><div id="live" class="sr" aria-live="polite"></div>
+<div id="hint">Drag to turn the map, pinch or scroll to zoom, tap an area name to fly there, tap a topic to read it, or choose Process to follow a journey.</div><div id="note3" role="status"></div><div id="live" class="sr" aria-live="polite"></div>
 
 <details id="legend">
  <summary>Legend</summary>
@@ -377,6 +390,7 @@ body.v3 #stage{background:#0b1424}
 <div id="log" role="dialog" aria-modal="true" aria-labelledby="logt"><div class="box"><button class="btn pclose" id="logclose" aria-label="Close change log">✕</button><h2 id="logt">Change log</h2><div id="logbody"></div></div></div>
 <div id="jlist" role="dialog" aria-modal="true" aria-labelledby="jlt"><div class="box"><button class="btn pclose" id="jlclose" aria-label="Close journeys">✕</button><h2 id="jlt">Process journeys</h2><p class="note">Pick a business process. The map travels from topic to topic and shows what happens, the document created and the posting at each step.</p><div class="jl" id="jlbody"></div></div></div>
 <div id="ln" class="dlg" role="dialog" aria-modal="true" aria-labelledby="lnt"><div class="box"><button class="btn pclose" id="lnclose" aria-label="Close learn">✕</button><h2 id="lnt">Learn an area</h2><p class="note">Go through an area's topics in a sensible order, then test yourself on its questions.</p><div class="jl" id="lnbody"></div></div></div>
+<div id="fix" class="dlg" role="dialog" aria-modal="true" aria-labelledby="fixt"><div class="box"><button class="btn pclose" id="fixclose" aria-label="Close">✕</button><div id="fixbody"></div></div></div>
 <div id="tcd" class="dlg" role="dialog" aria-modal="true" aria-labelledby="tcdt"><div class="box"><button class="btn pclose" id="tcdclose" aria-label="Close">✕</button><div id="tcdbody"></div></div></div>
 <div id="tix" class="dlg" role="dialog" aria-modal="true" aria-labelledby="tixt"><div class="box"><button class="btn pclose" id="tixclose" aria-label="Close T-code index">✕</button><h2 id="tixt">T-code index</h2><p class="note" id="tixn"></p><input id="tixq" type="search" placeholder="Search a T-code or what it does" autocomplete="off" aria-label="Search T-codes"><div class="tixf"><select id="tixa" aria-label="Area"></select><select id="tixc" aria-label="What it changes"></select><label><input type="checkbox" id="tixk"> Only with full cards</label></div><p class="note" id="tixcount" aria-live="polite"></p><ul class="tixl" id="tixl"></ul></div></div>
 <div id="iv" class="dlg" role="dialog" aria-modal="true" aria-labelledby="ivt"><div class="box"><button class="btn pclose" id="ivclose" aria-label="Close interview practice">✕</button><h2 id="ivt">Interview practice</h2><div id="ivbody" aria-live="polite"></div></div></div>
@@ -467,7 +481,7 @@ gN.innerHTML=KG.nodes.map(n=>{const p=pos[n.id],r=rOf(n);
 $('lgCl').innerHTML=KG.clusters.filter(c=>!c.ghost).map(c=>`<span><i style="background:${cc(c.id)}"></i>${esc(c.title)}</span>`).join('');
 if(U.home){const h=$('homeb');h.href=U.home;h.textContent='← '+(U.homeText||'Home');h.setAttribute('aria-label','Back to the '+(U.homeText||'home page'));h.hidden=false}
 if(U.noLens)document.querySelector('.seg[aria-label=Lens]').style.display='none';
-if(!KG.flows.length)$('hint').textContent='Drag to turn the map, pinch or scroll to zoom, and tap a star to open it.';
+if(!KG.flows.length)$('hint').textContent=KG.clusters.some(c=>c.link)?'Tap a galaxy name to fly into that guide, or tap a star to open one of its areas. Drag to turn, pinch or scroll to zoom.':'Drag to turn the map, pinch or scroll to zoom, and tap a star to open it.';
 $('lw').textContent=U.lensA;$('ls').textContent=U.lensB;$('lgT1').textContent=U.tier1;$('lgT2').textContent=U.tier2;$('lgTag').textContent=U.sampleTag;
 $('jlbody').innerHTML=KG.flows.map(f=>`<button data-flow="${esc(f.id)}"><b>${esc(f.title)}</b><span>${esc(f.description)}</span><small>${f.steps.length} steps</small></button>`).join('');
 $('nodelist').innerHTML=KG.nodes.map(n=>`<option value="${esc(n.title)}"></option>`).join('');
@@ -554,7 +568,7 @@ function scnHTML(s,open){fn(s.s);let h=`<details class="scn" id="scn-${esc(s.id)
  if(s.changes&&s.changes.length)h+=`<h4>What changes where</h4><table class="chg"><tbody>${s.changes.map(x=>`<tr><th>${esc(x[0])}</th><td>${esc(x[1])}</td></tr>`).join('')}</tbody></table>`;
  if(s.errors&&s.errors.length)h+=`<h4>Common problems and fixes</h4><dl class="err">${s.errors.map(x=>`<dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd>`).join('')}</dl>`;
  if(s.interview&&s.interview.length)h+=`<h4>Interview angle</h4><div class="quiz">${s.interview.map(q=>`<details><summary>${esc(q[0])}</summary><div>${esc(q[1])}</div></details>`).join('')}</div>`;
- return h+'</details>'}
+ return h+myFixHTML('scn:'+s.id)+'</details>'}
 function cardHTML(k){const c=TC[k];if(!c)return'';fresh();const has=x=>tcSplit(x).map(y=>y.trim()).includes(k);
  const used=KG.nodes.filter(n=>{const t=n.topic||{};return (t.where||[]).some(r=>has(r[1]))||(t.config||[]).some(g=>g.rows.some(r=>has(r[2])))||(t.sap||[]).some(r=>has(r[3]))});
  const sc=SCN.filter(s=>(s.steps||[]).some(st=>has(st.tc)));
@@ -564,16 +578,64 @@ function cardHTML(k){const c=TC[k];if(!c)return'';fresh();const has=x=>tcSplit(x
  if(c.pre)h+=`<h3>Before you start</h3><p>${esc(c.pre)}</p>`;if(c.undo)h+=`<h3>How to undo it</h3><p>${esc(c.undo)}</p>`;if(c.ed)h+=`<h3>S/4HANA and edition notes</h3><p>${esc(c.ed)}</p>`;
  if(used.length)h+=`<h3>Topics that use it</h3><div class="rel">${used.map(n=>`<button data-go="${esc(n.id)}">${esc(n.title)}</button>`).join('')}</div>`;
  if(sc.length)h+=`<h3>Scenarios that use it</h3><div class="rel">${sc.map(s=>`<button data-scn="${esc(s.id)}">${esc(s.title)}</button>`).join('')}</div>`;
- return codeify(h+`<h3>Sources</h3>${srcHTML('tsrc-')}`)}
+ return codeify(h+myFixHTML('tc:'+k)+`<h3>Sources</h3>${srcHTML('tsrc-')}`)}
 const AREA={Document:'#6aa1ff',GL:'#e0b000',Subledger:'#b394f2',Stock:'#2fb383',CO:'#ff9a7a',Status:'#a3b1c2',Tax:'#f472b6',Bank:'#38bdf8',Asset:'#94a3b8'};
-function openCard(k){if(!TC[k])return;$('tcdbody').innerHTML=cardHTML(k);$('tcd').classList.add('show');$('tcd').querySelector('.box').scrollTop=0;$('tcdclose').focus();say(k+': '+TC[k].t)}
+function openCard(k){if(!TC[k])return;$('tcd').dataset.k=k;$('tcdbody').innerHTML=cardHTML(k);$('tcd').classList.add('show');$('tcd').querySelector('.box').scrollTop=0;$('tcdclose').focus();say(k+': '+TC[k].t)}
+// ---- corrections (engine 6.1): a reader notes a correction; it is saved on this device and can be sent to the guide's owner
+const FIXK='kn-fix:'+document.title;let FIX=[];try{FIX=JSON.parse(localStorage.getItem(FIXK)||'[]')||[]}catch(e){FIX=[]}
+const fixSave=()=>{try{localStorage.setItem(FIXK,JSON.stringify(FIX))}catch(e){}};
+function fixParts(ref){const i=ref.indexOf(':'),k=ref.slice(0,i),id=ref.slice(i+1),P=[];
+ if(k==='topic'){const n=byId[id];if(!n)return{name:id,parts:['General']};const t=n.topic||{};P.push('Summary');if(t.why)P.push('Why it matters');if(t.how)P.push('How it works');
+  (t.blocks||[]).forEach(b=>P.push('Block: '+b[0]));(t.sap||[]).forEach(r=>P.push('How SAP does it: '+r[0]));(t.config||[]).forEach(g=>g.rows.forEach(r=>P.push('Configure: '+r[0])));
+  (t.where||[]).forEach(r=>P.push('Run: '+r[0]+(r[1]?' ('+r[1]+')':'')));KG.edges.filter(e=>e.from===id||e.to===id).forEach(e=>P.push('Connection: '+byId[e.from].title+' '+e.label+' '+byId[e.to].title));
+  (t.quiz||[]).forEach(q=>P.push('Question: '+q[0]));P.push('Something is missing');return{name:n.title,parts:P}}
+ if(k==='tc'){const c=TC[id]||{};return{name:id+(c.t?' · '+c.t:''),parts:['What it does','How you run it','Why the business needs it','What it changes','Before you start','How to undo it','Edition notes','Something is missing']}}
+ if(k==='scn'){const s=SCN.find(x=>x.id===id)||{};return{name:s.title||id,parts:['Situation','Steps','Journal entries','Simulator','What changes','Common problems','Interview answers','Something is missing']}}
+ return{name:ref,parts:['General']}}
+let fixRef=null;
+function openFix(ref){fixRef=ref;const f=fixParts(ref);
+ $('fixbody').innerHTML=`<h2 id="fixt">Correct this information</h2><p class="note">${esc(f.name)}</p><p>Spotted something wrong or missing? Write it here. It is saved on this device and shown next to the original, marked as your note.${KG.meta.repo?' You can also send it to the guide\'s owner, who checks it against a source before changing the guide.':''}</p>
+ <label for="fixp">Which part?</label><select id="fixp">${f.parts.map(p=>`<option>${esc(p)}</option>`).join('')}</select>
+ <label for="fixtx">What is wrong, and what is right?</label><textarea id="fixtx" placeholder="For example: the T-code for this step is X, not Y."></textarea>
+ <label for="fixs">Source (link, SAP Note, book and page), optional</label><input id="fixs" type="text" placeholder="https://">
+ <div class="opts"><button class="btn" id="fixsave">Save on this device</button>${KG.meta.repo?'<button class="btn" id="fixsend">Save and send to the owner</button>':''}<button class="btn" id="fixcopy">Copy as text</button></div><p class="note" id="fixmsg" role="status"></p>`;
+ $('fix').classList.add('show');$('fixtx').focus()}
+function fixText(x){return `Guide: ${document.title} (version ${KG.meta.guideVersion||''})\nWhere: ${fixParts(x.ref).name} · ${x.part}\nLink: ${location.href.split('#')[0]}${x.ref.startsWith('topic:')?'#topic-'+x.ref.slice(6):''}\n\nCorrection:\n${x.text}\n\nSource: ${x.src||'(none given)'}`}
+function fixSend(x){if(!KG.meta.repo)return;const u=`https://github.com/${KG.meta.repo}/issues/new?title=${encodeURIComponent('Correction: '+fixParts(x.ref).name+' · '+x.part)}&body=${encodeURIComponent(fixText(x))}`;
+ const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}
+function fixCollect(){const t=$('fixtx').value.trim();if(!t){$('fixmsg').textContent='Write the correction first.';return null}return{id:Date.now().toString(36),ref:fixRef,part:$('fixp').value,text:t,src:$('fixs').value.trim(),date:new Date().toISOString().slice(0,10)}}
+function fixRefresh(){if(sel){const s=$('pbody').scrollTop;$('pbody').innerHTML=topicHTML(byId[sel]);$('pbody').scrollTop=s}const k=$('tcd').dataset.k;if(k&&$('tcd').classList.contains('show'))$('tcdbody').innerHTML=cardHTML(k)}
+$('fixbody').addEventListener('click',e=>{const id=e.target.id;
+ if(id==='fixsave'||id==='fixsend'){const x=fixCollect();if(!x)return;FIX.push(x);fixSave();if(id==='fixsend')fixSend(x);$('fix').classList.remove('show');fixRefresh();say('Correction saved on this device')}
+ else if(id==='fixcopy'){const x=fixCollect();if(!x)return;const txt=fixText(x);const fb=()=>{$('fixtx').value=txt;$('fixtx').select();$('fixmsg').textContent='Select and copy the text above.'};
+  try{navigator.clipboard.writeText(txt).then(()=>$('fixmsg').textContent='Copied.',fb)}catch(err){fb()}}});
+$('fixclose').onclick=()=>$('fix').classList.remove('show');
+function myFixHTML(ref){const L=FIX.filter(x=>x.ref===ref);return (L.length?`<div class="myfix"><h4>Your corrections (${L.length}) · saved on this device, not yet checked</h4><ul>${L.map(x=>`<li><b>${esc(x.part)}:</b> ${esc(x.text)}${x.src?` <span class="m">Source: ${esc(x.src)}</span>`:''} <span class="m">${esc(x.date)}</span><br>${KG.meta.repo?`<button class="btn" data-fixsend="${esc(x.id)}">Send to the owner</button>`:''}<button class="btn" data-fixdel="${esc(x.id)}">Delete</button></li>`).join('')}</ul></div>`:'')+`<p class="fixb"><button class="btn" data-fix="${esc(ref)}">✎ Suggest a correction</button></p>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-fix],[data-fixdel],[data-fixsend]');if(!b)return;e.stopPropagation();e.preventDefault();
+ if(b.dataset.fix)openFix(b.dataset.fix);else if(b.dataset.fixdel){FIX=FIX.filter(x=>x.id!==b.dataset.fixdel);fixSave();fixRefresh()}else{const x=FIX.find(y=>y.id===b.dataset.fixsend);if(x)fixSend(x)}},true);
+// ---- where you are (engine 6.1): Nebula › guide › area › topic, each part clickable
+function crumbs(area){const c=$('crumbs');if(!c)return;const n=sel&&byId[sel],a=area||(n&&n.cluster)||null,sep='<span class="sep">›</span>';let h='';
+ if(U.home)h+=`<a href="${esc(U.home)}" data-leave="back">${esc(U.homeText||'Home')}</a>${sep}`;
+ h+=a||n?`<button data-crumb="top" aria-label="Show the whole map">${esc(U.title||document.title)}</button>`:`<b>${esc(U.title||document.title)}</b>`;
+ if(a&&clById[a])h+=sep+(n?`<button data-crumb="area" data-a="${esc(a)}">${esc(clById[a].title)}</button>`:`<b>${esc(clById[a].title)}</b>`);
+ if(n)h+=sep+`<b>${esc(n.short||n.title)}</b>`;c.innerHTML=h}
+crumbs();
+$('crumbs').addEventListener('click',e=>{const b=e.target.closest('[data-crumb]');if(!b)return;
+ if(b.dataset.crumb==='top'){if(journey)stopJourney();if(sel)closeTopic();else fitAll();crumbs()}else{const a=b.dataset.a;if(sel)closeTopic();fitCluster(a);crumbs(a)}});
+// leaving the page: zoom out (or into a galaxy) first, then go; the next page flies in
+function leave(url,mode,into){try{sessionStorage.setItem('kn-fly',mode);const m=location.pathname.match(/guides\/([^/]+)\//);if(mode==='back'&&m)sessionStorage.setItem('kn-from','g-'+m[1])}catch(e){}
+ if(V3on&&V3&&!still()){if(into&&V3.into)V3.into(into,()=>location.href=url);else V3.out(()=>location.href=url)}else location.href=url}
+function areaGo(id){const c=clById[id];if(!c)return;if(c.link){leave(c.link,'in',id);return}if(journey)stopJourney();if(sel)closeTopic();fitCluster(id);crumbs(id);say('Area: '+c.title)}
+document.addEventListener('click',e=>{const ab=e.target.closest('button[data-area]');if(ab){e.stopPropagation();areaGo(ab.dataset.area)}},true);
+document.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;const a=e.target.closest('a[data-leave],a[href^="guides/"],a#homeb');if(!a)return;
+ e.preventDefault();const mode=a.dataset.leave||(a.id==='homeb'?'back':'in');leave(a.getAttribute('href'),mode,mode==='in'&&sel&&byId[sel]?byId[sel].cluster:null)});
 function openScenario(id){const s=SCN.find(x=>x.id===id);if(!s)return;['tcd','tix'].forEach(d=>$(d).classList.remove('show'));tab='s';openTopic(s.node);const el=document.getElementById('scn-'+id);if(el){el.open=true;el.scrollIntoView({block:'start',behavior:reduce.matches?'auto':'smooth'})}}
 function tabsOf(n){const t=n.topic||{};const ne=KG.edges.filter(e=>e.from===n.id||e.to===n.id).length;const nc=(t.config||[]).reduce((a,g)=>a+g.rows.length,0);
  return [['u','Understand',''],['s','Scenarios',scOf(n).length],['c','Connections',ne],['k','Configure',nc],['r','Run',(t.where||[]).length+(t.apps||[]).length],['q','Check yourself',(t.quiz||[]).length]].filter(x=>x[0]==='u'||x[2])}
 function areaList(c){const ids=KG.nodes.filter(x=>x.cluster===c).map(x=>x.id);const cl=clById[c];const first=(cl&&cl.learn||[]).filter(i=>ids.includes(i));return first.concat(ids.filter(i=>!first.includes(i)))}
 const NAV={st:[],i:-1};
 function navHTML(n){const L=areaList(n.cluster),k=L.indexOf(n.id),pv=k>0?byId[L[k-1]]:null,nx=k<L.length-1?byId[L[k+1]]:null;
- return `<nav class="navbar" aria-label="Topic navigation"><button data-nav="back" ${NAV.i>0?'':'disabled'} aria-label="Back to the previous topic you opened">←<span class="tx"> Back</span></button><button data-nav="fwd" ${NAV.i<NAV.st.length-1?'':'disabled'} aria-label="Forward"><span class="tx">Forward </span>→</button><span class="sp"></span><button data-go="${pv?esc(pv.id):''}" ${pv?'':'disabled'} title="${pv?esc(pv.title):''}" aria-label="Previous topic in this area${pv?': '+esc(pv.title):''}">‹<span class="tx"> Prev</span></button><span class="pos">${k+1} / ${L.length}</span><button data-go="${nx?esc(nx.id):''}" ${nx?'':'disabled'} title="${nx?esc(nx.title):''}" aria-label="Next topic in this area${nx?': '+esc(nx.title):''}"><span class="tx">Next </span>›</button></nav>`}
+ return `<nav class="navbar" aria-label="Topic navigation"><button data-nav="back" ${NAV.i>0?'':'disabled'} aria-label="Back to the previous topic you opened">←<span class="tx"> Back</span></button><button data-nav="fwd" ${NAV.i<NAV.st.length-1?'':'disabled'} aria-label="Forward"><span class="tx">Forward </span>→</button><button data-area="${esc(n.cluster)}" title="Show the whole ${esc((clById[n.cluster]||{}).title||'area')} area on the map" aria-label="Show the whole area on the map">⤢<span class="tx"> ${esc((clById[n.cluster]||{}).title||'Area')}</span></button><span class="sp"></span><button data-go="${pv?esc(pv.id):''}" ${pv?'':'disabled'} title="${pv?esc(pv.title):''}" aria-label="Previous topic in this area${pv?': '+esc(pv.title):''}">‹<span class="tx"> Prev</span></button><span class="pos">${k+1} / ${L.length}</span><button data-go="${nx?esc(nx.id):''}" ${nx?'':'disabled'} title="${nx?esc(nx.title):''}" aria-label="Next topic in this area${nx?': '+esc(nx.title):''}"><span class="tx">Next </span>›</button></nav>`}
 function areaHTML(n){const cl=clById[n.cluster];const L=areaList(n.cluster);let h=n.links&&n.links.length?`<div class="area" style="--cc:${cc(n.cluster)}"><b>Open a topic (${n.links.length})</b><div class="alist">${n.links.map(l=>`<a href="${esc(l[1])}">${esc(l[0])}</a>`).join('')}</div></div>`:'';h+=`<div class="area" style="--cc:${cc(n.cluster)}"><b>All ${L.length} ${esc(U.itemWord||'topics')} in ${esc(cl?cl.title:'this area')}</b><div class="alist">${L.map(i=>`<button data-go="${esc(i)}" ${WOKE.has(i)?'class="seen"':''} ${i===n.id?'aria-current="true"':''}>${esc(byId[i].short||byId[i].title)}</button>`).join('')}</div><p class="wk">You have visited ${L.filter(i=>WOKE.has(i)).length} of ${L.length}. Visited ones carry a tick here and glow brighter on the 3D map.</p></div>`;return h}
 function topicHTML(n){fresh();const t=n.topic||{},cl=clById[n.cluster];let h='';const tabs=tabsOf(n);if(!tabs.some(x=>x[0]===tab))tab='u';
  h+=navHTML(n)+learnBar()+`<div class="kick" style="--cc:${cc(n.cluster)}"><i></i>${esc(cl?cl.title:'')}</div><h2>${esc(n.title)}</h2>`;
@@ -606,18 +668,18 @@ function topicHTML(n){fresh();const t=n.topic||{},cl=clById[n.cluster];let h='';
  if(tab==='r'&&t.apps&&t.apps.length){const li=a=>`<li><span>${esc(a[0])}</span><code>${esc(a[1])}</code><small>${esc(a[2])}</small></li>`;h+=`<h3>${esc(U.appsTitle)} (${t.apps.length})${fn(U.appsSrc?[U.appsSrc]:[])}</h3>${U.appsNote?`<p class="note">${esc(U.appsNote)}</p>`:''}<ul class="apps">${t.apps.slice(0,12).map(li).join('')}</ul>${t.apps.length>12?`<details class="more"><summary>Show all ${t.apps.length} apps</summary><ul class="apps">${t.apps.slice(12).map(li).join('')}</ul></details>`:''}`}
  if(tab==='q')h+=`<p class="note">Answer in your head first, then tap to check.</p><div class="quiz">${(t.quiz||[]).map(q=>`<details><summary>${esc(q[0])}</summary><div>${esc(q[1])}${fn(q[2])}</div></details>`).join('')}</div>`;
  const arch=(n.archive||[]).map(f=>`<div class="item">${esc(f.text)}${fn(f.sources,f.confidence)} ${chips(f.validFor)}<div class="why">Archived ${esc(f.archivedOn)}. ${esc(f.reason)}${f.replacedBy?` Replaced by the current fact (${esc(f.replacedBy)}).`:''}</div></div>`).join('');
- h+=`<h3>Sources</h3>${srcHTML()}<p class="empty">Last verified ${esc(KG.meta.lastUpdated)}. Yellow numbers: ${esc(U.tier1)}; outlined numbers: ${esc(U.tier2)}.</p>`;
+ h+=myFixHTML('topic:'+n.id);h+=`<h3>Sources</h3>${srcHTML()}<p class="empty">Last verified ${esc(KG.meta.lastUpdated)}. Yellow numbers: ${esc(U.tier1)}; outlined numbers: ${esc(U.tier2)}.</p>`;
  h+=`<details class="arch"><summary>Archive (${(n.archive||[]).length})</summary>${arch||'<p class="empty">No superseded facts. When a fact is replaced, the old version moves here with the date, reason and replacement.</p>'}</details>`;
  return codeify(h)}
 function openTopic(id,keepJourney,how){const n=byId[id];if(!n)return;if(journey&&!keepJourney)stopJourney();
  if(!how){if(NAV.st[NAV.i]!==id){NAV.st=NAV.st.slice(0,NAV.i+1);NAV.st.push(id);NAV.i=NAV.st.length-1}}sel=id;
  $('pbody').innerHTML=topicHTML(n);$('pbody').scrollTop=0;$('panel').classList.add('open');document.body.classList.add('po');highlight();
  if(!journey){const nb=[id,...KG.edges.filter(e=>e.from===id||e.to===id).map(e=>e.from===id?e.to:e.from)];fitNodes(nb,1.5,id)}wake(id);
- try{if(how==='pop')0;else if(location.hash==='#topic-'+id)history.replaceState(null,'','#topic-'+id);else history.pushState(null,'','#topic-'+id)}catch(e){}say('Opened '+n.title)}
+ try{if(how==='pop')0;else if(location.hash==='#topic-'+id)history.replaceState(null,'','#topic-'+id);else history.pushState(null,'','#topic-'+id)}catch(e){}say('Opened '+n.title);crumbs()}
 function navGo(d){const j=NAV.i+d;if(j<0||j>=NAV.st.length)return;NAV.i=j;openTopic(NAV.st[j],false,'nav')}
 window.addEventListener('popstate',()=>{const h=location.hash.slice(1);if(h.startsWith('topic-')&&byId[h.slice(6)]){const id=h.slice(6);const k=NAV.st.lastIndexOf(id);if(k>=0)NAV.i=k;openTopic(id,false,'pop')}else if(sel&&!h)closeTopic(true)});
 function openEdge(i){const e=KG.edges[i];if(!e)return;const id=(sel===e.to)?e.to:e.from;tab='c';openTopic(id);const card=$('pbody').querySelector(`.conn[data-e="${i}"]`);if(card){card.scrollIntoView({block:'center',behavior:reduce.matches?'auto':'smooth'});card.classList.add('flash');setTimeout(()=>card.classList.remove('flash'),1600)}}
-function closeTopic(pop){if(LRN){LRN=null;setMode('explore',true)}sel=null;$('panel').classList.remove('open');document.body.classList.remove('po');highlight();if(!journey)fitAll();if(pop!==true&&location.hash)try{history.pushState(null,'',location.pathname+location.search)}catch(e){}}
+function closeTopic(pop){if(LRN){LRN=null;setMode('explore',true)}sel=null;$('panel').classList.remove('open');document.body.classList.remove('po');highlight();if(!journey)fitAll();if(pop!==true&&location.hash)try{history.pushState(null,'',location.pathname+location.search)}catch(e){}crumbs()}
 $('pclose').onclick=()=>closeTopic();
 $('pbody').addEventListener('click',e=>{const s=e.target.closest('sup.fn');if(s){const f=s.dataset.fn.split(',')[0];const li=$('src-'+f);if(li){li.scrollIntoView({block:'center',behavior:reduce.matches?'auto':'smooth'});li.classList.add('flash');setTimeout(()=>li.classList.remove('flash'),1400)}return}
  const b=e.target.closest('button');if(!b)return;if(b.dataset.tab){tab=b.dataset.tab;const pb=$('pbody');const tb=pb.querySelector('.tabs');const off=tb?tb.offsetTop:0;const keep=pb.scrollTop>off;pb.innerHTML=topicHTML(byId[sel]);if(keep){const t2=pb.querySelector('.tabs');pb.scrollTop=t2?t2.offsetTop:0}pb.querySelector('[data-tab="'+tab+'"]').focus();return}if(b.dataset.nav){navGo(b.dataset.nav==='back'?-1:1);return}if(b.dataset.play){closeTopic();startJourney('sc-'+b.dataset.play);return}if(b.dataset.tc)return;if(b.dataset.go)openTopic(b.dataset.go);if(b.dataset.flow){closeTopic();startJourney(b.dataset.flow)}});
@@ -681,14 +743,15 @@ $('jump').addEventListener('change',e=>{const q=e.target.value.trim().toLowerCas
 $('jump').addEventListener('keydown',e=>{if(e.key==='Enter')e.target.dispatchEvent(new Event('change'))});
 $('jump').addEventListener('input',e=>{const q=e.target.value.trim();if(q)bud('listen','Looking for “'+q.slice(0,24)+'”…');else bud('idle')});
 $('jump').addEventListener('blur',()=>{if(BUD.el&&BUD.el.classList.contains('listen'))bud('idle')});
-const ENGINE={v:'6.0.0',date:'2026-12-14',changes:['T-code cards: tap a highlighted T-code for what it does, how you run it, why, and what it changes (documents, ledgers, stock, Controlling, status).','Scenarios tab: business situations with steps, journal entries, a posting simulator with T-accounts, what changes in each module, common problems and an interview angle. Scenarios can play on the map.','T-code index: every T-code in the guide in one searchable list, filtered by area or by what it changes.','Accounting concept topics show how SAP carries each concept out.'],prev:['Fly-through camera: opening a topic swoops in and pulls back. Settings offers Overview, Chase and First person, plus Fast mode.','Lit routes: a signal travels along the connecting lines from the last topic to the next one, also on each journey step.','Deeper space: three drifting star layers, dust, a soft cloud behind each area and a glow around every topic.','Visited topics glow brighter on the 3D map and carry a tick in the area list. Progress is saved only on this device and can be reset in Settings.','A guide star reacts to searching, interview answers and finished areas. It never writes answers.','Optional short sounds (off by default), a 30 or 60 fps cap, and Space effects that follow your device’s reduced-motion setting.']};
+const ENGINE={v:'6.1.0',date:'2026-12-15',changes:['Smarter 3D layout: areas spread evenly over a sphere, closely linked areas sit near each other, and spacing follows each area\'s size, so areas no longer overlap.','Area names never sit on top of each other; at the overview only area names show, topic names appear as you zoom in.','Tap an area name to fly to that area. In the Knowledge Nebula, tap a galaxy name to fly into that guide.','Where-you-are trail under the title: Knowledge Nebula › guide › area › topic, each part tappable.','Moving between the Nebula and a guide zooms out, then flies in; going back starts inside the galaxy you left.','Suggest a correction on any topic, T-code card or scenario: saved on your device, shown next to the original, and can be sent to the guide owner.'],prev6:['T-code cards: tap a highlighted T-code for what it does, how you run it, why, and what it changes (documents, ledgers, stock, Controlling, status).','Scenarios tab: business situations with steps, journal entries, a posting simulator with T-accounts, what changes in each module, common problems and an interview angle. Scenarios can play on the map.','T-code index: every T-code in the guide in one searchable list, filtered by area or by what it changes.','Accounting concept topics show how SAP carries each concept out.'],prev:['Fly-through camera: opening a topic swoops in and pulls back. Settings offers Overview, Chase and First person, plus Fast mode.','Lit routes: a signal travels along the connecting lines from the last topic to the next one, also on each journey step.','Deeper space: three drifting star layers, dust, a soft cloud behind each area and a glow around every topic.','Visited topics glow brighter on the 3D map and carry a tick in the area list. Progress is saved only on this device and can be reset in Settings.','A guide star reacts to searching, interview answers and finished areas. It never writes answers.','Optional short sounds (off by default), a 30 or 60 fps cap, and Space effects that follow your device’s reduced-motion setting.']};
 $('logbody').innerHTML=`<p class="sub">Guide version ${esc(KG.meta.guideVersion)} · map engine ${ENGINE.v} · last updated ${esc(KG.meta.lastUpdated)}</p>`+KG.meta.changelog.map(c=>`<h3>${esc(c.version)} · ${esc(c.date)}</h3><ul>${c.changes.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join('')+
- `<h3>Map engine ${ENGINE.v} · ${ENGINE.date}</h3><ul>${ENGINE.changes.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h3>Map engine 5.0.0 · 2026-12-13</h3><ul>${ENGINE.prev.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h3>How to read this guide</h3><ul><li>Every statement has a numbered source. Yellow numbers: ${esc(U.tier1)} (Tier 1); outlined numbers: ${esc(U.tier2)}.</li><li>Grey chips say which release or edition a statement is valid for.</li><li>Tier 4 sources are partner or analyst opinion and never the only source for a technical fact.</li><li>The Switching lens shows analogies to help orientation; they are not specifications.</li></ul>`;
+ `<h3>Map engine ${ENGINE.v} · ${ENGINE.date}</h3><ul>${ENGINE.changes.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h3>Map engine 6.0.0 · 2026-12-14</h3><ul>${ENGINE.prev6.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h3>Map engine 5.0.0 · 2026-12-13</h3><ul>${ENGINE.prev.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h3>How to read this guide</h3><ul><li>Every statement has a numbered source. Yellow numbers: ${esc(U.tier1)} (Tier 1); outlined numbers: ${esc(U.tier2)}.</li><li>Grey chips say which release or edition a statement is valid for.</li><li>Tier 4 sources are partner or analyst opinion and never the only source for a technical fact.</li><li>The Switching lens shows analogies to help orientation; they are not specifications.</li></ul>`;
 $('logbtn').onclick=()=>{$('log').classList.add('show');$('logclose').focus()};
 $('logclose').onclick=()=>$('log').classList.remove('show');
 {const AB=KG.meta.about;var ABL=[].concat(AB&&typeof AB==='object'&&!Array.isArray(AB)?Object.values(AB):AB||[])}$('abtbody').innerHTML=ABL.map(x=>'<p>'+esc(x)+'</p>').join('');$('abtbtn').onclick=()=>{$('abt').classList.add('show');$('abtclose').focus()};$('abtclose').onclick=()=>$('abt').classList.remove('show');
 $('log').addEventListener('click',e=>{if(e.target.id==='log')$('log').classList.remove('show')});
 document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&$('fix').classList.contains('show')){$('fix').classList.remove('show');return}
  if(e.key==='Escape'&&($('tcd').classList.contains('show')||$('tix').classList.contains('show'))){if($('tcd').classList.contains('show'))$('tcd').classList.remove('show');else $('tix').classList.remove('show');return}
  if(e.target.matches('input,select'))return;
  if(e.key==='Escape'){if($('iv').classList.contains('show')||$('ln').classList.contains('show')){$('iv').classList.remove('show');$('ln').classList.remove('show');setMode('explore',true)}else if($('set').classList.contains('show'))$('set').classList.remove('show');else if($('jlist').classList.contains('show')){$('jlist').classList.remove('show');if(!journey)setMode('explore',true)}else if($('abt').classList.contains('show'))$('abt').classList.remove('show');else if($('log').classList.contains('show'))$('log').classList.remove('show');else if(sel)closeTopic();else if(journey)stopJourney()}
@@ -725,8 +788,10 @@ const OPTS=[['v','Map view',[['3d','3D'],['flat','Flat']],'3D needs graphics sup
  ['fps','Frame rate',[['60','60 fps'],['30','30 fps']],'30 fps saves battery on phones and laptops.'],
  ['snd','Sound',[['off','Off'],['chime','Chime'],['soft','Soft'],['blip','Blip']],'Short tones when you arrive at a topic, answer a question or finish an area.'],
  ['bud','Guide star',[['on','Show'],['off','Hide']],'A small star that reacts to what you do. It does not write answers.']];
-function setHTML(){$('setbody').innerHTML=OPTS.map(([k,t,os,h])=>`<fieldset><legend>${t}</legend><div class="opts">${os.map(([v,l])=>`<label><input type="radio" name="s-${k}" value="${v}" ${SET[k]===v?'checked':''}>${l}</label>`).join('')}</div>${h?`<p>${h}</p>`:''}</fieldset>`).join('')+`<fieldset><legend>Your progress</legend><p>You have visited ${KG.nodes.filter(n=>WOKE.has(n.id)).length} of ${KG.nodes.length} ${esc(U.itemWord||'topics')}. It is saved only on this device.</p><div class="opts"><button class="btn" id="wreset">Start again</button></div></fieldset>`+(V3fail?`<p>${esc(V3fail)}</p>`:'')}
-$('setbody').addEventListener('click',e=>{if(e.target.id==='wreset'){WOKE=new Set();wsave();if(V3)V3.wake();setHTML();if(sel){const s=$('pbody').scrollTop;$('pbody').innerHTML=topicHTML(byId[sel]);$('pbody').scrollTop=s}say('Progress cleared')}});
+function setHTML(){$('setbody').innerHTML=OPTS.map(([k,t,os,h])=>`<fieldset><legend>${t}</legend><div class="opts">${os.map(([v,l])=>`<label><input type="radio" name="s-${k}" value="${v}" ${SET[k]===v?'checked':''}>${l}</label>`).join('')}</div>${h?`<p>${h}</p>`:''}</fieldset>`).join('')+`<fieldset><legend>Your progress</legend><p>You have visited ${KG.nodes.filter(n=>WOKE.has(n.id)).length} of ${KG.nodes.length} ${esc(U.itemWord||'topics')}. It is saved only on this device.</p><div class="opts"><button class="btn" id="wreset">Start again</button></div></fieldset><fieldset><legend>Your corrections</legend><p>${FIX.length} saved on this device. They show on the topics they belong to.</p>${FIX.length?'<div class="opts"><button class="btn" id="fixall">Copy all as text</button><button class="btn" id="fixclr">Delete all</button></div>':''}</fieldset>`+(V3fail?`<p>${esc(V3fail)}</p>`:'')}
+$('setbody').addEventListener('click',e=>{if(e.target.id==='fixall'){const t=FIX.map(fixText).join('\n\n----\n\n');try{navigator.clipboard.writeText(t).then(()=>say('Copied'))}catch(err){}return}
+ if(e.target.id==='fixclr'){if(e.target.dataset.sure){FIX=[];fixSave();setHTML();fixRefresh()}else{e.target.dataset.sure='1';e.target.textContent='Tap again to delete all'}return}
+ if(e.target.id==='wreset'){WOKE=new Set();wsave();if(V3)V3.wake();setHTML();if(sel){const s=$('pbody').scrollTop;$('pbody').innerHTML=topicHTML(byId[sel]);$('pbody').scrollTop=s}say('Progress cleared')}});
 $('setbtn').onclick=()=>{setHTML();$('set').classList.add('show');$('setclose').focus()};
 $('setclose').onclick=()=>$('set').classList.remove('show');
 $('set').addEventListener('click',e=>{if(e.target.id==='set')$('set').classList.remove('show')});
@@ -758,15 +823,31 @@ function init3D(){const T=window.THREE,cv=$('gl'),lab=$('labels');
  const cam=new T.PerspectiveCamera(50,1,.5,2400);
  scene.add(new T.AmbientLight(0xffffff,.62));const dl=new T.DirectionalLight(0xffffff,.75);cam.add(dl);dl.position.set(.4,.8,1);scene.add(cam);
  const COL={};KG.clusters.forEach(c=>{COL[c.id]=c.color?c.color[1]:'#a3b1c2'});const CEN=KG.meta.centre||'';
- // layout: up to 12 areas on the vertices of an icosahedron, the meta.centre topic at the centre
- const ph=(1+Math.sqrt(5))/2,ICO=[[0,1,ph],[0,-1,ph],[ph,0,1],[-ph,0,1],[1,ph,0],[-1,ph,0],[1,-ph,0],[-1,-ph,0],[ph,0,-1],[-ph,0,-1],[0,1,-ph],[0,-1,-ph],[1,1,1],[-1,-1,-1],[1,-1,1],[-1,1,-1],[1,1,-1],[-1,-1,1],[1,-1,-1],[-1,1,1]].map(v=>{const l=Math.hypot(...v);return new T.Vector3(v[0]/l,v[1]/l,v[2]/l)});
- const ORD=LIVE.slice().sort((a,b)=>(a.ico??99)-(b.ico??99)).map(c=>c.id);
- const P={},cen={};const RAD=78;
- LIVE.forEach(c=>{const i=ORD.indexOf(c.id);const C=ICO[i>=0?i:LIVE.indexOf(c)%ICO.length].clone().multiplyScalar(RAD);cen[c.id]=C;
-  const ms=KG.nodes.filter(n=>n.cluster===c.id),hub=ms.find(n=>n.id===HUB[c.id])||ms[0],rest=ms.filter(n=>n!==hub&&n.id!==CEN);
+ // layout (engine 6.1): areas spread evenly on a sphere, areas with many links between them pulled closer, spacing from each area's size
+ const ORD=LIVE.slice().sort((a,b)=>(a.ico??99)-(b.ico??99)).map(c=>c.id),NC=ORD.length;
+ const P={},cen={},RR={},clOf={};KG.nodes.forEach(n=>clOf[n.id]=n.cluster);
+ ORD.forEach(id=>{const k=KG.nodes.filter(n=>n.cluster===id&&n.id!==CEN).length;RR[id]=8+4.2*Math.sqrt(Math.max(1,k-1))});
+ const W={},wk=(a,b)=>a<b?a+'|'+b:b+'|'+a;KG.edges.forEach(e=>{const a=clOf[e.from],b=clOf[e.to];if(a&&b&&a!==b&&RR[a]&&RR[b])W[wk(a,b)]=(W[wk(a,b)]||0)+1});
+ // a flat galaxy disc seen from above at an angle, so no area hides behind another
+ const X=ORD.map((id,i)=>{const r=Math.sqrt(i+.5)*28,a=i*2.39996;return[Math.cos(a)*r,Math.sin(a)*r]}),ctr=CEN&&byId[CEN]?16:0;
+ if(NC>1){const mw=Math.max(1,...Object.values(W));
+  for(let it=0;it<900;it++){const F=X.map(()=>[0,0]),cool=1-it/900;
+   for(let i=0;i<NC;i++){const ri=RR[ORD[i]];
+    for(let j=i+1;j<NC;j++){const rj=RR[ORD[j]];let dx=X[i][0]-X[j][0],dz=X[i][1]-X[j][1];let d=Math.hypot(dx,dz)||.01;const w=(W[wk(ORD[i],ORD[j])]||0)/mw,need=(ri+rj)*1.4+18;
+     let f=need*need/(d*d)*1.2-w*d/need*.9;if(d<need)f+=(need-d)/d*2;const fx=dx/d*f,fz=dz/d*f;F[i][0]+=fx;F[i][1]+=fz;F[j][0]-=fx;F[j][1]-=fz}
+    const d0=Math.hypot(X[i][0],X[i][1])||.01,need0=ctr+ri+12;if(ctr&&d0<need0){F[i][0]+=X[i][0]/d0*(need0-d0);F[i][1]+=X[i][1]/d0*(need0-d0)}
+    F[i][0]-=X[i][0]*.02;F[i][1]-=X[i][1]*.02}
+   X.forEach((x,i)=>{const m=Math.hypot(F[i][0],F[i][1]),lim=6*cool+.4;const k=m>lim?lim/m:1;x[0]+=F[i][0]*k;x[1]+=F[i][1]*k})}
+  for(let it=0;it<200;it++){let moved=false;for(let i=0;i<NC;i++)for(let j=i+1;j<NC;j++){const need=(RR[ORD[i]]+RR[ORD[j]])*1.35+16;let dx=X[i][0]-X[j][0],dz=X[i][1]-X[j][1],d=Math.hypot(dx,dz)||.01;
+   if(d<need){const k=(need-d)/2/d;X[i][0]+=dx*k;X[i][1]+=dz*k;X[j][0]-=dx*k;X[j][1]-=dz*k;moved=true}}if(!moved)break}}
+ const U3=X.map((x,i)=>new T.Vector3(x[0],Math.sin(i*1.7)*5,x[1]));const RAD=1;
+ let RX=0;
+ ORD.forEach((id,i)=>{const C=U3[i].clone().multiplyScalar(RAD);cen[id]=C;RX=Math.max(RX,C.length()+RR[id]);
+  const ms=KG.nodes.filter(n=>n.cluster===id),hub=ms.find(n=>n.id===HUB[id])||ms[0],rest=ms.filter(n=>n!==hub&&n.id!==CEN);
   if(hub&&hub.id!==CEN)P[hub.id]=C.clone();
-  const rr=11+rest.length*1.1,N=rest.length;
+  const rr=RR[id],N=rest.length;
   rest.forEach((n,k)=>{const y=N>1?1-2*(k+.5)/N:0,rad=Math.sqrt(1-y*y),a=k*Math.PI*(3-Math.sqrt(5));P[n.id]=C.clone().add(new T.Vector3(Math.cos(a)*rad,y,Math.sin(a)*rad).multiplyScalar(rr))})});
+ RX=Math.max(RX,60);
  if(CEN&&byId[CEN])P[CEN]=new T.Vector3(0,0,0);
  KG.nodes.forEach((n,i)=>{if(!P[n.id])P[n.id]=new T.Vector3(Math.cos(i)*30,Math.sin(i)*30,0)});
  // nodes: one mesh each, shape by type
@@ -777,7 +858,7 @@ function init3D(){const T=window.THREE,cv=$('gl'),lab=$('labels');
  KG.nodes.forEach(n=>{const m=new T.Mesh(GEO[n.type]||GEO.module,new T.MeshLambertMaterial({color:COL[n.cluster]||'#a3b1c2',emissive:COL[n.cluster]||'#a3b1c2',emissiveIntensity:.28,transparent:true,opacity:1}));
   m.position.copy(P[n.id]);m.scale.setScalar(size(n));m.userData.id=n.id;scene.add(m);M[n.id]=m;
   const d=document.createElement('div');d.className='lb';d.textContent=n.short||n.title;lab.appendChild(d);L[n.id]=d});
- const CL={};LIVE.forEach(c=>{const d=document.createElement('div');d.className='lb cl';d.style.setProperty('--cc',COL[c.id]);d.textContent=c.title;lab.appendChild(d);CL[c.id]=d});
+ const CL={};LIVE.forEach(c=>{const d=document.createElement('div');d.className='lb cl';d.style.setProperty('--cc',COL[c.id]);d.textContent=c.title;d.title=c.link?'Enter '+c.title:'Show the '+c.title+' area';d.addEventListener('pointerdown',e=>e.stopPropagation());d.addEventListener('click',e=>{e.stopPropagation();areaGo(c.id)});lab.appendChild(d);CL[c.id]=d});
  // edges: line style by kind
  const KIND={flow:{c:'#86b4ff',o:.6},config:{c:'#ffb27a',o:.55,d:[1.6,1.1]},structure:{c:'#9fb0c8',o:.45,d:[.45,.9]},platform:{c:'#9fb0c8',o:.3}};
  const E=KG.edges.map(e=>{const k=e.bridge?{c:'#ffe27a',o:.95}:KIND[e.kind]||KIND.platform;const g=new T.BufferGeometry().setFromPoints([P[e.from],P[e.to]]);
@@ -802,7 +883,7 @@ function init3D(){const T=window.THREE,cv=$('gl'),lab=$('labels');
  const DUST=new T.Points(dg,new T.PointsMaterial({size:1.6,map:GLOW,color:'#9fb8ff',transparent:true,opacity:.45,depthWrite:false,blending:T.AdditiveBlending}));DUST.renderOrder=-2;scene.add(DUST);
  const CLOUDS=new T.Group();scene.add(CLOUDS);
  LIVE.forEach(c=>{for(let i=0;i<(PH?2:3);i++){const m=new T.Sprite(new T.SpriteMaterial({map:CLOUD,color:COL[c.id],transparent:true,opacity:.2+rnd()*.08,depthWrite:false,fog:false,blending:T.AdditiveBlending,rotation:rnd()*6.283}));
-  const o=new T.Vector3(rnd()-.5,rnd()-.5,rnd()-.5).multiplyScalar(18);m.position.copy(cen[c.id]).add(o);m.scale.setScalar(52+rnd()*36);m.userData.sp=(rnd()-.5)*.00012;m.renderOrder=-2;CLOUDS.add(m)}});
+  const o=new T.Vector3(rnd()-.5,rnd()-.5,rnd()-.5).multiplyScalar(RR[c.id]*.6);m.position.copy(cen[c.id]).add(o);m.scale.setScalar(RR[c.id]*2.3+rnd()*RR[c.id]);m.userData.sp=(rnd()-.5)*.00012;m.renderOrder=-2;CLOUDS.add(m)}});
  if(CEN&&P[CEN]){const m=new T.Sprite(new T.SpriteMaterial({map:CLOUD,color:'#ffe9a8',transparent:true,opacity:.16,depthWrite:false,fog:false,blending:T.AdditiveBlending}));m.scale.setScalar(70);m.userData.sp=.00006;m.renderOrder=-2;CLOUDS.add(m)}
  // glow halo per topic; brighter once you have visited it ("woken")
  const G={},WK={};
@@ -828,23 +909,29 @@ function init3D(){const T=window.THREE,cv=$('gl'),lab=$('labels');
  function drawRoute(rt,s){let k=0;rt.pts.forEach((p,i)=>{if(rt.cum[i]<=s&&k<RMAX-1){rpos.set([p.x,p.y,p.z],k*3);k++}});at(rt,s,tv);rpos.set([tv.x,tv.y,tv.z],k*3);k++;rgeo.attributes.position.needsUpdate=true;rgeo.setDrawRange(0,k);
   HEAD.visible=s<rt.L;HEAD.position.copy(tv);TRAIL.forEach((t,i)=>{const ss=s-(i+1)*Math.min(3.2,rt.L/30);t.visible=s<rt.L&&ss>0;if(t.visible)at(rt,ss,t.position)})}
 
- const tgt=new T.Vector3(),sph={th:4.398,ph:.647,d:260};let vth=0,vph=0,tw=null,looping=false,last=null,frames=[],pr=1;
+ const tgt=new T.Vector3(),sph={th:4.398,ph:.5,d:Math.max(160,RX*2.3)},MAXD=Math.max(520,RX*5);let vth=0,vph=0,tw=null,looping=false,last=null,frames=[],pr=1;
  const pw=()=>{const w=innerWidth;if(w<=820)return 0;return $('panel').classList.contains('open')?580:$('jcard').classList.contains('show')?450:0};
- function place(){sph.ph=Math.max(.15,Math.min(Math.PI-.15,sph.ph));sph.d=Math.max(14,Math.min(520,sph.d));
+ function place(){sph.ph=Math.max(.15,Math.min(Math.PI-.15,sph.ph));sph.d=Math.max(14,Math.min(MAXD,sph.d));
   cam.position.set(tgt.x+sph.d*Math.sin(sph.ph)*Math.sin(sph.th),tgt.y+sph.d*Math.cos(sph.ph),tgt.z+sph.d*Math.sin(sph.ph)*Math.cos(sph.th));cam.lookAt(tgt)}
  function quality(){const dpr=devicePixelRatio||1,ph=innerWidth<=820;pr=SET.q==='low'?1:SET.q==='high'?Math.min(dpr,2):Math.min(dpr,ph?1.5:2);r.setPixelRatio(pr)}
- function resize(){const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;r.setSize(w,h,false);cam.aspect=w/h;const o=pw(),jc=$('jcard'),oy=innerWidth<=820&&jc.classList.contains('show')?(Math.min(jc.offsetHeight,h*.6)-document.querySelector('header').offsetHeight)/2:0;if(o||oy)cam.setViewOffset(w,h,o/2,oy,w,h);else cam.clearViewOffset();cam.updateProjectionMatrix();kick()}
+ function resize(){const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;r.setSize(w,h,false);cam.aspect=w/h;const o=pw(),jc=$('jcard'),hh=document.querySelector('header').offsetHeight,oy=innerWidth<=820&&jc.classList.contains('show')?(Math.min(jc.offsetHeight,h*.6)-hh)/2:-hh/2;if(o||oy)cam.setViewOffset(w,h,o/2,oy,w,h);else cam.clearViewOffset();cam.updateProjectionMatrix();kick()}
  const v=new T.Vector3();
- function labels(){const w=cv.clientWidth,h=cv.clientHeight;const near=SET.l==='all'?1e9:Math.max(70,sph.d*.75);
-  const RE=w-pw(),TOP=document.querySelector('header').offsetHeight,cand=[];
+ function labels(){const w=cv.clientWidth,h=cv.clientHeight;const OV=sph.d>RX*1.05;const near=SET.l==='all'?1e9:OV?0:Math.max(70,sph.d*.75);
+  const RE=w-pw(),TOP=document.querySelector('header').offsetHeight,cand=[],box=[];
+  // area names first, nearest first, never on top of each other
+  const showCl=sph.d>RX*.5&&!HL.any,cls=[];
+  const spot=(c,dy)=>{v.copy(cen[c.id]);v.y+=dy;v.project(cam);return{x:(v.x+1)/2*w,y:(1-v.y)/2*h,z:v.z}};
+  LIVE.forEach(c=>{const d=CL[c.id],a=spot(c,RR[c.id]+4);if(!showCl||a.z>=1){d.style.display='none';return}const b2=spot(c,-RR[c.id]-4),m=spot(c,0);cls.push({d,z:a.z,opts:[a,b2,{x:m.x+RR[c.id]*900/Math.max(1,sph.d)*.5,y:m.y,z:m.z}]})});
+  cls.sort((a,b)=>a.z-b.z).forEach(c=>{const d=c.d;d.style.display='block';d._w=d._w||d.offsetWidth||120;
+   const ok=c.opts.find(o=>{const l=o.x-d._w/2-6,rr=o.x+d._w/2+6,t=o.y-13,b=o.y+13;return !(t<TOP||rr>RE-2||l<2||b>h-2||box.some(q=>l<q[2]&&rr>q[0]&&t<q[3]&&b>q[1]))});
+   if(!ok){d.style.display='none';return}box.push([ok.x-d._w/2-6,ok.y-13,ok.x+d._w/2+6,ok.y+13]);d.style.transform=`translate(${ok.x}px,${ok.y}px) translate(-50%,-50%)`;d.classList.remove('dim')});
   KG.nodes.forEach(n=>{const d=L[n.id],m=M[n.id];v.copy(m.position).project(cam);const vis=v.z<1&&Math.abs(v.x)<1.1&&Math.abs(v.y)<1.1;
-   const dist=cam.position.distanceTo(m.position);const want=vis&&(HL.any?HL.on.has(n.id)||n.id===hov:(n.id===hov||isHub(n.id)&&sph.d<200||dist<near));
+   const dist=cam.position.distanceTo(m.position);const want=vis&&(HL.any?HL.on.has(n.id)||n.id===hov:(n.id===hov||isHub(n.id)&&!OV||dist<near));
    if(!want){d.classList.remove('show');return}cand.push({n,d,dist,x:(v.x+1)/2*w,y:(1-v.y)/2*h+size(n)*900/Math.max(dist,1)*.9+6,p:n.id===HL.sel?0:n.id===hov?1:HL.on.has(n.id)?2:isHub(n.id)?3:4})});
-  cand.sort((a,b)=>a.p-b.p||a.dist-b.dist);const box=[];
+  cand.sort((a,b)=>a.p-b.p||a.dist-b.dist);
   cand.forEach(c=>{const d=c.d;d.classList.add('show');d._w=d._w||d.offsetWidth||c.n.title.length*7;const l=c.x-d._w/2-4,rr=c.x+d._w/2+4,t=c.y-2,b=c.y+18;
-   if(c.p!==0&&(rr>RE-8||t<TOP||box.some(o=>l<o[2]&&rr>o[0]&&t<o[3]&&b>o[1]))){d.classList.remove('show');return}
-   box.push([l,t,rr,b]);d.style.transform=`translate(${c.x}px,${c.y}px) translateX(-50%)`;d.classList.toggle('on',c.n.id===HL.sel)});
-  LIVE.forEach(c=>{const d=CL[c.id];v.copy(cen[c.id]);v.y+=20;v.project(cam);const vis=v.z<1;d.style.display=vis&&sph.d>110&&!HL.any?'block':'none';d.style.transform=`translate(${(v.x+1)/2*w}px,${(1-v.y)/2*h}px) translate(-50%,-50%)`;d.classList.toggle('dim',HL.any)})}
+   if(c.p>1&&(rr>RE-8||t<TOP||box.some(o=>l<o[2]&&rr>o[0]&&t<o[3]&&b>o[1]))){d.classList.remove('show');return}
+   box.push([l,t,rr,b]);d.style.transform=`translate(${c.x}px,${c.y}px) translateX(-50%)`;d.classList.toggle('on',c.n.id===HL.sel)})}
  // journey path: tube along visited steps and a pulse on the latest leg
  let path=null,pulse=null,leg=null;
  function journey3(ids){if(path){scene.remove(path);path.geometry.dispose()}path=null;leg=null;if(pulse)pulse.visible=false;
@@ -892,7 +979,7 @@ function init3D(){const T=window.THREE,cv=$('gl'),lab=$('labels');
   if(!f.pulled){f.pulled=true;f.t1=t;if(f.ride){adopt(f.B)}f.da2=sph.d;f.a2=tgt.clone();tone('arrive')}
   const v2=Math.min(1,(t-f.t1)/f.pull),e=ez(v2);tgt.lerpVectors(f.a2,f.C,e);sph.d=f.da2+(f.db-f.da2)*e;place();if(v2>=1)FT=null}
  function focus(ids,dest){const pts=ids.map(id=>P[id]).filter(Boolean);if(!pts.length)return;const c=new T.Vector3();pts.forEach(p=>c.add(p));c.multiplyScalar(1/pts.length);
-  let rad=0;pts.forEach(p=>rad=Math.max(rad,p.distanceTo(c)));const asp=Math.min(1,cam.aspect||1);fly(c,Math.max(62,(rad*2.3+24)/Math.max(.55,asp)),dest)}
+  let rad=0;pts.forEach(p=>rad=Math.max(rad,p.distanceTo(c)));const asp=Math.min(1,cam.aspect||1),H=cv.clientHeight||1,eff=Math.max(.45,(H-document.querySelector('header').offsetHeight)/H);fly(c,Math.max(62,(rad*2.3+24)/Math.max(.55,asp)/eff),dest)}
  function home(){const ids=KG.nodes.map(n=>n.id);focus(ids)}
  const lastCam=new T.Matrix4();let lastFrame=0,lastT=0,labDirty=true;
  // render on demand: keep going while damping, tweens or the pulse move
@@ -912,7 +999,7 @@ function init3D(){const T=window.THREE,cv=$('gl'),lab=$('labels');
   if(amb()){SL.forEach(l=>l.rotation.y+=l.userData.sp*dt/1000);DUST.rotation.y+=.012*dt/1000;DUST.position.y=Math.sin(t/4000)*2;CLOUDS.children.forEach(m=>m.material.rotation+=m.userData.sp*dt);busy=true}
   KG.nodes.forEach((n,i)=>{const g=G[n.id],b=g.userData.b||.2;let o=b*(g.userData.dim?.12:1);if(amb()&&WOKE.has(n.id))o*=.86+.14*Math.sin(t/900+i);
    const w=WK[n.id];if(w!==undefined){const k=(t-w)/1100;if(k>=1)delete WK[n.id];else{o=Math.max(o,1-k*.5);g.scale.setScalar(size(n)*4.6*(1+1.6*Math.sin(Math.PI*k)));busy=true}}if(w!==undefined&&!WK[n.id])g.scale.setScalar(size(n)*4.6);g.material.opacity=o});
-  scene.fog.near=Math.max(10,sph.d-60);scene.fog.far=sph.d+240;r.render(scene,cam);
+  scene.fog.near=Math.max(10,sph.d-60);scene.fog.far=sph.d+Math.max(240,RX*1.7);r.render(scene,cam);
   cam.updateMatrixWorld();if(labDirty||!lastCam.equals(cam.matrixWorld)){labels();lastCam.copy(cam.matrixWorld);labDirty=false}
   if(last!==null&&SET.q==='auto'){frames.push(t-last);if(frames.length>=60){const avg=frames.reduce((a,b)=>a+b,0)/frames.length;frames=[];const lim=cap===30?50:34;if(avg>lim&&pr>1){pr=Math.max(1,pr-.5);r.setPixelRatio(pr);resize()}else if(avg>lim&&!lite){lite=true;fx()}}}
   last=t;if(busy)requestAnimationFrame(loop);else{looping=false;frames=[];lastFrame=0}}
@@ -936,7 +1023,12 @@ function init3D(){const T=window.THREE,cv=$('gl'),lab=$('labels');
  cv.addEventListener('wheel',e=>{e.preventDefault();e.stopPropagation();tw=null;if(FT){if(FT.ride&&!FT.pulled)adopt(look);FT=null}sph.d*=e.deltaY<0?.9:1.11;kick()},{passive:false});
  cv.addEventListener('webglcontextlost',e=>{e.preventDefault();V3=null;V3fail='The 3D view stopped (the graphics context was lost), so the flat map is shown.';SET.v='flat';setView('flat');note(V3fail)});
  cv.tabIndex=0;
- V3={home,focus,hl,resize,kick,quality,journey:journey3,zoom:f=>{tw=null;FT=null;sph.d*=f;kick()},wake:wake3,fx,last:null};
+ function out(cb){FT=null;RT=null;tw={a:tgt.clone(),b:tgt.clone(),da:sph.d,db:Math.min(MAXD,sph.d*3.2),t0:performance.now(),dur:560};kick();setTimeout(cb,580)}
+ function into(id,cb){if(!cen[id]){out(cb);return}FT=null;RT=null;tw={a:tgt.clone(),b:cen[id].clone(),da:sph.d,db:Math.max(14,RR[id]*.7),t0:performance.now(),dur:760};kick();setTimeout(cb,780)}
+ V3={home,focus,hl,resize,kick,quality,out,into,journey:journey3,zoom:f=>{tw=null;FT=null;sph.d*=f;kick()},wake:wake3,fx,last:null};
+ // arriving from another page of the Nebula: start far out (or inside the galaxy you came from) and fly to the view
+ try{const f=sessionStorage.getItem('kn-fly'),fr=sessionStorage.getItem('kn-from');sessionStorage.removeItem('kn-fly');sessionStorage.removeItem('kn-from');
+  if(f&&!still()){if(f==='back'&&fr&&cen[fr]){tgt.copy(cen[fr]);sph.d=Math.max(14,RR[fr]*.7)}else sph.d=Math.min(MAXD,sph.d*3.2)}}catch(e){}
  quality();wake3();fx();place();setView('3d')}
 if(SET.v==='3d')load3D();
 // ---- question bank (interview practice): self-check questions plus T-code questions built from sourced rows
