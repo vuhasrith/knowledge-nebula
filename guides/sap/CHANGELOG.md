@@ -2,6 +2,19 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 7.1.0 (2026-12-15)
+
+- Ask the guide: the search box now understands tasks in your own words ("pay a supplier", "reverse a goods receipt", "create cost center"), T-codes and Fiori app IDs. It answers with a best match, Fiori apps, run steps, topics, scenarios and setup steps, offline over all 10,638 catalog T-codes.
+- Cheat sheet per module (Run tab): one printable page with daily tasks, T-codes with their Fiori app IDs, setup steps, key tables and scenarios.
+
+## 7.0.0 (2026-12-15)
+
+- Every T-code: SAP's own catalog of 10,638 classic transactions released for the Fiori launchpad in S/4HANA 2025 FPS02 is now in the guide, grouped by module. Each module topic has an "All T-codes in this module" button on its Run tab.
+- Fiori ↔ T-code map: 773 Fiori apps are linked to the classic T-codes SAP lists for them (leading T-code first). Cards and catalog rows show the Fiori apps for a T-code; app lists show the T-codes for an app.
+- Old → New translator: type a classic T-code to see its Fiori apps and launchpad tile, or a Fiori app ID (F-number) to see its classic T-codes.
+- Every T-code in the catalog can be tapped: codes without a full card open a short card with the launchpad name, module and Fiori apps.
+- Source: SAP Fiori apps reference library (tier 1).
+
 ## 6.11.0 (2026-12-15)
 
 - Setup steps: SAP Access Control rule sets (functions, access risks, rule generation); Group reporting versions, consolidation units, hierarchies and the accounting consistency check; Project System project profile, coding mask, status profile, settlement rule strategy, network profile, network type parameters and control key; Transportation Management freight unit building rules and logistics integration profile.
