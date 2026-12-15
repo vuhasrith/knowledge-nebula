@@ -1,8 +1,18 @@
 {
  "meta": {
-  "guideVersion": "6.8.0",
+  "guideVersion": "6.9.0",
   "lastUpdated": "2026-12-15",
   "changelog": [
+   {
+    "version": "6.9.0",
+    "date": "2026-12-15",
+    "changes": [
+     "Run and Configure steps for the platform and cloud topics: SAP Fiori launchpad spaces and pages, SAP BTP entitlements, SAP HANA cockpit, SuccessFactors Admin Center and permissions, Employee Central hiring, Recruiting requisitions, Performance Management set-up, Integration Suite monitoring, API proxies, Datasphere, SAP Analytics Cloud planning models, BW/4HANA process chains, IBP Excel add-in, Access Control requests and risk analysis, ABAP Cloud projects, RAP, journal entry apps, migration cockpit, SAP Activate, Service Cloud case types, Commerce Backoffice, Emarsys templates, Business Network, key-user extensibility, Joule activation.",
+     "Overview topics with no screens of their own (S/4HANA, ECC, cloud editions, Customer Experience, Business Data Cloud, migration paths, careers) now say so and link to the topics where the work happens.",
+     "Gap report: a config step with a confirmed IMG path no longer counts as a gap just because the activity has no T-code (many IMG activities don't have one); accounting concept topics count as covered by their \"How SAP does it\" rows.",
+     "New T-code card: RSPC (process chains). Sources added: 24 SAP Learning lessons."
+    ]
+   },
    {
     "version": "6.8.0",
     "date": "2026-12-15",
@@ -429,8 +439,8 @@
    "SAP changes quickly. Always check against SAP Help and the SAP Notes for your release before configuring a real system. Tax rates and legal rules (for example India GST) change by notification, so check the official government source too.",
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
-  "contentVersion": "4.6.0",
-  "appVersion": "6.1.2",
+  "contentVersion": "4.7.0",
+  "appVersion": "6.2.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
    "config": "One needs settings or master data from the other",
@@ -477,7 +487,8 @@
    "S/4HANA on-premise & private (IMG)",
    "SAP Accounting powered by SAP HANA 1.0+",
    "SAP BTP (cloud)",
-   "SAP Business AI Platform"
+   "SAP Business AI Platform",
+   "SAP BW/4HANA"
   ],
   "centre": "s4hana",
   "ui": {
@@ -2898,6 +2909,150 @@
    "url": "https://learning.sap.com/courses/exploring-sap-sales-cloud-version-2/understanding-the-daily-tasks-of-sales-representatives",
    "tier": 2,
    "checked": "2026-12-15"
+  },
+  "L_FLP": {
+   "label": "SAP Learning: Creating SAP Fiori spaces and pages",
+   "url": "https://learning.sap.com/courses/learning-the-basics-of-sap-fiori/creating-sap-fiori-spaces-and-pages_a13f2740-7386-4c78-9f37-4248268a8b35",
+   "tier": 2,
+   "checked": "2026-12-15"
+  },
+  "L_BTPENT": {
+   "label": "SAP Learning: Provisioning and managing service entitlements (SAP BTP)",
+   "url": "https://learning.sap.com/courses/sap-btp-fundamentals-level-2-administration-security-extensibility-data-to-value/provisioning-and-managing-service-entitlements",
+   "tier": 2,
+   "checked": "2026-12-15"
+  },
+  "L_HANAT": {
+   "label": "SAP Learning: Illustrating SAP HANA administration tools",
+   "url": "https://learning.sap.com/courses/sap-hana-installation-and-administration/illustrating-sap-hana-administration-tools",
+   "tier": 2,
+   "checked": "2026-12-15"
+  },
+  "L_SFADM": {
+   "label": "SAP Learning: Getting started with administration (SAP SuccessFactors)",
+   "url": "https://learning.sap.com/courses/sap-successfactors-platform-introduction-academy/getting-started-with-administration_d25aa464-ec2a-40ed-94e5-95ef933ceabe",
+   "tier": 2,
+   "checked": "2026-12-15"
+  },
+  "L_CPIMON": {
+   "label": "SAP Learning: Monitoring in Cloud Integration",
+   "url": "https://learning.sap.com/courses/administering-sap-integration-suite/monitoring-in-cloud-integration",
+   "tier": 2,
+   "checked": "2026-12-15"
+  },
+  "L_DSPSP": {
+   "label": "SAP Learning: Outlining spaces (SAP Datasphere)",
+   "url": "https://learning.sap.com/courses/exploring-sap-datasphere-1/outlining-spaces_d111e8ef-ddc6-4dd4-91ac-4bcbced48ba2",
+   "tier": 2,
+   "checked": "2026-12-15"
+  },
+  "L_SACMOD": {
+   "label": "SAP Learning: Creating a model in SAP Analytics Cloud and checking the fact table in SAP Datasphere",
+   "url": "https://learning.sap.com/courses/performing-manual-planning-with-sap-analytics-cloud/creating-a-model-in-sap-analytics-cloud-and-checking-the-fact-table-in-sap-datasphere_de936cfd-2653-41e6-8bec-924d1abcfdc7",
+   "tier": 2,
+   "checked": "2026-12-15"
+  },
+  "L_ADTC": {
+   "label": "SAP Learning: Getting started (ABAP Cloud project in ADT)",
+   "url": "https://learning.sap.com/courses/learning-the-basics-of-abap-programming/getting-started_d7ec7027-cf0c-42b8-88be-fe80c85345f2",
+   "tier": 2,
+   "checked": "2026-12-15"
+  },
+  "L_BWT": {
+   "label": "SAP Learning: Working with SAP BW/4HANA tools",
+   "url": "https://learning.sap.com/courses/implementing-a-data-warehouse-using-sap-bw-4hana/working-with-sap-bw-4hana-tools_b736999f-bc57-4a3e-afd0-b13264c4cdb1",
+   "tier": 2,
+   "checked": "2026-12-15"
+  },
+  "L_BWPC": {
+   "label": "SAP Learning: Using process chains (SAP BW/4HANA)",
+   "url": "https://learning.sap.com/courses/implementing-a-data-warehouse-using-sap-bw-4hana/using-process-chains_b7071e55-3d5e-4a43-bd38-40e549f04918",
+   "tier": 2,
+   "checked": "2026-12-15"
+  },
+  "L_IBPX": {
+   "label": "SAP Learning: Configuring the SAP IBP add-in for Microsoft Excel",
+   "url": "https://learning.sap.com/courses/mastering-the-core-functions-in-sap-ibp/configuring-an-sap-ibp-add-in-for-microsoft-excel",
+   "tier": 2,
+   "checked": "2026-12-15"
+  },
+  "L_ACREQ": {
+   "label": "SAP Learning: Submitting an access request (SAP Access Control)",
+   "url": "https://learning.sap.com/courses/discovering-the-main-functionalities-of-sap-access-control/submitting-an-access-request_cb2e5303-cde9-45bf-a084-426270826afc",
+   "tier": 2,
+   "checked": "2026-12-15"
+  },
+  "L_ARA": {
+   "label": "SAP Learning: Analyzing access risks (SAP Access Control)",
+   "url": "https://learning.sap.com/courses/discovering-the-main-functionalities-of-sap-access-control/analyzing-access-risks_aca3e5bf-0afe-4941-a13a-800f8563b9fb",
+   "tier": 2,
+   "checked": "2026-12-15"
+  },
+  "L_APIP": {
+   "label": "SAP Learning: Building API proxies (SAP Integration Suite)",
+   "url": "https://learning.sap.com/courses/sap-integration-suite-overview/creating-a-product_fc942de6-ff7b-4263-bd2b-f33fe481bc3d",
+   "tier": 2,
+   "checked": "2026-12-15"
+  },
+  "L_ECHIRE": {
+   "label": "SAP Learning: Adding a new employee (Employee Central)",
+   "url": "https://learning.sap.com/courses/sap-successfactors-employee-central-core-administration/adding-a-new-employee",
+   "tier": 2,
+   "checked": "2026-12-15"
+  },
+  "L_SCCASE": {
+   "label": "SAP Learning: Creating a case type (SAP Service Cloud Version 2)",
+   "url": "https://learning.sap.com/courses/configuring-service-operations-in-sap-service-cloud-version-2/creating-a-case-type",
+   "tier": 2,
+   "checked": "2026-12-15"
+  },
+  "L_JOULE": {
+   "label": "SAP Learning: Activating Joule",
+   "url": "https://learning.sap.com/courses/introducing-joule/activating-joule_c2c35ec3-8a48-42e0-928d-ec61a3b951c1",
+   "tier": 2,
+   "checked": "2026-12-15"
+  },
+  "L_PGJE": {
+   "label": "SAP Learning: Creating simple documents in FI",
+   "url": "https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/creating-simple-documents-in-fi",
+   "tier": 2,
+   "checked": "2026-12-15"
+  },
+  "L_JEBR": {
+   "label": "SAP Learning: Browsing and retrieving financial documents",
+   "url": "https://learning.sap.com/learning-journeys/outlining-the-record-to-report-process-in-sap-s-4hana/browsing-and-retrieving-financial-documents_f67511c5-5003-4500-8042-49e6691eb5cb",
+   "tier": 2,
+   "checked": "2026-12-15"
+  },
+  "L_RECREQ": {
+   "label": "SAP Learning: Explaining the process to create a job requisition (SAP SuccessFactors Recruiting)",
+   "url": "https://learning.sap.com/courses/sap-successfactors-recruiting-recruiter-experience-project-team-orientation/explaining-the-process-to-create-a-job-requisition",
+   "tier": 2,
+   "checked": "2026-12-15"
+  },
+  "L_COMMBO": {
+   "label": "SAP Learning: Navigating the SAP Commerce Cloud Backoffice user interface",
+   "url": "https://learning.sap.com/courses/configuring-essential-tasks-in-sap-commerce-cloud-via-the-backoffice-administration-cockpit/navigating-the-sap-commerce-cloud-backoffice-user-interface",
+   "tier": 2,
+   "checked": "2026-12-15"
+  },
+  "L_PMADM": {
+   "label": "SAP Learning: Describing SAP SuccessFactors Performance Management",
+   "url": "https://learning.sap.com/courses/sap-successfactors-performance-management-administration/describing-sap-successfactors-performance-management",
+   "tier": 2,
+   "checked": "2026-12-15"
+  },
+  "L_KUEXT": {
+   "label": "SAP Learning: Using key-user in-app extensibility to create a custom field",
+   "url": "https://learning.sap.com/courses/implementing-sap-s-4hana-cloud-public-edition/using-key-user-in-app-extensibility-to-create-a-custom-field",
+   "tier": 2,
+   "checked": "2026-12-15"
+  },
+  "L_EMSTPL": {
+   "label": "SAP Learning: Using email templates and managing general email settings (SAP Emarsys)",
+   "url": "https://learning.sap.com/courses/getting-started-with-sap-engagement-cloud-emarsys-edition/using-email-templates-and-managing-general-email-settings_f89a237e-19de-44be-ae8a-d2596af2ec68",
+   "tier": 2,
+   "checked": "2026-12-15"
   }
  },
  "nodes": [
@@ -2983,7 +3138,24 @@
     "where": [],
     "work": [],
     "think": "An ERP rewritten for one in-memory database.",
-    "apps": []
+    "apps": [],
+    "na": {
+     "t": "S/4HANA is the whole suite: its screens and settings are on the module topics.",
+     "see": [
+      "gl",
+      "ap",
+      "ar",
+      "mm",
+      "sd",
+      "pp"
+     ],
+     "s": [
+      "L3T",
+      "SUP"
+     ],
+     "run": 1,
+     "cfg": 1
+    }
    },
    "facts": [
     {
@@ -3089,7 +3261,20 @@
     "where": [],
     "work": [],
     "think": "An OS approaching end of support.",
-    "apps": []
+    "apps": [],
+    "na": {
+     "t": "ECC is the predecessor of S/4HANA; the move is covered on the migration topics.",
+     "see": [
+      "mig",
+      "rc"
+     ],
+     "s": [
+      "SUP",
+      "NBS7"
+     ],
+     "run": 1,
+     "cfg": 1
+    }
    },
    "facts": [
     {
@@ -3166,11 +3351,75 @@
      "c": "high"
     },
     "how": null,
-    "blocks": [],
-    "where": [],
+    "blocks": [
+     [
+      "Admin tools",
+      "SAP HANA cockpit is the main web tool; SAP HANA studio is deprecated (SAP Note 2396214). DBA Cockpit and SAP Landscape Management can also be used.",
+      [
+       "L_HANAT"
+      ]
+     ]
+    ],
+    "where": [
+     [
+      "Monitor, start and stop the database, manage users and backups",
+      "",
+      "SAP HANA cockpit (web)",
+      [
+       "On-premise"
+      ],
+      [
+       "L_HANAT"
+      ]
+     ],
+     [
+      "Run SQL and browse database objects",
+      "",
+      "Database explorer (in SAP HANA cockpit)",
+      [
+       "On-premise"
+      ],
+      [
+       "L_HANAT"
+      ]
+     ],
+     [
+      "Analyse slow SQL statements",
+      "",
+      "SQL analyzer",
+      [
+       "On-premise"
+      ],
+      [
+       "L_HANAT"
+      ]
+     ],
+     [
+      "Run SQL from the command line",
+      "",
+      "hdbsql (command line)",
+      [
+       "On-premise"
+      ],
+      [
+       "L_HANAT"
+      ]
+     ]
+    ],
     "work": [],
     "think": "Transactional database and analytics column store in one engine.",
-    "apps": []
+    "apps": [],
+    "na": {
+     "t": "Database settings are administration work in the SAP HANA cockpit, so this topic has no IMG steps.",
+     "see": [
+      "s4hana"
+     ],
+     "s": [
+      "L_HANAT"
+     ],
+     "run": 0,
+     "cfg": 1
+    }
    },
    "facts": [
     {
@@ -3444,7 +3693,18 @@
        "K_DECL"
       ]
      ]
-    ]
+    ],
+    "na": {
+     "t": "Classic ABAP is development work, recorded on transports; there are no IMG settings for it.",
+     "see": [
+      "abapc"
+     ],
+     "s": [
+      "L3T"
+     ],
+     "run": 0,
+     "cfg": 1
+    }
    },
    "facts": [
     {
@@ -3510,10 +3770,85 @@
       ]
      ]
     ],
-    "where": [],
+    "where": [
+     [
+      "Create and change launchpad spaces",
+      "",
+      "Manage Launchpad Spaces",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "L_FLP"
+      ]
+     ],
+     [
+      "Create launchpad pages, sections and tiles",
+      "",
+      "Manage Launchpad Pages",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "L_FLP"
+      ]
+     ]
+    ],
     "work": [],
     "think": "A design system plus an app shell of role-based tiles.",
-    "apps": []
+    "apps": [],
+    "config": [
+     {
+      "g": "Launchpad content for a business role",
+      "rows": [
+       [
+        "Create a space",
+        "(app) Manage Launchpad Spaces",
+        "",
+        "Customer space IDs start with Z or Y, and saving asks for a customizing transport. SAP recommends one space per business role.",
+        [
+         "S/4HANA (all)"
+        ],
+        [
+         "L_FLP"
+        ]
+       ],
+       [
+        "Create pages and place tiles",
+        "(app) Manage Launchpad Pages",
+        "",
+        "SAP's guideline: 1 to 5 pages per space, 2 to 5 sections per page, 3 to 7 tiles per section, at most 25 tiles on a page.",
+        [
+         "S/4HANA (all)"
+        ],
+        [
+         "L_FLP"
+        ]
+       ],
+       [
+        "Give the space to users",
+        "(app) Role menu of the business role (PFCG)",
+        "PFCG",
+        "Users see the space only when the space and the catalog with its apps are in their role menu.",
+        [
+         "S/4HANA Private / on-premise (SAP GUI)"
+        ],
+        [
+         "L_FLP"
+        ]
+       ]
+      ]
+     }
+    ],
+    "quiz": [
+     [
+      "Where do users get a launchpad space from?",
+      "From their role: the space (and the catalog holding its apps) is added to the role menu in PFCG.",
+      [
+       "L_FLP"
+      ]
+     ]
+    ]
    },
    "facts": [
     {
@@ -3602,7 +3937,20 @@
     "where": [],
     "work": [],
     "think": "Managed single-tenant hosting versus multi-tenant SaaS.",
-    "apps": []
+    "apps": [],
+    "na": {
+     "t": "Cloud editions are commercial offerings; what changes for you is on the clean core and SAP Activate topics.",
+     "see": [
+      "clean",
+      "activate"
+     ],
+     "s": [
+      "LRG",
+      "NSAP"
+     ],
+     "run": 1,
+     "cfg": 1
+    }
    },
    "facts": [
     {
@@ -3736,10 +4084,84 @@
       ]
      ]
     ],
-    "where": [],
+    "where": [
+     [
+      "Give a subaccount services (service plan + quota)",
+      "",
+      "SAP BTP cockpit › Entitlements",
+      [
+       "SAP BTP (cloud)"
+      ],
+      [
+       "L_BTPENT"
+      ]
+     ],
+     [
+      "Create a service instance or subscribe to an application",
+      "",
+      "SAP BTP cockpit › Service Marketplace",
+      [
+       "SAP BTP (cloud)"
+      ],
+      [
+       "L_BTPENT"
+      ]
+     ],
+     [
+      "Check what is subscribed and running",
+      "",
+      "SAP BTP cockpit › Instances and Subscriptions",
+      [
+       "SAP BTP (cloud)"
+      ],
+      [
+       "L_BTPENT"
+      ]
+     ]
+    ],
     "work": [],
     "think": "SAP's platform-as-a-service.",
-    "apps": []
+    "apps": [],
+    "config": [
+     {
+      "g": "Account model and entitlements",
+      "rows": [
+       [
+        "Structure the accounts",
+        "SAP BTP cockpit › Global account › Directory (optional) › Subaccount",
+        "",
+        "Subaccounts are where services run; directories group subaccounts.",
+        [
+         "SAP BTP (cloud)"
+        ],
+        [
+         "L_BTPENT"
+        ]
+       ],
+       [
+        "Assign entitlements",
+        "SAP BTP cockpit › Global account › Entitlements",
+        "",
+        "An entitlement is a service plan with a quota. It is defined for the global account, then service plans are added to each subaccount.",
+        [
+         "SAP BTP (cloud)"
+        ],
+        [
+         "L_BTPENT"
+        ]
+       ]
+      ]
+     }
+    ],
+    "quiz": [
+     [
+      "What is a BTP entitlement?",
+      "The right to use a service plan, with a quota, assigned from the global account to subaccounts.",
+      [
+       "L_BTPENT"
+      ]
+     ]
+    ]
    },
    "facts": [
     {
@@ -3825,7 +4247,26 @@
     "where": [],
     "work": [],
     "think": "A copilot plus an agent framework that knows SAP objects.",
-    "apps": []
+    "apps": [],
+    "config": [
+     {
+      "g": "Activation",
+      "rows": [
+       [
+        "Activate Joule",
+        "(app) SAP for Me › Portfolio and Products dashboard",
+        "",
+        "A short guided activation; SAP then sets up SAP BTP, the application integrations, and identity and roles.",
+        [
+         "Cloud (SaaS)"
+        ],
+        [
+         "L_JOULE"
+        ]
+       ]
+      ]
+     }
+    ]
    },
    "facts": [
     {
@@ -3916,10 +4357,75 @@
       ]
      ]
     ],
-    "where": [],
+    "where": [
+     [
+      "Add a custom field",
+      "",
+      "Custom Fields",
+      [
+       "Cloud editions (public)"
+      ],
+      [
+       "L_KUEXT"
+      ]
+     ],
+     [
+      "Move or hide fields on a screen",
+      "",
+      "Adapt UI (user menu)",
+      [
+       "Cloud editions (public)"
+      ],
+      [
+       "L_KUEXT"
+      ]
+     ],
+     [
+      "See all extensions and export them",
+      "",
+      "Extensibility Inventory",
+      [
+       "Cloud editions (public)"
+      ],
+      [
+       "L_KUEXT"
+      ]
+     ]
+    ],
     "work": [],
     "think": "Don't fork the framework; use plugins and public APIs.",
-    "apps": []
+    "apps": [],
+    "config": [
+     {
+      "g": "Key-user extension of a screen",
+      "rows": [
+       [
+        "Create the field and choose where it is used",
+        "(app) Custom Fields",
+        "",
+        "Make the field available to related apps, reports, email and form templates and APIs, then Save and Publish (can take up to 30 minutes).",
+        [
+         "Cloud editions (public)"
+        ],
+        [
+         "L_KUEXT"
+        ]
+       ],
+       [
+        "Put the field on the screen",
+        "(app) Adapt UI",
+        "",
+        "Needs the Administrator or Extensibility Specialist role; activate a new app version, then publish it to the transport log.",
+        [
+         "Cloud editions (public)"
+        ],
+        [
+         "L_KUEXT"
+        ]
+       ]
+      ]
+     }
+    ]
    },
    "facts": [
     {
@@ -5156,7 +5662,41 @@
      ],
      "c": "medium"
     },
-    "where": [],
+    "where": [
+     [
+      "Post a G/L journal entry",
+      "",
+      "Post General Journal Entries",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "L_PGJE"
+      ]
+     ],
+     [
+      "Research one journal entry by document number",
+      "",
+      "Manage Journal Entries",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "L_JEBR"
+      ]
+     ],
+     [
+      "See the line items of an account",
+      "",
+      "Display Line Items in General Ledger",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "L_JEBR"
+      ]
+     ]
+    ],
     "work": [
      {
       "t": "Custom reports that read old FI or CO tables must be checked during conversion.",
@@ -21592,10 +22132,29 @@
       [
        "LSF"
       ]
+     ],
+     [
+      "Admin Center and Provisioning",
+      "Admin Center is the customer's central admin entry point. Provisioning is a back-end tool that customers can't access.",
+      [
+       "L_SFADM"
+      ]
      ]
     ],
     "change": null,
-    "where": [],
+    "where": [
+     [
+      "Open any admin tool",
+      "",
+      "Admin Center › Action Search",
+      [
+       "Cloud (SaaS)"
+      ],
+      [
+       "L_SFADM"
+      ]
+     ]
+    ],
     "work": [
      {
       "t": "SAP puts its HR innovation into SuccessFactors; the on-premise HCM for S/4HANA gets optimisation but no major new functions.",
@@ -21608,7 +22167,37 @@
     ],
     "think": "An HR SaaS suite with a shared employee record at its centre.",
     "apps": [],
-    "config": [],
+    "config": [
+     {
+      "g": "Role-based permissions",
+      "rows": [
+       [
+        "Create permission roles",
+        "(app) Manage Permission Roles",
+        "",
+        "A role bundles the permissions a set of users gets.",
+        [
+         "Cloud (SaaS)"
+        ],
+        [
+         "L_SFADM"
+        ]
+       ],
+       [
+        "Create permission groups",
+        "(app) Manage Permission Groups",
+        "",
+        "Groups of users that roles are granted to.",
+        [
+         "Cloud (SaaS)"
+        ],
+        [
+         "L_SFADM"
+        ]
+       ]
+      ]
+     }
+    ],
     "arch": [
      {
       "t": "Integration options between SuccessFactors and S/4HANA: core hybrid (EC master, payroll and time in S/4HANA), side-by-side (each holds part of the workforce) and full cloud (all HR in EC, S/4HANA only for non-HR).",
@@ -21701,10 +22290,40 @@
       [
        "LEC"
       ]
+     ],
+     [
+      "New hire and duplicates",
+      "If the new hire matches an existing active or inactive employee, the system offers Accept Match, Rehire with new employment, or Ignore Matches. The New Hire Request then goes to its approvers.",
+      [
+       "L_ECHIRE"
+      ]
      ]
     ],
     "change": null,
-    "where": [],
+    "where": [
+     [
+      "Hire a new employee (identity, personal, job, compensation)",
+      "",
+      "Add New Employee",
+      [
+       "Cloud (SaaS)"
+      ],
+      [
+       "L_ECHIRE"
+      ]
+     ],
+     [
+      "Follow up hires still waiting",
+      "",
+      "Manage Pending Hires",
+      [
+       "Cloud (SaaS)"
+      ],
+      [
+       "L_ECHIRE"
+      ]
+     ]
+    ],
     "work": [
      {
       "t": "Link foundation objects (for example business unit to cost center) so users only see valid combinations.",
@@ -21881,11 +22500,53 @@
      ]
     ],
     "change": null,
-    "where": [],
+    "where": [
+     [
+      "Create a job requisition (copy, from families and roles, or blank)",
+      "",
+      "Recruiting › Job Requisitions",
+      [
+       "Cloud (SaaS)"
+      ],
+      [
+       "L_RECREQ"
+      ]
+     ]
+    ],
     "work": [],
     "think": "An applicant tracking system with a welcome workflow attached.",
     "apps": [],
-    "config": [],
+    "config": [
+     {
+      "g": "Requisitions",
+      "rows": [
+       [
+        "Approval route for requisitions",
+        "(app) Manage Route Maps",
+        "",
+        "Every new requisition follows a route map that sets the approval steps and who approves.",
+        [
+         "Cloud (SaaS)"
+        ],
+        [
+         "L_RECREQ"
+        ]
+       ],
+       [
+        "Job posting header and footer",
+        "(app) Admin Center",
+        "",
+        "Separate header and footer text for internal and external postings.",
+        [
+         "Cloud (SaaS)"
+        ],
+        [
+         "L_RECREQ"
+        ]
+       ]
+      ]
+     }
+    ],
     "arch": [
      {
       "t": "Recruiting hands hirable candidates to Onboarding, carrying the candidate data over; Onboarding uses the Employee Central data model, and its data is exported to Learning so new hires can take courses before day one.",
@@ -21993,11 +22654,100 @@
      ]
     ],
     "change": null,
-    "where": [],
+    "where": [
+     [
+      "Track direct reports' review progress",
+      "",
+      "Performance › Team Overview",
+      [
+       "Cloud (SaaS)"
+      ],
+      [
+       "L_PMADM"
+      ]
+     ],
+     [
+      "Compare and rate a team on the same dimensions",
+      "",
+      "Stack Ranker (Team Rater)",
+      [
+       "Cloud (SaaS)"
+      ],
+      [
+       "L_PMADM"
+      ]
+     ]
+    ],
     "work": [],
     "think": "OKRs, reviews, pay cycles and a training catalogue in one place.",
     "apps": [],
-    "config": [],
+    "config": [
+     {
+      "g": "Performance reviews",
+      "rows": [
+       [
+        "Review form templates",
+        "(app) Manage Templates",
+        "",
+        "Templates hold the form layout, sections and workflow: what is shown (such as goals), what is collected (ratings, comments) and who gives feedback.",
+        [
+         "Cloud (SaaS)"
+        ],
+        [
+         "L_PMADM"
+        ]
+       ],
+       [
+        "Route maps",
+        "(app) Manage Route Maps",
+        "",
+        "The stages each form passes through; admins can change route maps of forms in progress.",
+        [
+         "Cloud (SaaS)"
+        ],
+        [
+         "L_PMADM"
+        ]
+       ],
+       [
+        "Rating scales",
+        "(app) Rating Scales",
+        "",
+        "The scale used for ratings on the forms.",
+        [
+         "Cloud (SaaS)"
+        ],
+        [
+         "L_PMADM"
+        ]
+       ],
+       [
+        "Launch the review forms",
+        "(app) Launch Forms",
+        "",
+        "Launch now or schedule for later.",
+        [
+         "Cloud (SaaS)"
+        ],
+        [
+         "L_PMADM"
+        ]
+       ],
+       [
+        "Switch features on or off",
+        "(app) Admin Center › Performance Management Feature Settings",
+        "",
+        "Turns Performance Management features on or off.",
+        [
+         "Cloud (SaaS)"
+        ],
+        [
+         "L_PMADM"
+        ]
+       ]
+      ]
+     }
+    ],
     "arch": [
      {
       "t": "Talent modules reuse the Employee Central person record; Learning receives onboarding data on a schedule so courses can be assigned to new hires.",
@@ -22749,7 +23499,19 @@
      ]
     ],
     "change": null,
-    "where": [],
+    "where": [
+     [
+      "Supplier confirms the order and submits the invoice",
+      "",
+      "SAP Business Network",
+      [
+       "Cloud (SaaS)"
+      ],
+      [
+       "LBN"
+      ]
+     ]
+    ],
     "work": [],
     "think": "An EDI hub in the cloud between buyers and suppliers.",
     "apps": [],
@@ -22774,7 +23536,18 @@
        "L_BNPO"
       ]
      ]
-    ]
+    ],
+    "na": {
+     "t": "Which supplier gets an order follows the buyer's trading relationships and supplier contacts in SAP Ariba Buying and Invoicing.",
+     "see": [
+      "ariba"
+     ],
+     "s": [
+      "LBN"
+     ],
+     "run": 0,
+     "cfg": 1
+    }
    },
    "facts": [],
    "archive": [],
@@ -23150,7 +23923,21 @@
       "c": "medium"
      }
     ],
-    "quiz": []
+    "quiz": [],
+    "na": {
+     "t": "Customer Experience is a family of products: the screens are on each product's topic.",
+     "see": [
+      "salesc",
+      "servc",
+      "comm",
+      "emarsys"
+     ],
+     "s": [
+      "LCX"
+     ],
+     "run": 1,
+     "cfg": 1
+    }
    },
    "facts": [],
    "archive": [],
@@ -23276,11 +24063,41 @@
      ]
     ],
     "change": null,
-    "where": [],
+    "where": [
+     [
+      "Work a case through its phases and steps",
+      "",
+      "Case (guided by its case type)",
+      [
+       "Cloud (SaaS)"
+      ],
+      [
+       "L_SCCASE"
+      ]
+     ]
+    ],
     "work": [],
     "think": "A help-desk system for customers.",
     "apps": [],
-    "config": [],
+    "config": [
+     {
+      "g": "Cases",
+      "rows": [
+       [
+        "Create a case type",
+        "Settings › All Settings › Case Types",
+        "",
+        "Copy the Sample Case Type, add phases, steps, approvals and automated flows, then set it Active. Change an active type with Create New Version.",
+        [
+         "Cloud (SaaS)"
+        ],
+        [
+         "L_SCCASE"
+        ]
+       ]
+      ]
+     }
+    ],
     "arch": [
      {
       "t": "Service Cloud V2 with S/4HANA: a case can create a service order in S/4HANA, updated from either side; service quotations are created in S/4HANA and accepted or rejected in the cloud.",
@@ -23329,11 +24146,41 @@
      ]
     ],
     "change": null,
-    "where": [],
+    "where": [
+     [
+      "Manage products, content, customers, orders, workflows and cron jobs",
+      "",
+      "Backoffice",
+      [
+       "Cloud (SaaS)"
+      ],
+      [
+       "L_COMMBO"
+      ]
+     ]
+    ],
     "work": [],
     "think": "An e-commerce platform wired to the ERP.",
     "apps": [],
-    "config": [],
+    "config": [
+     {
+      "g": "Backoffice administration",
+      "rows": [
+       [
+        "Access rights, data validation, workflows",
+        "(app) Backoffice › Administration Cockpit",
+        "",
+        "Administrators set access rights, data validation and workflows such as product approval.",
+        [
+         "Cloud (SaaS)"
+        ],
+        [
+         "L_COMMBO"
+        ]
+       ]
+      ]
+     }
+    ],
     "arch": [
      {
       "t": "SAP's preferred ways to connect Commerce Cloud and S/4HANA Cloud are Integration APIs and SAP Cloud Integration, with SAP integration modules per use case.",
@@ -23381,7 +24228,19 @@
      ]
     ],
     "change": null,
-    "where": [],
+    "where": [
+     [
+      "Create and manage email templates",
+      "",
+      "Content › Block-Based Templates",
+      [
+       "Cloud (SaaS)"
+      ],
+      [
+       "L_EMSTPL"
+      ]
+     ]
+    ],
     "work": [],
     "think": "A marketing automation tool.",
     "apps": [],
@@ -23478,7 +24337,52 @@
      ]
     ],
     "change": null,
-    "where": [],
+    "where": [
+     [
+      "Plan in Excel: open a planning view from a template",
+      "",
+      "SAP IBP Excel add-in › New View › From Template",
+      [
+       "Cloud (SaaS)"
+      ],
+      [
+       "L_IBPX"
+      ]
+     ],
+     [
+      "Save, simulate or refresh plan data",
+      "",
+      "SAP IBP Excel add-in › Save Data / Simulate / Refresh",
+      [
+       "Cloud (SaaS)"
+      ],
+      [
+       "L_IBPX"
+      ]
+     ],
+     [
+      "Run or schedule planning algorithms",
+      "",
+      "Application Jobs",
+      [
+       "Cloud (SaaS)"
+      ],
+      [
+       "L_IBPX"
+      ]
+     ],
+     [
+      "Reusable filters",
+      "",
+      "Planning Filters",
+      [
+       "Cloud (SaaS)"
+      ],
+      [
+       "L_IBPX"
+      ]
+     ]
+    ],
     "work": [
      {
       "t": "IBP exchanges master, order and point-of-sale data with SAP and third-party systems.",
@@ -23490,7 +24394,38 @@
      }
     ],
     "think": "A planning model and solver that sits above the ERP.",
-    "apps": []
+    "apps": [],
+    "config": [
+     {
+      "g": "Excel add-in",
+      "rows": [
+       [
+        "Create a connection",
+        "(app) SAP IBP tab › Log On Connection › Connection Manager › Create",
+        "",
+        "Connection name, server URL and user, then the planning area (for example ZUNIFIED).",
+        [
+         "Cloud (SaaS)"
+        ],
+        [
+         "L_IBPX"
+        ]
+       ],
+       [
+        "User settings per connection",
+        "(app) SAP IBP tab › About › Settings › User Settings",
+        "",
+        "Language, time zone, currency and unit of measure, for that connection only.",
+        [
+         "Cloud (SaaS)"
+        ],
+        [
+         "L_IBPX"
+        ]
+       ]
+      ]
+     }
+    ]
    },
    "facts": [],
    "archive": [],
@@ -24589,10 +25524,51 @@
       [
        "LIAG"
       ]
+     ],
+     [
+      "From request to provisioning",
+      "An access request runs a real-time risk analysis, then a multistage, multipath (MSMP) approval workflow. After the last approval the access is provisioned in the target systems automatically.",
+      [
+       "L_ACREQ"
+      ]
      ]
     ],
     "change": null,
-    "where": [],
+    "where": [
+     [
+      "Request access (roles), see risks before submitting",
+      "",
+      "Access Request",
+      [
+       "On-premise"
+      ],
+      [
+       "L_ACREQ"
+      ]
+     ],
+     [
+      "Check SoD violations by user, role or profile",
+      "",
+      "Risk Violation dashboard",
+      [
+       "On-premise"
+      ],
+      [
+       "L_ARA"
+      ]
+     ],
+     [
+      "Real-time risk analysis by user or role (and simulation)",
+      "",
+      "Access Risk Analysis ad-hoc reports",
+      [
+       "On-premise"
+      ],
+      [
+       "L_ARA"
+      ]
+     ]
+    ],
     "work": [
      {
       "t": "Choose Access Control when you need heavy customisation on-premise; IAG trades flexibility for a SaaS model that also reaches cloud apps.",
@@ -25092,6 +26068,13 @@
       [
        "LABAP"
       ]
+     ],
+     [
+      "Project types in ADT",
+      "Eclipse is not part of the ABAP system: each connection is a project. ABAP Projects connect to on-premise systems, ABAP Cloud Projects to SAP BTP ABAP environment or S/4HANA Cloud.",
+      [
+       "L_ADTC"
+      ]
      ]
     ],
     "change": {
@@ -25106,7 +26089,19 @@
      ],
      "c": "medium"
     },
-    "where": [],
+    "where": [
+     [
+      "Connect Eclipse to an ABAP Cloud system",
+      "",
+      "ADT › File › New › ABAP Cloud Project (service key)",
+      [
+       "SAP BTP (cloud)"
+      ],
+      [
+       "L_ADTC"
+      ]
+     ]
+    ],
     "work": [
      {
       "t": "New custom code should be written in ABAP Cloud where possible, so that upgrades do not break it.",
@@ -25121,7 +26116,25 @@
     ],
     "think": "A typed, database-centric business language; ABAP Cloud is like coding only against a vendor's public SDK.",
     "apps": [],
-    "config": [],
+    "config": [
+     {
+      "g": "ABAP environment on SAP BTP",
+      "rows": [
+       [
+        "Create the ABAP environment and a service key",
+        "SAP BTP cockpit › Subaccount › Instances and Subscriptions",
+        "",
+        "The service key (JSON) is what ADT uses to log on to the system.",
+        [
+         "SAP BTP (cloud)"
+        ],
+        [
+         "L_ADTC"
+        ]
+       ]
+      ]
+     }
+    ],
     "arch": [
      {
       "t": "ABAP Cloud is a restricted ABAP: no Dynpros or Web Dynpro, no obsolete statements, no direct SELECTs on SAP tables. You build with CDS and Fiori, develop only in ABAP Development Tools for Eclipse, and compiler, runtime and ATC checks enforce the rules.",
@@ -25228,7 +26241,19 @@
      ]
     ],
     "change": null,
-    "where": [],
+    "where": [
+     [
+      "Define a CDS view",
+      "",
+      "Data definition (in ADT)",
+      [
+       "SAP BTP (cloud)"
+      ],
+      [
+       "LRAP"
+      ]
+     ]
+    ],
     "work": [],
     "think": "SQL views plus semantic annotations, defined in code and versioned like code.",
     "apps": [],
@@ -25263,7 +26288,18 @@
        "L_CDSAC"
       ]
      ]
-    ]
+    ],
+    "na": {
+     "t": "CDS views are development objects, so there are no configuration steps.",
+     "see": [
+      "rap"
+     ],
+     "s": [
+      "LRAP"
+     ],
+     "run": 0,
+     "cfg": 1
+    }
    },
    "facts": [],
    "archive": [],
@@ -25355,7 +26391,52 @@
      ]
     ],
     "change": null,
-    "where": [],
+    "where": [
+     [
+      "1. Data model",
+      "",
+      "CDS data definitions",
+      [
+       "SAP BTP (cloud)"
+      ],
+      [
+       "LRAP"
+      ]
+     ],
+     [
+      "2. Behaviour",
+      "",
+      "Behavior definition + behavior pool (class BP_…)",
+      [
+       "SAP BTP (cloud)"
+      ],
+      [
+       "LRAP"
+      ]
+     ],
+     [
+      "3. Expose",
+      "",
+      "Service definition",
+      [
+       "SAP BTP (cloud)"
+      ],
+      [
+       "LRAP"
+      ]
+     ],
+     [
+      "4. Protocol and preview",
+      "",
+      "Service binding (OData V2 or V4, UI or Web API) › Preview",
+      [
+       "SAP BTP (cloud)"
+      ],
+      [
+       "LRAP"
+      ]
+     ]
+    ],
     "work": [],
     "think": "A full-stack framework: ORM-like models, a behaviour layer, and auto-generated REST (OData) endpoints.",
     "apps": [],
@@ -25392,7 +26473,16 @@
        "L_RAPDR"
       ]
      ]
-    ]
+    ],
+    "na": {
+     "t": "RAP is a way of building, not a setting: there is nothing to configure.",
+     "see": [],
+     "s": [
+      "LRAP"
+     ],
+     "run": 0,
+     "cfg": 1
+    }
    },
    "facts": [],
    "archive": [],
@@ -25688,7 +26778,19 @@
      ]
     ],
     "change": null,
-    "where": [],
+    "where": [
+     [
+      "Monitor integrations and APIs",
+      "",
+      "Integration Suite › Monitor › Integrations and APIs",
+      [
+       "SAP BTP (cloud)"
+      ],
+      [
+       "L_CPIMON"
+      ]
+     ]
+    ],
     "work": [],
     "think": "An iPaaS (like MuleSoft or Boomi) with an API gateway and an event broker.",
     "apps": [],
@@ -25874,7 +26976,19 @@
      ]
     ],
     "change": null,
-    "where": [],
+    "where": [
+     [
+      "Check the status of processed messages",
+      "",
+      "Monitor › Integrations and APIs › Message Processing",
+      [
+       "SAP BTP (cloud)"
+      ],
+      [
+       "L_CPIMON"
+      ]
+     ]
+    ],
     "work": [],
     "think": "A visual ETL / message-routing pipeline.",
     "apps": [],
@@ -25899,7 +27013,18 @@
        "L_CPI"
       ]
      ]
-    ]
+    ],
+    "na": {
+     "t": "Connection set-up for S/4HANA is on the Integration Suite topic.",
+     "see": [
+      "is"
+     ],
+     "s": [
+      "LIS"
+     ],
+     "run": 0,
+     "cfg": 1
+    }
    },
    "facts": [],
    "archive": [],
@@ -25968,11 +27093,53 @@
      ]
     ],
     "change": null,
-    "where": [],
+    "where": [
+     [
+      "Create, deploy and test API proxies",
+      "",
+      "Integration Suite › Design › APIs",
+      [
+       "SAP BTP (cloud)"
+      ],
+      [
+       "L_APIP"
+      ]
+     ]
+    ],
     "work": [],
     "think": "An API gateway like Apigee or Kong.",
     "apps": [],
-    "config": [],
+    "config": [
+     {
+      "g": "API proxies",
+      "rows": [
+       [
+        "Create an API proxy",
+        "Integration Suite › Design › APIs › Create",
+        "",
+        "Start from an API provider (discover a service), a URL (REST or SOAP) or a copy of another proxy; or write OpenAPI in the API Designer, or import a .zip or .json file.",
+        [
+         "SAP BTP (cloud)"
+        ],
+        [
+         "L_APIP"
+        ]
+       ],
+       [
+        "Deploy the proxy",
+        "Integration Suite › Design › APIs › (proxy) › Deploy",
+        "",
+        "A proxy can be used and tested only after it is deployed.",
+        [
+         "SAP BTP (cloud)"
+        ],
+        [
+         "L_APIP"
+        ]
+       ]
+      ]
+     }
+    ],
     "arch": [
      {
       "t": "API Management wraps a back-end API in an API proxy with its own URL. Policies change requests and responses (for example security and throttling); products bundle proxies for consumers, who find them in the Developer Hub. API providers point at the back-end systems.",
@@ -26127,7 +27294,18 @@
        "H_RFC"
       ]
      ]
-    ]
+    ],
+    "na": {
+     "t": "RFC destinations are created in SM59, listed on the Run tab.",
+     "see": [
+      "is"
+     ],
+     "s": [
+      "LRFC"
+     ],
+     "run": 0,
+     "cfg": 1
+    }
    },
    "facts": [],
    "archive": [],
@@ -26481,7 +27659,21 @@
        "N_BDC"
       ]
      ]
-    ]
+    ],
+    "na": {
+     "t": "SAP Business Data Cloud bundles other products: the screens are on their topics.",
+     "see": [
+      "dsp",
+      "sac",
+      "bw"
+     ],
+     "s": [
+      "LBWDS",
+      "LBDC"
+     ],
+     "run": 1,
+     "cfg": 1
+    }
    },
    "facts": [],
    "archive": [],
@@ -26563,10 +27755,51 @@
       [
        "LBWDS"
       ]
+     ],
+     [
+      "Space rules",
+      "Space ID: up to 20 characters, upper-case A–Z, 0–9 and underscore, and it can't be changed. Storage is SAP HANA database or data lake files; priority 1 to 8 (default 5). Users work in a space through scoped roles.",
+      [
+       "L_DSPSP"
+      ]
      ]
     ],
     "change": null,
-    "where": [],
+    "where": [
+     [
+      "Create and manage spaces",
+      "",
+      "Space Management",
+      [
+       "Cloud (SaaS)"
+      ],
+      [
+       "L_DSPSP"
+      ]
+     ],
+     [
+      "Build tables, views and models",
+      "",
+      "Data Builder",
+      [
+       "Cloud (SaaS)"
+      ],
+      [
+       "L_SACMOD"
+      ]
+     ],
+     [
+      "Look at the data in a table or view",
+      "",
+      "Data Viewer",
+      [
+       "Cloud (SaaS)"
+      ],
+      [
+       "L_SACMOD"
+      ]
+     ]
+    ],
     "work": [],
     "think": "A cloud data warehouse with a semantic layer and federation.",
     "apps": [],
@@ -26751,7 +27984,63 @@
      ]
     ],
     "change": null,
-    "where": [],
+    "where": [
+     [
+      "Model data flows, data acquisition and queries",
+      "",
+      "BW Modeling Tools (Eclipse)",
+      [
+       "SAP BW/4HANA"
+      ],
+      [
+       "L_BWT"
+      ]
+     ],
+     [
+      "Admin and operations, process chains",
+      "",
+      "SAP BW/4HANA Cockpit (web)",
+      [
+       "SAP BW/4HANA"
+      ],
+      [
+       "L_BWT"
+      ]
+     ],
+     [
+      "Maintain process chains",
+      "RSPC",
+      "",
+      [
+       "SAP BW/4HANA"
+      ],
+      [
+       "L_BWPC"
+      ]
+     ],
+     [
+      "Admin tasks not yet in the cockpit",
+      "RSMON",
+      "",
+      [
+       "SAP BW/4HANA"
+      ],
+      [
+       "L_BWT"
+      ]
+     ],
+     [
+      "See and start process chain runs",
+      "",
+      "Process Chain Runs",
+      [
+       "SAP BW/4HANA"
+      ],
+      [
+       "L_BWPC"
+      ]
+     ]
+    ],
     "work": [
      {
       "t": "As of 2026-12, SAP plans BW/4HANA maintenance until 2040; SAP BW 7.5 follows SAP Business Suite 7: mainstream maintenance to the end of 2027, optional extended maintenance to the end of 2030.",
@@ -26767,7 +28056,37 @@
     ],
     "think": "A classic Kimball-style warehouse with SAP-delivered extractors.",
     "apps": [],
-    "config": [],
+    "config": [
+     {
+      "g": "Process chains",
+      "rows": [
+       [
+        "Schedule a chain",
+        "(app) Start process of the chain",
+        "",
+        "Start on activation, at a set time or after an event; for complex schedules use function module RSPC_API_CHAIN_START or the SAP Scheduling Framework.",
+        [
+         "SAP BW/4HANA"
+        ],
+        [
+         "L_BWPC"
+        ]
+       ],
+       [
+        "Restart behaviour of process types",
+        "(app) Settings › Maintain Process Types",
+        "",
+        "Repair re-runs the same instance, Repeat creates a new one. Don't change SAP's own process types.",
+        [
+         "SAP BW/4HANA"
+        ],
+        [
+         "L_BWPC"
+        ]
+       ]
+      ]
+     }
+    ],
     "arch": [
      {
       "t": "BW/4HANA data flow: DataSource (field structure, no data) → transformation → DTP (the load you execute) → DataStore object (advanced): staging type as corporate memory, standard type for reporting → CompositeProvider (virtual union or join) → BW query. Load master data first.",
@@ -26796,6 +28115,13 @@
       "The DTP (data transfer process).",
       [
        "L_BW"
+      ]
+     ],
+     [
+      "Repair or Repeat: which creates a new process instance?",
+      "Repeat. Repair runs the same instance again.",
+      [
+       "L_BWPC"
       ]
      ]
     ]
@@ -26840,11 +28166,52 @@
      ]
     ],
     "change": null,
-    "where": [],
+    "where": [
+     [
+      "Create a planning model",
+      "",
+      "Modeler",
+      [
+       "Cloud (SaaS)"
+      ],
+      [
+       "L_SACMOD"
+      ]
+     ],
+     [
+      "Build stories on the model",
+      "",
+      "Stories",
+      [
+       "Cloud (SaaS)"
+      ],
+      [
+       "L_SACMOD"
+      ]
+     ]
+    ],
     "work": [],
     "think": "A BI tool with budgeting and planning built in.",
     "apps": [],
-    "config": [],
+    "config": [
+     {
+      "g": "Seamless planning",
+      "rows": [
+       [
+        "Keep plan data in SAP Datasphere",
+        "(app) Modeler › new model with a SAP Datasphere space as storage",
+        "",
+        "Seamless planning stores the model's data in a Datasphere space; SAC must run on SAP HANA Cloud.",
+        [
+         "Cloud (SaaS)"
+        ],
+        [
+         "L_SACMOD"
+        ]
+       ]
+      ]
+     }
+    ],
     "arch": [
      {
       "t": "Import models copy data into SAC: you can transform and combine sources, and they are required for planning. Live models leave data in the source (S/4HANA queries or CDS views, BW queries, HANA views) for real-time reporting, with the source's security, but without model-level transformations.",
@@ -27616,7 +28983,22 @@
        "M_PATHS"
       ]
      ]
-    ]
+    ],
+    "na": {
+     "t": "The migration steps are on the topics for each path and tool.",
+     "see": [
+      "dmc",
+      "rc",
+      "greenf",
+      "sdt",
+      "activate"
+     ],
+     "s": [
+      "M_PATHS"
+     ],
+     "run": 1,
+     "cfg": 1
+    }
    },
    "facts": [],
    "archive": [],
@@ -27720,7 +29102,19 @@
        "M_PATHS"
       ]
      ]
-    ]
+    ],
+    "na": {
+     "t": "A new implementation is a project approach; the tools are on the migration cockpit and SAP Activate topics.",
+     "see": [
+      "dmc",
+      "activate"
+     ],
+     "s": [
+      "M_PATHS"
+     ],
+     "run": 1,
+     "cfg": 1
+    }
    },
    "facts": [],
    "archive": [],
@@ -28029,7 +29423,20 @@
        "M_SDT"
       ]
      ]
-    ]
+    ],
+    "na": {
+     "t": "Selective data transition is a project approach with partner or SAP tools.",
+     "see": [
+      "mig",
+      "dmc"
+     ],
+     "s": [
+      "M_SDT",
+      "M_PATHS"
+     ],
+     "run": 1,
+     "cfg": 1
+    }
    },
    "facts": [],
    "archive": [],
@@ -28144,7 +29551,19 @@
        "M_SIC"
       ]
      ]
-    ]
+    ],
+    "na": {
+     "t": "The Readiness Check and simplification item check are reports you run; they have no configuration.",
+     "see": [
+      "mig"
+     ],
+     "s": [
+      "M_CONV",
+      "M_SIC"
+     ],
+     "run": 0,
+     "cfg": 1
+    }
    },
    "facts": [],
    "archive": [],
@@ -28412,7 +29831,25 @@
     "work": [],
     "think": "A bulk import wizard with templates, value mapping and dry-run validation.",
     "apps": [],
-    "config": [],
+    "config": [
+     {
+      "g": "Migration project",
+      "rows": [
+       [
+        "Choose the transfer method",
+        "(app) Migrate Your Data › create migration project",
+        "",
+        "Files or staging tables (templates in XML or CSV), or direct transfer from the source system over RFC.",
+        [
+         "S/4HANA (all)"
+        ],
+        [
+         "M_DMC"
+        ]
+       ]
+      ]
+     }
+    ],
     "arch": [
      {
       "t": "Authorisation for each migration object is usually the same business role as the app for creating that data by hand, so plan migration roles per object.",
@@ -28503,10 +29940,29 @@
       [
        "M_ACT"
       ]
+     ],
+     [
+      "What happens in each phase",
+      "Prepare: scope document, work breakdown structure, project plans. Explore: fit-to-standard workshops in seven activities, from setting reference values to planning sprints. Realize: waves of 1–3 months made of 2–4 week sprints. Deploy: cutover on the last weekend before go-live, then hypercare. Run: SAP's sixteen standards for operations.",
+      [
+       "M_ACT"
+      ]
      ]
     ],
     "change": null,
-    "where": [],
+    "where": [
+     [
+      "Get the cutover template (Deploy phase)",
+      "",
+      "SAP Activate Roadmap Viewer",
+      [
+       "All releases"
+      ],
+      [
+       "M_ACT"
+      ]
+     ]
+    ],
     "work": [],
     "think": "An agile delivery framework with ERP-specific phases and templates.",
     "apps": [],
@@ -28531,7 +29987,16 @@
        "M_ACT"
       ]
      ]
-    ]
+    ],
+    "na": {
+     "t": "SAP Activate is a method, so it has no configuration.",
+     "see": [],
+     "s": [
+      "M_ACT"
+     ],
+     "run": 0,
+     "cfg": 1
+    }
    },
    "facts": [],
    "archive": [],
@@ -28639,7 +30104,16 @@
        "M_CERT"
       ]
      ]
-    ]
+    ],
+    "na": {
+     "t": "This topic is about careers and certification, not about a system.",
+     "see": [],
+     "s": [
+      "M_CERT"
+     ],
+     "run": 1,
+     "cfg": 1
+    }
    },
    "facts": [],
    "archive": [],
@@ -41061,6 +42535,30 @@
    ],
    "v": [
     "ECC 6.0 → S/4HANA"
+   ]
+  },
+  "RSPC": {
+   "t": "Process chain maintenance",
+   "what": "Builds and changes process chains: a start process followed by application and collection processes that load and process data in order.",
+   "how": [
+    "Create the chain with a start process (immediately, at a set time, or after an event).",
+    "Add the application processes, such as loads, and collection processes that wait for several predecessors.",
+    "Activate and schedule; follow the runs in the Process Chain Runs app (yellow active, green done, red error)."
+   ],
+   "why": "Data loads and follow-up steps run unattended and in the right order every night.",
+   "changes": [
+    [
+     "Status",
+     "Chain definition and its run logs. Failed steps can be repaired (same instance) or repeated (new instance)."
+    ]
+   ],
+   "ed": "In SAP BW/4HANA most chain work is also possible in the SAP BW/4HANA Cockpit apps.",
+   "s": [
+    "L_BWPC",
+    "L_BWT"
+   ],
+   "v": [
+    "SAP BW/4HANA"
    ]
   }
  },

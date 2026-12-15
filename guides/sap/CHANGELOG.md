@@ -2,6 +2,13 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 6.9.0 (2026-12-15)
+
+- Run and Configure steps for the platform and cloud topics: SAP Fiori launchpad spaces and pages, SAP BTP entitlements, SAP HANA cockpit, SuccessFactors Admin Center and permissions, Employee Central hiring, Recruiting requisitions, Performance Management set-up, Integration Suite monitoring, API proxies, Datasphere, SAP Analytics Cloud planning models, BW/4HANA process chains, IBP Excel add-in, Access Control requests and risk analysis, ABAP Cloud projects, RAP, journal entry apps, migration cockpit, SAP Activate, Service Cloud case types, Commerce Backoffice, Emarsys templates, Business Network, key-user extensibility, Joule activation.
+- Overview topics with no screens of their own (S/4HANA, ECC, cloud editions, Customer Experience, Business Data Cloud, migration paths, careers) now say so and link to the topics where the work happens.
+- Gap report: a config step with a confirmed IMG path no longer counts as a gap just because the activity has no T-code (many IMG activities don't have one); accounting concept topics count as covered by their "How SAP does it" rows.
+- New T-code card: RSPC (process chains). Sources added: 24 SAP Learning lessons.
+
 ## 6.8.0 (2026-12-15)
 
 - Every T-code on a Run row in the guide now has a card: 40 more for ABAP development (SE11, SE38, SE37, SE24, SE80, SM30, forms), organisational setup (OX15, OX02, OX16, OB13, EC02), business partner (BP, BUCF), system landscape and transports (SCC4, STMS, SE06), roles and users (PFCG, SU01, SU10, PFUD, SU53, SU56), OData and Gateway (SEGW, /IWFND/ services), RFC and IDoc (SM59, WE21, WE20, WE02) and S/4HANA conversion (/SDF/RC_START_CHECK, SNOTE, SPDD, SYCM, ATC, SPAU).

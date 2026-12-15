@@ -165,11 +165,14 @@ def content_checks(data):
                 tag(f"{nid} config '{r[0]}'", r[4] if len(r) > 4 else [])
                 if r[1].startswith("(") and not r[1].startswith("(app)"):
                     gaps.append(f"{nid} config '{r[0]}': full IMG path not confirmed")
-                elif not r[2] and "›" not in r[1] and not r[1].startswith("(app)"):
-                    gaps.append(f"{nid} config '{r[0]}': no T-code")
-        if t and not t.get("config"):
+                # a confirmed IMG path is enough: many IMG activities have no T-code of their own
+        na = t.get("na") or {}
+        if na:
+            need(f"{nid} na note", na.get("s"))
+        concept_done = bool(t.get("sap"))  # concept topics show "How SAP does it" rows instead
+        if t and not t.get("config") and not concept_done and not na.get("cfg"):
             gaps.append(f"{nid}: no Configure data")
-        if t and not t.get("where") and not t.get("apps"):
+        if t and not t.get("where") and not t.get("apps") and not concept_done and not na.get("run"):
             gaps.append(f"{nid}: no Run data")
         for r in t.get("sap", []):
             need(f"{nid} sap row '{r[0]}'", r[2] if len(r) > 2 else [])
