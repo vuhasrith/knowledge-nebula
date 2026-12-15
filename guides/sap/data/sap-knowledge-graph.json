@@ -1,8 +1,19 @@
 {
  "meta": {
-  "guideVersion": "7.1.0",
+  "guideVersion": "7.2.0",
   "lastUpdated": "2026-12-15",
   "changelog": [
+   {
+    "version": "7.2.0",
+    "date": "2026-12-15",
+    "changes": [
+     "22 setup steps now show a full IMG path (General Ledger validations and substitutions, tax procedure and tax codes, costing variants, MM physical inventory and movement reasons, SD item and schedule line categories, PP order types, foreign currency valuation accounts, Project System profiles, coding mask, status profile and network settings). They come from Claude's own SAP knowledge and carry an \"unverified\" badge.",
+     "Payroll posting setup for SAP HCM for S/4HANA: symbolic accounts, wage type posting attributes, expense and balance sheet accounts (unverified badge).",
+     "9 new T-code cards: VOV7, VOV6, OPL8, OBA1, OPSA, OPSJ, OK02, OPUU, OPUV.",
+     "Interview mode: T-code drill from SAP's Fiori apps library (leading T-code of a Fiori app, T-code behind a launchpad tile).",
+     "Anything marked \"unverified\" can be corrected with Suggest a correction."
+    ]
+   },
    {
     "version": "7.1.0",
     "date": "2026-12-15",
@@ -475,8 +486,8 @@
    "SAP changes quickly. Always check against SAP Help and the SAP Notes for your release before configuring a real system. Tax rates and legal rules (for example India GST) change by notification, so check the official government source too.",
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
-  "contentVersion": "5.0.0",
-  "appVersion": "7.1.0",
+  "contentVersion": "5.1.0",
+  "appVersion": "7.2.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
    "config": "One needs settings or master data from the other",
@@ -3136,6 +3147,12 @@
    "label": "SAP Fiori apps reference library (data service), release S/4HANA 2025 FPS02 on-premise",
    "url": "https://fioriappslibrary.hana.ondemand.com/sap/fix/externalViewer/",
    "tier": 1,
+   "checked": "2026-12-15"
+  },
+  "CK": {
+   "label": "Claude's own SAP knowledge (not yet checked against an SAP source)",
+   "url": "",
+   "tier": 5,
    "checked": "2026-12-15"
   }
  },
@@ -7113,7 +7130,7 @@
       "rows": [
        [
         "Validation in accounting documents",
-        "(Validation in accounting documents, under Financial Accounting Global Settings)",
+        "Financial Accounting > Financial Accounting Global Settings > Tools > Validation/Substitution > Validation in Accounting Documents",
         "OB28",
         "Assign a validation to a company code and call-up point (header, line item, complete document) and activate it.",
         [
@@ -7121,12 +7138,13 @@
         ],
         [
          "K_OB28",
-         "L_VAL"
+         "L_VAL",
+         "CK"
         ]
        ],
        [
         "Substitution in accounting documents",
-        "(Substitution in accounting documents, under Financial Accounting Global Settings)",
+        "Financial Accounting > Financial Accounting Global Settings > Tools > Validation/Substitution > Substitution in Accounting Documents",
         "OBBH",
         "Assign a substitution to a company code and call-up point and activate it.",
         [
@@ -7134,7 +7152,8 @@
         ],
         [
          "K_OB28",
-         "L_SUB"
+         "L_SUB",
+         "CK"
         ]
        ],
        [
@@ -12278,14 +12297,15 @@
       "rows": [
        [
         "Use the condition-based tax procedure",
-        "(Tax procedure TAXINN for country IN; assigned with OBBG)",
+        "Financial Accounting > Financial Accounting Global Settings > Tax on Sales/Purchases > Basic Settings > Assign Country to Calculation Procedure",
         "OBBG",
         "GST needs TAXINN. Old TAXINJ systems must move before GST conditions work.",
         [
          "S/4HANA (all)"
         ],
         [
-         "K_TAXINN"
+         "K_TAXINN",
+         "CK"
         ]
        ],
        [
@@ -12303,7 +12323,7 @@
        ],
        [
         "Access sequences JGSI/JGSO",
-        "(Pricing: access sequences for GST input and output conditions)",
+        "Financial Accounting > Financial Accounting Global Settings > Tax on Sales/Purchases > Basic Settings > Check Calculation Procedure",
         "",
         "Hold the condition tables used to find GST records. Check them after an upgrade, because they can reset to standard. For FI postings (FB60/FB70), table 003 must be the last entry.",
         [
@@ -12311,12 +12331,13 @@
         ],
         [
          "K_JGS",
-         "K_GSTFI"
+         "K_GSTFI",
+         "CK"
         ]
        ],
        [
         "Tax codes",
-        "(Define Tax Codes for Sales and Purchases)",
+        "Financial Accounting > Financial Accounting Global Settings > Tax on Sales/Purchases > Calculation > Define Tax Codes for Sales and Purchases",
         "FTXP",
         "One tax code per rate and direction. In Cloud: SSCUI 101016. Each code also needs its G/L accounts (OB40, or SSCUI 101871 in Cloud).",
         [
@@ -12324,7 +12345,8 @@
         ],
         [
          "K_GSTRATE",
-         "K_FTXP"
+         "K_FTXP",
+         "CK"
         ]
        ],
        [
@@ -13851,14 +13873,15 @@
       "rows": [
        [
         "Costing variants",
-        "(Product Cost Planning configuration)",
+        "Controlling > Product Cost Controlling > Product Cost Planning > Material Cost Estimate with Quantity Structure > Define Costing Variants",
         "OKKN",
         "Costing type, valuation variant, date control, quantity structure and transfer control.",
         [
          "On-premise & private (IMG)"
         ],
         [
-         "LCV"
+         "LCV",
+         "CK"
         ]
        ]
       ]
@@ -14927,14 +14950,15 @@
        ],
        [
         "Document types and number ranges",
-        "(Materials Management > Purchasing > Purchase Order > Define Document Types)",
+        "Materials Management > Purchasing > Purchase Order > Define Document Types",
         "",
         "Each type needs allowed item categories and a number range (category F = purchase orders, B = requisitions).",
         [
          "On-premise & private (IMG)"
         ],
         [
-         "X_DTP"
+         "X_DTP",
+         "CK"
         ]
        ],
        [
@@ -15028,38 +15052,41 @@
        ],
        [
         "Tolerances for physical inventory differences",
-        "(Materials Management > Inventory Management and Physical Inventory > Physical Inventory > Define Tolerances for Physical Inventory Differences)",
+        "Materials Management > Inventory Management and Physical Inventory > Physical Inventory > Define Tolerances for Physical Inventory Differences",
         "OMJ2",
         "Per user group: the largest difference per document and per item that may be posted.",
         [
          "On-premise & private (IMG)"
         ],
         [
-         "L_PI"
+         "L_PI",
+         "CK"
         ]
        ],
        [
         "Allow freezing book inventory by storage location",
-        "(Materials Management > Inventory Management and Physical Inventory > Physical Inventory)",
+        "Materials Management > Inventory Management and Physical Inventory > Physical Inventory > Allow Freezing of Book Inventory Balance in Storage Location",
         "OMBP",
         "Whether book inventory can be frozen at storage location level.",
         [
          "On-premise & private (IMG)"
         ],
         [
-         "L_PI"
+         "L_PI",
+         "CK"
         ]
        ],
        [
         "Record reason for goods movements",
-        "(Materials Management > Inventory Management and Physical Inventory > Movement Types > Record Reason for Goods Movements)",
+        "Materials Management > Inventory Management and Physical Inventory > Movement Types > Record Reason for Goods Movements",
         "OMBS",
         "Reason mandatory, optional or not allowed per movement type, and which reasons exist.",
         [
          "On-premise & private (IMG)"
         ],
         [
-         "L_CANC"
+         "L_CANC",
+         "CK"
         ]
        ],
        [
@@ -17627,26 +17654,28 @@
       "rows": [
        [
         "Item categories",
-        "(Sales and Distribution > Sales > Sales Documents > Sales Document Item)",
-        "",
+        "Sales and Distribution > Sales > Sales Documents > Sales Document Item > Define Item Categories",
+        "VOV7",
         "4-character key; controls pricing, billing relevance and incompleteness. Copy standard ones.",
         [
          "On-premise & private (IMG)"
         ],
         [
-         "X_ITC"
+         "X_ITC",
+         "CK"
         ]
        ],
        [
         "Schedule line categories",
-        "(Sales and Distribution > Sales > Sales Documents > Schedule Lines)",
-        "",
+        "Sales and Distribution > Sales > Sales Documents > Schedule Lines > Define Schedule Line Categories",
+        "VOV6",
         "2-character key; carries the movement type (6xx), requirements transfer and availability check.",
         [
          "On-premise & private (IMG)"
         ],
         [
-         "X_SLC"
+         "X_SLC",
+         "CK"
         ]
        ],
        [
@@ -19443,14 +19472,15 @@
       "rows": [
        [
         "Order type-dependent parameters",
-        "(Production order type configuration)",
-        "",
+        "Production > Shop Floor Control > Master Data > Order > Define Order Type-Dependent Parameters",
+        "OPL8",
         "Per plant: BOM/routing selection, goods movement documentation, costing variants and default settlement rule.",
         [
          "Cloud (configured in Central Business Configuration)"
         ],
         [
-         "X_POT"
+         "X_POT",
+         "CK"
         ]
        ]
       ]
@@ -23400,7 +23430,61 @@
       "PA-FIO-TS"
      ]
     ],
-    "config": [],
+    "config": [
+     {
+      "g": "Posting payroll to accounting",
+      "rows": [
+       [
+        "Define symbolic accounts",
+        "Payroll > Payroll: (your country) > Reporting for Posting Payroll Results to Accounting > Activities in the HR-System > Employee Grouping and Symbolic Accounts > Define Symbolic Accounts",
+        "",
+        "Symbolic accounts sit between wage types and G/L accounts, so payroll can post without HR knowing the chart of accounts.",
+        [
+         "S/4HANA Private / on-premise (SAP GUI)"
+        ],
+        [
+         "CK"
+        ]
+       ],
+       [
+        "Assign wage types to symbolic accounts",
+        "Payroll > Payroll: (your country) > Reporting for Posting Payroll Results to Accounting > Activities in the HR-System > Wage Type Maintenance > Define Wage Type Posting Attributes",
+        "",
+        "Which wage types post, with which sign, to which symbolic account.",
+        [
+         "S/4HANA Private / on-premise (SAP GUI)"
+        ],
+        [
+         "CK"
+        ]
+       ],
+       [
+        "Assign expense accounts",
+        "Payroll > Payroll: (your country) > Reporting for Posting Payroll Results to Accounting > Activities in the AC-System > Assign Accounts > Assign Expense Accounts",
+        "",
+        "Maps each expense symbolic account (and employee grouping) to a G/L account.",
+        [
+         "S/4HANA Private / on-premise (SAP GUI)"
+        ],
+        [
+         "CK"
+        ]
+       ],
+       [
+        "Assign balance sheet accounts",
+        "Payroll > Payroll: (your country) > Reporting for Posting Payroll Results to Accounting > Activities in the AC-System > Assign Accounts > Assign Balance Sheet Accounts",
+        "",
+        "Maps payables such as net pay and tax to liability accounts.",
+        [
+         "S/4HANA Private / on-premise (SAP GUI)"
+        ],
+        [
+         "CK"
+        ]
+       ]
+      ]
+     }
+    ],
     "arch": [
      {
       "t": "When EC is the master, SAP HCM in S/4HANA receives employees through the Business Integration Builder: field mapping to infotypes, value mapping for picklists, and repetitive structure mapping for table infotypes like Basic Pay (0008) and Cost Distribution (0027).",
@@ -28851,26 +28935,28 @@
        ],
        [
         "Default rate type per document type",
-        "(Document types, field exchange rate type)",
+        "Financial Accounting > Financial Accounting Global Settings > Document > Document Types > Define Document Types",
         "OBA7",
         "If a document type names no rate type, the average rate M is used.",
         [
          "On-premise & private (IMG)"
         ],
         [
-         "NFX"
+         "NFX",
+         "CK"
         ]
        ],
        [
         "Valuation account determination",
-        "(Under General Ledger Accounting > Periodic Processing > Valuate)",
-        "",
+        "Financial Accounting > General Ledger Accounting > Periodic Processing > Valuate > Foreign Currency Valuation > Prepare Automatic Postings for Foreign Currency Valuation",
+        "OBA1",
         "Gain and loss accounts per reconciliation account for open items (KDF) and per exchange rate difference key for balances (KDB).",
         [
          "On-premise & private (IMG)"
         ],
         [
-         "LFCV"
+         "LFCV",
+         "CK"
         ]
        ]
       ]
@@ -33084,50 +33170,54 @@
       "rows": [
        [
         "Project profile",
-        "(Project System customizing: project profile)",
-        "",
+        "Project System > Structures > Operative Structures > Work Breakdown Structure (WBS) > Create Project Profile",
+        "OPSA",
         "General settings (field key, status profile), organisational data (controlling area, company code), scheduling, and controlling settings (planning, budget and settlement profiles).",
         [
          "S/4HANA (all)"
         ],
         [
-         "L_PSWBSC"
+         "L_PSWBSC",
+         "CK"
         ]
        ],
        [
         "Project coding mask",
-        "(Project System customizing: coding mask)",
-        "",
+        "Project System > Structures > Operative Structures > Work Breakdown Structure (WBS) > Project Coding Mask > Define Project Coding Mask",
+        "OPSJ",
         "How project numbers look; a mask can be extended later but not reduced once WBS elements exist.",
         [
          "S/4HANA (all)"
         ],
         [
-         "L_PSWBSC"
+         "L_PSWBSC",
+         "CK"
         ]
        ],
        [
         "Status profile",
-        "(Project System customizing: status profile)",
-        "",
+        "Project System > Structures > Operative Structures > Work Breakdown Structure (WBS) > User Status > Create Status Profile",
+        "OK02",
         "User statuses that allow or forbid business transactions; needed before a user status can be set.",
         [
          "S/4HANA (all)"
         ],
         [
-         "L_PSWBSC"
+         "L_PSWBSC",
+         "CK"
         ]
        ],
        [
         "Settlement rule strategy",
-        "(Project System customizing: strategy for settlement rules)",
+        "Project System > Costs > Automatic and Periodic Allocations > Settlement > Settlement Rule for Work Breakdown Structure > Define Strategy for Settlement Rule",
         "",
         "Derives the settlement profile and results analysis key; billing elements get a rule, other WBS elements are set \"do not settle\". Assigned in the project profile.",
         [
          "S/4HANA (all)"
         ],
         [
-         "L_PSSRULE"
+         "L_PSSRULE",
+         "CK"
         ]
        ]
       ]
@@ -33137,38 +33227,41 @@
       "rows": [
        [
         "Network profile",
-        "(Project System customizing: network profile)",
-        "",
+        "Project System > Structures > Operative Structures > Network > Settings for Networks > Define Network Profile",
+        "OPUU",
         "Default values for networks and each activity type, such as cost element, work unit and duration.",
         [
          "S/4HANA (all)"
         ],
         [
-         "L_PSNETC"
+         "L_PSNETC",
+         "CK"
         ]
        ],
        [
         "Parameters for network type",
-        "(Project System customizing: parameters per plant and network type)",
-        "",
+        "Project System > Structures > Operative Structures > Network > Settings for Networks > Specify Parameters for Network Type",
+        "OPUV",
         "Settlement and reduction strategy, cost variants for plan and actual, purchase requisition settings and the change profile. Must exist before networks are created.",
         [
          "S/4HANA (all)"
         ],
         [
-         "L_PSNETC"
+         "L_PSNETC",
+         "CK"
         ]
        ],
        [
         "Control key",
-        "(Project System customizing: control key)",
+        "Project System > Structures > Operative Structures > Network > Settings for Network Activities > Define Control Key",
         "",
         "Activity kind (internal, external, service, cost) and whether it is scheduled, costed and confirmed.",
         [
          "S/4HANA (all)"
         ],
         [
-         "L_PSNETC"
+         "L_PSNETC",
+         "CK"
         ]
        ]
       ]
@@ -45782,6 +45875,222 @@
    ],
    "v": [
     "On-premise & private (IMG)"
+   ]
+  },
+  "VOV7": {
+   "t": "Define item categories",
+   "what": "Controls how each sales document item behaves: pricing, schedule lines, billing relevance and delivery relevance.",
+   "how": [
+    "Run VOV7, or in the IMG (SPRO): Sales and Distribution › Sales › Sales Documents › Sales Document Item › Define Item Categories.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Every sales order item gets its behaviour from its item category (for example TAN for standard items).",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: SD · Sales › Sales documents.",
+   "s": [
+    "X_ITC",
+    "CK"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "VOV6": {
+   "t": "Define schedule line categories",
+   "what": "Controls each schedule line: whether it is relevant for delivery, which movement type is used and whether it creates requirements.",
+   "how": [
+    "Run VOV6, or in the IMG (SPRO): Sales and Distribution › Sales › Sales Documents › Schedule Lines › Define Schedule Line Categories.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "The schedule line decides if and how the goods leave the plant.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: SD · Sales › Sales documents.",
+   "s": [
+    "X_SLC",
+    "CK"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OPL8": {
+   "t": "Order type-dependent parameters",
+   "what": "Per plant and production order type: master data selection, planning and costing defaults, status and the settlement profile.",
+   "how": [
+    "Run OPL8, or in the IMG (SPRO): Production › Shop Floor Control › Master Data › Order › Define Order Type-Dependent Parameters.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Production orders take their defaults from these settings.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: PP · Production planning › Production orders.",
+   "s": [
+    "X_POT",
+    "CK"
+   ],
+   "v": [
+    "Cloud (configured in Central Business Configuration)"
+   ]
+  },
+  "OBA1": {
+   "t": "Accounts for foreign currency valuation",
+   "what": "Per account (or reconciliation account): the expense, revenue and balance sheet adjustment accounts used by foreign currency valuation, per key such as KDF.",
+   "how": [
+    "Run OBA1, or in the IMG (SPRO): Financial Accounting › General Ledger Accounting › Periodic Processing › Valuate › Foreign Currency Valuation › Prepare Automatic Postings for Foreign Currency Valuation.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Foreign currency valuation at month end posts to these accounts.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: Period-end & year-end close › Currencies and valuation.",
+   "s": [
+    "LFCV",
+    "CK"
+   ],
+   "v": [
+    "On-premise & private (IMG)"
+   ]
+  },
+  "OPSA": {
+   "t": "Create project profile",
+   "what": "Defaults for a project: status profile, organisational units, scheduling and planning, budget and settlement profiles.",
+   "how": [
+    "Run OPSA, or in the IMG (SPRO): Project System › Structures › Operative Structures › Work Breakdown Structure (WBS) › Create Project Profile.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Every project definition refers to a project profile.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: PS · Project System › Project structure (WBS).",
+   "s": [
+    "L_PSWBSC",
+    "CK"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "OPSJ": {
+   "t": "Define project coding mask",
+   "what": "How project and WBS numbers are formatted and edited.",
+   "how": [
+    "Run OPSJ, or in the IMG (SPRO): Project System › Structures › Operative Structures › Work Breakdown Structure (WBS) › Project Coding Mask › Define Project Coding Mask.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Readable, consistent project numbers.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: PS · Project System › Project structure (WBS).",
+   "s": [
+    "L_PSWBSC",
+    "CK"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "OK02": {
+   "t": "Create status profile",
+   "what": "User statuses with their order, and which business transactions each status allows or forbids.",
+   "how": [
+    "Run OK02, or in the IMG (SPRO): Project System › Structures › Operative Structures › Work Breakdown Structure (WBS) › User Status › Create Status Profile.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Lets a business add its own approval steps on top of system statuses.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: PS · Project System › Project structure (WBS).",
+   "s": [
+    "L_PSWBSC",
+    "CK"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "OPUU": {
+   "t": "Define network profile",
+   "what": "Defaults for networks and activities, such as cost element, work unit and duration.",
+   "how": [
+    "Run OPUU, or in the IMG (SPRO): Project System › Structures › Operative Structures › Network › Settings for Networks › Define Network Profile.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Networks are created faster and consistently.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: PS · Project System › Networks.",
+   "s": [
+    "L_PSNETC",
+    "CK"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "OPUV": {
+   "t": "Specify parameters for network type",
+   "what": "Per plant and network type: settlement and reduction strategy, cost variants, purchase requisition settings and the change profile.",
+   "how": [
+    "Run OPUV, or in the IMG (SPRO): Project System › Structures › Operative Structures › Network › Settings for Networks › Specify Parameters for Network Type.",
+    "Enter or change the entries and save them on a customizing transport request.",
+    "Release the transport and import it into the test and production systems."
+   ],
+   "why": "Must exist before networks of that type can be created.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting, recorded on a transport request. No business posting."
+    ]
+   ],
+   "ed": "Set up under: PS · Project System › Networks.",
+   "s": [
+    "L_PSNETC",
+    "CK"
+   ],
+   "v": [
+    "S/4HANA (all)"
    ]
   }
  },

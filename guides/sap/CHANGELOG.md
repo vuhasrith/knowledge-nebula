@@ -2,6 +2,14 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 7.2.0 (2026-12-15)
+
+- 22 setup steps now show a full IMG path (General Ledger validations and substitutions, tax procedure and tax codes, costing variants, MM physical inventory and movement reasons, SD item and schedule line categories, PP order types, foreign currency valuation accounts, Project System profiles, coding mask, status profile and network settings). They come from Claude's own SAP knowledge and carry an "unverified" badge.
+- Payroll posting setup for SAP HCM for S/4HANA: symbolic accounts, wage type posting attributes, expense and balance sheet accounts (unverified badge).
+- 9 new T-code cards: VOV7, VOV6, OPL8, OBA1, OPSA, OPSJ, OK02, OPUU, OPUV.
+- Interview mode: T-code drill from SAP's Fiori apps library (leading T-code of a Fiori app, T-code behind a launchpad tile).
+- Anything marked "unverified" can be corrected with Suggest a correction.
+
 ## 7.1.0 (2026-12-15)
 
 - Ask the guide: the search box now understands tasks in your own words ("pay a supplier", "reverse a goods receipt", "create cost center"), T-codes and Fiori app IDs. It answers with a best match, Fiori apps, run steps, topics, scenarios and setup steps, offline over all 10,638 catalog T-codes.

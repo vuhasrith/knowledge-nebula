@@ -176,6 +176,10 @@ def content_checks(data):
             gaps.append(f"{nid}: no Run data")
         for r in t.get("sap", []):
             need(f"{nid} sap row '{r[0]}'", r[2] if len(r) > 2 else [])
+    unv = sum(1 for n in data["nodes"] for g in (n.get("topic") or {}).get("config", []) for r in g["rows"] if "CK" in (r[5] if len(r) > 5 else []))
+    unv += sum(1 for c in (data.get("tcodes") or {}).values() if "CK" in (c.get("s") or []))
+    if unv:
+        gaps.append(f"unverified: {unv} setup steps and cards come from Claude's own SAP knowledge (badged on the page) and still need an SAP source")
     known_nodes = {n["id"] for n in data["nodes"]}
     cards = data.get("tcodes") or {}
     for code, c in cards.items():
