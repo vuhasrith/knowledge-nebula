@@ -1,8 +1,15 @@
 {
  "meta": {
-  "guideVersion": "8.3.0",
+  "guideVersion": "8.4.0",
   "lastUpdated": "2026-12-16",
   "changelog": [
+   {
+    "version": "8.4.0",
+    "date": "2026-12-16",
+    "changes": [
+     "Interview practice: new S/4HANA questions. Drill: which T-code you use in S/4HANA instead of an old code (XK01 → BP, MBSL → MIGO, AB01 → AB01L, GCA1 → GLGCA1 and more). Open questions: what is different in S/4HANA for MIGO, VA01, VF01, FS00, BP, MD01N, FI12_HBANK and others, with the source shown with the answer."
+    ]
+   },
    {
     "version": "8.3.0",
     "date": "2026-12-16",
@@ -610,7 +617,7 @@
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
   "contentVersion": "6.3.0",
-  "appVersion": "8.0.0",
+  "appVersion": "8.4.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
    "config": "One needs settings or master data from the other",

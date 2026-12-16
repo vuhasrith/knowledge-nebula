@@ -2,6 +2,10 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 8.4.0 (2026-12-16)
+
+- Interview practice: new S/4HANA questions. Drill: which T-code you use in S/4HANA instead of an old code (XK01 → BP, MBSL → MIGO, AB01 → AB01L, GCA1 → GLGCA1 and more). Open questions: what is different in S/4HANA for MIGO, VA01, VF01, FS00, BP, MD01N, FI12_HBANK and others, with the source shown with the answer.
+
 ## 8.3.0 (2026-12-16)
 
 - "What is different in S/4HANA" on 34 more T-code cards: every posting T-code (invoices, payments, asset retirements, settlements, confirmations, payroll posting and more) now says its lines go to the universal journal (ACDOCA).
