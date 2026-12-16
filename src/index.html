@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<meta name="claude:search" content="__SEARCH__">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+</head>
+<body>
+<header>
+ <div class="brand">
+  <h1 id="ttl">__TITLE__</h1>
+  <div class="sub"><span id="ver"></span> · <button id="logbtn">Change log</button> · <button id="abtbtn">About</button> · <button id="setbtn">Settings</button><span id="tixw" hidden> · <button id="tixbtn">T-codes &amp; Fiori</button></span><span id="homel"></span><span id="ntc" class="ntc" hidden></span></div>
+  <nav id="crumbs" aria-label="Where you are"></nav>
+ </div>
+ <div class="ctrl">
+  <a class="btn home" id="homeb" href="#" hidden></a>
+  <div class="seg" role="group" aria-label="Lens">
+   <button id="lw" aria-pressed="true"></button>
+   <button id="ls" aria-pressed="false"></button>
+  </div>
+  <div class="seg modes" role="group" aria-label="Mode">
+   <button id="mExplore" aria-pressed="true">Explore</button>
+   <button id="mProcess" aria-pressed="false">Process</button>
+   <button id="mLearn" aria-pressed="false">Learn</button>
+   <button id="mInterview" aria-pressed="false">Interview</button>
+  </div>
+  <label class="sr" for="jump">Ask the guide or jump to a topic</label>
+  <input id="jump" type="search" list="nodelist" placeholder="Ask: pay a supplier, ME21N, F0842A…" autocomplete="off">
+  <datalist id="nodelist"></datalist>
+ </div>
+</header>
+
+<div id="stage"><canvas id="gl" aria-label="3D map of topics. Use the topic search or the topic list in each panel to move around." role="img"></canvas><div id="labels" aria-hidden="true"></div><svg id="svg" role="img" aria-label="Map of topics"><g id="world"><g id="cls"></g><g id="edges"></g><g id="jl"></g><g id="parts"></g><g id="nodes"></g></g></svg></div>
+<div id="hint">Drag to turn the map, pinch or scroll to zoom, tap an area name to fly there, tap a topic to read it, or choose Process to follow a journey.</div><div id="note3" role="status"></div><div id="live" class="sr" aria-live="polite"></div>
+
+<details id="legend">
+ <summary>Legend</summary>
+ <div class="row" id="lgCl"></div>
+ <div class="row"><sup class="fn high">1</sup><span id="lgT1"></span></div>
+ <div class="row"><sup class="fn medium">2</sup><span id="lgT2"></span></div>
+ <div class="row"><span class="chip" id="lgTag"></span>release or edition it applies to</div>
+ <div class="row"><span class="cfl" style="margin:0;padding:1px 8px">Conflict</span>sources disagree, both shown</div>
+ <div class="row" id="lg3">3D lines: <span>━ process flow</span><span>╍ configuration dependency</span><span>┈ part of</span><span>─ platform (faint)</span></div>
+ <div class="row">3D shapes: ● module · ◆ platform or technology · ■ concept</div>
+ <div class="row" id="lgNext"></div>
+</details>
+<div id="zoom"><button class="btn" id="zin" aria-label="Zoom in">+</button><button class="btn" id="zout" aria-label="Zoom out">−</button><button class="btn" id="zfit" aria-label="Show whole map">Fit</button><button class="btn" id="vtog" aria-label="Switch between 3D and flat map">Flat</button></div>
+
+<aside id="panel" aria-label="Topic"><button class="btn pclose" id="pclose" aria-label="Close topic">✕</button><div class="pb" id="pbody"></div></aside>
+
+<div id="jcard" role="region" aria-label="Journey" aria-live="polite"></div>
+
+<div id="log" role="dialog" aria-modal="true" aria-labelledby="logt"><div class="box"><button class="btn pclose" id="logclose" aria-label="Close change log">✕</button><h2 id="logt">Change log</h2><div id="logbody"></div></div></div>
+<div id="jlist" role="dialog" aria-modal="true" aria-labelledby="jlt"><div class="box"><button class="btn pclose" id="jlclose" aria-label="Close journeys">✕</button><h2 id="jlt">Process journeys</h2><p class="note">Pick a business process. The map travels from topic to topic and shows what happens, the document created and the posting at each step.</p><div class="jl" id="jlbody"></div></div></div>
+<div id="ln" class="dlg" role="dialog" aria-modal="true" aria-labelledby="lnt"><div class="box"><button class="btn pclose" id="lnclose" aria-label="Close learn">✕</button><h2 id="lnt">Learn an area</h2><p class="note">Go through an area's topics in a sensible order, then test yourself on its questions.</p><div class="jl" id="lnbody"></div></div></div>
+<div id="fix" class="dlg" role="dialog" aria-modal="true" aria-labelledby="fixt"><div class="box"><button class="btn pclose" id="fixclose" aria-label="Close">✕</button><div id="fixbody"></div></div></div>
+<div id="ask" class="dlg" role="dialog" aria-modal="true" aria-labelledby="askt"><div class="box"><button class="btn pclose" id="askclose" aria-label="Close">✕</button><h2 id="askt">Ask the guide</h2><input id="askq" type="search" placeholder="A task in your words, a T-code or a Fiori app ID" autocomplete="off" aria-label="Ask the guide"><p class="note" id="askn"></p><div id="askbody" aria-live="polite"></div></div></div>
+<div id="cs" class="dlg" role="dialog" aria-modal="true" aria-labelledby="cst"><div class="box"><button class="btn pclose" id="csclose" aria-label="Close">✕</button><div class="csbar"><button class="btn" id="csprint">Print or save as PDF</button></div><div id="csbody"></div></div></div>
+<div id="tcd" class="dlg" role="dialog" aria-modal="true" aria-labelledby="tcdt"><div class="box"><button class="btn pclose" id="tcdclose" aria-label="Close">✕</button><div id="tcdbody"></div></div></div>
+<div id="tix" class="dlg" role="dialog" aria-modal="true" aria-labelledby="tixt"><div class="box"><button class="btn pclose" id="tixclose" aria-label="Close T-code index">✕</button><h2 id="tixt">T-code index</h2><p class="note" id="tixn"></p><input id="tixq" type="search" placeholder="Type a T-code, a Fiori app ID (F…) or a task" autocomplete="off" aria-label="Search T-codes"><div class="tixf"><select id="tixa" aria-label="Area"></select><select id="tixc" aria-label="What it changes"></select><select id="tixe" aria-label="S/4HANA changes"><option value="">S/4HANA changes: all</option><option value="changed">Changed in S/4HANA</option><option value="new">New in S/4HANA</option><option value="old">Old codes and the S/4HANA code to use</option></select><label><input type="checkbox" id="tixk"> Only with full cards</label><select id="tixm" aria-label="Module"></select><label id="tixalll" hidden><input type="checkbox" id="tixall"> SAP's full catalog</label></div><div id="tixapps"></div><p class="note" id="tixcount" aria-live="polite"></p><ul class="tixl" id="tixl"></ul></div></div>
+<div id="iv" class="dlg" role="dialog" aria-modal="true" aria-labelledby="ivt"><div class="box"><button class="btn pclose" id="ivclose" aria-label="Close interview practice">✕</button><h2 id="ivt">Interview practice</h2><div id="ivbody" aria-live="polite"></div></div></div>
+<div id="bud" aria-hidden="true"><svg viewBox="0 0 64 64"><path class="st" d=""/><ellipse class="ey" cx="26" cy="33" rx="2.6" ry="3.2"/><ellipse class="ey" cx="38" cy="33" rx="2.6" ry="3.2"/><path class="mo" d="M27 40 Q32 44 37 40"/></svg><span class="bb"></span></div>
+<div id="set" role="dialog" aria-modal="true" aria-labelledby="sett"><div class="box"><button class="btn pclose" id="setclose" aria-label="Close settings">✕</button><h2 id="sett">Settings</h2><div id="setbody"></div></div></div>
+<div id="abt" role="dialog" aria-modal="true" aria-labelledby="abtt"><div class="box"><button class="btn pclose" id="abtclose" aria-label="Close about">✕</button><h2 id="abtt">About this guide</h2><div id="abtbody"></div></div></div>
+
+<script type="application/json" id="kg">
+__KG__
+</script>
+
+<script type="module" src="./main.ts"></script>
+</body>
+</html>

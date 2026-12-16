@@ -52,7 +52,11 @@ test('every scenario opens and its simulator balances', async ({ page }) => {
     if (!(await el.count())) { bad.push(s.id + ' missing'); continue; }
     if (!(await el.evaluate((e) => e.open))) await el.locator('summary').first().click();
     const out = el.locator('.sout');
-    if (await out.count()) { const t = (await out.first().innerText()).replace(/\s+/g, ' '); if (!/balances/.test(t)) bad.push(s.id + ': ' + t.slice(0, 80)); }
+    if (await out.count()) {
+      // the simulator fills in after the scenario opens: wait for it instead of reading at once
+      try { await expect(out.first()).toContainText('balances', { timeout: 5000 }); }
+      catch { bad.push(s.id + ': ' + (await out.first().innerText()).replace(/\s+/g, ' ').slice(0, 80)); }
+    }
   }
   expect(bad).toEqual([]);
 });

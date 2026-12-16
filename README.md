@@ -8,7 +8,7 @@ Map engine 5.0 adds a fly-through camera (Overview, Chase or First person), lit 
 
 | Galaxy | Status | Folder |
 |---|---|---|
-| SAP | Live (app 4.2.1, content 3.7.2) | [guides/sap](guides/sap/) |
+| ERP Knowledge Atlas (SAP S/4HANA) | Live (9.1.0) | [guides/sap](guides/sap/) |
 | Python | Live (1.1.0) | [guides/python](guides/python/) |
 | MySQL | Live (1.0.0) | [guides/mysql](guides/mysql/) |
 
@@ -25,11 +25,23 @@ Map engine 5.0 adds a fly-through camera (Overview, Chase or First person), lit 
 - `guides/mysql/practice/shop.sql` — the MySQL guide's sample tables, to type along in your own MySQL
 
 - `index.html` — the Nebula home page
-- `engine/template.html` — the shared 3D engine; each guide sets its labels, colours and layout in its data (`meta.ui`, `meta.centre`, cluster `color`, `pos`, `hub`)
+- `src/` — engine source: `index.html` (page skeleton), `styles.css`, `engine.js`, `main.ts`, `types/guide.d.ts` (generated from the schema with `npm run types`)
+- `engine/template.html` — BUILT from `src/` by `npm run engine` (Vite + vite-plugin-singlefile, one self-contained file); don't edit it by hand. It is the shared 3D engine; each guide sets its labels, colours and layout in its data (`meta.ui`, `meta.centre`, cluster `color`, `pos`, `hub`)
 - `guides/<name>/data/*.json` — a guide's content; `guides/<name>/index.html` is generated
 - `nebula/bridges.json` — links between guides. A bridge needs both topics to teach the shared subject and a source; none yet
 - `tools/nebula.py` — builds the Nebula home page from every guide and the bridges; stops on unknown topics or sources
+- `schema/guide.schema.json` — JSON Schema (2020-12) for guide data; `tools/build.py` checks it (needs `pip install jsonschema`)
 - `tools/build.py` — builds and checks every guide (`--guide sap` for one, `--check` to verify)
+- `tests/` — `npm test` (Playwright page tests), `python3 -m pytest tests/py` (the build refuses bad data), `npm run baseline` (page sizes and load time). GitHub Actions runs them on every push
+
+## Working on the code
+
+```
+npm ci                 # once
+npm run engine         # src/ → engine/template.html
+npm run build          # every guide + the Nebula home
+npm test               # page tests
+```
 - `tools/pdf_html.py` + `tools/make_pdf.cjs` — PDF export: `python3 tools/pdf_html.py guides/sap/data/sap-knowledge-graph.json build/sap.html && node tools/make_pdf.cjs build/sap.html guides/sap/sap-knowledge-graph.pdf`
 
 ## Licences

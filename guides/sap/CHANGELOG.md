@@ -2,6 +2,11 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 9.1.0 (2026-12-16)
+
+- Behind the scenes: the guide data now has a formal schema, and the build refuses data with a missing source, an unknown area or a malformed version. GitHub checks every change automatically.
+- Behind the scenes: the page code is now kept as separate source files (TypeScript, Vite) and built into the same single offline page, with about 10% less code to load. Nothing on the page should look or work differently.
+
 ## 9.0.0 (2026-12-16)
 
 - New name: ERP Knowledge Atlas, a study guide for SAP S/4HANA (was The SAP Knowledge Graph, which is also the name of an SAP product). Your visited topics and saved corrections carry over.

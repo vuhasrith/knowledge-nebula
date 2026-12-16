@@ -1,8 +1,16 @@
 {
  "meta": {
-  "guideVersion": "9.0.0",
+  "guideVersion": "9.1.0",
   "lastUpdated": "2026-12-16",
   "changelog": [
+   {
+    "version": "9.1.0",
+    "date": "2026-12-16",
+    "changes": [
+     "Behind the scenes: the guide data now has a formal schema, and the build refuses data with a missing source, an unknown area or a malformed version. GitHub checks every change automatically.",
+     "Behind the scenes: the page code is now kept as separate source files (TypeScript, Vite) and built into the same single offline page, with about 10% less code to load. Nothing on the page should look or work differently."
+    ]
+   },
    {
     "version": "9.0.0",
     "date": "2026-12-16",
@@ -665,7 +673,7 @@
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
   "contentVersion": "7.0.0",
-  "appVersion": "9.0.0",
+  "appVersion": "9.1.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
    "config": "One needs settings or master data from the other",
