@@ -2,6 +2,10 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 8.6.0 (2026-12-16)
+
+- Interview practice: 250 explain-it questions now show a short "Why" after the model answer, from a reader-supplied review. They carry the "unverified" badge because they were not checked against SAP sources; the model answers themselves are unchanged.
+
 ## 8.5.0 (2026-12-16)
 
 - Corrected from a reader review, each point checked against SAP: tax category ('<' and '>' mark the tax accounts themselves; '-', '+', '*' are for other accounts).
