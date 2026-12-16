@@ -2,6 +2,13 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 7.9.0 (2026-12-16)
+
+- New scenario: bring S/4HANA sales data into SAP Datasphere with a replication flow (HANA versus data lake files storage).
+- New scenario: live or import model in SAP Analytics Cloud, and why planning needs an import model.
+- New scenario: the nightly BW load failed: find the run, fix, repair or repeat.
+- New scenario: send an existing IDoc interface through SAP Cloud Integration (SM59, WE21, WE20, monitoring).
+
 ## 7.8.0 (2026-12-16)
 
 - New scenario (People): a new hire in Employee Central reaches S/4HANA payroll, with the ECS4HCM / PA_SE_IN difference.

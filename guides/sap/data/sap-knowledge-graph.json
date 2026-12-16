@@ -1,8 +1,18 @@
 {
  "meta": {
-  "guideVersion": "7.8.0",
+  "guideVersion": "7.9.0",
   "lastUpdated": "2026-12-16",
   "changelog": [
+   {
+    "version": "7.9.0",
+    "date": "2026-12-16",
+    "changes": [
+     "New scenario: bring S/4HANA sales data into SAP Datasphere with a replication flow (HANA versus data lake files storage).",
+     "New scenario: live or import model in SAP Analytics Cloud, and why planning needs an import model.",
+     "New scenario: the nightly BW load failed: find the run, fix, repair or repeat.",
+     "New scenario: send an existing IDoc interface through SAP Cloud Integration (SM59, WE21, WE20, monitoring)."
+    ]
+   },
    {
     "version": "7.8.0",
     "date": "2026-12-16",
@@ -561,7 +571,7 @@
    "SAP changes quickly. Always check against SAP Help and the SAP Notes for your release before configuring a real system. Tax rates and legal rules (for example India GST) change by notification, so check the official government source too.",
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
-  "contentVersion": "5.7.0",
+  "contentVersion": "5.8.0",
   "appVersion": "7.5.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
@@ -55335,6 +55345,412 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ]
+  },
+  {
+   "id": "dsprep",
+   "node": "dsp",
+   "nodes": [
+    "s4hana",
+    "cds"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "Bring S/4HANA sales data into SAP Datasphere",
+   "situation": "The analytics team wants S/4HANA sales data in SAP Datasphere, refreshed regularly, to combine with other sources.",
+   "steps": [
+    {
+     "t": "Create a space",
+     "node": "dsp",
+     "what": "Space Management: space ID up to 20 characters (A–Z, 0–9, underscore; cannot change later), storage type and priority."
+    },
+    {
+     "t": "Create the connection",
+     "node": "dsp",
+     "what": "Use an SAP ABAP connection to S/4HANA. An SAP BW connection does not support replication flows."
+    },
+    {
+     "t": "Build the replication flow",
+     "node": "dsp",
+     "what": "Data Builder › New Replication Flow; source container CDS_EXTRACTION or SQL_SERVICE (CDS views)."
+    },
+    {
+     "t": "Reshape and check",
+     "node": "dsp",
+     "what": "Transformation flow for the reshaping (ELT), then look at the result in the Data Viewer."
+    }
+   ],
+   "je": [],
+   "sim": {
+    "note": "Pick the storage of the space.",
+    "inputs": [
+     {
+      "k": "o",
+      "l": "Space storage",
+      "v": 0,
+      "opts": [
+       [
+        0,
+        "SAP HANA database"
+       ],
+       [
+        1,
+        "Data lake files"
+       ]
+      ]
+     }
+    ],
+    "entries": [
+     {
+      "when": "Replicated rows are visible in the target table when the flow finishes.",
+      "if": "o==0",
+      "msg": 1,
+      "lines": []
+     },
+     {
+      "when": "Rows land in an inbound buffer first and appear only after a merge task runs.",
+      "if": "o==1",
+      "msg": 1,
+      "lines": []
+     }
+    ]
+   },
+   "changes": [
+    [
+     "Datasphere",
+     "Space, connection, replication flow and target table."
+    ],
+    [
+     "S/4HANA",
+     "Nothing changes; data is read through the CDS views."
+    ]
+   ],
+   "errors": [
+    [
+     "Replication flow not offered for the connection",
+     "The connection is SAP BW type: create an SAP ABAP connection."
+    ],
+    [
+     "Target table looks empty",
+     "Data lake files storage: run the merge task."
+    ]
+   ],
+   "interview": [
+    [
+     "What are the three ways to provide data in SAP Datasphere?",
+     "Federation (remote tables), replication (copy) and transformation (reshape)."
+    ]
+   ],
+   "s": [
+    "L_DSPSP",
+    "L_DSPRF",
+    "L_DSP",
+    "L_SACMOD"
+   ],
+   "v": [
+    "Cloud (SaaS)"
+   ]
+  },
+  {
+   "id": "sacmodel",
+   "node": "sac",
+   "nodes": [
+    "dsp",
+    "bw"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "Live or import model in SAP Analytics Cloud?",
+   "situation": "Finance wants a margin dashboard on S/4HANA data and, later, a budget plan in SAP Analytics Cloud. Which model type fits each?",
+   "steps": [
+    {
+     "t": "Create the model",
+     "node": "sac",
+     "what": "Modeler: choose a live connection or an import model."
+    },
+    {
+     "t": "Build the story",
+     "node": "sac",
+     "what": "Stories on the model: charts, tables and filters."
+    },
+    {
+     "t": "Plan",
+     "node": "sac",
+     "what": "Planning needs an import model; with seamless planning the plan data is stored in a SAP Datasphere space."
+    }
+   ],
+   "je": [],
+   "sim": {
+    "note": "Pick a model type.",
+    "inputs": [
+     {
+      "k": "o",
+      "l": "Model type",
+      "v": 0,
+      "opts": [
+       [
+        0,
+        "Live model"
+       ],
+       [
+        1,
+        "Import model"
+       ]
+      ]
+     }
+    ],
+    "entries": [
+     {
+      "when": "Data stays in the source (S/4HANA queries or CDS views, BW queries, HANA views): real time, source security, no model-level transformations, no planning.",
+      "if": "o==0",
+      "msg": 1,
+      "lines": []
+     },
+     {
+      "when": "Data is copied into SAC: you can transform and combine sources, and you can plan on it.",
+      "if": "o==1",
+      "msg": 1,
+      "lines": []
+     }
+    ]
+   },
+   "changes": [
+    [
+     "SAC",
+     "Model and story; with planning, versions of plan data."
+    ],
+    [
+     "Source",
+     "Live: queried at run time. Import: read at each data load."
+    ]
+   ],
+   "errors": [
+    [
+     "Cannot enable planning on the model",
+     "It is a live model: planning needs an import model."
+    ]
+   ],
+   "interview": [
+    [
+     "When do you choose a live model over an import model?",
+     "When you need real-time data with the source system's security and no transformations in SAC."
+    ]
+   ],
+   "s": [
+    "L_SACM",
+    "L_SACMOD"
+   ],
+   "v": [
+    "Cloud (SaaS)"
+   ]
+  },
+  {
+   "id": "bwchain",
+   "node": "bw",
+   "nodes": [
+    "bdc"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "The nightly BW load failed",
+   "situation": "The morning sales report in BW/4HANA shows yesterday's figures. The nightly process chain stopped at a data transfer process.",
+   "steps": [
+    {
+     "t": "Find the failed run",
+     "node": "bw",
+     "what": "Process Chain Runs (BW/4HANA Cockpit) shows the run and the failed step."
+    },
+    {
+     "t": "Open the chain",
+     "tc": "RSPC",
+     "node": "bw",
+     "what": "Check the step's log and fix the cause (for example master data loaded after the transaction data)."
+    },
+    {
+     "t": "Restart the step",
+     "node": "bw",
+     "what": "Repair or repeat, depending on the process type."
+    },
+    {
+     "t": "Other admin tasks",
+     "tc": "RSMON",
+     "node": "bw",
+     "what": "Administration area of the Data Warehousing Workbench for tasks not yet in the cockpit."
+    }
+   ],
+   "je": [],
+   "sim": {
+    "note": "How does the process type restart?",
+    "inputs": [
+     {
+      "k": "o",
+      "l": "Restart option",
+      "v": 0,
+      "opts": [
+       [
+        0,
+        "Repair"
+       ],
+       [
+        1,
+        "Repeat"
+       ]
+      ]
+     }
+    ],
+    "entries": [
+     {
+      "when": "Repair runs the same failed instance again.",
+      "if": "o==0",
+      "msg": 1,
+      "lines": []
+     },
+     {
+      "when": "Repeat creates a new instance of the process.",
+      "if": "o==1",
+      "msg": 1,
+      "lines": []
+     }
+    ]
+   },
+   "changes": [
+    [
+     "BW",
+     "Chain run log and request status; the target DataStore object receives the missing load."
+    ]
+   ],
+   "errors": [
+    [
+     "Transaction data load fails on missing master data",
+     "Load master data first in the chain."
+    ],
+    [
+     "Chain did not start",
+     "Check its start process: at activation, at a time, or after an event."
+    ]
+   ],
+   "interview": [
+    [
+     "What is the difference between Repair and Repeat for a failed process?",
+     "Repair re-runs the same instance; Repeat creates a new instance."
+    ]
+   ],
+   "s": [
+    "L_BWPC",
+    "L_BWT",
+    "L_BW",
+    "X_RSMON"
+   ],
+   "v": [
+    "SAP BW/4HANA"
+   ]
+  },
+  {
+   "id": "idocmw",
+   "node": "idoc",
+   "nodes": [
+    "cpi",
+    "rfc"
+   ],
+   "level": "Advanced",
+   "cur": "INR",
+   "title": "Send an existing IDoc interface through middleware",
+   "situation": "Supplier master data goes from S/4HANA to another SAP system by ALE IDocs. IT wants it to go through SAP Cloud Integration instead, without rebuilding the interface.",
+   "steps": [
+    {
+     "t": "New RFC destination to the middleware",
+     "tc": "SM59",
+     "node": "idoc",
+     "what": "Connection to the middleware with a service user."
+    },
+    {
+     "t": "New tRFC port",
+     "tc": "WE21",
+     "node": "idoc",
+     "what": "Transactional RFC port that uses the new destination."
+    },
+    {
+     "t": "Point the partner profile at the new port",
+     "tc": "WE20",
+     "node": "idoc",
+     "what": "Change only the receiver port; message type and basic type stay."
+    },
+    {
+     "t": "Monitor both ends",
+     "tc": "WE02",
+     "node": "idoc",
+     "what": "IDoc status in S/4HANA; in Cloud Integration, Monitor › Integrations and APIs › Message Processing."
+    }
+   ],
+   "je": [],
+   "sim": {
+    "note": "Where does the IDoc go?",
+    "inputs": [
+     {
+      "k": "o",
+      "l": "Route",
+      "v": 0,
+      "opts": [
+       [
+        0,
+        "Directly to the SAP system"
+       ],
+       [
+        1,
+        "Through Cloud Integration"
+       ]
+      ]
+     }
+    ],
+    "entries": [
+     {
+      "when": "Port uses the destination of the receiving SAP system; monitor in WE02 on both sides.",
+      "if": "o==0",
+      "msg": 1,
+      "lines": []
+     },
+     {
+      "when": "Port uses the middleware destination; the iFlow maps and routes the message to its receivers; monitor in WE02 and in Message Processing.",
+      "if": "o==1",
+      "msg": 1,
+      "lines": []
+     }
+    ]
+   },
+   "changes": [
+    [
+     "S/4HANA",
+     "New destination and port; partner profile points to the new port."
+    ],
+    [
+     "Cloud Integration",
+     "An iFlow receives the IDoc and sends it on."
+    ]
+   ],
+   "errors": [
+    [
+     "IDocs stay in an outbound error status",
+     "Destination or port wrong; test the destination in SM59."
+    ],
+    [
+     "Message arrives in Cloud Integration but not at the receiver",
+     "Check the iFlow run in Message Processing."
+    ]
+   ],
+   "interview": [
+    [
+     "What changes when an ALE interface is routed through middleware?",
+     "Usually only three things: a new SM59 destination, a new WE21 port and the receiver port in WE20."
+    ]
+   ],
+   "s": [
+    "H_IDOC",
+    "L_CPIMON",
+    "L_CPI"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "SAP BTP (cloud)"
    ]
   }
  ],
