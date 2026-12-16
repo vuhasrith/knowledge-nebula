@@ -2,6 +2,10 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 8.9.0 (2026-12-16)
+
+- PDF: new appendix "What is different in S/4HANA" (new and changed T-codes with source, and older codes with the S/4HANA code to use). T-code card pages in the PDF now show the S/4HANA difference too.
+
 ## 8.8.0 (2026-12-16)
 
 - 26 new interview questions for Platform (S/4HANA and ECC maintenance, HANA, cloud editions, Joule, clean core), Build & operate (transports, roles, GRC, ABAP Cloud, CDS, RAP, OData), Data & analytics (Business Data Cloud, Datasphere, BW/4HANA) and Moving to S/4HANA, each built from facts already sourced in the guide.

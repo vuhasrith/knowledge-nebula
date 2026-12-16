@@ -1,8 +1,15 @@
 {
  "meta": {
-  "guideVersion": "8.8.0",
+  "guideVersion": "8.9.0",
   "lastUpdated": "2026-12-16",
   "changelog": [
+   {
+    "version": "8.9.0",
+    "date": "2026-12-16",
+    "changes": [
+     "PDF: new appendix \"What is different in S/4HANA\" (new and changed T-codes with source, and older codes with the S/4HANA code to use). T-code card pages in the PDF now show the S/4HANA difference too."
+    ]
+   },
    {
     "version": "8.8.0",
     "date": "2026-12-16",
