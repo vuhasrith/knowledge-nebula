@@ -2,6 +2,18 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 7.4.0 (2026-12-16)
+
+- Joule: how to open it (diamond icon, top right of the launchpad), per SAP Learning.
+- RFBVOR00: it is a report with no T-code of its own, run from SE38 or SA38.
+- New RSMON card (BW administration, Data Warehousing Workbench). Source is a third-party dictionary mirror; no SAP page names it.
+- Employee Central: PA_SE_IN versus ECS4HCM corrected (org assignment replication is configurable only in ECS4HCM).
+- Treasury: IMG parent path and the seven Link to Other Accounting Components activities now from SAP Help; types sit per product area under Transaction Management; VTBFHAPO confirmed by SAP KBAs.
+- GST: Public Cloud activity 102848 Activate Business Place.
+- Fieldglass: scope items 22K and 4R2 with communication scenario SAP_COM_0116.
+- 9 setup steps and 9 cards (OB28, OBBH, OBA7, OBA1, OK02, OPSA, OPSJ, OPUU, OPUV) lose the "unverified" badge: the codes are confirmed in a dictionary mirror and the paths in tutorials (third-party, tier 4). OBA1, OBA7, OK02 and OPUU wording corrected.
+- Checked against the user's second research report; each SAP page and KBA was opened before use. The report's production-entry errors (MD02 'order progress', CO04, C088) are not in this guide: its production rows come from SAP's BJ5 test script.
+
 ## 7.3.0 (2026-12-15)
 
 - GST business place: full IMG path (Cross-Application Components › General Application Functions › Business Place), Public Cloud activities 101326 and 101871, error FF709, and the 22 Sep 2025 rate change.

@@ -1,8 +1,23 @@
 {
  "meta": {
-  "guideVersion": "7.3.0",
-  "lastUpdated": "2026-12-15",
+  "guideVersion": "7.4.0",
+  "lastUpdated": "2026-12-16",
   "changelog": [
+   {
+    "version": "7.4.0",
+    "date": "2026-12-16",
+    "changes": [
+     "Joule: how to open it (diamond icon, top right of the launchpad), per SAP Learning.",
+     "RFBVOR00: it is a report with no T-code of its own, run from SE38 or SA38.",
+     "New RSMON card (BW administration, Data Warehousing Workbench). Source is a third-party dictionary mirror; no SAP page names it.",
+     "Employee Central: PA_SE_IN versus ECS4HCM corrected (org assignment replication is configurable only in ECS4HCM).",
+     "Treasury: IMG parent path and the seven Link to Other Accounting Components activities now from SAP Help; types sit per product area under Transaction Management; VTBFHAPO confirmed by SAP KBAs.",
+     "GST: Public Cloud activity 102848 Activate Business Place.",
+     "Fieldglass: scope items 22K and 4R2 with communication scenario SAP_COM_0116.",
+     "9 setup steps and 9 cards (OB28, OBBH, OBA7, OBA1, OK02, OPSA, OPSJ, OPUU, OPUV) lose the \"unverified\" badge: the codes are confirmed in a dictionary mirror and the paths in tutorials (third-party, tier 4). OBA1, OBA7, OK02 and OPUU wording corrected.",
+     "Checked against the user's second research report; each SAP page and KBA was opened before use. The report's production-entry errors (MD02 'order progress', CO04, C088) are not in this guide: its production rows come from SAP's BJ5 test script."
+    ]
+   },
    {
     "version": "7.3.0",
     "date": "2026-12-15",
@@ -503,7 +518,7 @@
    "SAP changes quickly. Always check against SAP Help and the SAP Notes for your release before configuring a real system. Tax rates and legal rules (for example India GST) change by notification, so check the official government source too.",
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
-  "contentVersion": "5.2.0",
+  "contentVersion": "5.3.0",
   "appVersion": "7.2.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
@@ -3321,6 +3336,78 @@
    "url": "https://www.sapdatasheet.org/abap/tabl/vtbfhapo.html",
    "tier": 4,
    "checked": "2026-12-15"
+  },
+  "L_JOPEN": {
+   "label": "SAP Learning: Using the embedded support capabilities and the Joule assistant (S/4HANA Cloud Private Edition)",
+   "url": "https://learning.sap.com/courses/implementing-sap-s-4hana-cloud-private-edition/using-the-embedded-support-capabilities-and-the-joule-generative-ai-assistant_b2fde6e4-ec9c-4534-a8da-5d88bae65b98",
+   "tier": 2,
+   "checked": "2026-12-16"
+  },
+  "L_ECQ": {
+   "label": "SAP Learning: Querying employee master data and organizational assignments from Employee Central (PA_SE_IN vs ECS4HCM)",
+   "url": "https://learning.sap.com/courses/sap-successfactors-employee-central-integration-with-sap-hcm-for-sap-s-4hana-ko/querying-employee-master-data-and-organizational-assignments-from-sap-successfactors-employee-central",
+   "tier": 2,
+   "checked": "2026-12-16"
+  },
+  "H_TMLINK": {
+   "label": "SAP Help (legacy release): Transaction Manager › General Settings › Accounting › Link to Other Accounting Components",
+   "url": "https://help.sap.com/doc/e80eda531198434de10000000a174cb4/3.6/en-US/fc0ada531198434de10000000a174cb4.html",
+   "tier": 2,
+   "checked": "2026-12-16"
+  },
+  "H_TMIS": {
+   "label": "SAP Help (legacy release): Customizing for the Transaction Manager information system (path Financial Supply Chain Management › Treasury and Risk Management › Transaction Manager › General Settings)",
+   "url": "https://help.sap.com/doc/0c07da531198434de10000000a174cb4/3.6/en-US/aeb1c753b1081d4be10000000a174cb4.html",
+   "tier": 2,
+   "checked": "2026-12-16"
+  },
+  "K_3480067": {
+   "label": "SAP Knowledge Base Article 3480067: \"Enter a business place under Basic data\" (activity 102848 Activate Business Place), S/4HANA Cloud",
+   "url": "https://userapps.support.sap.com/sap/support/knowledge/en/3480067",
+   "tier": 1,
+   "checked": "2026-12-16"
+  },
+  "K_3704149": {
+   "label": "SAP Knowledge Base Article 3704149: communication scenario SAP_COM_0116 (scope items 22K and 4R2)",
+   "url": "https://userapps.support.sap.com/sap/support/knowledge/en/3704149",
+   "tier": 1,
+   "checked": "2026-12-16"
+  },
+  "K_3550144": {
+   "label": "SAP Knowledge Base Article 3550144: symptom in treasury flow table VTBFHAPO (component FIN-FSCM-TRM, S/4HANA)",
+   "url": "https://userapps.support.sap.com/sap/support/knowledge/en/3550144",
+   "tier": 1,
+   "checked": "2026-12-16"
+  },
+  "K_3521126": {
+   "label": "SAP Knowledge Base Article 3521126: symptom in treasury flow table VTBFHAPO (component FIN-FSCM-TRM, S/4HANA)",
+   "url": "https://userapps.support.sap.com/sap/support/knowledge/en/3521126",
+   "tier": 1,
+   "checked": "2026-12-16"
+  },
+  "K_3455052": {
+   "label": "SAP Knowledge Base Article 3455052: symptom in treasury flow table VTBFHAPO (component FIN-FSCM-TRM, S/4HANA)",
+   "url": "https://userapps.support.sap.com/sap/support/knowledge/en/3455052",
+   "tier": 1,
+   "checked": "2026-12-16"
+  },
+  "X_SDS": {
+   "label": "sapdatasheet.org (third-party mirror of the SAP data dictionary): transaction pages",
+   "url": "https://www.sapdatasheet.org/abap/tran/ob28.html",
+   "tier": 4,
+   "checked": "2026-12-16"
+  },
+  "X_RSMON": {
+   "label": "sapdatasheet.org (third-party mirror): transaction RSMON",
+   "url": "https://www.sapdatasheet.org/abap/tran/rsmon.html",
+   "tier": 4,
+   "checked": "2026-12-16"
+  },
+  "R_RPT2": {
+   "label": "User's research report (16 Dec 2026): T-code IMG paths from third-party tutorials and dictionary mirrors",
+   "url": "",
+   "tier": 4,
+   "checked": "2026-12-16"
   }
  },
  "nodes": [
@@ -4512,7 +4599,20 @@
       ]
      ]
     ],
-    "where": [],
+    "where": [
+     [
+      "Open Joule",
+      "",
+      "Joule: diamond icon, top right of the SAP Fiori launchpad",
+      [
+       "Cloud editions (private)",
+       "Cloud editions (public)"
+      ],
+      [
+       "L_JOPEN"
+      ]
+     ]
+    ],
     "work": [],
     "think": "A copilot plus an agent framework that knows SAP objects.",
     "apps": [],
@@ -6782,8 +6882,8 @@
       ]
      ],
      [
-      "List cross-company code transactions (report RFBVOR00)",
-      "",
+      "List cross-company code transactions (run report RFBVOR00; no own T-code)",
+      "SE38",
       "",
       [
        "S/4HANA (all)",
@@ -7306,7 +7406,8 @@
         [
          "K_OB28",
          "L_VAL",
-         "CK"
+         "X_SDS",
+         "R_RPT2"
         ]
        ],
        [
@@ -7320,7 +7421,8 @@
         [
          "K_OB28",
          "L_SUB",
-         "CK"
+         "X_SDS",
+         "R_RPT2"
         ]
        ],
        [
@@ -12564,6 +12666,18 @@
         ],
         [
          "K_3653105"
+        ]
+       ],
+       [
+        "Activate business place (Public)",
+        "Configuration activity 102848 › Activate Business Place",
+        "",
+        "Missing activation shows \"Enter a business place under Basic data\".",
+        [
+         "Cloud editions (public)"
+        ],
+        [
+         "K_3480067"
         ]
        ]
       ]
@@ -22717,9 +22831,10 @@
      ],
      [
       "Add-on: ECS4HCM",
-      "For SAP HCM for S/4HANA (release 2022 or later, component S4HCM) the integration add-on is ECS4HCM (SFSF EC S4 HCM INTEGRATION). SAP Cloud Integration is the only middleware for it. The older ERP add-on is PA_SE_IN.",
+      "From S/4HANA 2022 with SAP HCM for S/4HANA (component S4HCM) the add-on is ECS4HCM (SFSF EC S4 HCM INTEGRATION); SAP Cloud Integration is its only middleware. The older add-on PA_SE_IN served SAP ERP and S/4HANA before 2022. In PA_SE_IN the replication of organizational assignments was not configurable (hard-coded, changes only by BAdI); in ECS4HCM you configure it.",
       [
-       "L_ECS4"
+       "L_ECS4",
+       "L_ECQ"
       ]
      ]
     ],
@@ -24401,8 +24516,20 @@
     "apps": [],
     "config": [
      {
-      "g": "Connect S/4HANA Cloud to Fieldglass (scope item 22K, 2018 guide)",
+      "g": "Connect S/4HANA Cloud to Fieldglass (scope items 22K and 4R2)",
       "rows": [
+       [
+        "Scope items and main scenario",
+        "Scope items 22K External Workforce Procurement via SAP Fieldglass and 4R2 Service Procurement with SAP Business Network and SAP Fieldglass › SAP_COM_0116",
+        "",
+        "Both scope items use communication scenario SAP_COM_0116. The rows below come from the 2018 22K set-up guide: check the current one in Process Navigator.",
+        [
+         "S/4HANA Cloud"
+        ],
+        [
+         "K_3704149"
+        ]
+       ],
        [
         "Purchasing master data",
         "Communication Arrangements › SAP_COM_0074 (Fieldglass Integration)",
@@ -29462,29 +29589,31 @@
         ]
        ],
        [
-        "Default rate type per document type",
+        "Document types: exchange rate type",
         "Financial Accounting > Financial Accounting Global Settings > Document > Document Types > Define Document Types",
         "OBA7",
-        "If a document type names no rate type, the average rate M is used.",
+        "OBA7 maintains document types (control data, number range). A document type can name the exchange rate type for foreign-currency documents; if none, the average rate M is used.",
         [
          "On-premise & private (IMG)"
         ],
         [
          "NFX",
-         "CK"
+         "X_SDS",
+         "R_RPT2"
         ]
        ],
        [
         "Valuation account determination",
         "Financial Accounting > General Ledger Accounting > Periodic Processing > Valuate > Foreign Currency Valuation > Prepare Automatic Postings for Foreign Currency Valuation",
         "OBA1",
-        "Gain and loss accounts per reconciliation account for open items (KDF) and per exchange rate difference key for balances (KDB).",
+        "Maintains table T030 for exchange rate differences: key KDF for open items (realized and valuation accounts), KDB for balance valuation. OB09 is the shortcut for realized differences only.",
         [
          "On-premise & private (IMG)"
         ],
         [
          "LFCV",
-         "CK"
+         "X_SDS",
+         "R_RPT2"
         ]
        ]
       ]
@@ -33706,7 +33835,8 @@
         ],
         [
          "L_PSWBSC",
-         "CK"
+         "X_SDS",
+         "R_RPT2"
         ]
        ],
        [
@@ -33719,7 +33849,8 @@
         ],
         [
          "L_PSWBSC",
-         "CK"
+         "X_SDS",
+         "R_RPT2"
         ]
        ],
        [
@@ -33732,7 +33863,8 @@
         ],
         [
          "L_PSWBSC",
-         "CK"
+         "X_SDS",
+         "R_RPT2"
         ]
        ],
        [
@@ -33763,7 +33895,8 @@
         ],
         [
          "L_PSNETC",
-         "CK"
+         "X_SDS",
+         "R_RPT2"
         ]
        ],
        [
@@ -33776,7 +33909,8 @@
         ],
         [
          "L_PSNETC",
-         "CK"
+         "X_SDS",
+         "R_RPT2"
         ]
        ],
        [
@@ -33890,9 +34024,12 @@
      ],
      [
       "Where flows are stored",
-      "Table VTBFHAPO (Transaction Flow) holds one row per flow with company code (BUKRS), deal number (RFHA) and flow type (SFHAZBA).",
+      "Table VTBFHAPO (Transaction Flow) holds one row per flow with company code (BUKRS), deal number (RFHA) and flow type (SFHAZBA). SAP KBAs about this table (posted flows, status, local currency amounts) are tagged for all S/4HANA versions. Check the key fields in SE11 before summing flows.",
       [
-       "X_VTB"
+       "X_VTB",
+       "K_3550144",
+       "K_3521126",
+       "K_3455052"
       ]
      ]
     ],
@@ -33974,13 +34111,14 @@
       "rows": [
        [
         "Product, transaction, flow and update types",
-        "Financial Supply Chain Management > Treasury and Risk Management > Transaction Manager",
+        "Financial Supply Chain Management > Treasury and Risk Management > Transaction Manager > (per product area, e.g. Money Market, Foreign Exchange) > Transaction Management",
         "",
-        "Per product category: product types, transaction types, flow types, condition types and update types, then account determination, accrual/deferral and key date valuation.",
+        "Product types, transaction types, flow types, condition types and update types are defined per product area under Transaction Management, not under General Settings.",
         [
          "On-premise & private (IMG)"
         ],
         [
+         "H_TMIS",
          "R_TRMH"
         ]
        ],
@@ -33988,12 +34126,12 @@
         "Link to accounting",
         "Financial Supply Chain Management > Treasury and Risk Management > Transaction Manager > General Settings > Accounting > Link to Other Accounting Components",
         "",
-        "How treasury flows become G/L postings.",
+        "Seven activities: Define Account Assignment References, Define Groupings, Account Assignment Reference Determination (OTC transactions; securities/listed derivatives; loans), Allocate Additional Account Assignments, Define Account Determination.",
         [
          "On-premise & private (IMG)"
         ],
         [
-         "R_TRMH"
+         "H_TMLINK"
         ]
        ],
        [
@@ -46545,7 +46683,7 @@
   },
   "OBA1": {
    "t": "Accounts for foreign currency valuation",
-   "what": "Per account (or reconciliation account): the expense, revenue and balance sheet adjustment accounts used by foreign currency valuation, per key such as KDF.",
+   "what": "Maintains table T030 for exchange rate differences: realized gain/loss and valuation accounts per key (KDF for open items, KDB for balances). OB09 covers realized differences only.",
    "how": [
     "Run OBA1, or in the IMG (SPRO): Financial Accounting › General Ledger Accounting › Periodic Processing › Valuate › Foreign Currency Valuation › Prepare Automatic Postings for Foreign Currency Valuation.",
     "Enter or change the entries and save them on a customizing transport request.",
@@ -46561,7 +46699,8 @@
    "ed": "Set up under: Period-end & year-end close › Currencies and valuation.",
    "s": [
     "LFCV",
-    "CK"
+    "X_SDS",
+    "R_RPT2"
    ],
    "v": [
     "On-premise & private (IMG)"
@@ -46585,7 +46724,8 @@
    "ed": "Set up under: PS · Project System › Project structure (WBS).",
    "s": [
     "L_PSWBSC",
-    "CK"
+    "X_SDS",
+    "R_RPT2"
    ],
    "v": [
     "S/4HANA (all)"
@@ -46609,7 +46749,8 @@
    "ed": "Set up under: PS · Project System › Project structure (WBS).",
    "s": [
     "L_PSWBSC",
-    "CK"
+    "X_SDS",
+    "R_RPT2"
    ],
    "v": [
     "S/4HANA (all)"
@@ -46617,7 +46758,7 @@
   },
   "OK02": {
    "t": "Create status profile",
-   "what": "User statuses with their order, and which business transactions each status allows or forbids.",
+   "what": "Maintains status profiles in general status management (program SAPMBSVA): user statuses, their order, and which business transactions each status allows. Used for internal orders and for projects.",
    "how": [
     "Run OK02, or in the IMG (SPRO): Project System › Structures › Operative Structures › Work Breakdown Structure (WBS) › User Status › Create Status Profile.",
     "Enter or change the entries and save them on a customizing transport request.",
@@ -46633,14 +46774,15 @@
    "ed": "Set up under: PS · Project System › Project structure (WBS).",
    "s": [
     "L_PSWBSC",
-    "CK"
+    "X_SDS",
+    "R_RPT2"
    ],
    "v": [
     "S/4HANA (all)"
    ]
   },
   "OPUU": {
-   "t": "Define network profile",
+   "t": "Maintain network profile",
    "what": "Defaults for networks and activities, such as cost element, work unit and duration.",
    "how": [
     "Run OPUU, or in the IMG (SPRO): Project System › Structures › Operative Structures › Network › Settings for Networks › Define Network Profile.",
@@ -46657,7 +46799,8 @@
    "ed": "Set up under: PS · Project System › Networks.",
    "s": [
     "L_PSNETC",
-    "CK"
+    "X_SDS",
+    "R_RPT2"
    ],
    "v": [
     "S/4HANA (all)"
@@ -46681,7 +46824,8 @@
    "ed": "Set up under: PS · Project System › Networks.",
    "s": [
     "L_PSNETC",
-    "CK"
+    "X_SDS",
+    "R_RPT2"
    ],
    "v": [
     "S/4HANA (all)"
@@ -46710,6 +46854,29 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ]
+  },
+  "RSMON": {
+   "t": "Administration - DW Workbench",
+   "what": "Opens the Administration area of the BW Data Warehousing Workbench (formerly the Administrator Workbench \"Monitoring\"). A BW transaction, not a Finance one.",
+   "how": [
+    "Run RSMON in the BW system.",
+    "Use the Administration area for loads, requests and process monitoring that are not yet in the BW/4HANA Cockpit."
+   ],
+   "why": "BW administrators still need it for tasks the web cockpit does not cover.",
+   "changes": [
+    [
+     "Status",
+     "Monitoring and administration only. No business posting."
+    ]
+   ],
+   "ed": "BW administration, see SAP BW/4HANA.",
+   "s": [
+    "X_RSMON",
+    "L_BWPC"
+   ],
+   "v": [
+    "SAP BW/4HANA"
    ]
   }
  },
