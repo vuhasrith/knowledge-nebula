@@ -1,8 +1,16 @@
 {
  "meta": {
-  "guideVersion": "8.2.0",
+  "guideVersion": "8.3.0",
   "lastUpdated": "2026-12-16",
   "changelog": [
+   {
+    "version": "8.3.0",
+    "date": "2026-12-16",
+    "changes": [
+     "\"What is different in S/4HANA\" on 34 more T-code cards: every posting T-code (invoices, payments, asset retirements, settlements, confirmations, payroll posting and more) now says its lines go to the universal journal (ACDOCA).",
+     "BP is marked new in S/4HANA (customers and suppliers as business partners). FI12_HBANK: bank accounts live in Bank Account Management. FAGLF101: regrouping runs as FAGL_CL_REGROUP in current releases."
+    ]
+   },
    {
     "version": "8.2.0",
     "date": "2026-12-16",
@@ -601,7 +609,7 @@
    "SAP changes quickly. Always check against SAP Help and the SAP Notes for your release before configuring a real system. Tax rates and legal rules (for example India GST) change by notification, so check the official government source too.",
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
-  "contentVersion": "6.2.0",
+  "contentVersion": "6.3.0",
   "appVersion": "8.0.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
@@ -38844,7 +38852,15 @@
     "L_P2PPOST",
     "L_IVVAR",
     "BBP"
-   ]
+   ],
+   "ecc": {
+    "k": "changed",
+    "t": "In S/4HANA its postings go to the universal journal (ACDOCA): one table for the general ledger, Controlling, Asset Accounting, Margin Analysis and the Material Ledger, instead of separate FI and CO tables.",
+    "by": [],
+    "s": [
+     "LUJ"
+    ]
+   }
   },
   "F110": {
    "t": "Automatic payment run",
@@ -38887,7 +38903,15 @@
     "LAPP2",
     "LAPP3",
     "UREV"
-   ]
+   ],
+   "ecc": {
+    "k": "changed",
+    "t": "In S/4HANA its postings go to the universal journal (ACDOCA): one table for the general ledger, Controlling, Asset Accounting, Margin Analysis and the Material Ledger, instead of separate FI and CO tables.",
+    "by": [],
+    "s": [
+     "LUJ"
+    ]
+   }
   },
   "FB60": {
    "t": "Enter supplier invoice (no purchase order)",
@@ -39076,7 +39100,15 @@
    "s": [
     "LFCV",
     "IFRS_IAS21"
-   ]
+   ],
+   "ecc": {
+    "k": "changed",
+    "t": "In S/4HANA its postings go to the universal journal (ACDOCA): one table for the general ledger, Controlling, Asset Accounting, Margin Analysis and the Material Ledger, instead of separate FI and CO tables.",
+    "by": [],
+    "s": [
+     "LUJ"
+    ]
+   }
   },
   "OB08": {
    "t": "Enter exchange rates",
@@ -39495,7 +39527,15 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
-   ]
+   ],
+   "ecc": {
+    "k": "changed",
+    "t": "In S/4HANA its postings go to the universal journal (ACDOCA): one table for the general ledger, Controlling, Asset Accounting, Margin Analysis and the Material Ledger, instead of separate FI and CO tables.",
+    "by": [],
+    "s": [
+     "LUJ"
+    ]
+   }
   },
   "FB05": {
    "t": "Post with clearing",
@@ -39527,7 +39567,15 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
-   ]
+   ],
+   "ecc": {
+    "k": "changed",
+    "t": "In S/4HANA its postings go to the universal journal (ACDOCA): one table for the general ledger, Controlling, Asset Accounting, Margin Analysis and the Material Ledger, instead of separate FI and CO tables.",
+    "by": [],
+    "s": [
+     "LUJ"
+    ]
+   }
   },
   "FB02": {
    "t": "Change document",
@@ -39578,7 +39626,15 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
-   ]
+   ],
+   "ecc": {
+    "k": "changed",
+    "t": "In S/4HANA its postings go to the universal journal (ACDOCA): one table for the general ledger, Controlling, Asset Accounting, Margin Analysis and the Material Ledger, instead of separate FI and CO tables.",
+    "by": [],
+    "s": [
+     "LUJ"
+    ]
+   }
   },
   "FBU8": {
    "t": "Reverse cross-company document",
@@ -39605,7 +39661,15 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
-   ]
+   ],
+   "ecc": {
+    "k": "changed",
+    "t": "In S/4HANA its postings go to the universal journal (ACDOCA): one table for the general ledger, Controlling, Asset Accounting, Margin Analysis and the Material Ledger, instead of separate FI and CO tables.",
+    "by": [],
+    "s": [
+     "LUJ"
+    ]
+   }
   },
   "F-53": {
    "t": "Post outgoing payment",
@@ -39829,7 +39893,15 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
-   ]
+   ],
+   "ecc": {
+    "k": "changed",
+    "t": "In S/4HANA its postings go to the universal journal (ACDOCA): one table for the general ledger, Controlling, Asset Accounting, Margin Analysis and the Material Ledger, instead of separate FI and CO tables.",
+    "by": [],
+    "s": [
+     "LUJ"
+    ]
+   }
   },
   "FB65": {
    "t": "Enter supplier credit memo",
@@ -39861,7 +39933,15 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
-   ]
+   ],
+   "ecc": {
+    "k": "changed",
+    "t": "In S/4HANA its postings go to the universal journal (ACDOCA): one table for the general ledger, Controlling, Asset Accounting, Margin Analysis and the Material Ledger, instead of separate FI and CO tables.",
+    "by": [],
+    "s": [
+     "LUJ"
+    ]
+   }
   },
   "MIR7": {
    "t": "Park supplier invoice (with PO)",
@@ -39937,7 +40017,15 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
-   ]
+   ],
+   "ecc": {
+    "k": "changed",
+    "t": "In S/4HANA its postings go to the universal journal (ACDOCA): one table for the general ledger, Controlling, Asset Accounting, Margin Analysis and the Material Ledger, instead of separate FI and CO tables.",
+    "by": [],
+    "s": [
+     "LUJ"
+    ]
+   }
   },
   "FV65": {
    "t": "Park supplier credit memo",
@@ -40168,7 +40256,15 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
-   ]
+   ],
+   "ecc": {
+    "k": "changed",
+    "t": "In S/4HANA its postings go to the universal journal (ACDOCA): one table for the general ledger, Controlling, Asset Accounting, Margin Analysis and the Material Ledger, instead of separate FI and CO tables.",
+    "by": [],
+    "s": [
+     "LUJ"
+    ]
+   }
   },
   "FBL5H": {
    "t": "Customer line item browser",
@@ -40608,7 +40704,15 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
-   ]
+   ],
+   "ecc": {
+    "k": "changed",
+    "t": "In S/4HANA its postings go to the universal journal (ACDOCA): one table for the general ledger, Controlling, Asset Accounting, Margin Analysis and the Material Ledger, instead of separate FI and CO tables.",
+    "by": [],
+    "s": [
+     "LUJ"
+    ]
+   }
   },
   "ABUMN": {
    "t": "Transfer within company code",
@@ -40635,7 +40739,15 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
-   ]
+   ],
+   "ecc": {
+    "k": "changed",
+    "t": "In S/4HANA its postings go to the universal journal (ACDOCA): one table for the general ledger, Controlling, Asset Accounting, Margin Analysis and the Material Ledger, instead of separate FI and CO tables.",
+    "by": [],
+    "s": [
+     "LUJ"
+    ]
+   }
   },
   "ABLDT": {
    "t": "Legacy asset data transfer",
@@ -40686,7 +40798,16 @@
    ],
    "v": [
     "S/4HANA 1709–2023"
-   ]
+   ],
+   "ecc": {
+    "k": "changed",
+    "t": "In S/4HANA house banks are kept here, but the bank accounts themselves live in Bank Account Management.",
+    "by": [],
+    "s": [
+     "LBAM",
+     "KBH"
+    ]
+   }
   },
   "FLB2": {
    "t": "Import lockbox file",
@@ -40990,7 +41111,15 @@
    ],
    "v": [
     "S/4HANA 2025 FPS02 (on-premise)"
-   ]
+   ],
+   "ecc": {
+    "k": "changed",
+    "t": "In S/4HANA its postings go to the universal journal (ACDOCA): one table for the general ledger, Controlling, Asset Accounting, Margin Analysis and the Material Ledger, instead of separate FI and CO tables.",
+    "by": [],
+    "s": [
+     "LUJ"
+    ]
+   }
   },
   "FBCJ": {
    "t": "Cash journal",
@@ -41017,7 +41146,15 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
-   ]
+   ],
+   "ecc": {
+    "k": "changed",
+    "t": "In S/4HANA its postings go to the universal journal (ACDOCA): one table for the general ledger, Controlling, Asset Accounting, Margin Analysis and the Material Ledger, instead of separate FI and CO tables.",
+    "by": [],
+    "s": [
+     "LUJ"
+    ]
+   }
   },
   "FF.5": {
    "t": "Import electronic bank statement",
@@ -41101,7 +41238,15 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
-   ]
+   ],
+   "ecc": {
+    "k": "changed",
+    "t": "In S/4HANA its postings go to the universal journal (ACDOCA): one table for the general ledger, Controlling, Asset Accounting, Margin Analysis and the Material Ledger, instead of separate FI and CO tables.",
+    "by": [],
+    "s": [
+     "LUJ"
+    ]
+   }
   },
   "J1INCHLC": {
    "t": "India TCS challan",
@@ -41304,7 +41449,15 @@
    ],
    "v": [
     "S/4HANA (all)"
-   ]
+   ],
+   "ecc": {
+    "k": "changed",
+    "t": "In S/4HANA its postings go to the universal journal (ACDOCA): one table for the general ledger, Controlling, Asset Accounting, Margin Analysis and the Material Ledger, instead of separate FI and CO tables.",
+    "by": [],
+    "s": [
+     "LUJ"
+    ]
+   }
   },
   "FCLOCO": {
    "t": "Closing cockpit",
@@ -41376,7 +41529,15 @@
    ],
    "v": [
     "S/4HANA Cloud Public (2608)"
-   ]
+   ],
+   "ecc": {
+    "k": "changed",
+    "t": "In S/4HANA its postings go to the universal journal (ACDOCA): one table for the general ledger, Controlling, Asset Accounting, Margin Analysis and the Material Ledger, instead of separate FI and CO tables.",
+    "by": [],
+    "s": [
+     "LUJ"
+    ]
+   }
   },
   "FAGLF101": {
    "t": "Regroup receivables and payables",
@@ -41404,7 +41565,16 @@
    ],
    "v": [
     "S/4HANA Cloud Public (2608)"
-   ]
+   ],
+   "ecc": {
+    "k": "changed",
+    "t": "In current S/4HANA releases the regrouping is done by program FAGL_CL_REGROUP. In S/4HANA its postings go to the universal journal (ACDOCA): one table for the general ledger, Controlling, Asset Accounting, Margin Analysis and the Material Ledger, instead of separate FI and CO tables.",
+    "by": [],
+    "s": [
+     "L_REGRP",
+     "LUJ"
+    ]
+   }
   },
   "MR21": {
    "t": "Change material price",
@@ -41435,7 +41605,15 @@
    ],
    "v": [
     "S/4HANA (all)"
-   ]
+   ],
+   "ecc": {
+    "k": "changed",
+    "t": "In S/4HANA its postings go to the universal journal (ACDOCA): one table for the general ledger, Controlling, Asset Accounting, Margin Analysis and the Material Ledger, instead of separate FI and CO tables.",
+    "by": [],
+    "s": [
+     "LUJ"
+    ]
+   }
   },
   "MRN9": {
    "t": "Balance sheet values by account",
@@ -41461,7 +41639,15 @@
    ],
    "v": [
     "S/4HANA (all)"
-   ]
+   ],
+   "ecc": {
+    "k": "changed",
+    "t": "In S/4HANA its postings go to the universal journal (ACDOCA): one table for the general ledger, Controlling, Asset Accounting, Margin Analysis and the Material Ledger, instead of separate FI and CO tables.",
+    "by": [],
+    "s": [
+     "LUJ"
+    ]
+   }
   },
   "MRN9DELTA": {
    "t": "Check and reverse delta postings",
@@ -41819,7 +42005,15 @@
    ],
    "v": [
     "S/4HANA (all)"
-   ]
+   ],
+   "ecc": {
+    "k": "changed",
+    "t": "In S/4HANA its postings go to the universal journal (ACDOCA): one table for the general ledger, Controlling, Asset Accounting, Margin Analysis and the Material Ledger, instead of separate FI and CO tables.",
+    "by": [],
+    "s": [
+     "LUJ"
+    ]
+   }
   },
   "KE51": {
    "t": "Create profit center",
@@ -41973,7 +42167,15 @@
    ],
    "v": [
     "S/4HANA (all)"
-   ]
+   ],
+   "ecc": {
+    "k": "changed",
+    "t": "In S/4HANA its postings go to the universal journal (ACDOCA): one table for the general ledger, Controlling, Asset Accounting, Margin Analysis and the Material Ledger, instead of separate FI and CO tables.",
+    "by": [],
+    "s": [
+     "LUJ"
+    ]
+   }
   },
   "KKS1H": {
    "t": "Variance calculation (collective, product cost by order)",
@@ -42029,7 +42231,15 @@
    ],
    "v": [
     "S/4HANA (all)"
-   ]
+   ],
+   "ecc": {
+    "k": "changed",
+    "t": "In S/4HANA its postings go to the universal journal (ACDOCA): one table for the general ledger, Controlling, Asset Accounting, Margin Analysis and the Material Ledger, instead of separate FI and CO tables.",
+    "by": [],
+    "s": [
+     "LUJ"
+    ]
+   }
   },
   "KO01": {
    "t": "Create internal order",
@@ -42158,7 +42368,15 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
-   ]
+   ],
+   "ecc": {
+    "k": "changed",
+    "t": "In S/4HANA its postings go to the universal journal (ACDOCA): one table for the general ledger, Controlling, Asset Accounting, Margin Analysis and the Material Ledger, instead of separate FI and CO tables.",
+    "by": [],
+    "s": [
+     "LUJ"
+    ]
+   }
   },
   "AW01N": {
    "t": "Asset Explorer",
@@ -42234,7 +42452,15 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
-   ]
+   ],
+   "ecc": {
+    "k": "changed",
+    "t": "In S/4HANA its postings go to the universal journal (ACDOCA): one table for the general ledger, Controlling, Asset Accounting, Margin Analysis and the Material Ledger, instead of separate FI and CO tables.",
+    "by": [],
+    "s": [
+     "LUJ"
+    ]
+   }
   },
   "MM02": {
    "t": "Change material",
@@ -42785,7 +43011,15 @@
    ],
    "v": [
     "S/4HANA (all)"
-   ]
+   ],
+   "ecc": {
+    "k": "changed",
+    "t": "In S/4HANA its postings go to the universal journal (ACDOCA): one table for the general ledger, Controlling, Asset Accounting, Margin Analysis and the Material Ledger, instead of separate FI and CO tables.",
+    "by": [],
+    "s": [
+     "LUJ"
+    ]
+   }
   },
   "MBSM": {
    "t": "Display cancelled material documents",
@@ -42952,7 +43186,15 @@
    ],
    "v": [
     "S/4HANA Cloud Public (2608)"
-   ]
+   ],
+   "ecc": {
+    "k": "changed",
+    "t": "In S/4HANA its postings go to the universal journal (ACDOCA): one table for the general ledger, Controlling, Asset Accounting, Margin Analysis and the Material Ledger, instead of separate FI and CO tables.",
+    "by": [],
+    "s": [
+     "LUJ"
+    ]
+   }
   },
   "VF01": {
    "t": "Create billing document",
@@ -43085,7 +43327,15 @@
    ],
    "v": [
     "S/4HANA (all)"
-   ]
+   ],
+   "ecc": {
+    "k": "changed",
+    "t": "In S/4HANA its postings go to the universal journal (ACDOCA): one table for the general ledger, Controlling, Asset Accounting, Margin Analysis and the Material Ledger, instead of separate FI and CO tables.",
+    "by": [],
+    "s": [
+     "LUJ"
+    ]
+   }
   },
   "VKOA": {
    "t": "Revenue account determination",
@@ -43236,7 +43486,15 @@
    ],
    "v": [
     "S/4HANA Cloud Public (2608)"
-   ]
+   ],
+   "ecc": {
+    "k": "changed",
+    "t": "In S/4HANA its postings go to the universal journal (ACDOCA): one table for the general ledger, Controlling, Asset Accounting, Margin Analysis and the Material Ledger, instead of separate FI and CO tables.",
+    "by": [],
+    "s": [
+     "LUJ"
+    ]
+   }
   },
   "CO11N": {
    "t": "Confirm production order operation",
@@ -43270,7 +43528,15 @@
    ],
    "v": [
     "S/4HANA Cloud Public (2608)"
-   ]
+   ],
+   "ecc": {
+    "k": "changed",
+    "t": "In S/4HANA its postings go to the universal journal (ACDOCA): one table for the general ledger, Controlling, Asset Accounting, Margin Analysis and the Material Ledger, instead of separate FI and CO tables.",
+    "by": [],
+    "s": [
+     "LUJ"
+    ]
+   }
   },
   "CO03": {
    "t": "Display production order",
@@ -43433,7 +43699,15 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
-   ]
+   ],
+   "ecc": {
+    "k": "changed",
+    "t": "In S/4HANA its postings go to the universal journal (ACDOCA): one table for the general ledger, Controlling, Asset Accounting, Margin Analysis and the Material Ledger, instead of separate FI and CO tables.",
+    "by": [],
+    "s": [
+     "LUJ"
+    ]
+   }
   },
   "SE11": {
    "t": "ABAP Dictionary",
@@ -43790,7 +44064,16 @@
    "pre": "BP groupings, number ranges and customer/vendor integration set up.",
    "v": [
     "S/4HANA (all)"
-   ]
+   ],
+   "ecc": {
+    "k": "new",
+    "t": "In S/4HANA customers and suppliers are maintained as business partners in BP. The old customer and supplier master transactions (XD01–XD03, XK01–XK03) lead here.",
+    "by": [],
+    "s": [
+     "K_2629812",
+     "K_2517671"
+    ]
+   }
   },
   "BUCF": {
    "t": "Business partner number ranges",

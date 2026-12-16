@@ -2,6 +2,11 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 8.3.0 (2026-12-16)
+
+- "What is different in S/4HANA" on 34 more T-code cards: every posting T-code (invoices, payments, asset retirements, settlements, confirmations, payroll posting and more) now says its lines go to the universal journal (ACDOCA).
+- BP is marked new in S/4HANA (customers and suppliers as business partners). FI12_HBANK: bank accounts live in Bank Account Management. FAGLF101: regrouping runs as FAGL_CL_REGROUP in current releases.
+
 ## 8.2.0 (2026-12-16)
 
 - The guide stays focused on S/4HANA: T-code cards show only what is different in S/4HANA (changed or new, with source). The "ECC history not sourced yet" and "Same in ECC 6.0" labels are removed.
