@@ -2,6 +2,10 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 8.8.0 (2026-12-16)
+
+- 26 new interview questions for Platform (S/4HANA and ECC maintenance, HANA, cloud editions, Joule, clean core), Build & operate (transports, roles, GRC, ABAP Cloud, CDS, RAP, OData), Data & analytics (Business Data Cloud, Datasphere, BW/4HANA) and Moving to S/4HANA, each built from facts already sourced in the guide.
+
 ## 8.7.0 (2026-12-16)
 
 - 24 new interview questions for People (SuccessFactors, Employee Central, Recruiting, HCM for S/4HANA), Customer experience (Sales, Service, Commerce, Engagement Cloud), Spend (Ariba, Fieldglass, Concur) and Integration, each built from facts already sourced in the guide.

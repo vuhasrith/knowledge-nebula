@@ -1,8 +1,15 @@
 {
  "meta": {
-  "guideVersion": "8.7.0",
+  "guideVersion": "8.8.0",
   "lastUpdated": "2026-12-16",
   "changelog": [
+   {
+    "version": "8.8.0",
+    "date": "2026-12-16",
+    "changes": [
+     "26 new interview questions for Platform (S/4HANA and ECC maintenance, HANA, cloud editions, Joule, clean core), Build & operate (transports, roles, GRC, ABAP Cloud, CDS, RAP, OData), Data & analytics (Business Data Cloud, Datasphere, BW/4HANA) and Moving to S/4HANA, each built from facts already sourced in the guide."
+    ]
+   },
    {
     "version": "8.7.0",
     "date": "2026-12-16",
@@ -641,7 +648,7 @@
    "SAP changes quickly. Always check against SAP Help and the SAP Notes for your release before configuring a real system. Tax rates and legal rules (for example India GST) change by notification, so check the official government source too.",
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
-  "contentVersion": "6.7.0",
+  "contentVersion": "6.8.0",
   "appVersion": "8.6.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
@@ -3837,7 +3844,16 @@
      ],
      "run": 1,
      "cfg": 1
-    }
+    },
+    "quiz": [
+     [
+      "How long does SAP keep S/4HANA releases in maintenance?",
+      "At least one S/4HANA release stays in maintenance until the end of 2040.",
+      [
+       "SUP"
+      ]
+     ]
+    ]
    },
    "facts": [
     {
@@ -3956,7 +3972,17 @@
      ],
      "run": 1,
      "cfg": 1
-    }
+    },
+    "quiz": [
+     [
+      "When does mainstream maintenance for SAP ECC 6.0 end, and what comes after?",
+      "Mainstream maintenance ends 31 Dec 2027; optional extended maintenance runs 2028 to the end of 2030, and a paid Transition Option bridges 2031–2033 for large customers mid-transformation.",
+      [
+       "SUP",
+       "NBS7"
+      ]
+     ]
+    ]
    },
    "facts": [
     {
@@ -4101,7 +4127,16 @@
      ],
      "run": 0,
      "cfg": 1
-    }
+    },
+    "quiz": [
+     [
+      "Which tool do you use to administer SAP HANA today?",
+      "SAP HANA cockpit, the main web tool. SAP HANA studio is deprecated (SAP Note 2396214); DBA Cockpit and SAP Landscape Management can also be used.",
+      [
+       "L_HANAT"
+      ]
+     ]
+    ]
    },
    "facts": [
     {
@@ -4374,6 +4409,13 @@
        "U_ABAPCLS",
        "K_DECL"
       ]
+     ],
+     [
+      "What does RICEFW stand for on an ABAP project?",
+      "Reports, Interfaces, Conversions, Enhancements, Forms and Workflow: the usual way custom development objects are counted.",
+      [
+       "U_ABAPCLS"
+      ]
      ]
     ],
     "na": {
@@ -4632,7 +4674,17 @@
      ],
      "run": 1,
      "cfg": 1
-    }
+    },
+    "quiz": [
+     [
+      "How do RISE with SAP and SAP GROW differ on implementation and upgrades?",
+      "RISE (private edition) can be greenfield or brownfield and upgrades every 2 years, at least once in 7 years. SAP GROW (public edition) is always greenfield and upgrades every 6 months.",
+      [
+       "LRG",
+       "NSAP"
+      ]
+     ]
+    ]
    },
    "facts": [
     {
@@ -4961,6 +5013,15 @@
        ]
       ]
      }
+    ],
+    "quiz": [
+     [
+      "What is the difference between Joule Agents, Joule Assistants and Joule Studio?",
+      "Agents carry out specific tasks, Assistants are domain experts that orchestrate agents, and Joule Studio is where you build and govern custom agents.",
+      [
+       "NAI3"
+      ]
+     ]
     ]
    },
    "facts": [
@@ -5120,6 +5181,15 @@
        ]
       ]
      }
+    ],
+    "quiz": [
+     [
+      "What are SAP's clean core levels A to D?",
+      "A: released, stable APIs only. B: also documented classic APIs. C: some internal objects, tolerated for legacy. D: modifications or direct table writes, highest risk.",
+      [
+       "NCC"
+      ]
+     ]
     ]
    },
    "facts": [
@@ -26627,6 +26697,20 @@
       [
        "L_LAND"
       ]
+     ],
+     [
+      "What is the difference between a workbench request and a customizing request?",
+      "A workbench request carries development objects (programs, tables, other repository objects), which are cross-client. A customizing request carries client-specific configuration.",
+      [
+       "U_CLS"
+      ]
+     ],
+     [
+      "What landscape does S/4HANA Cloud Public Edition use?",
+      "Three systems since 2208: a development system with client 080 (developer extensibility) and client 100 (configuration and key-user extensions), then test, then production.",
+      [
+       "L_LAND"
+      ]
      ]
     ]
    },
@@ -26888,6 +26972,14 @@
       "SU53 for the failed check, and whether user comparison (PFUD) has added the generated profile.",
       [
        "L_AUTH"
+      ]
+     ],
+     [
+      "Why might a user still lack access right after getting a correct role?",
+      "The user master carries the generated profile, not the role itself; if the profile was not generated or the user comparison was not run, the role does not take effect.",
+      [
+       "L_AUTH",
+       "LAUTH"
       ]
      ]
     ]
@@ -27497,6 +27589,20 @@
       [
        "L_ACRULE"
       ]
+     ],
+     [
+      "Name the five parts of SAP Access Control.",
+      "Access Risk Analysis, Access Request Management, Business Role Management, Emergency Access Management and Periodic Review.",
+      [
+       "L_GRC"
+      ]
+     ],
+     [
+      "What happens to an access request in SAP Access Control?",
+      "It runs a real-time risk analysis, then a multistage, multipath (MSMP) approval workflow; after the last approval the access is provisioned in the target systems automatically.",
+      [
+       "L_ACREQ"
+      ]
      ]
     ]
    },
@@ -27676,6 +27782,13 @@
       [
        "L_ABAPC"
       ]
+     ],
+     [
+      "What are the three ABAP language versions?",
+      "Standard ABAP, ABAP for Cloud Development and ABAP for Key Users. ABAP Cloud is the only option in Cloud Public and the BTP ABAP environment.",
+      [
+       "L_ABAPC"
+      ]
      ]
     ]
    },
@@ -27796,6 +27909,13 @@
       "#MANDATORY.",
       [
        "L_CDSAC"
+      ]
+     ],
+     [
+      "Which kind of CDS view should new development use?",
+      "CDS view entities (DEFINE VIEW ENTITY); the older DDIC-based DEFINE VIEW is obsolete.",
+      [
+       "L_CDS"
       ]
      ]
     ],
@@ -27981,6 +28101,14 @@
       "Runs Prepare (validations, determinations), writes the draft to active data and deletes the draft. The commit then saves it.",
       [
        "L_RAPDR"
+      ]
+     ],
+     [
+      "What does a RAP business object consist of?",
+      "A root CDS view entity with its composition tree, one behavior definition (managed or unmanaged) and a behavior pool class (prefix BP_) whose logic sits in local classes.",
+      [
+       "L_RAPBO",
+       "LRAP"
       ]
      ]
     ],
@@ -28201,6 +28329,13 @@
      [
       "A Fiori app fails with a bad key format. Which log first?",
       "/IWFND/ERROR_LOG, because request-analysis errors are caught before the implementation runs.",
+      [
+       "L_GW"
+      ]
+     ],
+     [
+      "In which order do you troubleshoot a failing OData call?",
+      "Reproduce in /IWFND/GW_CLIENT, then check /IWFND/ERROR_LOG (request never reached your code), then /IWBEP/ERROR_LOG (error inside the implementation).",
       [
        "L_GW"
       ]
@@ -29182,6 +29317,13 @@
       [
        "N_BDC"
       ]
+     ],
+     [
+      "What does SAP Business Data Cloud combine?",
+      "SAP Datasphere, SAP Analytics Cloud, SAP Business Warehouse and SAP Databricks, around SAP-managed data products.",
+      [
+       "N_BDC"
+      ]
      ]
     ],
     "na": {
@@ -29411,6 +29553,21 @@
       "Which replication flow load type keeps sending changes until stopped?",
       "Initial and Delta.",
       [
+       "L_DSPRF"
+      ]
+     ],
+     [
+      "What are the rules for a Datasphere space ID?",
+      "Up to 20 characters, upper-case A–Z, 0–9 and underscore, and it cannot be changed later.",
+      [
+       "L_DSPSP"
+      ]
+     ],
+     [
+      "What are the three ways to provide data in SAP Datasphere?",
+      "Federation (remote tables), replication (copy) and transformation (reshape). Replication flows follow ELT: copy raw data, then reshape it.",
+      [
+       "L_DSP",
        "L_DSPRF"
       ]
      ]
@@ -29646,6 +29803,20 @@
       "Repeat. Repair runs the same instance again.",
       [
        "L_BWPC"
+      ]
+     ],
+     [
+      "Describe the BW/4HANA data flow from source to report.",
+      "DataSource (structure, no data) → transformation → DTP (the load you execute) → DataStore object (advanced) → CompositeProvider (virtual union for queries).",
+      [
+       "L_BW"
+      ]
+     ],
+     [
+      "What does a CompositeProvider store?",
+      "Nothing: it combines sources for analysis.",
+      [
+       "LBW"
       ]
      ]
     ]
@@ -30510,6 +30681,14 @@
       [
        "M_PATHS"
       ]
+     ],
+     [
+      "What are the three paths to S/4HANA?",
+      "New implementation (fresh system, master data and open items), system conversion (1:1, keeps processes, custom code and full history) and selective data transition (chosen configuration, code and data).",
+      [
+       "M_PATHS",
+       "M_SDT"
+      ]
      ]
     ],
     "na": {
@@ -30851,6 +31030,13 @@
       [
        "M_CONV"
       ]
+     ],
+     [
+      "Which tools run a system conversion?",
+      "Maintenance Planner calculates the path; Software Update Manager (SUM) runs database migration, update and data conversion, in one step with the Database Migration Option (DMO).",
+      [
+       "M_CONV"
+      ]
      ]
     ]
    },
@@ -31075,6 +31261,13 @@
      [
       "What does a red simplification item message mean?",
       "It must be resolved (or exempted where allowed) before conversion.",
+      [
+       "M_SIC"
+      ]
+     ],
+     [
+      "Which SAP Notes support the simplification item checks?",
+      "SAP Note 2399707 is the user guide; SAP Note 2502552 loads the check framework through SNOTE.",
       [
        "M_SIC"
       ]
@@ -31397,6 +31590,13 @@
       [
        "M_DMC"
       ]
+     ],
+     [
+      "What are the two migration approaches in the Migration Cockpit?",
+      "Staging tables (templates or a remote HANA schema filled by your ETL) and direct transfer (reads a compatible SAP ERP over RFC).",
+      [
+       "M_DMC"
+      ]
      ]
     ]
    },
@@ -31511,6 +31711,13 @@
      [
       "In which phase do fit-to-standard workshops happen?",
       "Explore.",
+      [
+       "M_ACT"
+      ]
+     ],
+     [
+      "What happens in the Prepare and Realize phases of SAP Activate?",
+      "Prepare: scope document, work breakdown structure and project plans. Realize: waves of 1–3 months made of 2–4 week sprints.",
       [
        "M_ACT"
       ]
