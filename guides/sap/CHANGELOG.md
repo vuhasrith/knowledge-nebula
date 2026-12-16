@@ -2,6 +2,14 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 8.0.0 (2026-12-16)
+
+- Every Finance T-code card (159) has a new "ECC vs S/4HANA" section: same, changed, new, or not sourced yet, with a source.
+- Changed for posting T-codes: same screens, but in S/4HANA the lines go to the universal journal (ACDOCA). FS00 now also maintains cost elements.
+- Old ECC codes lead to their S/4HANA replacement: XK01–XK03 and XD01–XD03 → BP, GCA1/GCA6 → GLGCA1/GLGCA6, AB01 and the classic asset codes → their L versions, MK05 obsolete. Type one in the T-code index or Ask the guide.
+- T-code index: new filter "ECC vs S/4HANA".
+- Not sourced yet: 128 Finance cards (mostly IMG and S/4-only rows) show "ECC history not sourced yet" instead of a guess.
+
 ## 7.9.0 (2026-12-16)
 
 - New scenario: bring S/4HANA sales data into SAP Datasphere with a replication flow (HANA versus data lake files storage).
