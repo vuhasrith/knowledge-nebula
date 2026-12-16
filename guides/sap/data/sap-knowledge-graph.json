@@ -1,8 +1,18 @@
 {
  "meta": {
-  "guideVersion": "7.4.0",
+  "guideVersion": "7.5.0",
   "lastUpdated": "2026-12-16",
   "changelog": [
+   {
+    "version": "7.5.0",
+    "date": "2026-12-16",
+    "changes": [
+     "12 setup steps and 3 cards (VOV7, VOV6, OPL8) lose the \"unverified\" badge: the IMG activity is now confirmed in SAP Learning or SAP Help (legacy releases) and the T-code in a dictionary mirror. Menu levels between the area and the activity can differ by release.",
+     "Better descriptions for costing variants (OKKN), physical inventory tolerances, freezing book inventory, reasons for movement, and production order type parameters (OPL8).",
+     "Ask the guide: \"pay a supplier\" now leads with F110 and F-53; customer payments, supplier and customer invoices, goods receipts, sales and purchase orders lead with their main T-code.",
+     "Still unverified (5): GST access sequences JGSI/JGSO, purchasing document types, wage type posting attributes, Project System settlement rule strategy and network control key."
+    ]
+   },
    {
     "version": "7.4.0",
     "date": "2026-12-16",
@@ -518,8 +528,8 @@
    "SAP changes quickly. Always check against SAP Help and the SAP Notes for your release before configuring a real system. Tax rates and legal rules (for example India GST) change by notification, so check the official government source too.",
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
-  "contentVersion": "5.3.0",
-  "appVersion": "7.2.0",
+  "contentVersion": "5.4.0",
+  "appVersion": "7.5.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
    "config": "One needs settings or master data from the other",
@@ -3406,6 +3416,66 @@
   "R_RPT2": {
    "label": "User's research report (16 Dec 2026): T-code IMG paths from third-party tutorials and dictionary mirrors",
    "url": "",
+   "tier": 4,
+   "checked": "2026-12-16"
+  },
+  "L_CVAR": {
+   "label": "SAP Learning: Explaining the costing variant (OKKN in Product Cost Planning Customizing)",
+   "url": "https://learning.sap.com/courses/product-cost-planning-in-sap-s-4hana/explaining-the-costing-variant",
+   "tier": 2,
+   "checked": "2026-12-16"
+  },
+  "L_PITOL": {
+   "label": "SAP Learning: Defining tolerances and clearances (physical inventory)",
+   "url": "https://learning.sap.com/courses/exploring-foundations-of-physical-inventory-in-sap-s-4hana-cloud-private-edition/defining-tolerances-and-clearances",
+   "tier": 2,
+   "checked": "2026-12-16"
+  },
+  "L_MVRSN": {
+   "label": "SAP Learning: Defining movement types and reason codes",
+   "url": "https://learning.sap.com/courses/exploring-foundations-of-physical-inventory-in-sap-s-4hana-cloud-private-edition/defining-movement-types-and-reason-codes",
+   "tier": 2,
+   "checked": "2026-12-16"
+  },
+  "L_OTDP": {
+   "label": "SAP Learning: Configuring production order types (order-type-dependent parameters)",
+   "url": "https://learning.sap.com/courses/configuring-sap-s-4hana-cloud-public-edition-manufacturing-execution/configuring-production-order-types_de51a274-95f1-4643-9959-0dc4018207d5",
+   "tier": 2,
+   "checked": "2026-12-16"
+  },
+  "H_ITC": {
+   "label": "SAP Help (legacy release 4.6C): IMG activity \"Define item categories for sales documents\"",
+   "url": "https://help.sap.com/saphelp_46c/helpdata/en/26/f52c7dd435d1118b3f0060b03ca329/content.htm",
+   "tier": 2,
+   "checked": "2026-12-16"
+  },
+  "H_SLC": {
+   "label": "SAP Help (legacy release 4.6C): IMG activity \"Define and assign schedule line categories\"",
+   "url": "https://help.sap.com/SAPHelp_46c/helpdata/EN/78/fdeb47b535d1118b3f0060b03ca329/content.htm",
+   "tier": 2,
+   "checked": "2026-12-16"
+  },
+  "H_FRZ": {
+   "label": "SAP Help (legacy release 4.6C): IMG activity \"Allow Freezing of Book Inventory Balance in Storage Location\"",
+   "url": "https://help.sap.com/saphelp_46C/helpdata/EN/28/6dec6eb435d1118b3f0060b03ca329/content.htm",
+   "tier": 2,
+   "checked": "2026-12-16"
+  },
+  "H_SYMBS": {
+   "label": "SAP Help (legacy release 4.6C): Reporting for Posting Payroll Results to Accounting, symbolic accounts to balance sheet accounts",
+   "url": "https://help.sap.com/doc/saphelp_46c/4.6C/en-US/0a/ef2c7dd435d1118b3f0060b03ca329/content.htm",
+   "tier": 2,
+   "checked": "2026-12-16"
+  },
+  "H_SYMPL": {
+   "label": "SAP Help (legacy release 4.6C): Reporting for Posting Payroll Results to Accounting, symbolic accounts to expense (P&L) accounts",
+   "url": "https://help.sap.com/doc/saphelp_46c/4.6C/en-US/09/ef2c7dd435d1118b3f0060b03ca329/content.htm",
+   "tier": 2,
+   "checked": "2026-12-16"
+  },
+  "X_OMBS": {
+   "label": "sapdatasheet.org (third-party mirror of the IMG): activity Record Reason for Goods Movements (package MB0C)",
+   "url": "https://www.sapdatasheet.org/abap/cus0/simg_cfmenuolmbombs.html",
    "tier": 4,
    "checked": "2026-12-16"
   }
@@ -12582,13 +12652,13 @@
         "Use the condition-based tax procedure",
         "Financial Accounting > Financial Accounting Global Settings > Tax on Sales/Purchases > Basic Settings > Assign Country to Calculation Procedure",
         "OBBG",
-        "GST needs TAXINN. Old TAXINJ systems must move before GST conditions work.",
+        "OBBG maintains the calculation procedure per country (table T005, field KALSM). India uses TAXINN.",
         [
          "S/4HANA (all)"
         ],
         [
          "K_TAXINN",
-         "CK"
+         "X_SDS"
         ]
        ],
        [
@@ -12629,7 +12699,7 @@
         [
          "K_GSTRATE",
          "K_FTXP",
-         "CK"
+         "X_SDS"
         ]
        ],
        [
@@ -14194,13 +14264,14 @@
         "Costing variants",
         "Controlling > Product Cost Controlling > Product Cost Planning > Material Cost Estimate with Quantity Structure > Define Costing Variants",
         "OKKN",
-        "Costing type, valuation variant, date control, quantity structure and transfer control.",
+        "OKKN maintains costing variants: costing type, valuation variant, date control and quantity structure determination. They decide which objects are costed and how the estimate is used.",
         [
          "On-premise & private (IMG)"
         ],
         [
          "LCV",
-         "CK"
+         "L_CVAR",
+         "X_SDS"
         ]
        ]
       ]
@@ -15396,39 +15467,42 @@
         "Tolerances for physical inventory differences",
         "Materials Management > Inventory Management and Physical Inventory > Physical Inventory > Define Tolerances for Physical Inventory Differences",
         "OMJ2",
-        "Per user group: the largest difference per document and per item that may be posted.",
+        "Tolerance groups with the largest difference a user may post; users without a group fall back to the blank default group.",
         [
          "On-premise & private (IMG)"
         ],
         [
          "L_PI",
-         "CK"
+         "L_PITOL",
+         "X_SDS"
         ]
        ],
        [
         "Allow freezing book inventory by storage location",
         "Materials Management > Inventory Management and Physical Inventory > Physical Inventory > Allow Freezing of Book Inventory Balance in Storage Location",
         "OMBP",
-        "Whether book inventory can be frozen at storage location level.",
+        "Per storage location: freeze the book balance of uncounted items in the physical inventory document, so later goods movements do not distort the difference.",
         [
          "On-premise & private (IMG)"
         ],
         [
          "L_PI",
-         "CK"
+         "H_FRZ",
+         "X_SDS"
         ]
        ],
        [
         "Record reason for goods movements",
         "Materials Management > Inventory Management and Physical Inventory > Movement Types > Record Reason for Goods Movements",
         "OMBS",
-        "Reason mandatory, optional or not allowed per movement type, and which reasons exist.",
+        "Reason codes per movement type, and whether the reason field (GRUND) is required, optional or hidden.",
         [
          "On-premise & private (IMG)"
         ],
         [
          "L_CANC",
-         "CK"
+         "X_OMBS",
+         "L_MVRSN"
         ]
        ],
        [
@@ -18004,7 +18078,8 @@
         ],
         [
          "X_ITC",
-         "CK"
+         "H_ITC",
+         "X_SDS"
         ]
        ],
        [
@@ -18017,7 +18092,8 @@
         ],
         [
          "X_SLC",
-         "CK"
+         "H_SLC",
+         "X_SDS"
         ]
        ],
        [
@@ -19816,13 +19892,14 @@
         "Order type-dependent parameters",
         "Production > Shop Floor Control > Master Data > Order > Define Order Type-Dependent Parameters",
         "OPL8",
-        "Per plant: BOM/routing selection, goods movement documentation, costing variants and default settlement rule.",
+        "Per plant and order type: routing and BOM selection, production version, reservations and requisitions, change documents, costing variants for planned and actual costs, results analysis key and default settlement rule.",
         [
          "Cloud (configured in Central Business Configuration)"
         ],
         [
          "X_POT",
-         "CK"
+         "L_OTDP",
+         "X_SDS"
         ]
        ]
       ]
@@ -23816,7 +23893,8 @@
          "S/4HANA Private / on-premise (SAP GUI)"
         ],
         [
-         "CK"
+         "H_SYMBS",
+         "H_SYMPL"
         ]
        ],
        [
@@ -23840,7 +23918,7 @@
          "S/4HANA Private / on-premise (SAP GUI)"
         ],
         [
-         "CK"
+         "H_SYMPL"
         ]
        ],
        [
@@ -23852,7 +23930,7 @@
          "S/4HANA Private / on-premise (SAP GUI)"
         ],
         [
-         "CK"
+         "H_SYMBS"
         ]
        ]
       ]
@@ -46627,7 +46705,8 @@
    "ed": "Set up under: SD · Sales › Sales documents.",
    "s": [
     "X_ITC",
-    "CK"
+    "H_ITC",
+    "X_SDS"
    ],
    "v": [
     "On-premise & private (IMG)"
@@ -46651,7 +46730,8 @@
    "ed": "Set up under: SD · Sales › Sales documents.",
    "s": [
     "X_SLC",
-    "CK"
+    "H_SLC",
+    "X_SDS"
    ],
    "v": [
     "On-premise & private (IMG)"
@@ -46659,7 +46739,7 @@
   },
   "OPL8": {
    "t": "Order type-dependent parameters",
-   "what": "Per plant and production order type: master data selection, planning and costing defaults, status and the settlement profile.",
+   "what": "Per plant and production order type: master data selection (routing, BOM, production version), reservations and purchase requisitions, change documents, and Controlling defaults such as costing variants, results analysis key and settlement rule.",
    "how": [
     "Run OPL8, or in the IMG (SPRO): Production › Shop Floor Control › Master Data › Order › Define Order Type-Dependent Parameters.",
     "Enter or change the entries and save them on a customizing transport request.",
@@ -46675,7 +46755,8 @@
    "ed": "Set up under: PP · Production planning › Production orders.",
    "s": [
     "X_POT",
-    "CK"
+    "L_OTDP",
+    "X_SDS"
    ],
    "v": [
     "Cloud (configured in Central Business Configuration)"

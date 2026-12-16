@@ -2,6 +2,13 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 7.5.0 (2026-12-16)
+
+- 12 setup steps and 3 cards (VOV7, VOV6, OPL8) lose the "unverified" badge: the IMG activity is now confirmed in SAP Learning or SAP Help (legacy releases) and the T-code in a dictionary mirror. Menu levels between the area and the activity can differ by release.
+- Better descriptions for costing variants (OKKN), physical inventory tolerances, freezing book inventory, reasons for movement, and production order type parameters (OPL8).
+- Ask the guide: "pay a supplier" now leads with F110 and F-53; customer payments, supplier and customer invoices, goods receipts, sales and purchase orders lead with their main T-code.
+- Still unverified (5): GST access sequences JGSI/JGSO, purchasing document types, wage type posting attributes, Project System settlement rule strategy and network control key.
+
 ## 7.4.0 (2026-12-16)
 
 - Joule: how to open it (diamond icon, top right of the launchpad), per SAP Learning.
