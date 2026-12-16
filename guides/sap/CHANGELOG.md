@@ -2,6 +2,10 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 8.7.0 (2026-12-16)
+
+- 24 new interview questions for People (SuccessFactors, Employee Central, Recruiting, HCM for S/4HANA), Customer experience (Sales, Service, Commerce, Engagement Cloud), Spend (Ariba, Fieldglass, Concur) and Integration, each built from facts already sourced in the guide.
+
 ## 8.6.0 (2026-12-16)
 
 - Interview practice: 250 explain-it questions now show a short "Why" after the model answer, from a reader-supplied review. They carry the "unverified" badge because they were not checked against SAP sources; the model answers themselves are unchanged.

@@ -1,8 +1,15 @@
 {
  "meta": {
-  "guideVersion": "8.6.0",
+  "guideVersion": "8.7.0",
   "lastUpdated": "2026-12-16",
   "changelog": [
+   {
+    "version": "8.7.0",
+    "date": "2026-12-16",
+    "changes": [
+     "24 new interview questions for People (SuccessFactors, Employee Central, Recruiting, HCM for S/4HANA), Customer experience (Sales, Service, Commerce, Engagement Cloud), Spend (Ariba, Fieldglass, Concur) and Integration, each built from facts already sourced in the guide."
+    ]
+   },
    {
     "version": "8.6.0",
     "date": "2026-12-16",
@@ -634,7 +641,7 @@
    "SAP changes quickly. Always check against SAP Help and the SAP Notes for your release before configuring a real system. Tax rates and legal rules (for example India GST) change by notification, so check the official government source too.",
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
-  "contentVersion": "6.6.0",
+  "contentVersion": "6.7.0",
   "appVersion": "8.6.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
@@ -23085,7 +23092,22 @@
       "c": "medium"
      }
     ],
-    "quiz": []
+    "quiz": [
+     [
+      "What are the three ways to combine SuccessFactors and S/4HANA for HR?",
+      "Core hybrid (Employee Central is the master; payroll and time stay in S/4HANA), side-by-side (each system holds part of the workforce) and full cloud (all HR in Employee Central, S/4HANA only for non-HR).",
+      [
+       "L_ECHYB"
+      ]
+     ],
+     [
+      "What is the difference between Admin Center and Provisioning in SuccessFactors?",
+      "Admin Center is the customer's own central admin entry point. Provisioning is a back-end tool that customers cannot access.",
+      [
+       "L_SFADM"
+      ]
+     ]
+    ]
    },
    "facts": [],
    "archive": [],
@@ -23329,6 +23351,35 @@
       [
        "L_ECHYB"
       ]
+     ],
+     [
+      "What happens when a new hire in Employee Central matches an existing employee?",
+      "The system offers Accept Match, Rehire with new employment, or Ignore Matches; the New Hire Request then goes to its approvers.",
+      [
+       "L_ECHIRE"
+      ]
+     ],
+     [
+      "Which add-on connects Employee Central to SAP HCM for S/4HANA from release 2022, and which middleware does it use?",
+      "ECS4HCM (SFSF EC S4 HCM INTEGRATION), with SAP Cloud Integration as its only middleware. The older PA_SE_IN served SAP ERP and S/4HANA before 2022.",
+      [
+       "L_ECS4",
+       "L_ECQ"
+      ]
+     ],
+     [
+      "Name the four integration flows in SAP's Employee Central to S/4HANA package.",
+      "Employee master data with org assignments, confirmations back to Employee Central, organizational objects, and generic data through the OData API.",
+      [
+       "L_ECFLOW"
+      ]
+     ],
+     [
+      "What does effective dating mean in Employee Central?",
+      "Every change carries a date, so the history of the employee record is kept.",
+      [
+       "LEC"
+      ]
      ]
     ]
    },
@@ -23469,6 +23520,13 @@
      [
       "What triggers onboarding from Recruiting?",
       "A recruiter starts onboarding for a candidate marked hirable.",
+      [
+       "L_SFINT"
+      ]
+     ],
+     [
+      "How do Recruiting, Onboarding and Learning hand data to each other?",
+      "Recruiting passes hirable candidates with their data to Onboarding; Onboarding uses the Employee Central data model and exports data to Learning, so new hires can take courses before day one.",
       [
        "L_SFINT"
       ]
@@ -24222,7 +24280,29 @@
       "c": "medium"
      }
     ],
-    "quiz": [],
+    "quiz": [
+     [
+      "How is payroll posted to accounting in SAP HCM for S/4HANA?",
+      "A posting run (simulation first, then live) creates payroll posting documents, which are checked, released and posted to accounting.",
+      [
+       "L_PYPOST"
+      ]
+     ],
+     [
+      "When Employee Central is the master, how do employees reach SAP HCM in S/4HANA?",
+      "Through the Business Integration Builder: field mapping to infotypes, value mapping for picklists and repetitive structure mapping for table infotypes.",
+      [
+       "L_ECMAP"
+      ]
+     ],
+     [
+      "What is SAP HCM for S/4HANA?",
+      "The on-premise HR option shipped with S/4HANA 2022, matching the compatibility pack and key SAP ERP HCM (EhP8) functions; no major new functions are planned.",
+      [
+       "BH4"
+      ]
+     ]
+    ],
     "cat": [
      "PA",
      "PY",
@@ -24438,6 +24518,21 @@
       "What middleware connects S/4HANA and SAP Ariba?",
       "SAP Integration Suite, managed gateway for spend management and SAP Business Network.",
       [
+       "L_ARINT"
+      ]
+     ],
+     [
+      "Which documents move between SAP Ariba and S/4HANA in procure-to-pay?",
+      "Approved requisitions become purchase orders in Ariba and are created in S/4HANA, which returns the PO number; goods receipts come from Ariba or S/4HANA (never both); reconciled invoices go to S/4HANA, which can send payment remittance back.",
+      [
+       "L_ARITX"
+      ]
+     ],
+     [
+      "What is the managed gateway in spend integration?",
+      "SAP Integration Suite, managed gateway for spend management and SAP Business Network: the former Cloud Integration Gateway through which all S/4HANA to Ariba integration runs.",
+      [
+       "A_205637",
        "L_ARINT"
       ]
      ]
@@ -24736,6 +24831,15 @@
       [
        "L_ICS"
       ]
+     ],
+     [
+      "What does a Concur expense posting look like in SAP?",
+      "A supplier-type document (usually type KR): debits to the expense accounts mapped per expense type, credit to the employee as a vendor. Only fully approved reports are pulled.",
+      [
+       "L_CONFP",
+       "L_CONFI",
+       "L_ICS"
+      ]
      ]
     ]
    },
@@ -24957,7 +25061,22 @@
       "c": "medium"
      }
     ],
-    "quiz": []
+    "quiz": [
+     [
+      "What are the three steps of the contingent workforce process in SAP Fieldglass?",
+      "Procure (job posting, suppliers submit job seekers), engage (work order, onboarding, activation) and pay (time and expense sheets approved, invoice generated).",
+      [
+       "L_FGWF"
+      ]
+     ],
+     [
+      "Which three kinds of data does Fieldglass exchange?",
+      "Access data (who the user is, single sign-on), master data (business units, sites, cost centers) and transactional data (job postings, work orders, invoices, statements of work).",
+      [
+       "L_FGDC"
+      ]
+     ]
+    ]
    },
    "facts": [],
    "archive": [],
@@ -25071,7 +25190,15 @@
       "c": "medium"
      }
     ],
-    "quiz": [],
+    "quiz": [
+     [
+      "In a CX landscape, which system stays the master for products, pricing, credit and fulfilment?",
+      "S/4HANA. The CX front ends capture demand, call S/4HANA for prices, availability and credit, then hand orders over.",
+      [
+       "L_CXINT"
+      ]
+     ]
+    ],
     "na": {
      "t": "Customer Experience is a family of products: the screens are on each product's topic.",
      "see": [
@@ -25213,6 +25340,20 @@
       [
        "L_CXINT"
       ]
+     ],
+     [
+      "How are leads handled in SAP Sales Cloud V2?",
+      "Leads are qualified, scored by machine learning (0–99) and converted to opportunities; account and contact are created if missing, and playbooks guide each phase.",
+      [
+       "L_SCV2"
+      ]
+     ],
+     [
+      "Where are quotes, orders and billing for Sales Cloud V2 processed?",
+      "In S/4HANA: the cloud CRM calls S/4HANA in real time for price, tax, availability and credit, and quotes and orders are created there; delivery, billing and postings happen in S/4HANA.",
+      [
+       "L_CXINT"
+      ]
      ]
     ]
    },
@@ -25297,7 +25438,15 @@
       "c": "medium"
      }
     ],
-    "quiz": []
+    "quiz": [
+     [
+      "How does SAP Service Cloud V2 work with S/4HANA service orders?",
+      "A case can create a service order in S/4HANA, updated from either side; service quotations are created in S/4HANA and accepted or rejected in the cloud.",
+      [
+       "L_CXINT"
+      ]
+     ]
+    ]
    },
    "facts": [],
    "archive": [],
@@ -25379,7 +25528,15 @@
       "c": "medium"
      }
     ],
-    "quiz": []
+    "quiz": [
+     [
+      "What are SAP's preferred ways to connect Commerce Cloud with S/4HANA Cloud?",
+      "Integration APIs and SAP Cloud Integration, with SAP integration modules per use case.",
+      [
+       "L_COMM"
+      ]
+     ]
+    ]
    },
    "facts": [],
    "archive": [],
@@ -25505,7 +25662,22 @@
       "c": "medium"
      }
     ],
-    "quiz": []
+    "quiz": [
+     [
+      "How does SAP Engagement Cloud (formerly Emarsys) match contacts coming from Commerce Cloud?",
+      "By email first, then by customer ID. It also receives products, consent and real-time events such as carts, orders, registrations and opt-ins.",
+      [
+       "L_EMS"
+      ]
+     ],
+     [
+      "What happened to SAP Emarsys in February 2026?",
+      "On 19 Feb 2026 SAP renamed it SAP Engagement Cloud; its capabilities did not change.",
+      [
+       "N_ENGC"
+      ]
+     ]
+    ]
    },
    "facts": [],
    "archive": [],
@@ -28233,6 +28405,13 @@
       [
        "L_ISCAP"
       ]
+     ],
+     [
+      "Which three objects set up an integration in S/4HANA Cloud Public Edition?",
+      "Communication user (who logs on), communication system (where the partner is) and communication arrangement (which SAP-delivered scenario runs).",
+      [
+       "J45"
+      ]
      ]
     ]
    },
@@ -28494,6 +28673,13 @@
      [
       "What does a consumer subscribe to in API Management: a proxy or a product?",
       "A product, which bundles one or more API proxies.",
+      [
+       "L_APIM"
+      ]
+     ],
+     [
+      "What does an API proxy do in API Management?",
+      "It wraps a back-end API with its own URL; policies change requests and responses (for example security and throttling), and products bundle proxies for consumers in the Developer Hub.",
       [
        "L_APIM"
       ]
