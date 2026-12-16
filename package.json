@@ -13,11 +13,16 @@
     "types": "json2ts -i schema/guide.schema.json -o src/types/guide.d.ts"
   },
   "devDependencies": {
+    "@fontsource-variable/manrope": "^5.3.2",
     "@playwright/test": "1.63.0",
+    "@types/three": "^0.187.0",
     "json-schema-to-typescript": "^16.0.0",
     "typescript": "^7.0.2",
     "vite": "^8.4.4",
     "vite-plugin-singlefile": "^2.3.4"
   },
-  "type": "module"
+  "type": "module",
+  "dependencies": {
+    "three": "^0.187.0"
+  }
 }

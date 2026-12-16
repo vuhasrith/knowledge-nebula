@@ -2,6 +2,11 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 9.2.0 (2026-12-16)
+
+- Works fully offline: the 3D map library (three.js, upgraded from r128 to r187) and the Manrope font are now built into the page, so nothing is downloaded from the internet. The page file is larger (about 2.7 MB) but needs no connection after it opens.
+- The 3D map draws all connection lines in three batches instead of one per line, which is lighter on phones. It should look the same.
+
 ## 9.1.0 (2026-12-16)
 
 - Behind the scenes: the guide data now has a formal schema, and the build refuses data with a missing source, an unknown area or a malformed version. GitHub checks every change automatically.

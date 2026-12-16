@@ -14,6 +14,8 @@ Map engine 5.0 adds a fly-through camera (Overview, Chase or First person), lit 
 
 **Run it on your own PC:** see [RUN-ON-YOUR-PC.md](RUN-ON-YOUR-PC.md).
 
+**Works offline:** each page is one self-contained file. The 3D library (three.js r187) and the Manrope font are built in, so nothing loads from the internet. Licences: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+
 ## Accuracy rules (every guide)
 
 - Every fact, T-code, configuration step, table and question has a numbered source, a validity tag and a confidence level. Text is paraphrased, never copied.
