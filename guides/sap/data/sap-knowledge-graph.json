@@ -1,8 +1,18 @@
 {
  "meta": {
-  "guideVersion": "7.7.0",
+  "guideVersion": "7.8.0",
   "lastUpdated": "2026-12-16",
   "changelog": [
+   {
+    "version": "7.8.0",
+    "date": "2026-12-16",
+    "changes": [
+     "New scenario (People): a new hire in Employee Central reaches S/4HANA payroll, with the ECS4HCM / PA_SE_IN difference.",
+     "New scenario (Spend): a contractor from SAP Fieldglass, from time sheet to supplier invoice and payment, with simulator.",
+     "New scenario (Customer experience): from a Sales Cloud opportunity to an S/4HANA invoice with GST, with simulator.",
+     "New scenario (Technology): moving a configuration change from development to production with transports."
+    ]
+   },
    {
     "version": "7.7.0",
     "date": "2026-12-16",
@@ -551,7 +561,7 @@
    "SAP changes quickly. Always check against SAP Help and the SAP Notes for your release before configuring a real system. Tax rates and legal rules (for example India GST) change by notification, so check the official government source too.",
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
-  "contentVersion": "5.6.0",
+  "contentVersion": "5.7.0",
   "appVersion": "7.5.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
@@ -54743,6 +54753,588 @@
     "S/4HANA (all)",
     "Cloud (SaaS)",
     "Illustration (sample amounts)"
+   ]
+  },
+  {
+   "id": "echire",
+   "node": "ec",
+   "nodes": [
+    "hcm4",
+    "cca"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "A new hire in Employee Central reaches S/4HANA payroll",
+   "situation": "HR hires a new engineer in SAP SuccessFactors Employee Central. Payroll still runs in SAP HCM for S/4HANA (core hybrid). How does the record get there, and what comes back?",
+   "steps": [
+    {
+     "t": "Hire the employee",
+     "node": "ec",
+     "what": "Add New Employee: identity, personal, job and compensation data. If the person matches an existing or former employee, choose Accept Match, Rehire or Ignore."
+    },
+    {
+     "t": "Approve the new hire request",
+     "node": "ec",
+     "what": "The request goes to its approvers; on approval the record becomes active."
+    },
+    {
+     "t": "Replicate to S/4HANA",
+     "node": "ec",
+     "what": "Integration flow 1 sends employee master data and organizational assignments through SAP Cloud Integration; S/4HANA writes the infotypes."
+    },
+    {
+     "t": "Confirm back",
+     "node": "ec",
+     "what": "Integration flow 2 sends confirmations (for example the S/4HANA personnel number) back to Employee Central."
+    },
+    {
+     "t": "Pay the employee",
+     "tc": "PCP0",
+     "node": "hcm4",
+     "what": "Payroll runs in S/4HANA; the posting run sends the results to accounting."
+    }
+   ],
+   "je": [],
+   "sim": {
+    "note": "No accounting posting until payroll runs. Which add-on decides whether you can configure the organizational assignment replication.",
+    "inputs": [
+     {
+      "k": "a",
+      "l": "Integration add-on",
+      "v": 1,
+      "opts": [
+       [
+        1,
+        "ECS4HCM (S/4HANA 2022 or later)"
+       ],
+       [
+        0,
+        "PA_SE_IN (older)"
+       ]
+      ]
+     }
+    ],
+    "entries": [
+     {
+      "when": "ECS4HCM: you configure what is replicated for organizational assignments",
+      "if": "a==1",
+      "msg": 1,
+      "lines": []
+     },
+     {
+      "when": "PA_SE_IN: organizational assignment replication is hard-coded; changes need a BAdI",
+      "if": "a==0",
+      "msg": 1,
+      "lines": []
+     }
+    ]
+   },
+   "changes": [
+    [
+     "Employee Central",
+     "Employee record with full effective-dated history (system of record)."
+    ],
+    [
+     "S/4HANA HCM",
+     "Personnel number and infotypes created by replication."
+    ],
+    [
+     "FI/CO",
+     "Nothing until payroll posts; then salary cost lands on the cost center from the assignment."
+    ]
+   ],
+   "errors": [
+    [
+     "Duplicate employee",
+     "The hire matched an existing person: rehire with new employment instead of creating a second record."
+    ],
+    [
+     "Organizational assignment not as expected",
+     "With PA_SE_IN it cannot be configured; with ECS4HCM check the relationship mapping."
+    ]
+   ],
+   "interview": [
+    [
+     "In the core hybrid model, which system is the system of record for employee data?",
+     "Employee Central; S/4HANA keeps payroll and time, and receives the data by replication."
+    ]
+   ],
+   "s": [
+    "L_ECHIRE",
+    "L_ECFLOW",
+    "L_ECHYB",
+    "L_ECQ",
+    "L_ECS4"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "Cloud (SaaS)"
+   ]
+  },
+  {
+   "id": "fgwork",
+   "node": "fg",
+   "nodes": [
+    "ap",
+    "cca"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "A contractor from SAP Fieldglass: time sheet to supplier invoice",
+   "situation": "A project hires a contract developer through a staffing supplier in SAP Fieldglass at 2,000 an hour. In the month the developer works 160 approved hours.",
+   "steps": [
+    {
+     "t": "Job posting to suppliers",
+     "node": "fg",
+     "what": "Suppliers submit candidates; one is selected."
+    },
+    {
+     "t": "Work order and onboarding",
+     "node": "fg",
+     "what": "The work order fixes rate, dates and cost assignment (cost center, replicated from S/4HANA)."
+    },
+    {
+     "t": "Time sheet approved",
+     "node": "fg",
+     "what": "Hours are approved by the manager in Fieldglass."
+    },
+    {
+     "t": "Invoice generated and sent to S/4HANA",
+     "node": "ap",
+     "what": "Fieldglass generates the invoice from approved time; it reaches S/4HANA through the integration.",
+     "je": 0
+    },
+    {
+     "t": "Pay the supplier",
+     "tc": "F110",
+     "node": "bank",
+     "what": "Payment run in S/4HANA.",
+     "je": 1
+    }
+   ],
+   "je": [
+    {
+     "when": "Supplier invoice",
+     "lines": [
+      [
+       "Contractor cost (cost center)",
+       320000,
+       0
+      ],
+      [
+       "Supplier",
+       0,
+       320000
+      ]
+     ]
+    },
+    {
+     "when": "Payment",
+     "lines": [
+      [
+       "Supplier",
+       320000,
+       0
+      ],
+      [
+       "Bank",
+       0,
+       320000
+      ]
+     ]
+    }
+   ],
+   "sim": {
+    "note": "Tax is left out. Cost center and supplier come from master data that S/4HANA replicates to Fieldglass.",
+    "inputs": [
+     {
+      "k": "h",
+      "l": "Approved hours",
+      "v": 160
+     },
+     {
+      "k": "r",
+      "l": "Rate per hour",
+      "v": 2000
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Supplier invoice",
+      "lines": [
+       [
+        "Contractor cost",
+        "h*r",
+        ""
+       ],
+       [
+        "Supplier",
+        "",
+        "h*r"
+       ]
+      ]
+     },
+     {
+      "when": "Payment",
+      "lines": [
+       [
+        "Supplier",
+        "h*r",
+        ""
+       ],
+       [
+        "Bank",
+        "",
+        "h*r"
+       ]
+      ]
+     }
+    ]
+   },
+   "changes": [
+    [
+     "Fieldglass",
+     "Work order, approved time sheet and invoice."
+    ],
+    [
+     "FI",
+     "Supplier open item, then paid."
+    ],
+    [
+     "CO",
+     "Contractor cost on the cost center from the work order."
+    ]
+   ],
+   "errors": [
+    [
+     "Cost center not available in Fieldglass",
+     "Master data replication from S/4HANA (purchasing org, plants, cost centers) has not run."
+    ],
+    [
+     "Hours invoiced before approval",
+     "Only approved time sheets generate invoices."
+    ]
+   ],
+   "interview": [
+    [
+     "What three kinds of data does Fieldglass exchange with other systems?",
+     "Access data (who the user is), master data (business units, sites, cost centers) and transactional data (work orders, time sheets, invoices)."
+    ]
+   ],
+   "s": [
+    "L_FGWF",
+    "L_FGDC",
+    "L_FGINT",
+    "H_22K"
+   ],
+   "v": [
+    "Cloud (SaaS)",
+    "S/4HANA Cloud",
+    "Illustration (sample amounts)"
+   ]
+  },
+  {
+   "id": "scq2o",
+   "node": "salesc",
+   "nodes": [
+    "sd",
+    "ac-gst"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "From a Sales Cloud opportunity to an S/4HANA invoice",
+   "situation": "A seller wins a 5,00,000 deal in SAP Sales Cloud Version 2 for goods that cost 3,00,000. The customer is in another state, so 18% IGST applies.",
+   "steps": [
+    {
+     "t": "Opportunity in Sales Cloud",
+     "node": "salesc",
+     "what": "Lead qualified and converted; the opportunity moves through its phases."
+    },
+    {
+     "t": "Quote created in S/4HANA from the CRM",
+     "node": "salesc",
+     "what": "Price, tax, availability and credit come from S/4HANA in real time."
+    },
+    {
+     "t": "Sales order",
+     "tc": "VA01",
+     "node": "sd",
+     "what": "Created in S/4HANA from the quote; sales orders sync both ways."
+    },
+    {
+     "t": "Delivery and goods issue",
+     "tc": "VL01N",
+     "node": "sd",
+     "what": "Stock leaves; cost of goods sold is posted.",
+     "je": 0
+    },
+    {
+     "t": "Billing",
+     "tc": "VF01",
+     "node": "sd",
+     "what": "Revenue accounts from SD account determination, tax accounts from FI.",
+     "je": 1
+    }
+   ],
+   "je": [
+    {
+     "when": "Goods issue",
+     "lines": [
+      [
+       "Cost of goods sold",
+       300000,
+       0
+      ],
+      [
+       "Stock",
+       0,
+       300000
+      ]
+     ]
+    },
+    {
+     "when": "Billing, other state",
+     "lines": [
+      [
+       "Customer",
+       590000,
+       0
+      ],
+      [
+       "Revenue",
+       0,
+       500000
+      ],
+      [
+       "IGST output",
+       0,
+       90000
+      ]
+     ]
+    }
+   ],
+   "sim": {
+    "note": "Switch the customer location to see CGST + SGST. 18% is an example rate.",
+    "inputs": [
+     {
+      "k": "p",
+      "l": "Net price",
+      "v": 500000
+     },
+     {
+      "k": "c",
+      "l": "Cost of the goods",
+      "v": 300000
+     },
+     {
+      "k": "r",
+      "l": "GST rate %",
+      "v": 18
+     },
+     {
+      "k": "x",
+      "l": "Customer location",
+      "v": 1,
+      "opts": [
+       [
+        0,
+        "Same state (CGST + SGST)"
+       ],
+       [
+        1,
+        "Other state (IGST)"
+       ]
+      ]
+     }
+    ],
+    "vars": [
+     [
+      "g",
+      "p*r/100"
+     ]
+    ],
+    "entries": [
+     {
+      "when": "Goods issue",
+      "lines": [
+       [
+        "Cost of goods sold",
+        "c",
+        ""
+       ],
+       [
+        "Stock",
+        "",
+        "c"
+       ]
+      ]
+     },
+     {
+      "when": "Billing",
+      "lines": [
+       [
+        "Customer",
+        "p+g",
+        ""
+       ],
+       [
+        "Revenue",
+        "",
+        "p"
+       ],
+       [
+        "CGST output",
+        "",
+        "(1-x)*g/2"
+       ],
+       [
+        "SGST output",
+        "",
+        "(1-x)*g/2"
+       ],
+       [
+        "IGST output",
+        "",
+        "x*g"
+       ]
+      ]
+     }
+    ]
+   },
+   "changes": [
+    [
+     "Sales Cloud",
+     "Opportunity won; the S/4HANA order shows on the account."
+    ],
+    [
+     "SD",
+     "Order, delivery and billing documents in S/4HANA."
+    ],
+    [
+     "FI",
+     "Revenue, output tax and customer open item; COGS at goods issue."
+    ]
+   ],
+   "errors": [
+    [
+     "Quote fails in the CRM",
+     "The real-time call to S/4HANA for price, tax or credit failed: check the communication configuration."
+    ],
+    [
+     "Wrong GST type on the invoice",
+     "Check the customer's region against your business place."
+    ]
+   ],
+   "interview": [
+    [
+     "Where do billing and accounting happen when Sales Cloud V2 is integrated with S/4HANA?",
+     "In S/4HANA; the CRM creates quotes and orders there but does not bill."
+    ]
+   ],
+   "s": [
+    "L_CXINT",
+    "L_SCV2",
+    "LBILL",
+    "K_3653105"
+   ],
+   "v": [
+    "Cloud (SaaS)",
+    "S/4HANA (all)",
+    "Illustration (sample amounts)"
+   ]
+  },
+  {
+   "id": "trmove",
+   "node": "landscape",
+   "nodes": [
+    "tax"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "Moving a configuration change to production",
+   "situation": "Finance needs a new tax code. A consultant creates it in the development system. How does it reach production safely?",
+   "steps": [
+    {
+     "t": "Change in development",
+     "tc": "FTXP",
+     "node": "tax",
+     "what": "The change is recorded on a customizing transport request."
+    },
+    {
+     "t": "Release the request",
+     "node": "landscape",
+     "what": "Releasing exports it for import into the next systems."
+    },
+    {
+     "t": "Import into test, then production",
+     "tc": "STMS",
+     "node": "landscape",
+     "what": "The import queue of each target system lists released requests; import, then test."
+    }
+   ],
+   "je": [],
+   "sim": {
+    "note": "Configuration changes post nothing. Pick where the change was made.",
+    "inputs": [
+     {
+      "k": "w",
+      "l": "Where was it changed?",
+      "v": 1,
+      "opts": [
+       [
+        1,
+        "Development, on a transport"
+       ],
+       [
+        0,
+        "Directly in production"
+       ]
+      ]
+     }
+    ],
+    "entries": [
+     {
+      "when": "Same setting in every system, with a trail of who changed what",
+      "if": "w==1",
+      "msg": 1,
+      "lines": []
+     },
+     {
+      "when": "Systems drift apart and the next import can overwrite the change: avoid this",
+      "if": "w==0",
+      "msg": 1,
+      "lines": []
+     }
+    ]
+   },
+   "changes": [
+    [
+     "Status",
+     "Customizing transport request: modifiable, released, imported."
+    ],
+    [
+     "Tax",
+     "New tax code available after import."
+    ]
+   ],
+   "errors": [
+    [
+     "Change missing in production",
+     "Request not released or not yet imported in the target system's queue."
+    ]
+   ],
+   "interview": [
+    [
+     "Why are customizing changes made in development and transported?",
+     "So every system gets the same tested setting, with a record of the change."
+    ]
+   ],
+   "s": [
+    "L_TRP"
+   ],
+   "v": [
+    "S/4HANA (all)"
    ]
   }
  ],

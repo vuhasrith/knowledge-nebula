@@ -2,6 +2,13 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 7.8.0 (2026-12-16)
+
+- New scenario (People): a new hire in Employee Central reaches S/4HANA payroll, with the ECS4HCM / PA_SE_IN difference.
+- New scenario (Spend): a contractor from SAP Fieldglass, from time sheet to supplier invoice and payment, with simulator.
+- New scenario (Customer experience): from a Sales Cloud opportunity to an S/4HANA invoice with GST, with simulator.
+- New scenario (Technology): moving a configuration change from development to production with transports.
+
 ## 7.7.0 (2026-12-16)
 
 - New scenario: reverse a goods receipt posted by mistake (101 → 102, OMBZ after the invoice), with simulator.
