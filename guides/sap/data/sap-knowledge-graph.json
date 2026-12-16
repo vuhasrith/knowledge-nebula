@@ -1,8 +1,18 @@
 {
  "meta": {
-  "guideVersion": "7.6.0",
+  "guideVersion": "7.7.0",
   "lastUpdated": "2026-12-16",
   "changelog": [
+   {
+    "version": "7.7.0",
+    "date": "2026-12-16",
+    "changes": [
+     "New scenario: reverse a goods receipt posted by mistake (101 → 102, OMBZ after the invoice), with simulator.",
+     "New scenario: India GST on a supplier invoice, same state or other state, with the FF709 and JGSI/JGSO errors.",
+     "New scenario: a bank loan in Treasury (drawdown, interest, repayment by flow type) with simulator.",
+     "New scenario: buying through SAP Ariba with S/4HANA in the back (requisition to payment)."
+    ]
+   },
    {
     "version": "7.6.0",
     "date": "2026-12-16",
@@ -541,7 +551,7 @@
    "SAP changes quickly. Always check against SAP Help and the SAP Notes for your release before configuring a real system. Tax rates and legal rules (for example India GST) change by notification, so check the official government source too.",
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
-  "contentVersion": "5.5.0",
+  "contentVersion": "5.6.0",
   "appVersion": "7.5.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
@@ -3519,6 +3529,12 @@
   "K_2877942": {
    "label": "SAP Knowledge Base Article 2877942: GST IN: access sequences JGSI/JGSO back to standard after S/4HANA upgrade or migration",
    "url": "https://userapps.support.sap.com/sap/support/knowledge/en/2877942",
+   "tier": 1,
+   "checked": "2026-12-16"
+  },
+  "K_3094159": {
+   "label": "SAP Knowledge Base Article 3094159: Goods receipt reversal for inbound deliveries in S/4HANA Cloud warehouse management",
+   "url": "https://userapps.support.sap.com/sap/support/knowledge/en/3094159",
    "tier": 1,
    "checked": "2026-12-16"
   }
@@ -53952,6 +53968,779 @@
     "L_CONFI"
    ],
    "v": [
+    "Cloud (SaaS)",
+    "Illustration (sample amounts)"
+   ]
+  },
+  {
+   "id": "grrev",
+   "node": "mm",
+   "nodes": [
+    "ac-grir",
+    "ap"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "Reverse a goods receipt posted by mistake",
+   "situation": "A goods receipt for 10 units at a PO price of 100 was posted against the wrong purchase order. You cancel it with the material document as reference. The material has a standard price of 95.",
+   "steps": [
+    {
+     "t": "Goods receipt posted (movement type 101)",
+     "tc": "MIGO",
+     "node": "mm",
+     "what": "Stock in, GR/IR credited at the PO price.",
+     "je": 0
+    },
+    {
+     "t": "Cancel it with reference to the material document",
+     "tc": "MIGO",
+     "node": "mm",
+     "what": "MIGO › Cancellation › Material document; flag the items and post. The reversal movement type is the original plus one: 102.",
+     "je": 1
+    },
+    {
+     "t": "If the invoice is already posted",
+     "node": "mm",
+     "what": "Reversal is only possible if \"Allow Reversal of GR Despite Invoices\" (OMBZ) is set for the movement type; otherwise reverse the invoice first."
+    },
+    {
+     "t": "Check GR/IR",
+     "tc": "MIRO",
+     "node": "ap",
+     "what": "With GR and reversal both posted, the PO has no open GR/IR quantity to invoice."
+    }
+   ],
+   "je": [
+    {
+     "when": "Goods receipt 101",
+     "lines": [
+      [
+       "Stock (BSX)",
+       950,
+       0
+      ],
+      [
+       "Price difference",
+       50,
+       0
+      ],
+      [
+       "GR/IR clearing (WRX)",
+       0,
+       1000
+      ]
+     ]
+    },
+    {
+     "when": "Reversal 102",
+     "lines": [
+      [
+       "GR/IR clearing (WRX)",
+       1000,
+       0
+      ],
+      [
+       "Stock (BSX)",
+       0,
+       950
+      ],
+      [
+       "Price difference",
+       0,
+       50
+      ]
+     ]
+    }
+   ],
+   "sim": {
+    "note": "The reversal mirrors the receipt when prices have not changed. For moving-average materials, check your own result: sources differ on the value a 102 takes.",
+    "inputs": [
+     {
+      "k": "q",
+      "l": "Quantity",
+      "v": 10
+     },
+     {
+      "k": "po",
+      "l": "PO price per unit",
+      "v": 100
+     },
+     {
+      "k": "std",
+      "l": "Standard price per unit",
+      "v": 95
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Goods receipt 101",
+      "lines": [
+       [
+        "Stock",
+        "q*std",
+        ""
+       ],
+       [
+        "Price difference",
+        "q*(po-std)",
+        ""
+       ],
+       [
+        "GR/IR clearing",
+        "",
+        "q*po"
+       ]
+      ]
+     },
+     {
+      "when": "Reversal 102",
+      "lines": [
+       [
+        "GR/IR clearing",
+        "q*po",
+        ""
+       ],
+       [
+        "Stock",
+        "",
+        "q*std"
+       ],
+       [
+        "Price difference",
+        "",
+        "q*(po-std)"
+       ]
+      ]
+     }
+    ]
+   },
+   "changes": [
+    [
+     "MM",
+     "Stock quantity back to before; two material documents (101 and 102) remain for the audit trail."
+    ],
+    [
+     "FI",
+     "GR/IR and stock entries are offset; the PO history shows both."
+    ],
+    [
+     "Status",
+     "The PO item is open again for a new goods receipt."
+    ]
+   ],
+   "errors": [
+    [
+     "Reversal not allowed after the invoice",
+     "Set OMBZ for the movement type, or reverse the invoice first."
+    ],
+    [
+     "Reversal fails in the warehouse",
+     "In warehouse management, reversal is blocked after putaway or while warehouse tasks are open."
+    ]
+   ],
+   "interview": [
+    [
+     "Which movement type reverses a 101 goods receipt?",
+     "102: as a rule, the reversal movement type is the original plus one."
+    ]
+   ],
+   "s": [
+    "L_CANC",
+    "LAAD",
+    "K_3094159"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "Illustration (sample amounts)"
+   ]
+  },
+  {
+   "id": "gstpur",
+   "node": "tax",
+   "nodes": [
+    "ap",
+    "ac-gst"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "India GST on a supplier invoice: same state or other state",
+   "situation": "A supplier bills you 1,00,000 for services at 18% GST. If the supplier and your business place are in the same state, input tax splits into CGST and SGST; across states it is IGST.",
+   "steps": [
+    {
+     "t": "Enter the supplier invoice with a GST tax code and your business place",
+     "tc": "FB60",
+     "node": "ap",
+     "what": "Input tax lines come from the tax code; the G/L accounts come from business-place-wise account determination.",
+     "je": 0
+    },
+    {
+     "t": "Pay the supplier",
+     "tc": "F110",
+     "node": "bank",
+     "what": "Payment run clears the open item.",
+     "je": 1
+    }
+   ],
+   "je": [
+    {
+     "when": "Invoice, same state",
+     "lines": [
+      [
+       "Service expense",
+       100000,
+       0
+      ],
+      [
+       "CGST input",
+       9000,
+       0
+      ],
+      [
+       "SGST input",
+       9000,
+       0
+      ],
+      [
+       "Supplier",
+       0,
+       118000
+      ]
+     ]
+    },
+    {
+     "when": "Payment",
+     "lines": [
+      [
+       "Supplier",
+       118000,
+       0
+      ],
+      [
+       "Bank",
+       0,
+       118000
+      ]
+     ]
+    }
+   ],
+   "sim": {
+    "note": "18% is an example: rates changed from 22 September 2025, so use the rate on your tax code.",
+    "inputs": [
+     {
+      "k": "b",
+      "l": "Taxable value",
+      "v": 100000
+     },
+     {
+      "k": "r",
+      "l": "GST rate %",
+      "v": 18
+     },
+     {
+      "k": "x",
+      "l": "Supplier location",
+      "v": 0,
+      "opts": [
+       [
+        0,
+        "Same state (CGST + SGST)"
+       ],
+       [
+        1,
+        "Other state (IGST)"
+       ]
+      ]
+     }
+    ],
+    "vars": [
+     [
+      "g",
+      "b*r/100"
+     ]
+    ],
+    "entries": [
+     {
+      "when": "Invoice",
+      "lines": [
+       [
+        "Service expense",
+        "b",
+        ""
+       ],
+       [
+        "CGST input",
+        "(1-x)*g/2",
+        ""
+       ],
+       [
+        "SGST input",
+        "(1-x)*g/2",
+        ""
+       ],
+       [
+        "IGST input",
+        "x*g",
+        ""
+       ],
+       [
+        "Supplier",
+        "",
+        "b+g"
+       ]
+      ]
+     },
+     {
+      "when": "Payment",
+      "lines": [
+       [
+        "Supplier",
+        "b+g",
+        ""
+       ],
+       [
+        "Bank",
+        "",
+        "b+g"
+       ]
+      ]
+     }
+    ]
+   },
+   "changes": [
+    [
+     "FI",
+     "Expense at the taxable value; input tax accounts per GST type."
+    ],
+    [
+     "Tax",
+     "Input tax credit available for the return."
+    ],
+    [
+     "Subledger",
+     "Supplier open item at gross."
+    ]
+   ],
+   "errors": [
+    [
+     "FF709 \"Error in account determination\"",
+     "Business-place-wise G/L determination for GST is missing for the chart of accounts and transaction key."
+    ],
+    [
+     "Tax not calculated after an S/4HANA upgrade",
+     "Access sequences JGSI/JGSO were reset to standard; add the GST condition tables back."
+    ]
+   ],
+   "interview": [
+    [
+     "What decides CGST + SGST versus IGST on a purchase?",
+     "Whether the supplier and your plant or business place are in the same state."
+    ]
+   ],
+   "s": [
+    "K_3653105",
+    "K_2420891",
+    "K_2877942",
+    "G_FAQ"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "Illustration (sample amounts)"
+   ]
+  },
+  {
+   "id": "tmloan",
+   "node": "trm",
+   "nodes": [
+    "bank",
+    "gl"
+   ],
+   "level": "Advanced",
+   "cur": "INR",
+   "title": "A bank loan in Treasury: drawdown, interest and repayment",
+   "situation": "The company borrows 1,00,00,000 from a bank for 180 days at 9% a year. The loan is a Transaction Manager deal; each cash flow has a flow type and posts on its own.",
+   "steps": [
+    {
+     "t": "Create the loan deal",
+     "tc": "FTR_CREATE",
+     "node": "trm",
+     "what": "Create Financial Transaction: product type, partner, amount, dates and interest condition."
+    },
+    {
+     "t": "Post the drawdown",
+     "tc": "TBB1",
+     "node": "trm",
+     "what": "Post Flows posts the principal flow (SAP example flow type 1105 principal increase).",
+     "je": 0
+    },
+    {
+     "t": "Interest at maturity",
+     "tc": "TBB1",
+     "node": "trm",
+     "what": "Nominal interest flow (SAP example 1200).",
+     "je": 1
+    },
+    {
+     "t": "Repay the loan",
+     "tc": "TBB1",
+     "node": "trm",
+     "what": "Final repayment flow (SAP example 1120).",
+     "je": 2
+    }
+   ],
+   "je": [
+    {
+     "when": "Drawdown",
+     "lines": [
+      [
+       "Bank",
+       10000000,
+       0
+      ],
+      [
+       "Loan liability",
+       0,
+       10000000
+      ]
+     ]
+    },
+    {
+     "when": "Interest",
+     "lines": [
+      [
+       "Interest expense",
+       443836,
+       0
+      ],
+      [
+       "Bank",
+       0,
+       443836
+      ]
+     ]
+    },
+    {
+     "when": "Repayment",
+     "lines": [
+      [
+       "Loan liability",
+       10000000,
+       0
+      ],
+      [
+       "Bank",
+       0,
+       10000000
+      ]
+     ]
+    }
+   ],
+   "sim": {
+    "note": "Interest = amount × rate × days / 365. Flow type numbers are SAP examples; read the flow types on your own product type. Month-end accruals are left out here.",
+    "inputs": [
+     {
+      "k": "a",
+      "l": "Loan amount",
+      "v": 10000000
+     },
+     {
+      "k": "r",
+      "l": "Rate % a year",
+      "v": 9
+     },
+     {
+      "k": "n",
+      "l": "Days",
+      "v": 180
+     }
+    ],
+    "vars": [
+     [
+      "i",
+      "round(a*r/100*n/365)"
+     ]
+    ],
+    "entries": [
+     {
+      "when": "Drawdown",
+      "lines": [
+       [
+        "Bank",
+        "a",
+        ""
+       ],
+       [
+        "Loan liability",
+        "",
+        "a"
+       ]
+      ]
+     },
+     {
+      "when": "Interest",
+      "lines": [
+       [
+        "Interest expense",
+        "i",
+        ""
+       ],
+       [
+        "Bank",
+        "",
+        "i"
+       ]
+      ]
+     },
+     {
+      "when": "Repayment",
+      "lines": [
+       [
+        "Loan liability",
+        "a",
+        ""
+       ],
+       [
+        "Bank",
+        "",
+        "a"
+       ]
+      ]
+     }
+    ]
+   },
+   "changes": [
+    [
+     "Treasury",
+     "Deal with one row per cash flow (table VTBFHAPO), each with its flow type and posting status."
+    ],
+    [
+     "FI",
+     "Separate documents per flow; accounts come from account determination (Link to Other Accounting Components)."
+    ],
+    [
+     "Cash",
+     "Flows appear in the liquidity forecast."
+    ]
+   ],
+   "errors": [
+    [
+     "Bank amount mixes principal and interest",
+     "Report from the deal's flows and flow types, not from bank lines."
+    ],
+    [
+     "Interest posted to the wrong account",
+     "A missed month-end accrual run can change which account the interest posts to: run accruals before the flow posts."
+    ]
+   ],
+   "interview": [
+    [
+     "Why read loan principal from Treasury flows and not from the bank account?",
+     "Each flow carries its flow type (principal, interest, charges); a bank line can combine them."
+    ]
+   ],
+   "s": [
+    "K_3388878",
+    "K_3694927",
+    "H_TMLINK",
+    "FAL",
+    "X_VTB"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "Illustration (sample amounts)"
+   ]
+  },
+  {
+   "id": "aribap2p",
+   "node": "ariba",
+   "nodes": [
+    "mm",
+    "ap",
+    "ac-grir"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "Buying through SAP Ariba with S/4HANA in the back",
+   "situation": "An employee requests 20 laptops at 50,000 each in SAP Ariba. The purchase order, goods receipt and invoice move between Ariba and S/4HANA through the managed gateway; payment runs in S/4HANA.",
+   "steps": [
+    {
+     "t": "Requisition and approval in Ariba",
+     "node": "ariba",
+     "what": "With real-time budget check, the amount is pre-committed in S/4HANA."
+    },
+    {
+     "t": "Purchase order created in S/4HANA",
+     "node": "mm",
+     "what": "After full approval Ariba sends the PO; S/4HANA creates it and returns the PO number. The amount is now committed."
+    },
+    {
+     "t": "Goods receipt",
+     "node": "mm",
+     "what": "Entered in Ariba and sent to S/4HANA, or posted in S/4HANA and exported to Ariba: one or the other, never both.",
+     "je": 0
+    },
+    {
+     "t": "Invoice",
+     "node": "ap",
+     "what": "Reconciled in Ariba and sent to S/4HANA, which returns the invoice ID.",
+     "je": 1
+    },
+    {
+     "t": "Payment",
+     "tc": "F110",
+     "node": "bank",
+     "what": "Paid in S/4HANA; payment remittance can go back to Ariba.",
+     "je": 2
+    }
+   ],
+   "je": [
+    {
+     "when": "Goods receipt",
+     "lines": [
+      [
+       "Asset or stock (BSX)",
+       1000000,
+       0
+      ],
+      [
+       "GR/IR clearing (WRX)",
+       0,
+       1000000
+      ]
+     ]
+    },
+    {
+     "when": "Invoice",
+     "lines": [
+      [
+       "GR/IR clearing",
+       1000000,
+       0
+      ],
+      [
+       "Supplier",
+       0,
+       1000000
+      ]
+     ]
+    },
+    {
+     "when": "Payment",
+     "lines": [
+      [
+       "Supplier",
+       1000000,
+       0
+      ],
+      [
+       "Bank",
+       0,
+       1000000
+      ]
+     ]
+    }
+   ],
+   "sim": {
+    "note": "Same postings as any PO-based purchase: Ariba changes where the documents are entered, not the accounting. Tax is left out.",
+    "inputs": [
+     {
+      "k": "q",
+      "l": "Quantity",
+      "v": 20
+     },
+     {
+      "k": "p",
+      "l": "Price per unit",
+      "v": 50000
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Goods receipt",
+      "lines": [
+       [
+        "Stock",
+        "q*p",
+        ""
+       ],
+       [
+        "GR/IR clearing",
+        "",
+        "q*p"
+       ]
+      ]
+     },
+     {
+      "when": "Invoice",
+      "lines": [
+       [
+        "GR/IR clearing",
+        "q*p",
+        ""
+       ],
+       [
+        "Supplier",
+        "",
+        "q*p"
+       ]
+      ]
+     },
+     {
+      "when": "Payment",
+      "lines": [
+       [
+        "Supplier",
+        "q*p",
+        ""
+       ],
+       [
+        "Bank",
+        "",
+        "q*p"
+       ]
+      ]
+     }
+    ]
+   },
+   "changes": [
+    [
+     "MM",
+     "PO, goods receipt and invoice documents in S/4HANA, with Ariba IDs returned."
+    ],
+    [
+     "FI",
+     "GR/IR clears; supplier open item, then paid."
+    ],
+    [
+     "Budget",
+     "Pre-commitment at requisition, commitment at PO, consumed at invoice."
+    ]
+   ],
+   "errors": [
+    [
+     "Goods receipts arrive twice",
+     "Receipts are sent from both systems: choose one direction."
+    ],
+    [
+     "PO rejected by S/4HANA",
+     "Master data in Ariba (G/L accounts, cost centers, tax codes) is out of date: rerun the master data export."
+    ]
+   ],
+   "interview": [
+    [
+     "Where does the payment run when buying through Ariba?",
+     "In S/4HANA; Ariba can receive the payment remittance."
+    ]
+   ],
+   "s": [
+    "L_ARITX",
+    "L_ARIMD",
+    "LAAD",
+    "LARI"
+   ],
+   "v": [
+    "S/4HANA (all)",
     "Cloud (SaaS)",
     "Illustration (sample amounts)"
    ]

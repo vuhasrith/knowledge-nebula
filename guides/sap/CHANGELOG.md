@@ -2,6 +2,13 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 7.7.0 (2026-12-16)
+
+- New scenario: reverse a goods receipt posted by mistake (101 → 102, OMBZ after the invoice), with simulator.
+- New scenario: India GST on a supplier invoice, same state or other state, with the FF709 and JGSI/JGSO errors.
+- New scenario: a bank loan in Treasury (drawdown, interest, repayment by flow type) with simulator.
+- New scenario: buying through SAP Ariba with S/4HANA in the back (requisition to payment).
+
 ## 7.6.0 (2026-12-16)
 
 - Purchase order document types: correct IMG activity "Define Document Types for Purchase Orders" (SAP Learning).
