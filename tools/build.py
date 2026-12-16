@@ -68,6 +68,23 @@ def validate(data):
     return problems
 
 
+def schema_check(data):
+    """Check the data's shape against schema/guide.schema.json (JSON Schema 2020-12)."""
+    sp = Path(__file__).resolve().parent.parent / "schema" / "guide.schema.json"
+    if not sp.exists():
+        return []
+    try:
+        from jsonschema import Draft202012Validator
+    except ImportError:
+        print("note: pip install jsonschema to check the data schema", file=sys.stderr)
+        return []
+    v = Draft202012Validator(json.loads(sp.read_text(encoding="utf-8")))
+    out = []
+    for e in sorted(v.iter_errors(data), key=lambda e: list(map(str, e.absolute_path))):
+        out.append("schema: " + ("/".join(map(str, e.absolute_path)) or "(root)") + ": " + e.message[:200])
+    return out
+
+
 EDGE_KINDS = ("flow", "config", "structure", "platform", "concept")
 CARD_PARTS = ("t", "what", "how", "why", "changes")
 CHANGE_AREAS = ("Document", "GL", "Subledger", "Stock", "CO", "Status", "Tax", "Bank", "Asset")
@@ -183,6 +200,21 @@ def content_checks(data):
         gaps.append(f"unverified: {unv} setup steps and cards come from Claude's own SAP knowledge (badged on the page) and still need an SAP source")
     known_nodes = {n["id"] for n in data["nodes"]}
     cards = data.get("tcodes") or {}
+    clusters = {c["id"] for c in data["clusters"]}
+    for n in data["nodes"]:
+        if n["cluster"] not in clusters:
+            errors.append(f"{n['id']}: unknown area '{n['cluster']}'")
+    for c in data["clusters"]:
+        for nid in c.get("learn", []):
+            if nid not in known_nodes:
+                errors.append(f"area {c['id']}: learn path has unknown topic '{nid}'")
+    for code, c in cards.items():
+        if c.get("ecc"):
+            need(f"card {code} S/4HANA note", c["ecc"].get("s"))
+    for old_code, m in (data.get("eccmap") or {}).items():
+        need(f"old code {old_code}", m.get("s"))
+    if data.get("ivwhy"):
+        need("interview 'Why' texts", ["RVW"])
     for code, c in cards.items():
         for part in CARD_PARTS:
             if not c.get(part):
@@ -287,7 +319,7 @@ def main(argv):
         extract()
         return
     data = load_data()
-    problems = validate(data)
+    problems = schema_check(data) + validate(data)
     errors, gaps = content_checks(data)
     problems += errors
     if problems:

@@ -1,0 +1,106 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://github.com/vuhasrith/knowledge-nebula/schema/guide.schema.json",
+ "title": "Knowledge Nebula guide data",
+ "description": "Shape of guides/<name>/data/*.json. Content rules that need cross-references (sources exist, tags known, journal entries balance) are checked in tools/build.py.",
+ "type": "object",
+ "required": ["meta", "sources", "nodes", "edges", "flows", "clusters"],
+ "properties": {
+  "meta": {
+   "type": "object",
+   "required": ["guideVersion", "contentVersion", "appVersion", "lastUpdated", "changelog", "about", "ui"],
+   "properties": {
+    "guideVersion": {"$ref": "#/$defs/semver"},
+    "contentVersion": {"$ref": "#/$defs/semver"},
+    "appVersion": {"$ref": "#/$defs/semver"},
+    "lastUpdated": {"$ref": "#/$defs/date"},
+    "changelog": {"type": "array", "minItems": 1, "items": {
+     "type": "object", "required": ["version", "date", "changes"],
+     "properties": {"version": {"$ref": "#/$defs/semver"}, "date": {"$ref": "#/$defs/date"},
+      "changes": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/text"}}}}},
+    "about": {"anyOf": [{"type": "array", "items": {"$ref": "#/$defs/text"}}, {"type": "object", "additionalProperties": {"$ref": "#/$defs/text"}}]},
+    "validTags": {"type": "array", "items": {"$ref": "#/$defs/text"}, "uniqueItems": true},
+    "edgeKinds": {"type": "object"},
+    "centre": {"type": "string"},
+    "repo": {"type": "string", "pattern": "^[\\w.-]+/[\\w.-]+$"},
+    "ui": {"type": "object", "required": ["title"], "properties": {
+     "title": {"$ref": "#/$defs/text"},
+     "oldTitles": {"type": "array", "items": {"$ref": "#/$defs/text"}},
+     "notice": {"type": "string"}}}
+   }
+  },
+  "sources": {"type": "object", "minProperties": 1,
+   "propertyNames": {"pattern": "^[A-Za-z0-9_]+$"},
+   "additionalProperties": {
+    "type": "object", "required": ["label", "tier", "checked"], "additionalProperties": false,
+    "properties": {"label": {"$ref": "#/$defs/text"}, "url": {"type": "string"},
+     "tier": {"enum": [1, 2, 3, 4, 5, "user"]}, "checked": {"$ref": "#/$defs/date"}}}},
+  "nodes": {"type": "array", "minItems": 1, "items": {
+   "type": "object", "required": ["id", "type", "cluster", "title", "summary"],
+   "properties": {
+    "id": {"$ref": "#/$defs/id"}, "type": {"enum": ["concept", "module", "platform"]},
+    "cluster": {"$ref": "#/$defs/id"}, "title": {"$ref": "#/$defs/text"}, "short": {"type": "string"},
+    "summary": {"$ref": "#/$defs/text"}, "status": {"enum": ["current", "archived", "draft"]},
+    "facts": {"type": "array", "items": {"$ref": "#/$defs/fact"}},
+    "archive": {"type": "array", "items": {"allOf": [{"$ref": "#/$defs/fact"}, {"required": ["archivedOn", "reason"]}]}},
+    "topic": {"type": "object", "properties": {
+     "blocks": {"type": "array", "items": {"type": "array", "minItems": 3, "prefixItems": [{"$ref": "#/$defs/text"}, {"type": "string"}, {"$ref": "#/$defs/srcs"}]}},
+     "quiz": {"type": "array", "items": {"type": "array", "minItems": 3, "prefixItems": [{"$ref": "#/$defs/text"}, {"$ref": "#/$defs/text"}, {"$ref": "#/$defs/srcs"}]}},
+     "where": {"type": "array", "items": {"type": "array", "minItems": 5}},
+     "config": {"type": "array", "items": {"type": "object", "required": ["g", "rows"], "properties": {
+      "g": {"type": "string"}, "rows": {"type": "array", "items": {"type": "array", "minItems": 6, "prefixItems": [{"$ref": "#/$defs/text"}, {"type": "string"}]}}}}},
+     "sap": {"type": "array", "items": {"type": "array", "minItems": 3}},
+     "na": {"type": "object", "required": ["t", "s"]}
+    }}
+   }}},
+  "edges": {"type": "array", "items": {
+   "type": "object", "required": ["from", "to", "kind"],
+   "properties": {"from": {"$ref": "#/$defs/id"}, "to": {"$ref": "#/$defs/id"}, "label": {"type": "string"},
+    "kind": {"enum": ["flow", "config", "structure", "platform", "concept"]},
+    "how": {"type": "object", "required": ["s"], "properties": {"s": {"$ref": "#/$defs/srcs"}}}}}},
+  "flows": {"type": "array", "items": {"type": "object", "required": ["id", "title", "steps"],
+   "properties": {"id": {"$ref": "#/$defs/id"}, "title": {"$ref": "#/$defs/text"}, "steps": {"type": "array", "minItems": 1}}}},
+  "clusters": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["id", "title"],
+   "properties": {"id": {"$ref": "#/$defs/id"}, "title": {"$ref": "#/$defs/text"}, "color": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "string", "pattern": "^#[0-9a-fA-F]{6}$"}}, "learn": {"type": "array", "items": {"$ref": "#/$defs/id"}}}}},
+  "staging": {"type": "array"},
+  "tcodes": {"type": "object", "additionalProperties": {
+   "type": "object", "required": ["t", "what", "how", "why", "changes", "v", "s"], "additionalProperties": false,
+   "properties": {"t": {"$ref": "#/$defs/text"}, "what": {"$ref": "#/$defs/text"},
+    "how": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/text"}}, "why": {"$ref": "#/$defs/text"},
+    "changes": {"type": "array", "items": {"type": "array", "minItems": 2, "maxItems": 2,
+     "prefixItems": [{"enum": ["Document", "GL", "Subledger", "Stock", "CO", "Status", "Tax", "Bank", "Asset"]}, {"$ref": "#/$defs/text"}]}},
+    "pre": {"type": "string"}, "undo": {"type": "string"}, "ed": {"type": "string"},
+    "v": {"type": "array", "minItems": 1, "items": {"type": "string"}}, "s": {"$ref": "#/$defs/srcs"},
+    "ecc": {"type": "object", "required": ["k", "t", "s"], "additionalProperties": false, "properties": {
+     "k": {"enum": ["changed", "new"]}, "t": {"$ref": "#/$defs/text"}, "by": {"type": "array", "items": {"type": "string"}}, "s": {"$ref": "#/$defs/srcs"}}}}}},
+  "scenarios": {"type": "array", "items": {
+   "type": "object", "required": ["id", "node", "title", "situation", "steps", "je", "s", "v"],
+   "properties": {"id": {"$ref": "#/$defs/id"}, "node": {"$ref": "#/$defs/id"}, "title": {"$ref": "#/$defs/text"},
+    "level": {"type": "string"}, "cur": {"type": "string"},
+    "steps": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["t"]}},
+    "je": {"type": "array", "items": {"type": "object", "required": ["when", "lines"], "properties": {
+     "lines": {"type": "array", "minItems": 1, "items": {"type": "array", "minItems": 3, "maxItems": 3,
+      "prefixItems": [{"type": "string"}, {"type": ["number", "null"]}, {"type": ["number", "null"]}]}}}}},
+    "sim": {"type": "object", "required": ["inputs", "entries"]},
+    "s": {"$ref": "#/$defs/srcs"}, "v": {"type": "array", "minItems": 1}}}},
+  "catalog": {"type": "object", "required": ["rel", "src", "comps", "rows", "apps"], "properties": {
+   "rows": {"type": "array", "items": {"type": "array", "minItems": 3, "maxItems": 3}},
+   "apps": {"type": "object", "propertyNames": {"pattern": "^F[0-9A-Z_]+$"}}}},
+  "eccmap": {"type": "object", "additionalProperties": {
+   "type": "object", "required": ["to", "t", "s"], "additionalProperties": false,
+   "properties": {"to": {"type": "array", "items": {"type": "string"}}, "t": {"$ref": "#/$defs/text"},
+    "s": {"$ref": "#/$defs/srcs"}, "m": {"type": "string"}, "k": {"enum": ["replaced", "changed", "obsolete"]}}}},
+  "ivwhy": {"type": "object", "additionalProperties": {"$ref": "#/$defs/text"}}
+ },
+ "$defs": {
+  "semver": {"type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$"},
+  "date": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+  "id": {"type": "string", "pattern": "^[A-Za-z0-9_-]+$"},
+  "text": {"type": "string", "minLength": 1},
+  "srcs": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^[A-Za-z0-9_]+$"}},
+  "fact": {"type": "object", "required": ["id", "text", "validFor", "confidence", "sources"],
+   "properties": {"id": {"$ref": "#/$defs/id"}, "text": {"$ref": "#/$defs/text"},
+    "validFor": {"type": "array", "minItems": 1}, "confidence": {"enum": ["high", "medium", "low"]},
+    "verified": {"$ref": "#/$defs/date"}, "sources": {"$ref": "#/$defs/srcs"}}}
+ }
+}
