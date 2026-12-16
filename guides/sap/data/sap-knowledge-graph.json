@@ -1,8 +1,16 @@
 {
  "meta": {
-  "guideVersion": "8.1.0",
+  "guideVersion": "8.2.0",
   "lastUpdated": "2026-12-16",
   "changelog": [
+   {
+    "version": "8.2.0",
+    "date": "2026-12-16",
+    "changes": [
+     "The guide stays focused on S/4HANA: T-code cards show only what is different in S/4HANA (changed or new, with source). The \"ECC history not sourced yet\" and \"Same in ECC 6.0\" labels are removed.",
+     "Old ECC codes still lead to the S/4HANA code to use (for example XK01 → BP, MBSL → MIGO)."
+    ]
+   },
    {
     "version": "8.1.0",
     "date": "2026-12-16",
@@ -593,7 +601,7 @@
    "SAP changes quickly. Always check against SAP Help and the SAP Notes for your release before configuring a real system. Tax rates and legal rules (for example India GST) change by notification, so check the official government source too.",
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
-  "contentVersion": "6.1.0",
+  "contentVersion": "6.2.0",
   "appVersion": "8.0.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
@@ -38745,15 +38753,7 @@
    "s": [
     "LPOC",
     "L_P2PPOST"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "MIGO": {
    "t": "Goods movement (goods receipt for a PO)",
@@ -38844,15 +38844,7 @@
     "L_P2PPOST",
     "L_IVVAR",
     "BBP"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "F110": {
    "t": "Automatic payment run",
@@ -38895,15 +38887,7 @@
     "LAPP2",
     "LAPP3",
     "UREV"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "FB60": {
    "t": "Enter supplier invoice (no purchase order)",
@@ -39092,15 +39076,7 @@
    "s": [
     "LFCV",
     "IFRS_IAS21"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "OB08": {
    "t": "Enter exchange rates",
@@ -39125,17 +39101,7 @@
    "s": [
     "NFX",
     "J58"
-   ],
-   "ecc": {
-    "k": "same",
-    "t": "Same T-code and the same job in ECC 6.0 and S/4HANA. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "NFX",
-     "J58",
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "FB50": {
    "t": "Enter G/L account document",
@@ -39203,15 +39169,7 @@
    ],
    "v": [
     "S/4HANA (all)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "FAGLL03": {
    "t": "G/L account line items",
@@ -39234,15 +39192,7 @@
    ],
    "v": [
     "S/4HANA (all)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "FS00": {
    "t": "Maintain G/L account (centrally)",
@@ -39305,16 +39255,7 @@
    "v": [
     "S/4HANA (all)",
     "ECC 6.0"
-   ],
-   "ecc": {
-    "k": "same",
-    "t": "Same T-code and the same job in ECC 6.0 and S/4HANA. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "UGL2",
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "FB08": {
    "t": "Reverse document",
@@ -39397,17 +39338,7 @@
    "v": [
     "S/4HANA (all)",
     "ECC 6.0"
-   ],
-   "ecc": {
-    "k": "same",
-    "t": "Same T-code and the same job in ECC 6.0 and S/4HANA. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "L_GLCLR",
-     "UREV",
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "F-03": {
    "t": "Clear G/L account open items",
@@ -39480,15 +39411,7 @@
    "v": [
     "On-premise & private (IMG)",
     "S/4HANA (all)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "FINSC_LEDGER": {
    "t": "Define ledgers",
@@ -39511,15 +39434,7 @@
    ],
    "v": [
     "S/4HANA (all)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "F.13": {
    "t": "Automatic clearing",
@@ -39548,15 +39463,7 @@
    ],
    "v": [
     "S/4HANA Cloud Public (2608)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "FB01": {
    "t": "General posting",
@@ -39588,15 +39495,7 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "FB05": {
    "t": "Post with clearing",
@@ -39628,15 +39527,7 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "FB02": {
    "t": "Change document",
@@ -39660,15 +39551,7 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "F.52": {
    "t": "Balance interest calculation (G/L)",
@@ -39695,15 +39578,7 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "FBU8": {
    "t": "Reverse cross-company document",
@@ -39730,15 +39605,7 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "F-53": {
    "t": "Post outgoing payment",
@@ -39809,17 +39676,7 @@
    "v": [
     "S/4HANA (all)",
     "ECC 6.0"
-   ],
-   "ecc": {
-    "k": "same",
-    "t": "Same T-code and the same job in ECC 6.0 and S/4HANA. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "UHB",
-     "LAPP1",
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "FBL1N": {
    "t": "Supplier line items",
@@ -39842,16 +39699,7 @@
    "v": [
     "S/4HANA (all)",
     "ECC 6.0"
-   ],
-   "ecc": {
-    "k": "same",
-    "t": "Same T-code and the same job in ECC 6.0 and S/4HANA. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "UAP1",
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "F-47": {
    "t": "Supplier down payment request",
@@ -39876,17 +39724,7 @@
    "v": [
     "S/4HANA (all)",
     "ECC 6.0"
-   ],
-   "ecc": {
-    "k": "same",
-    "t": "Same T-code and the same job in ECC 6.0 and S/4HANA. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "NAP2",
-     "LDPA",
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "F-48": {
    "t": "Post supplier down payment",
@@ -39959,13 +39797,7 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "FBV0": {
    "t": "Post parked document",
@@ -39997,15 +39829,7 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "FB65": {
    "t": "Enter supplier credit memo",
@@ -40037,13 +39861,7 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "MIR7": {
    "t": "Park supplier invoice (with PO)",
@@ -40066,15 +39884,7 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "MIR4": {
    "t": "Display supplier invoice (logistics)",
@@ -40095,15 +39905,7 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "MR8M": {
    "t": "Cancel supplier invoice (logistics)",
@@ -40135,15 +39937,7 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "FV65": {
    "t": "Park supplier credit memo",
@@ -40166,13 +39960,7 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "FBL1H": {
    "t": "Supplier line item browser",
@@ -40193,13 +39981,7 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "ME29N": {
    "t": "Release purchase order",
@@ -40222,15 +40004,7 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "F-44": {
    "t": "Clear supplier open items",
@@ -40258,13 +40032,7 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "F110S": {
    "t": "Schedule payment program",
@@ -40291,15 +40059,7 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "FBL5N": {
    "t": "Customer line items",
@@ -40322,16 +40082,7 @@
    "v": [
     "S/4HANA (all)",
     "ECC 6.0"
-   ],
-   "ecc": {
-    "k": "same",
-    "t": "Same T-code and the same job in ECC 6.0 and S/4HANA. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "UAR1",
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "FD10N": {
    "t": "Customer balance",
@@ -40353,16 +40104,7 @@
    "v": [
     "S/4HANA (all)",
     "ECC 6.0"
-   ],
-   "ecc": {
-    "k": "same",
-    "t": "Same T-code and the same job in ECC 6.0 and S/4HANA. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "UAR1",
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "F150": {
    "t": "Dunning run",
@@ -40394,17 +40136,7 @@
    "v": [
     "S/4HANA (all)",
     "ECC 6.0"
-   ],
-   "ecc": {
-    "k": "same",
-    "t": "Same T-code and the same job in ECC 6.0 and S/4HANA. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "NAR",
-     "LDUN",
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "FB75": {
    "t": "Enter customer credit memo",
@@ -40436,13 +40168,7 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "FBL5H": {
    "t": "Customer line item browser",
@@ -40463,13 +40189,7 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "F-32": {
    "t": "Clear customer open items",
@@ -40497,13 +40217,7 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "EC08": {
    "t": "Copy chart of depreciation",
@@ -40525,13 +40239,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "OAOA": {
    "t": "Define asset classes",
@@ -40553,13 +40261,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "AO90": {
    "t": "Asset account determination",
@@ -40581,13 +40283,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "AS01": {
    "t": "Create asset",
@@ -40611,16 +40307,7 @@
    "v": [
     "S/4HANA (all)",
     "ECC 6.0"
-   ],
-   "ecc": {
-    "k": "same",
-    "t": "Same T-code and the same job in ECC 6.0 and S/4HANA. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "NPA",
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "F-90": {
    "t": "Asset acquisition with supplier (integrated)",
@@ -40771,13 +40458,7 @@
    ],
    "v": [
     "S/4HANA 2020+"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "ABZU": {
    "t": "Asset write-up",
@@ -40835,15 +40516,7 @@
    ],
    "v": [
     "S/4HANA Cloud Public (2608)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "AS02": {
    "t": "Change asset master",
@@ -40865,15 +40538,7 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "AS03": {
    "t": "Display asset master",
@@ -40894,15 +40559,7 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "AS11": {
    "t": "Create sub-asset",
@@ -40924,15 +40581,7 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "ABAVN": {
    "t": "Asset retirement by scrapping",
@@ -40959,15 +40608,7 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "ABUMN": {
    "t": "Transfer within company code",
@@ -40994,15 +40635,7 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "ABLDT": {
    "t": "Legacy asset data transfer",
@@ -41028,15 +40661,7 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "FI12_HBANK": {
    "t": "Manage house banks",
@@ -41061,15 +40686,7 @@
    ],
    "v": [
     "S/4HANA 1709–2023"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "FLB2": {
    "t": "Import lockbox file",
@@ -41095,15 +40712,7 @@
    ],
    "v": [
     "S/4HANA (all)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "FLB1": {
    "t": "Lockbox post-processing",
@@ -41125,13 +40734,7 @@
    ],
    "v": [
     "S/4HANA (all)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "FF67": {
    "t": "Manual bank statement",
@@ -41157,15 +40760,7 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "FEBAN": {
    "t": "Post-process bank statement",
@@ -41191,13 +40786,7 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "FCHI": {
    "t": "Cheque lots",
@@ -41220,17 +40809,7 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
-   ],
-   "ecc": {
-    "k": "same",
-    "t": "SAP Help for ERP 6.0 (ECC) documents it, and it is used the same way in S/4HANA. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_CHK",
-     "BBP",
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "FCHN": {
    "t": "Cheque register",
@@ -41252,17 +40831,7 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
-   ],
-   "ecc": {
-    "k": "same",
-    "t": "SAP Help for ERP 6.0 (ECC) documents it, and it is used the same way in S/4HANA. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_CHK",
-     "BBP",
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "FCH1": {
    "t": "Display cheque",
@@ -41283,17 +40852,7 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
-   ],
-   "ecc": {
-    "k": "same",
-    "t": "SAP Help for ERP 6.0 (ECC) documents it, and it is used the same way in S/4HANA. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_CHK",
-     "BBP",
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "FCH2": {
    "t": "Display payment document for a cheque",
@@ -41314,17 +40873,7 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
-   ],
-   "ecc": {
-    "k": "same",
-    "t": "SAP Help for ERP 6.0 (ECC) documents it, and it is used the same way in S/4HANA. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_CHK",
-     "BBP",
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "FCH5": {
    "t": "Create manual cheque",
@@ -41347,17 +40896,7 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
-   ],
-   "ecc": {
-    "k": "same",
-    "t": "SAP Help for ERP 6.0 (ECC) documents it, and it is used the same way in S/4HANA. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_CHK",
-     "BBP",
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "FCH9": {
    "t": "Void issued cheque",
@@ -41381,17 +40920,7 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
-   ],
-   "ecc": {
-    "k": "same",
-    "t": "SAP Help for ERP 6.0 (ECC) documents it, and it is used the same way in S/4HANA. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_CHK",
-     "BBP",
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "FTR_CREATE": {
    "t": "Create treasury deal",
@@ -41413,15 +40942,7 @@
    ],
    "v": [
     "S/4HANA 2025 FPS02 (on-premise)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "FTR_EDIT": {
    "t": "Change treasury deal",
@@ -41443,15 +40964,7 @@
    ],
    "v": [
     "S/4HANA 2025 FPS02 (on-premise)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "TBB1": {
    "t": "Post treasury flows",
@@ -41477,15 +40990,7 @@
    ],
    "v": [
     "S/4HANA 2025 FPS02 (on-premise)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "FBCJ": {
    "t": "Cash journal",
@@ -41512,15 +41017,7 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "FF.5": {
    "t": "Import electronic bank statement",
@@ -41550,15 +41047,7 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "OBBG": {
    "t": "Assign country to tax calculation procedure",
@@ -41580,13 +41069,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "J1INCHLN": {
    "t": "India TDS remittance challan",
@@ -41618,15 +41101,7 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "J1INCHLC": {
    "t": "India TCS challan",
@@ -41652,15 +41127,7 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "J1INBANK": {
    "t": "India TDS: update bank challan number",
@@ -41683,15 +41150,7 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "J1INREV": {
    "t": "India TDS: reverse challan",
@@ -41717,15 +41176,7 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "J1INJV": {
    "t": "India TDS: journal voucher",
@@ -41751,15 +41202,7 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "J1INEMIS": {
    "t": "India TDS/TCS utility report",
@@ -41781,15 +41224,7 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "FAGLGVTR": {
    "t": "Balance carryforward",
@@ -41821,15 +41256,7 @@
    ],
    "v": [
     "S/4HANA (all)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "ACEPROPOSALRUN": {
    "t": "Accrual proposal run (purchase order accruals)",
@@ -41851,13 +41278,7 @@
    ],
    "v": [
     "S/4HANA (all)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "ACEPOSTINGRUN": {
    "t": "Accrual posting run",
@@ -41883,13 +41304,7 @@
    ],
    "v": [
     "S/4HANA (all)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "FCLOCO": {
    "t": "Closing cockpit",
@@ -41911,15 +41326,7 @@
    ],
    "v": [
     "S/4HANA (all)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "OKP1": {
    "t": "Lock CO periods",
@@ -41942,13 +41349,7 @@
    ],
    "v": [
     "S/4HANA (all)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "F.19": {
    "t": "GR/IR clearing analysis and reposting",
@@ -41975,15 +41376,7 @@
    ],
    "v": [
     "S/4HANA Cloud Public (2608)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "FAGLF101": {
    "t": "Regroup receivables and payables",
@@ -42011,15 +41404,7 @@
    ],
    "v": [
     "S/4HANA Cloud Public (2608)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "MR21": {
    "t": "Change material price",
@@ -42050,15 +41435,7 @@
    ],
    "v": [
     "S/4HANA (all)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "MRN9": {
    "t": "Balance sheet values by account",
@@ -42084,15 +41461,7 @@
    ],
    "v": [
     "S/4HANA (all)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "MRN9DELTA": {
    "t": "Check and reverse delta postings",
@@ -42114,15 +41483,7 @@
    ],
    "v": [
     "S/4HANA (all)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "CK11N": {
    "t": "Material cost estimate with quantity structure",
@@ -42146,15 +41507,7 @@
    ],
    "v": [
     "S/4HANA (all)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "KS01": {
    "t": "Create cost center",
@@ -42181,13 +41534,7 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "KS02": {
    "t": "Change cost center",
@@ -42211,13 +41558,7 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "KS03": {
    "t": "Display cost center",
@@ -42239,13 +41580,7 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "KSU1": {
    "t": "Create assessment cycle",
@@ -42484,13 +41819,7 @@
    ],
    "v": [
     "S/4HANA (all)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "KE51": {
    "t": "Create profit center",
@@ -42515,13 +41844,7 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "KE52": {
    "t": "Change profit center",
@@ -42544,13 +41867,7 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "KE53": {
    "t": "Display profit center",
@@ -42572,15 +41889,7 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "FAGLSKF": {
    "t": "Enter statistical key figures (profit center)",
@@ -42602,13 +41911,7 @@
    ],
    "v": [
     "S/4HANA (all)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "CK40N": {
    "t": "Edit costing run",
@@ -42636,15 +41939,7 @@
    ],
    "v": [
     "S/4HANA (all)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "CK24": {
    "t": "Price update: mark and release",
@@ -42678,15 +41973,7 @@
    ],
    "v": [
     "S/4HANA (all)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "KKS1H": {
    "t": "Variance calculation (collective, product cost by order)",
@@ -42710,13 +41997,7 @@
    ],
    "v": [
     "S/4HANA (all)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "VFX3": {
    "t": "Release billing documents for accounting",
@@ -42748,15 +42029,7 @@
    ],
    "v": [
     "S/4HANA (all)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "KO01": {
    "t": "Create internal order",
@@ -42782,15 +42055,7 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "KO02": {
    "t": "Change internal order",
@@ -42815,15 +42080,7 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "KO22": {
    "t": "Change budget (internal order)",
@@ -42846,15 +42103,7 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "KOB1N": {
    "t": "Internal order actual line items",
@@ -42875,13 +42124,7 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "KO88": {
    "t": "Actual settlement: order",
@@ -42915,15 +42158,7 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "AW01N": {
    "t": "Asset Explorer",
@@ -42945,15 +42180,7 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "AIAB": {
    "t": "Distribute asset under construction (line items)",
@@ -42978,15 +42205,7 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "AIBU": {
    "t": "Settle asset under construction",
@@ -43015,15 +42234,7 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "MM02": {
    "t": "Change material",
@@ -43140,16 +42351,7 @@
    "v": [
     "S/4HANA (all)",
     "ECC 6.0"
-   ],
-   "ecc": {
-    "k": "same",
-    "t": "Same T-code and the same job in ECC 6.0 and S/4HANA. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "LPOC",
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "MMBE": {
    "t": "Stock overview",
@@ -43172,15 +42374,7 @@
    ],
    "v": [
     "S/4HANA (all)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "ME23N": {
    "t": "Display purchase order",
@@ -43202,15 +42396,7 @@
    ],
    "v": [
     "S/4HANA (all)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "MB5T": {
    "t": "Stock in transit",
@@ -43234,15 +42420,7 @@
    ],
    "v": [
     "S/4HANA (all)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "MB52": {
    "t": "Warehouse stocks of material",
@@ -43264,15 +42442,7 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "MB5B": {
    "t": "Stocks for posting date",
@@ -43294,15 +42464,7 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "ME11": {
    "t": "Create purchasing info record",
@@ -43326,15 +42488,7 @@
    ],
    "v": [
     "S/4HANA (all)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "ME12": {
    "t": "Change purchasing info record",
@@ -43356,15 +42510,7 @@
    ],
    "v": [
     "S/4HANA (all)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "ME13": {
    "t": "Display purchasing info record",
@@ -43385,15 +42531,7 @@
    ],
    "v": [
     "S/4HANA (all)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "ME01": {
    "t": "Maintain source list",
@@ -43416,15 +42554,7 @@
    ],
    "v": [
     "S/4HANA (all)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "ME05": {
    "t": "Generate source lists",
@@ -43446,15 +42576,7 @@
    ],
    "v": [
     "S/4HANA (all)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "ME31K": {
    "t": "Create contract",
@@ -43476,15 +42598,7 @@
    ],
    "v": [
     "S/4HANA (all)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "ME32K": {
    "t": "Change contract",
@@ -43507,15 +42621,7 @@
    ],
    "v": [
     "S/4HANA (all)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "ME33K": {
    "t": "Display contract",
@@ -43536,15 +42642,7 @@
    ],
    "v": [
     "S/4HANA (all)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "ME31L": {
    "t": "Create scheduling agreement",
@@ -43566,15 +42664,7 @@
    ],
    "v": [
     "S/4HANA (all)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "ME54N": {
    "t": "Release purchase requisition (individual)",
@@ -43599,15 +42689,7 @@
    ],
    "v": [
     "S/4HANA (all)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "ME55": {
    "t": "Collective release of purchase requisitions",
@@ -43629,15 +42711,7 @@
    ],
    "v": [
     "S/4HANA (all)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "ME2ON": {
    "t": "Subcontracting stocks by supplier (Subcontracting Cockpit)",
@@ -43659,15 +42733,7 @@
    ],
    "v": [
     "S/4HANA (all)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "MB54": {
    "t": "Display consignment stocks",
@@ -43688,15 +42754,7 @@
    ],
    "v": [
     "S/4HANA (all)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "MRKO": {
    "t": "Consignment and pipeline settlement",
@@ -43727,15 +42785,7 @@
    ],
    "v": [
     "S/4HANA (all)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "MBSM": {
    "t": "Display cancelled material documents",
@@ -43756,15 +42806,7 @@
    ],
    "v": [
     "S/4HANA (all)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "VA01": {
    "t": "Create sales order",
@@ -43910,15 +42952,7 @@
    ],
    "v": [
     "S/4HANA Cloud Public (2608)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "VF01": {
    "t": "Create billing document",
@@ -44020,13 +43054,7 @@
    ],
    "v": [
     "S/4HANA (all)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "VF11": {
    "t": "Cancel billing document",
@@ -44057,15 +43085,7 @@
    ],
    "v": [
     "S/4HANA (all)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "VKOA": {
    "t": "Revenue account determination",
@@ -44087,13 +43107,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "MD04": {
    "t": "Stock/requirements list",
@@ -44190,15 +43204,7 @@
    ],
    "v": [
     "S/4HANA Cloud Public (2608)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "CO27": {
    "t": "Pick components for production orders",
@@ -44230,15 +43236,7 @@
    ],
    "v": [
     "S/4HANA Cloud Public (2608)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "CO11N": {
    "t": "Confirm production order operation",
@@ -44272,15 +43270,7 @@
    ],
    "v": [
     "S/4HANA Cloud Public (2608)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "CO03": {
    "t": "Display production order",
@@ -44301,15 +43291,7 @@
    ],
    "v": [
     "S/4HANA Cloud Public (2608)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "QP03": {
    "t": "Display inspection plan",
@@ -44330,15 +43312,7 @@
    ],
    "v": [
     "S/4HANA Cloud Public (2608)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "CO99": {
    "t": "Set status Closed (orders, collective)",
@@ -44361,15 +43335,7 @@
    ],
    "v": [
     "S/4HANA Cloud Public (2608)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "CJ30": {
    "t": "Maintain original budget (project)",
@@ -44393,15 +43359,7 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "CJB1": {
    "t": "Create settlement rules (WBS elements, collective)",
@@ -44423,15 +43381,7 @@
    ],
    "v": [
     "S/4HANA (all)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "CJB2": {
    "t": "Change settlement rules (WBS elements, collective)",
@@ -44452,15 +43402,7 @@
    ],
    "v": [
     "S/4HANA (all)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "PCP0": {
    "t": "Edit posting run (payroll)",
@@ -44559,13 +43501,7 @@
    ],
    "v": [
     "Classic ABAP: ECC and S/4HANA on-premise / Private"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "SE37": {
    "t": "Function Builder",
@@ -44808,13 +43744,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "EC02": {
    "t": "Copy, delete, check plant",
@@ -45494,13 +44424,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "AFAMA": {
    "t": "Maintain depreciation key",
@@ -45524,13 +44448,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "AFAMP": {
    "t": "Maintain period control methods",
@@ -45554,13 +44472,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "AFAMS": {
    "t": "Define multi-level methods",
@@ -45584,13 +44496,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "AS08": {
    "t": "Number range intervals",
@@ -45614,13 +44520,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "EC01": {
    "t": "Create or copy a company code",
@@ -45671,13 +44571,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "FAA_CMP_LDT": {
    "t": "Transfer date and additional parameters",
@@ -45701,13 +44595,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "FAGL3KEH": {
    "t": "Assign default profit center to accounts",
@@ -45731,13 +44619,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "FBCJC0": {
    "t": "Set up cash journal",
@@ -45761,13 +44643,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "FBCJC1": {
    "t": "Number ranges for cash journal documents",
@@ -45791,13 +44667,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "FBCJC2": {
    "t": "Maintain business transactions",
@@ -45821,13 +44691,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "FBMP": {
    "t": "Define dunning procedures",
@@ -45852,13 +44716,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "FTXP": {
    "t": "Define tax codes",
@@ -45886,15 +44744,7 @@
    "v": [
     "On-premise & private (IMG)",
     "S/4HANA (all)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "KO8N": {
    "t": "Number ranges for settlement documents",
@@ -45918,13 +44768,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "KOT2": {
    "t": "Define order types",
@@ -45949,13 +44793,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "OAB7": {
    "t": "Document type for depreciation",
@@ -45979,13 +44817,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "OABC": {
    "t": "Transfer of APC values",
@@ -46010,13 +44842,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "OABD": {
    "t": "Transfer of depreciation terms",
@@ -46041,13 +44867,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "OAOB": {
    "t": "Assign chart of depreciation to company code",
@@ -46072,13 +44892,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "OAYR": {
    "t": "Intervals and posting rules",
@@ -46102,13 +44916,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "OAYZ": {
    "t": "Depreciation areas in the asset class",
@@ -46132,13 +44940,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "OB10": {
    "t": "Define lockboxes for house banks",
@@ -46163,13 +44965,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "OB17": {
    "t": "Define dunning keys",
@@ -46193,13 +44989,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "OB18": {
    "t": "Define dunning block reasons",
@@ -46224,13 +45014,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "OB28": {
    "t": "Validation in accounting documents",
@@ -46255,13 +45039,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "OB29": {
    "t": "Maintain fiscal year variant",
@@ -46287,13 +45065,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "OB37": {
    "t": "Assign company code to fiscal year variant",
@@ -46317,13 +45089,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "OB40": {
    "t": "Define tax accounts",
@@ -46348,13 +45114,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "OB41": {
    "t": "Define posting keys",
@@ -46378,15 +45138,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "OB46": {
    "t": "Define interest calculation types",
@@ -46411,13 +45163,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "OB53": {
    "t": "Define retained earnings account",
@@ -46443,13 +45189,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "OB58": {
    "t": "Define financial statement versions",
@@ -46473,15 +45213,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "OB61": {
    "t": "Define dunning areas",
@@ -46506,13 +45238,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "OB62": {
    "t": "Assign company code to chart of accounts",
@@ -46536,13 +45262,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "OB81": {
    "t": "Define time-dependent terms",
@@ -46568,16 +45288,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "same",
-    "t": "SAP Help for ERP 6.0 (ECC) documents it, and it is used the same way in S/4HANA.",
-    "by": [],
-    "s": [
-     "H_INT",
-     "NINT"
-    ]
-   }
+   ]
   },
   "OB83": {
    "t": "Enter interest values",
@@ -46602,13 +45313,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "OBA0": {
    "t": "Tolerance groups for G/L accounts",
@@ -46633,13 +45338,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "OBA3": {
    "t": "Tolerances for customers and suppliers",
@@ -46664,13 +45363,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "OBA4": {
    "t": "Tolerance groups for employees",
@@ -46695,13 +45388,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "OBA7": {
    "t": "Define document types",
@@ -46728,15 +45415,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "OBAA": {
    "t": "Prepare account balance interest calculation",
@@ -46760,13 +45439,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "OBAC": {
    "t": "Define reference interest rates",
@@ -46792,16 +45465,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "same",
-    "t": "SAP Help for ERP 6.0 (ECC) documents it, and it is used the same way in S/4HANA.",
-    "by": [],
-    "s": [
-     "H_INT",
-     "NINT"
-    ]
-   }
+   ]
   },
   "OBAX": {
    "t": "Control parameters and posting data",
@@ -46825,13 +45489,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "OBAY": {
    "t": "Control parameters and posting data",
@@ -46855,13 +45513,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "OBB8": {
    "t": "Maintain terms of payment",
@@ -46886,13 +45538,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "OBB9": {
    "t": "Terms of payment for installments",
@@ -46917,13 +45563,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "OBBH": {
    "t": "Substitution in accounting documents",
@@ -46948,13 +45588,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "OBBS": {
    "t": "Translation ratios",
@@ -46978,13 +45612,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "OBCL": {
    "t": "Input tax indicator for non-taxable acquisitions",
@@ -47009,13 +45637,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "OBCN": {
    "t": "Check and change settings for tax processing",
@@ -47039,13 +45661,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "OBD2": {
    "t": "Customer account groups",
@@ -47120,13 +45736,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "OBV1": {
    "t": "Account determination for item interest (AR)",
@@ -47150,13 +45760,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "OBV2": {
    "t": "Accounts for interest posting",
@@ -47180,13 +45784,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "OBXR": {
    "t": "Customer reconciliation account for down payments",
@@ -47211,13 +45809,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "OBXU": {
    "t": "Accounts for cash discount taken",
@@ -47241,13 +45833,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "OBY6": {
    "t": "Enter global parameters",
@@ -47273,13 +45859,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "OBYA": {
    "t": "Prepare cross-company code transactions",
@@ -47303,13 +45883,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "OBYC": {
    "t": "Configure automatic postings",
@@ -47335,13 +45909,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "OBYN": {
    "t": "Bank subaccounts for bills presented",
@@ -47365,13 +45933,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "OBYR": {
    "t": "Alternative reconciliation account for down payments",
@@ -47396,13 +45958,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "OBYZ": {
    "t": "Define tax procedure",
@@ -47427,13 +45983,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "OKB9": {
    "t": "Default account assignment",
@@ -47458,15 +46008,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "OKKN": {
    "t": "Costing variants",
@@ -47490,15 +46032,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "OKKP": {
    "t": "Maintain controlling area",
@@ -47525,13 +46059,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "OKO6": {
    "t": "Allocation structures",
@@ -47556,13 +46084,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "OKO7": {
    "t": "Maintain settlement profiles",
@@ -47587,13 +46109,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "OKOB": {
    "t": "Budget profile",
@@ -47617,13 +46133,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "OKOS": {
    "t": "Planning profiles for overall planning",
@@ -47647,13 +46157,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "OLMB": {
    "t": "Plant parameters",
@@ -47677,13 +46181,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "OMBP": {
    "t": "Allow freezing book inventory by storage location",
@@ -47707,13 +46205,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "OMBS": {
    "t": "Record reason for goods movements",
@@ -47737,13 +46229,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "OMBT": {
    "t": "Number assignment for material documents",
@@ -47767,13 +46253,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "OMBZ": {
    "t": "Allow reversal of GR despite invoices",
@@ -47797,13 +46277,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "OMC0": {
    "t": "GR tolerance limits",
@@ -47827,13 +46301,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "OME4": {
    "t": "Create purchasing groups",
@@ -47857,13 +46325,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "OMJ2": {
    "t": "Tolerances for physical inventory differences",
@@ -47887,13 +46349,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "OMR6": {
    "t": "Tolerance limits for invoice block",
@@ -47918,13 +46374,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "OMRF": {
    "t": "Activate stochastic block / item amount check",
@@ -47949,13 +46399,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "OMRH": {
    "t": "Activate stochastic block / item amount check",
@@ -47980,13 +46424,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "OMS2": {
    "t": "Material type attributes",
@@ -48010,13 +46448,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "OMSF": {
    "t": "Define material groups",
@@ -48064,13 +46496,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "OMWD": {
    "t": "Group together valuation areas",
@@ -48094,13 +46520,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "OMWM": {
    "t": "Define valuation control",
@@ -48124,13 +46544,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "OMX1": {
    "t": "Activate Material Ledger for valuation areas",
@@ -48156,13 +46570,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "OMX2": {
    "t": "Assign currency types / material ledger types",
@@ -48186,13 +46594,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "OMX3": {
    "t": "Assign material ledger types to valuation area",
@@ -48216,13 +46618,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "OVK3": {
    "t": "Tax relevance for customers / materials (SD)",
@@ -48246,13 +46642,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "OVK4": {
    "t": "Tax relevance for customers / materials (SD)",
@@ -48276,13 +46666,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "OVKK": {
    "t": "Pricing procedure determination",
@@ -48307,13 +46691,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "OVL2": {
    "t": "Shipping point determination",
@@ -48337,13 +46715,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "OVX3": {
    "t": "Assign sales organization to company code",
@@ -48368,13 +46740,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "OVX5": {
    "t": "Define sales organization",
@@ -48400,13 +46766,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "OVX6": {
    "t": "Assign sales organization / channel to plant",
@@ -48430,13 +46790,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "OVXB": {
    "t": "Define division",
@@ -48460,13 +46814,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "OVXC": {
    "t": "Assign shipping point to plant",
@@ -48516,13 +46864,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "OVXI": {
    "t": "Define distribution channel",
@@ -48546,13 +46888,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "OX08": {
    "t": "Maintain purchasing organization",
@@ -48576,13 +46912,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "OX09": {
    "t": "Maintain storage location",
@@ -48606,13 +46936,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "OX10": {
    "t": "Define plant",
@@ -48636,13 +46960,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "OX17": {
    "t": "Assign purchasing organization to plant",
@@ -48667,13 +46985,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "OX18": {
    "t": "Assign plant to company code",
@@ -48698,13 +47010,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "V/08": {
    "t": "Define pricing procedure",
@@ -48729,13 +47035,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "VK11": {
    "t": "Condition records",
@@ -48758,15 +47058,7 @@
    ],
    "v": [
     "S/4HANA (all)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
-    "by": [],
-    "s": [
-     "H_FAL"
-    ]
-   }
+   ]
   },
   "VOFM": {
    "t": "Copying requirements",
@@ -48790,13 +47082,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "XDN1": {
    "t": "Customer number ranges",
@@ -48870,13 +47156,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "VOV6": {
    "t": "Define schedule line categories",
@@ -48901,13 +47181,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "OPL8": {
    "t": "Order type-dependent parameters",
@@ -48932,13 +47206,7 @@
    ],
    "v": [
     "Cloud (configured in Central Business Configuration)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "OBA1": {
    "t": "Accounts for foreign currency valuation",
@@ -48963,13 +47231,7 @@
    ],
    "v": [
     "On-premise & private (IMG)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "OPSA": {
    "t": "Create project profile",
@@ -48994,13 +47256,7 @@
    ],
    "v": [
     "S/4HANA (all)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "OPSJ": {
    "t": "Define project coding mask",
@@ -49025,13 +47281,7 @@
    ],
    "v": [
     "S/4HANA (all)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "OK02": {
    "t": "Create status profile",
@@ -49056,13 +47306,7 @@
    ],
    "v": [
     "S/4HANA (all)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "OPUU": {
    "t": "Maintain network profile",
@@ -49087,13 +47331,7 @@
    ],
    "v": [
     "S/4HANA (all)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "OPUV": {
    "t": "Specify parameters for network type",
@@ -49118,13 +47356,7 @@
    ],
    "v": [
     "S/4HANA (all)"
-   ],
-   "ecc": {
-    "k": "unknown",
-    "t": "This guide documents it for S/4HANA. No source checked yet says whether ECC 6.0 has it.",
-    "by": [],
-    "s": []
-   }
+   ]
   },
   "CTE_SETUP": {
    "t": "Concur Integration Setup",

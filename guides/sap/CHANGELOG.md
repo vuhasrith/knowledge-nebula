@@ -2,6 +2,11 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 8.2.0 (2026-12-16)
+
+- The guide stays focused on S/4HANA: T-code cards show only what is different in S/4HANA (changed or new, with source). The "ECC history not sourced yet" and "Same in ECC 6.0" labels are removed.
+- Old ECC codes still lead to the S/4HANA code to use (for example XK01 → BP, MBSL → MIGO).
+
 ## 8.1.0 (2026-12-16)
 
 - ECC vs S/4HANA on 120 more T-code cards: Controlling, purchasing, inventory, sales, production, quality, maintenance and projects.
