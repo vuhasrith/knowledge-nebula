@@ -2,6 +2,14 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 8.1.0 (2026-12-16)
+
+- ECC vs S/4HANA on 120 more T-code cards: Controlling, purchasing, inventory, sales, production, quality, maintenance and projects.
+- Sales documents (VA01, VL01N, VL10, VF01, VF04): same screens, but status now sits in the document tables (VBUK/VBUP are gone) and pricing results in PRCD_ELEMENTS instead of KONV.
+- MIGO: material documents in MATDOC instead of MKPF/MSEG. MD01N is MRP Live; MD04 is the view to use because MRP Live creates no static MRP lists. Allocation cycles KSU1/KSV1 and their run codes: universal allocation now covers them.
+- Old codes: MBSL → MIGO, MD01/MD02/MD03 → MD01N (still available), PRAA obsolete (business partner synchronization).
+- Not sourced yet: 105 of these cards (mostly setup codes) show "ECC history not sourced yet".
+
 ## 8.0.0 (2026-12-16)
 
 - Every Finance T-code card (159) has a new "ECC vs S/4HANA" section: same, changed, new, or not sourced yet, with a source.
