@@ -2,6 +2,14 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 8.5.0 (2026-12-16)
+
+- Corrected from a reader review, each point checked against SAP: tax category ('<' and '>' mark the tax accounts themselves; '-', '+', '*' are for other accounts).
+- Extension ledgers: not only manual postings; P line items hold predictions and commitments, S line items simulations.
+- Order settlement: FI document only for external receivers, but in S/4HANA internal settlement lines are still in the universal journal (ACDOCA).
+- Depreciation run: Schedule Asset Accounting Jobs, and AFAB in SAP GUI. PCIP answer now says it is the S/4HANA Cloud cost condition (VPRS must not be used there).
+- New: India Income-tax Act 2025 (from 1 April 2026) renumbers TDS sections; check withholding tax keys. Asset write-up (ABZU) and manual depreciation are now separate rows. iFlow: at most one sender adapter, or none.
+
 ## 8.4.0 (2026-12-16)
 
 - Interview practice: new S/4HANA questions. Drill: which T-code you use in S/4HANA instead of an old code (XK01 → BP, MBSL → MIGO, AB01 → AB01L, GCA1 → GLGCA1 and more). Open questions: what is different in S/4HANA for MIGO, VA01, VF01, FS00, BP, MD01N, FI12_HBANK and others, with the source shown with the answer.

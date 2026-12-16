@@ -1,8 +1,19 @@
 {
  "meta": {
-  "guideVersion": "8.4.0",
+  "guideVersion": "8.5.0",
   "lastUpdated": "2026-12-16",
   "changelog": [
+   {
+    "version": "8.5.0",
+    "date": "2026-12-16",
+    "changes": [
+     "Corrected from a reader review, each point checked against SAP: tax category ('<' and '>' mark the tax accounts themselves; '-', '+', '*' are for other accounts).",
+     "Extension ledgers: not only manual postings; P line items hold predictions and commitments, S line items simulations.",
+     "Order settlement: FI document only for external receivers, but in S/4HANA internal settlement lines are still in the universal journal (ACDOCA).",
+     "Depreciation run: Schedule Asset Accounting Jobs, and AFAB in SAP GUI. PCIP answer now says it is the S/4HANA Cloud cost condition (VPRS must not be used there).",
+     "New: India Income-tax Act 2025 (from 1 April 2026) renumbers TDS sections; check withholding tax keys. Asset write-up (ABZU) and manual depreciation are now separate rows. iFlow: at most one sender adapter, or none."
+    ]
+   },
    {
     "version": "8.4.0",
     "date": "2026-12-16",
@@ -616,7 +627,7 @@
    "SAP changes quickly. Always check against SAP Help and the SAP Notes for your release before configuring a real system. Tax rates and legal rules (for example India GST) change by notification, so check the official government source too.",
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
-  "contentVersion": "6.3.0",
+  "contentVersion": "6.5.0",
   "appVersion": "8.4.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
@@ -3668,6 +3679,42 @@
    "url": "https://userapps.support.sap.com/sap/support/knowledge/en/2397684",
    "tier": 1,
    "checked": "2026-12-16"
+  },
+  "L_EXTL": {
+   "label": "SAP Learning: Outlining extension ledgers (types: standard journal entries, P line items for predictions and commitments, S line items for simulations, G journal entries; only delta values stored)",
+   "url": "https://learning.sap.com/courses/detailing-configuration-of-r2r-posting-processes/outlining-extension-ledgers",
+   "tier": 2,
+   "checked": "2026-12-16"
+  },
+  "L_TAXCD": {
+   "label": "SAP Learning: Setting up tax codes (tax category: < input tax account, > output tax account; - input code required, + output code required, * any code)",
+   "url": "https://learning.sap.com/courses/detailing-configuration-of-r2r-posting-processes/setting-up-tax-codes",
+   "tier": 2,
+   "checked": "2026-12-16"
+  },
+  "H_TXOTH": {
+   "label": "SAP Help (legacy release 4.6C): Other G/L accounts, tax category indicators (-, +, *, -B, +B)",
+   "url": "https://help.sap.com/saphelp_46c/helpdata/en/e5/077deb4acd11d182b90000e829fbfe/content.htm",
+   "tier": 2,
+   "checked": "2026-12-16"
+  },
+  "K_3743928": {
+   "label": "SAP Knowledge Base Article 3743928: depreciation posting run in AFAB (S/4HANA, all versions)",
+   "url": "https://userapps.support.sap.com/sap/support/knowledge/en/3743928",
+   "tier": 1,
+   "checked": "2026-12-16"
+  },
+  "K_3504701": {
+   "label": "SAP Knowledge Base Article 3504701: VPRS should not be used in S/4HANA Cloud Public Edition; PCIP is the cost condition there",
+   "url": "https://userapps.support.sap.com/sap/support/knowledge/en/3504701",
+   "tier": 1,
+   "checked": "2026-12-16"
+  },
+  "K_3705622": {
+   "label": "SAP Knowledge Base Article 3705622: India Income Tax Act 2025 (effective 1 April 2026) and official withholding tax keys, e.g. section 194Q replaced by 393(1)(8)(ii); SAP review ongoing",
+   "url": "https://userapps.support.sap.com/sap/support/knowledge/en/3705622",
+   "tier": 1,
+   "checked": "2026-12-16"
   }
  },
  "nodes": [
@@ -6463,8 +6510,9 @@
      ],
      [
       "What does an extension ledger store?",
-      "Only delta values on top of a standard ledger, and only from manual postings.",
+      "Only delta values on top of its underlying standard ledger; reports read both together. The type decides what goes in: standard journal entries (for example management or tax adjustments), P line items (predictions and commitments, filled by the system), S line items (simulations, can be deleted) or G journal entries.",
       [
+       "L_EXTL",
        "LLED2"
       ]
      ]
@@ -10645,9 +10693,20 @@
       ]
      ],
      [
-      "Write-up and manual depreciation",
+      "Write-up",
       "ABZU",
-      "Post Writeup (ABZU) / Post Depreciation Manually (ABAAL)",
+      "Post Writeup (ABZU)",
+      [
+       "S/4HANA Cloud Public (2608)"
+      ],
+      [
+       "J62"
+      ]
+     ],
+     [
+      "Manual depreciation",
+      "",
+      "Post Depreciation Manually (ABAAL)",
       [
        "S/4HANA Cloud Public (2608)"
       ],
@@ -11183,9 +11242,10 @@
      ],
      [
       "Where is the depreciation run started in S/4HANA?",
-      "With the Fiori app Schedule Asset Accounting Jobs.",
+      "With the Fiori app Schedule Asset Accounting Jobs. In SAP GUI the depreciation posting run is AFAB, still used in S/4HANA.",
       [
-       "LAACL"
+       "LAACL",
+       "K_3743928"
       ]
      ],
      [
@@ -12555,6 +12615,13 @@
       [
        "K_3653105"
       ]
+     ],
+     [
+      "India: Income-tax Act 2025 (from 1 April 2026)",
+      "The Income-tax Act 2025 applies from 1 April 2026 and renumbers the TDS sections, so the official withholding tax keys change (SAP's example: section 194Q becomes 393(1)(8)(ii)). The SAP steps (deduct, challan, bank challan number, returns) stay the same, but check the section keys on your withholding tax codes. SAP was still reviewing the Act when this was written.",
+      [
+       "K_3705622"
+      ]
      ]
     ],
     "where": [
@@ -13081,9 +13148,10 @@
       "c": "medium"
      },
      {
-      "t": "Use the tax category on the G/L account ('<' input, '>' output, '*' any) to force the right tax codes, and 'post automatically only' to protect tax accounts.",
+      "t": "Use the tax category on the G/L account to force the right tax codes: '<' and '>' mark the input and output tax accounts themselves; other accounts use '-' (input code required), '+' (output code required) or '*' (any code). Tick 'post automatically only' to protect tax accounts.",
       "s": [
-       "LTAXC"
+       "L_TAXCD",
+       "H_TXOTH"
       ],
       "v": [
        "S/4HANA (all)",
@@ -13146,9 +13214,10 @@
      ],
      [
       "What does tax category '<' on a G/L account mean?",
-      "Only input tax codes may be used.",
+      "It marks the account as an input tax account (the tax account itself; '>' is an output tax account). Other accounts use '-' (an input tax code is required), '+' (an output tax code is required) or '*' (any tax code).",
       [
-       "LTAXC"
+       "L_TAXCD",
+       "H_TXOTH"
       ]
      ],
      [
@@ -14978,9 +15047,10 @@
      ],
      [
       "Which condition type carries cost of sales at goods issue for Margin Analysis?",
-      "PCIP.",
+      "PCIP in SAP S/4HANA Cloud Public Edition. VPRS is the older cost condition and should not be used there alongside PCIP.",
       [
-       "LSDPA"
+       "LSDPA",
+       "K_3504701"
       ]
      ],
      [
@@ -28250,7 +28320,7 @@
     "config": [],
     "arch": [
      {
-      "t": "An integration flow (iFlow) starts when one message arrives from at most one sender, processes it (mapping, routing and so on) and sends it to receivers through adapters. Cloud Integration is built on Apache Camel and runs in the browser: design, deploy and monitor.",
+      "t": "An integration flow (iFlow) has at most one sender adapter (or none, when a timer starts it), processes it (mapping, routing and so on) and sends it to receivers through adapters. Cloud Integration is built on Apache Camel and runs in the browser: design, deploy and monitor.",
       "s": [
        "L_CPI"
       ],
@@ -28263,7 +28333,7 @@
     "quiz": [
      [
       "How many senders can one iFlow have?",
-      "At most one.",
+      "At most one sender adapter, or none (for example when a timer starts the flow). There is no such limit on receivers.",
       [
        "L_CPI"
       ]
@@ -33758,9 +33828,10 @@
      ],
      [
       "When does order settlement create an FI document?",
-      "Only when a receiver is external to Controlling, such as an asset or a G/L account.",
+      "Only for an external receiver such as an asset or a G/L account: that settlement updates Financial Accounting. Internal settlement (to a cost center, WBS element or profitability segment) creates a CO document only. In S/4HANA those CO lines are still stored in the universal journal (ACDOCA), so do not say \"no journal line at all\".",
       [
-       "LIO2"
+       "LIO2",
+       "LUJ"
       ]
      ],
      [
@@ -50716,7 +50787,7 @@
    "interview": [
     [
      "Does settling an internal order to a cost center create an FI document?",
-     "No. Internal settlement stays in Controlling; only external settlement (asset, G/L account) creates a financial accounting document."
+     "No financial accounting document: internal settlement moves cost between Controlling objects, so company totals do not change; only external settlement (asset, G/L account) updates Financial Accounting. In S/4HANA the CO lines still sit in the universal journal (ACDOCA)."
     ],
     [
      "What does availability control check?",
@@ -50728,7 +50799,8 @@
     "LIO2",
     "L_IOBUD",
     "L_IOMD",
-    "H_KO88"
+    "H_KO88",
+    "LUJ"
    ],
    "v": [
     "S/4HANA (all)",
