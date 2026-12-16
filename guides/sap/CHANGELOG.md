@@ -2,6 +2,16 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 7.6.0 (2026-12-16)
+
+- Purchase order document types: correct IMG activity "Define Document Types for Purchase Orders" (SAP Learning).
+- Project System: the activity is "Determine Strategy for Settlement Rule" (SAP Help), with what it controls.
+- Payroll posting: the activity is "Define Posting Characteristics of Wage Types" (SAP Help).
+- GST access sequences JGSI/JGSO: SAP KBA 2877942 warning that they can fall back to standard after an S/4HANA upgrade.
+- Network control key: what it controls, from SAP Help.
+- PDF: new appendix with SAP's full T-code catalog by module and the Fiori apps with their classic T-codes.
+- Still unverified (2): the exact menu path for GST access sequences and for the network control key.
+
 ## 7.5.0 (2026-12-16)
 
 - 12 setup steps and 3 cards (VOV7, VOV6, OPL8) lose the "unverified" badge: the IMG activity is now confirmed in SAP Learning or SAP Help (legacy releases) and the T-code in a dictionary mirror. Menu levels between the area and the activity can differ by release.

@@ -1,8 +1,21 @@
 {
  "meta": {
-  "guideVersion": "7.5.0",
+  "guideVersion": "7.6.0",
   "lastUpdated": "2026-12-16",
   "changelog": [
+   {
+    "version": "7.6.0",
+    "date": "2026-12-16",
+    "changes": [
+     "Purchase order document types: correct IMG activity \"Define Document Types for Purchase Orders\" (SAP Learning).",
+     "Project System: the activity is \"Determine Strategy for Settlement Rule\" (SAP Help), with what it controls.",
+     "Payroll posting: the activity is \"Define Posting Characteristics of Wage Types\" (SAP Help).",
+     "GST access sequences JGSI/JGSO: SAP KBA 2877942 warning that they can fall back to standard after an S/4HANA upgrade.",
+     "Network control key: what it controls, from SAP Help.",
+     "PDF: new appendix with SAP's full T-code catalog by module and the Fiori apps with their classic T-codes.",
+     "Still unverified (2): the exact menu path for GST access sequences and for the network control key."
+    ]
+   },
    {
     "version": "7.5.0",
     "date": "2026-12-16",
@@ -528,7 +541,7 @@
    "SAP changes quickly. Always check against SAP Help and the SAP Notes for your release before configuring a real system. Tax rates and legal rules (for example India GST) change by notification, so check the official government source too.",
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
-  "contentVersion": "5.4.0",
+  "contentVersion": "5.5.0",
   "appVersion": "7.5.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
@@ -3477,6 +3490,36 @@
    "label": "sapdatasheet.org (third-party mirror of the IMG): activity Record Reason for Goods Movements (package MB0C)",
    "url": "https://www.sapdatasheet.org/abap/cus0/simg_cfmenuolmbombs.html",
    "tier": 4,
+   "checked": "2026-12-16"
+  },
+  "L_PODT": {
+   "label": "SAP Learning: Customizing document types in purchasing",
+   "url": "https://learning.sap.com/courses/purchasing-in-sap-s-4hana/customizing-document-types-in-purchasing",
+   "tier": 2,
+   "checked": "2026-12-16"
+  },
+  "H_SRS": {
+   "label": "SAP Help (legacy release 4.6C): IMG activity \"Determine Strategy for Settlement Rule\"",
+   "url": "https://help.sap.com/SAPHelp_46c/helpdata/EN/35/71884886c2223ae10000009b38f984/content.htm",
+   "tier": 2,
+   "checked": "2026-12-16"
+  },
+  "H_WTPC": {
+   "label": "SAP Help (legacy release 4.6C): IMG activity \"Define Posting Characteristics of Wage Types\"",
+   "url": "https://help.sap.com/saphelp_46c/helpdata/EN/a1/c396dd7834d111a4620060b03c3b0e/content.htm",
+   "tier": 2,
+   "checked": "2026-12-16"
+  },
+  "H_CKEY": {
+   "label": "SAP Help (legacy release 4.6C): Control keys for network activities (defined in Project System Customizing)",
+   "url": "https://help.sap.com/saphelp_46C/helpdata/EN/4c/2260f246e611d189470000e829fbbd/content.htm",
+   "tier": 2,
+   "checked": "2026-12-16"
+  },
+  "K_2877942": {
+   "label": "SAP Knowledge Base Article 2877942: GST IN: access sequences JGSI/JGSO back to standard after S/4HANA upgrade or migration",
+   "url": "https://userapps.support.sap.com/sap/support/knowledge/en/2877942",
+   "tier": 1,
    "checked": "2026-12-16"
   }
  },
@@ -12678,14 +12721,15 @@
         "Access sequences JGSI/JGSO",
         "Financial Accounting > Financial Accounting Global Settings > Tax on Sales/Purchases > Basic Settings > Check Calculation Procedure",
         "",
-        "Hold the condition tables used to find GST records. Check them after an upgrade, because they can reset to standard. For FI postings (FB60/FB70), table 003 must be the last entry.",
+        "Hold the condition tables used to find GST records. Check them after an upgrade, because they can reset to standard. For FI postings (FB60/FB70), table 003 must be the last entry. After an upgrade or migration to S/4HANA the access sequences can fall back to standard without the GST condition tables, and tax is then not calculated in ME21N, MIRO, VA01 or VF01: check them.",
         [
          "S/4HANA (all)"
         ],
         [
          "K_JGS",
          "K_GSTFI",
-         "CK"
+         "CK",
+         "K_2877942"
         ]
        ],
        [
@@ -15363,15 +15407,15 @@
        ],
        [
         "Document types and number ranges",
-        "Materials Management > Purchasing > Purchase Order > Define Document Types",
+        "Materials Management > Purchasing > Purchase Order > Define Document Types for Purchase Orders",
         "",
-        "Each type needs allowed item categories and a number range (category F = purchase orders, B = requisitions).",
+        "Per purchase order type: item number interval, internal and external number ranges, field selection key, and allowed item categories. Indicator T marks stock transport orders.",
         [
          "On-premise & private (IMG)"
         ],
         [
          "X_DTP",
-         "CK"
+         "L_PODT"
         ]
        ],
        [
@@ -23899,14 +23943,14 @@
        ],
        [
         "Assign wage types to symbolic accounts",
-        "Payroll > Payroll: (your country) > Reporting for Posting Payroll Results to Accounting > Activities in the HR-System > Wage Type Maintenance > Define Wage Type Posting Attributes",
+        "Payroll > Payroll: (your country) > Reporting for Posting Payroll Results to Accounting > Activities in the HR-System > Wage Type Maintenance > Define Posting Characteristics of Wage Types",
         "",
-        "Which wage types post, with which sign, to which symbolic account.",
+        "Which wage types post, how often per payroll result, the sign (debit or credit), and the symbolic account for each posting.",
         [
          "S/4HANA Private / on-premise (SAP GUI)"
         ],
         [
-         "CK"
+         "H_WTPC"
         ]
        ],
        [
@@ -33947,15 +33991,15 @@
        ],
        [
         "Settlement rule strategy",
-        "Project System > Costs > Automatic and Periodic Allocations > Settlement > Settlement Rule for Work Breakdown Structure > Define Strategy for Settlement Rule",
+        "Project System > Costs > Automatic and Periodic Allocations > Settlement > Settlement Rule for Work Breakdown Structure > Determine Strategy for Settlement Rule",
         "",
-        "Derives the settlement profile and results analysis key; billing elements get a rule, other WBS elements are set \"do not settle\". Assigned in the project profile.",
+        "How settlement rules are generated automatically: which objects (for example billing elements), the results analysis key and profile, and the receiver by account assignment category (profitability segment, responsible or requesting cost center, or the superior object's rule).",
         [
          "S/4HANA (all)"
         ],
         [
          "L_PSSRULE",
-         "CK"
+         "H_SRS"
         ]
        ]
       ]
@@ -33995,13 +34039,14 @@
         "Control key",
         "Project System > Structures > Operative Structures > Network > Settings for Network Activities > Define Control Key",
         "",
-        "Activity kind (internal, external, service, cost) and whether it is scheduled, costed and confirmed.",
+        "Control keys define the type of activity (internal, external, costing, scheduling, printing); the network profile sets the default. After release an activity's control key cannot change.",
         [
          "S/4HANA (all)"
         ],
         [
          "L_PSNETC",
-         "CK"
+         "CK",
+         "H_CKEY"
         ]
        ]
       ]
