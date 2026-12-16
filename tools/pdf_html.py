@@ -60,12 +60,12 @@ parts = []
 P = parts.append
 
 # ---------- cover ----------
-P('<section class="cover"><div class="kick">Study guide</div><h1>The SAP Knowledge Graph</h1>')
+P('<section class="cover"><div class="kick">Study guide</div><h1>ERP Knowledge Atlas</h1>')
 P('<p class="sub">How SAP modules, master data and processes fit together, with configuration paths, apps and self-check questions.</p>')
 P('<p class="ver">Version ' + E(meta["guideVersion"]) + " · " + E((meta.get("changelog") or [{}])[0].get("date") or meta.get("lastUpdated", "")) + "</p>")
 P('<p class="ver">' + str(len(d["nodes"])) + " topics · " + str(len(d["clusters"])) + " areas · "
   + str(len(d["edges"])) + " connections · " + str(len(d["flows"])) + " journeys</p>")
-P('<p class="links">Interactive version: https://vuhasrith.github.io/sap-knowledge-graph/<br>Source: https://github.com/vuhasrith/sap-knowledge-graph</p>')
+P('<p class="links">Interactive version: https://vuhasrith.github.io/erp-knowledge-atlas/<br>Source: https://github.com/vuhasrith/erp-knowledge-atlas</p>')
 P('<div class="about">' + "".join("<p>" + E(a) + "</p>" for a in meta.get("about", [])) + "</div>")
 P('<p class="lic">Content licensed CC BY 4.0. Not official SAP documentation; not affiliated with or endorsed by SAP SE.</p></section>')
 
@@ -299,7 +299,7 @@ td.path{font-size:7.6pt;color:#333;width:36%}
 .src li{margin:.6mm 0}
 .url{color:#1f4f99;word-break:break-all}
 """
-doc = ('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>The SAP Knowledge Graph v' + E(meta["guideVersion"])
+doc = ('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>ERP Knowledge Atlas v' + E(meta["guideVersion"])
        + "</title><style>" + CSS + "</style></head><body>" + "".join(parts) + "</body></html>")
 os.makedirs(os.path.dirname(out), exist_ok=True)
 open(out, "w", encoding="utf-8").write(doc)

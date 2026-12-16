@@ -1,0 +1,37 @@
+{
+ "date": "2026-12-16T16:49:42.743Z",
+ "pages": {
+  "index.html": {
+   "bytes": 194113,
+   "gzip": 59766,
+   "dataBytes": 28543,
+   "codeBytes": 165570,
+   "readyMs": 686,
+   "heapMB": 10
+  },
+  "guides/sap/index.html": {
+   "bytes": 2131031,
+   "gzip": 541724,
+   "dataBytes": 1964579,
+   "codeBytes": 166452,
+   "readyMs": 886,
+   "heapMB": 17
+  },
+  "guides/python/index.html": {
+   "bytes": 409639,
+   "gzip": 107477,
+   "dataBytes": 244109,
+   "codeBytes": 165530,
+   "readyMs": 730,
+   "heapMB": 10
+  },
+  "guides/mysql/index.html": {
+   "bytes": 235885,
+   "gzip": 71086,
+   "dataBytes": 70364,
+   "codeBytes": 165521,
+   "readyMs": 713,
+   "heapMB": 10
+  }
+ }
+}

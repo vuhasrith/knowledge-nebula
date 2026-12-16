@@ -1,8 +1,17 @@
 {
  "meta": {
-  "guideVersion": "8.9.0",
+  "guideVersion": "9.0.0",
   "lastUpdated": "2026-12-16",
   "changelog": [
+   {
+    "version": "9.0.0",
+    "date": "2026-12-16",
+    "changes": [
+     "New name: ERP Knowledge Atlas, a study guide for SAP S/4HANA (was The SAP Knowledge Graph, which is also the name of an SAP product). Your visited topics and saved corrections carry over.",
+     "About panel: clearer trademark and not-affiliated notice.",
+     "Behind the scenes: automated page tests (Ask the guide answers, old-code lookup, T-code cards, scenario balance, interview) run before each release."
+    ]
+   },
    {
     "version": "8.9.0",
     "date": "2026-12-16",
@@ -649,14 +658,14 @@
    }
   ],
   "about": [
-   "The SAP Knowledge Graph is an independent, interactive study map of SAP: how the modules, master data and processes fit together, with configuration paths, apps and self-check questions.",
-   "It is not official SAP documentation and is not affiliated with or endorsed by SAP SE. SAP, S/4HANA, Fiori and other product names are trademarks of SAP SE.",
+   "ERP Knowledge Atlas is an independent, interactive study guide for SAP S/4HANA: how the modules, master data and processes fit together, with configuration paths, apps and self-check questions. It was called The SAP Knowledge Graph until version 8.9.",
+   "It is not official SAP documentation and is not affiliated with, sponsored or endorsed by SAP SE. SAP, S/4HANA, SAP Fiori and other SAP products and services mentioned are trademark(s) or registered trademark(s) of SAP SE or its affiliates in Germany and in other countries.",
    "Every fact carries numbered sources, a 'valid for' tag (release or edition) and a confidence level. Sources are mainly SAP Help, SAP Learning, SAP News, SAP Knowledge Base Articles and SAP Best Practices documents, plus a learner's course notes and contributed project material. All text is paraphrased, and no client or personal names are included.",
    "SAP changes quickly. Always check against SAP Help and the SAP Notes for your release before configuring a real system. Tax rates and legal rules (for example India GST) change by notification, so check the official government source too.",
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
-  "contentVersion": "6.8.0",
-  "appVersion": "8.6.0",
+  "contentVersion": "7.0.0",
+  "appVersion": "9.0.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
    "config": "One needs settings or master data from the other",
@@ -708,7 +717,7 @@
   ],
   "centre": "s4hana",
   "ui": {
-   "title": "The SAP Knowledge Graph",
+   "title": "ERP Knowledge Atlas",
    "subject": "SAP",
    "search": "A zoomable map of SAP: clusters for platform, foundations, finance, controlling and logistics open into plain-language topic pages that explain why each module matters, how it works step by step, its building blocks, what changed from ECC to S/4HANA and which T-codes and Fiori apps you use, with numbered sources. Step-by-step journeys such as order-to-cash show documents and debit and credit postings. A 3D star-map view on a deep navy background (with a flat map fallback) lets you turn, zoom and fly between topics; Process mode plays journeys as a moving path. Like an interactive study guide or concept map.",
    "lensA": "Working in SAP",
@@ -728,7 +737,11 @@
    "appsSrc": "UAPL",
    "appsNote": "From your Fiori apps library export, grouped by SAP application component.",
    "codeQ": "Which T-code?",
-   "codeKind": "T-code questions"
+   "codeKind": "T-code questions",
+   "oldTitles": [
+    "The SAP Knowledge Graph"
+   ],
+   "notice": "Independent study guide, not affiliated with SAP SE"
   }
  },
  "sources": {

@@ -1,0 +1,15 @@
+{
+  "name": "knowledge-nebula",
+  "private": true,
+  "version": "8.9.0",
+  "description": "Knowledge Nebula: offline, sourced study guides (build + tests)",
+  "license": "MIT",
+  "scripts": {
+    "build": "python3 tools/build.py --guide sap && python3 tools/build.py --guide python && python3 tools/build.py --guide mysql && python3 tools/nebula.py",
+    "test": "playwright test --trace off",
+    "baseline": "node tests/baseline.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0"
+  }
+}

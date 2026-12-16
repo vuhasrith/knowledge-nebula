@@ -2,6 +2,12 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 9.0.0 (2026-12-16)
+
+- New name: ERP Knowledge Atlas, a study guide for SAP S/4HANA (was The SAP Knowledge Graph, which is also the name of an SAP product). Your visited topics and saved corrections carry over.
+- About panel: clearer trademark and not-affiliated notice.
+- Behind the scenes: automated page tests (Ask the guide answers, old-code lookup, T-code cards, scenario balance, interview) run before each release.
+
 ## 8.9.0 (2026-12-16)
 
 - PDF: new appendix "What is different in S/4HANA" (new and changed T-codes with source, and older codes with the S/4HANA code to use). T-code card pages in the PDF now show the S/4HANA difference too.

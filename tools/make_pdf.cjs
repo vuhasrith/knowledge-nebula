@@ -14,7 +14,7 @@ const output = path.resolve(process.argv[3] || path.join(root, 'sap-knowledge-gr
     displayHeaderFooter: true,
     headerTemplate: '<span></span>',
     footerTemplate: '<div style="font-size:7px;color:#888;width:100%;padding:0 14mm;display:flex;justify-content:space-between">' +
-      '<span>The SAP Knowledge Graph</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>',
+      '<span>ERP Knowledge Atlas</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>',
   });
   await browser.close();
   console.log('wrote', output);
