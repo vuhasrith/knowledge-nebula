@@ -1,8 +1,18 @@
 {
  "meta": {
-  "guideVersion": "9.8.0",
+  "guideVersion": "9.9.0",
   "lastUpdated": "2026-12-17",
   "changelog": [
+   {
+    "version": "9.9.0",
+    "date": "2026-12-17",
+    "changes": [
+     "10 new scenarios for areas that had few: profit center derivation (with a posting simulator), one business partner as customer and supplier, extending a material to a new plant, recruiting to onboarding, a performance review cycle, a Service Cloud case that becomes an S/4HANA service order, shop events to Engagement Cloud, exposing an API through API Management, a first system conversion on a sandbox, and a Fiori launchpad space for a business role.",
+     "Every area of the map now has at least one scenario except the accounting concepts, which are covered inside other scenarios.",
+     "S/4HANA notes on 7 more T-code cards: profit center (KE51, KE52, KE53: part of the universal journal) and material master (MM02, MM50, MM17, FLETS: 40-character material number, MRP areas, commodity code).",
+     "All built from facts and sources already in the guide."
+    ]
+   },
    {
     "version": "9.8.0",
     "date": "2026-12-17",
@@ -733,7 +743,7 @@
    "SAP changes quickly. Always check against SAP Help and the SAP Notes for your release before configuring a real system. Tax rates and legal rules (for example India GST) change by notification, so check the official government source too.",
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
-  "contentVersion": "7.0.0",
+  "contentVersion": "7.1.0",
   "appVersion": "9.8.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
@@ -42611,7 +42621,16 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
-   ]
+   ],
+   "ecc": {
+    "k": "changed",
+    "t": "Same T-code in ECC 6.0 and S/4HANA. What changed: profit center accounting is part of the universal journal, so the profit center is a field on every journal line and there is no separate profit center ledger to reconcile.",
+    "s": [
+     "LPCA1",
+     "LR2R"
+    ],
+    "by": []
+   }
   },
   "KE52": {
    "t": "Change profit center",
@@ -42634,7 +42653,16 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
-   ]
+   ],
+   "ecc": {
+    "k": "changed",
+    "t": "Same T-code in ECC 6.0 and S/4HANA. What changed: profit center accounting is part of the universal journal, so the profit center is a field on every journal line and there is no separate profit center ledger to reconcile.",
+    "s": [
+     "LPCA1",
+     "LR2R"
+    ],
+    "by": []
+   }
   },
   "KE53": {
    "t": "Display profit center",
@@ -42656,7 +42684,17 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
-   ]
+   ],
+   "ecc": {
+    "k": "changed",
+    "t": "Same T-code in ECC 6.0 and S/4HANA. What changed: profit center accounting is part of the universal journal, so the profit center is a field on every journal line and there is no separate profit center ledger to reconcile. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
+    "s": [
+     "LPCA1",
+     "LR2R",
+     "H_FAL"
+    ],
+    "by": []
+   }
   },
   "FAGLSKF": {
    "t": "Enter statistical key figures (profit center)",
@@ -43056,7 +43094,17 @@
    "v": [
     "S/4HANA (all)",
     "ECC 6.0"
-   ]
+   ],
+   "ecc": {
+    "k": "changed",
+    "t": "Same T-code in ECC 6.0 and S/4HANA. What changed in the material record: the material number can be up to 40 characters once the extension is switched on (FLETS); storage-location MRP fields left the MRP 4 view (use MRP areas); the commodity code is no longer kept here (use Classify Product). Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
+    "s": [
+     "X_MATS",
+     "LMAT",
+     "H_FAL"
+    ],
+    "by": []
+   }
   },
   "MM50": {
    "t": "Extend material views",
@@ -43079,7 +43127,16 @@
    "v": [
     "S/4HANA (all)",
     "ECC 6.0"
-   ]
+   ],
+   "ecc": {
+    "k": "changed",
+    "t": "Same T-code in ECC 6.0 and S/4HANA. What changed in the material record: the material number can be up to 40 characters once the extension is switched on (FLETS); storage-location MRP fields left the MRP 4 view (use MRP areas); the commodity code is no longer kept here (use Classify Product).",
+    "s": [
+     "X_MATS",
+     "LMAT"
+    ],
+    "by": []
+   }
   },
   "MM17": {
    "t": "Mass maintenance of materials",
@@ -43103,7 +43160,17 @@
    "v": [
     "S/4HANA (all)",
     "ECC 6.0"
-   ]
+   ],
+   "ecc": {
+    "k": "changed",
+    "t": "Same T-code in ECC 6.0 and S/4HANA. What changed in the material record: the material number can be up to 40 characters once the extension is switched on (FLETS); storage-location MRP fields left the MRP 4 view (use MRP areas); the commodity code is no longer kept here (use Classify Product). Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
+    "s": [
+     "X_MATS",
+     "LMAT",
+     "H_FAL"
+    ],
+    "by": []
+   }
   },
   "FLETS": {
    "t": "Activate extended material number",
@@ -43125,7 +43192,15 @@
    ],
    "v": [
     "S/4HANA (all)"
-   ]
+   ],
+   "ecc": {
+    "k": "new",
+    "t": "S/4HANA only: switches on the extended material number of up to 40 characters.",
+    "s": [
+     "X_MATS"
+    ],
+    "by": []
+   }
   },
   "ME59N": {
    "t": "Automatic creation of purchase orders from requisitions",
@@ -56973,6 +57048,1084 @@
    "v": [
     "S/4HANA (all)",
     "SAP BTP (cloud)"
+   ]
+  },
+  {
+   "id": "pcaderive",
+   "node": "pca",
+   "nodes": [
+    "gl",
+    "cca",
+    "ap"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "Where a posting gets its profit center",
+   "situation": "A supplier invoices 5,000 for office supplies, charged to a cost center. Management wants every line, including the supplier line, to carry a profit center. Tax is left out to keep it simple.",
+   "steps": [
+    {
+     "t": "Profit center exists in the standard hierarchy",
+     "tc": "KE51",
+     "node": "pca",
+     "what": "Every profit center belongs to the standard hierarchy; the cost center master names its profit center."
+    },
+    {
+     "t": "Enter the supplier invoice",
+     "tc": "FB60",
+     "node": "ap",
+     "what": "The expense line takes the profit center from the cost center; document splitting copies it to the supplier line.",
+     "je": 0
+    },
+    {
+     "t": "Check the profit center on each line",
+     "tc": "FAGLL03",
+     "node": "gl",
+     "what": "Both lines show the same profit center, so the profit center balances on its own."
+    },
+    {
+     "t": "Watch the dummy profit center at month-end",
+     "node": "pca",
+     "what": "Lines with no assigned object land on the dummy profit center; clear them before reporting."
+    }
+   ],
+   "je": [
+    {
+     "when": "Invoice with a cost center",
+     "lines": [
+      [
+       "Office supplies expense (profit center from cost center)",
+       5000,
+       0
+      ],
+      [
+       "Supplier (profit center from document splitting)",
+       0,
+       5000
+      ]
+     ]
+    }
+   ],
+   "sim": {
+    "note": "Change the amount and say whether the expense line has a cost center. Without one, the line falls to the dummy profit center.",
+    "inputs": [
+     {
+      "k": "a",
+      "l": "Invoice amount",
+      "v": 5000
+     },
+     {
+      "k": "cc",
+      "l": "Cost center on the expense line?",
+      "v": 1,
+      "opts": [
+       [
+        1,
+        "Yes"
+       ],
+       [
+        0,
+        "No assigned object"
+       ]
+      ]
+     }
+    ],
+    "entries": [
+     {
+      "when": "Invoice: profit center derived from the cost center",
+      "if": "cc==1",
+      "lines": [
+       [
+        "Office supplies expense (profit center from cost center)",
+        "a",
+        ""
+       ],
+       [
+        "Supplier (profit center from document splitting)",
+        "",
+        "a"
+       ]
+      ]
+     },
+     {
+      "when": "Invoice: no object, so the dummy profit center",
+      "if": "cc==0",
+      "lines": [
+       [
+        "Office supplies expense (dummy profit center)",
+        "a",
+        ""
+       ],
+       [
+        "Supplier (dummy profit center, by splitting)",
+        "",
+        "a"
+       ]
+      ]
+     }
+    ]
+   },
+   "changes": [
+    [
+     "Universal journal",
+     "The profit center is a field on every line; there is no separate profit center ledger to reconcile."
+    ],
+    [
+     "Controlling",
+     "The cost center is charged; the profit center shows the expense in its internal result."
+    ]
+   ],
+   "errors": [
+    [
+     "Lines land on the dummy profit center",
+     "The posting had no object that names a profit center; check derivation (cost object, account default, substitution)."
+    ],
+    [
+     "Supplier line has no profit center",
+     "Document splitting is not active for that profit center characteristic."
+    ]
+   ],
+   "interview": [
+    [
+     "In what order does SAP look for a profit center on a posting?",
+     "From the cost object or preceding document, then the account master, a substitution rule, a default for the account, and finally document splitting."
+    ],
+    [
+     "How does a balance sheet line, such as the supplier line, get a profit center?",
+     "Document splitting copies it from the expense or revenue lines, with zero-balance clearing lines if needed."
+    ]
+   ],
+   "s": [
+    "LPCA1",
+    "LPCA2",
+    "LDSP",
+    "LMGA",
+    "LR2R"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "Illustration (sample amounts)"
+   ]
+  },
+  {
+   "id": "bpdual",
+   "node": "bp",
+   "nodes": [
+    "ar",
+    "ap"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "One company that is both customer and supplier",
+   "situation": "A company you sell to also supplies you with services. Finance wants one master record for it, not two unrelated ones.",
+   "steps": [
+    {
+     "t": "Create the business partner",
+     "tc": "BP",
+     "node": "bp",
+     "what": "Category organization; the grouping chosen here fixes the number range and cannot be changed later."
+    },
+    {
+     "t": "Add the customer roles",
+     "tc": "BP",
+     "node": "ar",
+     "what": "FLCU01 (Customer) for sales data and the FI-AR role for company code data: reconciliation account, payment terms, dunning."
+    },
+    {
+     "t": "Add the supplier roles",
+     "tc": "BP",
+     "node": "ap",
+     "what": "FLVN01 (Supplier) for purchasing data and the FI-AP role for company code data and payment methods."
+    },
+    {
+     "t": "CVI creates the classic records",
+     "node": "bp",
+     "what": "Customer Vendor Integration keeps a customer and a vendor record in step with the BP in the background."
+    }
+   ],
+   "je": [],
+   "sim": {
+    "note": "Master data posts nothing. Pick which roles the partner gets.",
+    "inputs": [
+     {
+      "k": "o",
+      "l": "Roles",
+      "v": 0,
+      "opts": [
+       [
+        0,
+        "Customer roles only"
+       ],
+       [
+        1,
+        "Supplier roles only"
+       ],
+       [
+        2,
+        "Customer and supplier roles"
+       ]
+      ]
+     }
+    ],
+    "entries": [
+     {
+      "when": "One BP; CVI keeps a customer record in step",
+      "if": "o==0",
+      "msg": 1,
+      "lines": []
+     },
+     {
+      "when": "One BP; CVI keeps a vendor record in step",
+      "if": "o==1",
+      "msg": 1,
+      "lines": []
+     },
+     {
+      "when": "One BP; CVI keeps both a customer and a vendor record in step, so name and address are kept once",
+      "if": "o==2",
+      "msg": 1,
+      "lines": []
+     }
+    ]
+   },
+   "changes": [
+    [
+     "Master data",
+     "One business partner with customer and supplier roles; payment terms sit in the FI company code segment, the sales area and the purchasing organization data."
+    ]
+   ],
+   "errors": [
+    [
+     "Wrong number range",
+     "The grouping is fixed at creation; it must be designed first."
+    ],
+    [
+     "An interface that creates vendors fails",
+     "Interfaces must go through the CVI inbound function; old routes that skip it stop working."
+    ]
+   ],
+   "interview": [
+    [
+     "Which roles make a business partner both customer and supplier?",
+     "FLCU01 (Customer) and FLVN01 (Supplier), plus the FI-AR and FI-AP roles for company code data."
+    ],
+    [
+     "What does CVI do?",
+     "It keeps a 1:1 link between the BP and the classic customer and vendor records, updated in the background."
+    ]
+   ],
+   "s": [
+    "LBP",
+    "LBPM",
+    "LPT",
+    "UAP2"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  {
+   "id": "matext",
+   "node": "mat",
+   "nodes": [
+    "mm",
+    "inv"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "Extend a material to a new plant before the first goods receipt",
+   "situation": "A material used in plant A must now be bought and stocked in plant B. The first goods receipt in plant B is next week.",
+   "steps": [
+    {
+     "t": "Find the missing views",
+     "tc": "MM50",
+     "node": "mat",
+     "what": "Lists materials that still need views for an organisational level."
+    },
+    {
+     "t": "Add the plant views",
+     "tc": "MM02",
+     "node": "mat",
+     "what": "Purchasing and MRP data for plant B; the views a material can have depend on its material type."
+    },
+    {
+     "t": "Add the accounting view",
+     "tc": "MM02",
+     "node": "inv",
+     "what": "Valuation class and price for plant B's valuation area; the valuation class drives automatic G/L account determination."
+    }
+   ],
+   "je": [],
+   "sim": {
+    "note": "Master data posts nothing. What is in place for plant B?",
+    "inputs": [
+     {
+      "k": "o",
+      "l": "Views for plant B",
+      "v": 1,
+      "opts": [
+       [
+        1,
+        "Purchasing, MRP and accounting views"
+       ],
+       [
+        0,
+        "Accounting view missing"
+       ]
+      ]
+     }
+    ],
+    "entries": [
+     {
+      "when": "The goods receipt can post: stock is valued and the G/L accounts are found from the valuation class",
+      "if": "o==1",
+      "msg": 1,
+      "lines": []
+     },
+     {
+      "when": "Goods movements in plant B fail: a missing accounting view is a top cause of posting errors",
+      "if": "o==0",
+      "msg": 1,
+      "lines": []
+     }
+    ]
+   },
+   "changes": [
+    [
+     "Master data",
+     "New plant-level and valuation-area data for the same material number."
+    ]
+   ],
+   "errors": [
+    [
+     "Goods receipt fails with a missing view message",
+     "Add the accounting (and costing) views for that plant."
+    ],
+    [
+     "Material type cannot be changed",
+     "It changes freely only while no stock or purchasing documents exist."
+    ]
+   ],
+   "interview": [
+    [
+     "Why does the accounting view matter for logistics?",
+     "Its valuation class drives automatic G/L account determination, so without it goods movements cannot post."
+    ]
+   ],
+   "s": [
+    "LMAT",
+    "LAAD",
+    "LORG"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  {
+   "id": "rechire",
+   "node": "rec",
+   "nodes": [
+    "ec",
+    "talent"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "From job requisition to a new hire's first course",
+   "situation": "A manager needs a new analyst. HR wants the hire to start courses before day one, without typing the person in three times.",
+   "steps": [
+    {
+     "t": "Create the job requisition",
+     "node": "rec",
+     "what": "Copy one, start from job families and roles, or start blank; it follows its route map for approval."
+    },
+    {
+     "t": "Post the job",
+     "node": "rec",
+     "what": "Job distribution and the career site, with separate texts for internal and external postings."
+    },
+    {
+     "t": "Track candidates and make the offer",
+     "node": "rec",
+     "what": "Applicant tracking moves applications through the hiring steps; the chosen one is marked hirable."
+    },
+    {
+     "t": "Start onboarding",
+     "node": "ec",
+     "what": "The recruiter starts onboarding; candidate data carries over into the Employee Central data model."
+    },
+    {
+     "t": "Courses before day one",
+     "node": "talent",
+     "what": "Onboarding data is exported to Learning, so courses can be assigned to the new hire."
+    }
+   ],
+   "je": [],
+   "sim": {
+    "note": "Nothing posts to the ledger. Where is the candidate now?",
+    "inputs": [
+     {
+      "k": "o",
+      "l": "Stage",
+      "v": 0,
+      "opts": [
+       [
+        0,
+        "Requisition waiting for approval"
+       ],
+       [
+        1,
+        "Candidate marked hirable"
+       ],
+       [
+        2,
+        "Onboarding started"
+       ]
+      ]
+     }
+    ],
+    "entries": [
+     {
+      "when": "The route map decides the next approver",
+      "if": "o==0",
+      "msg": 1,
+      "lines": []
+     },
+     {
+      "when": "The recruiter can start onboarding; candidate data carries over",
+      "if": "o==1",
+      "msg": 1,
+      "lines": []
+     },
+     {
+      "when": "The new hire's data follows the Employee Central model and reaches Learning",
+      "if": "o==2",
+      "msg": 1,
+      "lines": []
+     }
+    ]
+   },
+   "changes": [
+    [
+     "Recruiting",
+     "Requisition, posting and application records."
+    ],
+    [
+     "Onboarding and Learning",
+     "The new hire's record, then course assignments."
+    ]
+   ],
+   "errors": [
+    [
+     "Requisition stuck",
+     "Check the route map steps and approvers."
+    ],
+    [
+     "New hire has no courses",
+     "Learning receives onboarding data on a schedule; check that the export ran."
+    ]
+   ],
+   "interview": [
+    [
+     "What triggers onboarding from Recruiting?",
+     "A recruiter starts onboarding for a candidate marked hirable."
+    ]
+   ],
+   "s": [
+    "LSF",
+    "L_RECREQ",
+    "L_SFINT"
+   ],
+   "v": [
+    "Cloud (SaaS)"
+   ]
+  },
+  {
+   "id": "perfcycle",
+   "node": "talent",
+   "nodes": [
+    "sf"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "Run a yearly performance review cycle",
+   "situation": "HR runs the yearly review for all employees: goals shown, ratings and comments collected, then manager and employee meet.",
+   "steps": [
+    {
+     "t": "Build the review form template",
+     "node": "talent",
+     "what": "Layout, sections (such as goals), what is collected (ratings, comments) and who gives feedback."
+    },
+    {
+     "t": "Set the route map and rating scale",
+     "node": "talent",
+     "what": "The route map sets the stages each form passes through; the rating scale is used on the form."
+    },
+    {
+     "t": "Launch the forms",
+     "node": "talent",
+     "what": "Launch now or schedule for later."
+    },
+    {
+     "t": "Managers follow progress and compare",
+     "node": "talent",
+     "what": "Team Overview shows where each review is; Stack Ranker rates a team on the same dimensions."
+    }
+   ],
+   "je": [],
+   "sim": {
+    "note": "Nothing posts to the ledger. What needs to change?",
+    "inputs": [
+     {
+      "k": "o",
+      "l": "Change",
+      "v": 0,
+      "opts": [
+       [
+        0,
+        "A form in progress needs another stage"
+       ],
+       [
+        1,
+        "Next year's form needs a new section"
+       ]
+      ]
+     }
+    ],
+    "entries": [
+     {
+      "when": "Admins can change the route map of forms already in progress",
+      "if": "o==0",
+      "msg": 1,
+      "lines": []
+     },
+     {
+      "when": "Change the form template, then launch new forms",
+      "if": "o==1",
+      "msg": 1,
+      "lines": []
+     }
+    ]
+   },
+   "changes": [
+    [
+     "Performance Management",
+     "Review forms move through their route map; ratings and comments are stored on them."
+    ]
+   ],
+   "errors": [
+    [
+     "A feature is missing on the form",
+     "Check Performance Management Feature Settings in Admin Center."
+    ]
+   ],
+   "interview": [
+    [
+     "What does a performance review form template hold?",
+     "The layout, sections and workflow: what is shown, what is collected and who gives feedback."
+    ]
+   ],
+   "s": [
+    "LSF",
+    "L_PMADM"
+   ],
+   "v": [
+    "Cloud (SaaS)"
+   ]
+  },
+  {
+   "id": "svccase",
+   "node": "servc",
+   "nodes": [
+    "sd",
+    "cx"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "A customer case that needs a technician",
+   "situation": "A customer reports a broken machine by email. The agent works the case; a technician visit must be planned and billed in S/4HANA.",
+   "steps": [
+    {
+     "t": "Case comes in",
+     "node": "servc",
+     "what": "Cases arrive from email, chat, phone and other channels; the case type sets its phases, steps and approvals."
+    },
+    {
+     "t": "Create a service order from the case",
+     "node": "servc",
+     "what": "The case creates a service order in S/4HANA; it can be updated from either side."
+    },
+    {
+     "t": "Quotation for the repair",
+     "node": "sd",
+     "what": "The service quotation is created in S/4HANA and accepted or rejected in the cloud."
+    }
+   ],
+   "je": [],
+   "sim": {
+    "note": "Nothing posts at this point. What does the customer do with the quotation?",
+    "inputs": [
+     {
+      "k": "o",
+      "l": "Quotation",
+      "v": 1,
+      "opts": [
+       [
+        1,
+        "Accepts"
+       ],
+       [
+        0,
+        "Rejects"
+       ]
+      ]
+     }
+    ],
+    "entries": [
+     {
+      "when": "Accepted in the cloud; the work continues on the S/4HANA service order",
+      "if": "o==1",
+      "msg": 1,
+      "lines": []
+     },
+     {
+      "when": "Rejected in the cloud; the agent continues on the case",
+      "if": "o==0",
+      "msg": 1,
+      "lines": []
+     }
+    ]
+   },
+   "changes": [
+    [
+     "Service Cloud",
+     "Case with its phases and steps."
+    ],
+    [
+     "S/4HANA",
+     "Service order and service quotation."
+    ]
+   ],
+   "errors": [
+    [
+     "A change to the case type is not used",
+     "An active case type is changed with Create New Version."
+    ]
+   ],
+   "interview": [
+    [
+     "How does SAP Service Cloud V2 work with S/4HANA service orders?",
+     "A case can create a service order in S/4HANA, updated from either side; service quotations are created in S/4HANA and accepted or rejected in the cloud."
+    ]
+   ],
+   "s": [
+    "LCX",
+    "L_SCCASE",
+    "L_CXINT"
+   ],
+   "v": [
+    "Cloud (SaaS)",
+    "S/4HANA (all)"
+   ]
+  },
+  {
+   "id": "cxsync",
+   "node": "emarsys",
+   "nodes": [
+    "comm",
+    "cx"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "Send shop events to Engagement Cloud for an abandoned-cart email",
+   "situation": "Marketing wants to email shoppers who leave items in their cart. The shop runs on Commerce Cloud; campaigns run in SAP Engagement Cloud (formerly Emarsys).",
+   "steps": [
+    {
+     "t": "Activate the integration in Commerce Cloud",
+     "node": "comm",
+     "what": "Activate the integration extensions."
+    },
+    {
+     "t": "Turn on Web Extend in Engagement Cloud",
+     "node": "emarsys",
+     "what": "Collects behaviour on the shop."
+    },
+    {
+     "t": "Enable contact sync, then real-time events",
+     "node": "comm",
+     "what": "In Backoffice; product sync replaces local product data."
+    },
+    {
+     "t": "Build the email",
+     "node": "emarsys",
+     "what": "Content › Block-Based Templates."
+    }
+   ],
+   "je": [],
+   "sim": {
+    "note": "Nothing posts to the ledger. How is the shopper matched to a contact?",
+    "inputs": [
+     {
+      "k": "o",
+      "l": "Shopper data",
+      "v": 0,
+      "opts": [
+       [
+        0,
+        "Email known"
+       ],
+       [
+        1,
+        "Only a customer ID"
+       ]
+      ]
+     }
+    ],
+    "entries": [
+     {
+      "when": "Matched by email first",
+      "if": "o==0",
+      "msg": 1,
+      "lines": []
+     },
+     {
+      "when": "Matched by customer ID when email gives no match",
+      "if": "o==1",
+      "msg": 1,
+      "lines": []
+     }
+    ]
+   },
+   "changes": [
+    [
+     "Engagement Cloud",
+     "Contacts, products, consent and real-time events (carts, orders, registrations, opt-ins)."
+    ]
+   ],
+   "errors": [
+    [
+     "Local product data overwritten",
+     "Product sync replaces local product data; decide which system owns products."
+    ]
+   ],
+   "interview": [
+    [
+     "How does SAP Engagement Cloud match contacts coming from Commerce Cloud?",
+     "By email first, then by customer ID."
+    ]
+   ],
+   "s": [
+    "L_EMS",
+    "L_EMSTPL",
+    "N_ENGC"
+   ],
+   "v": [
+    "Cloud (SaaS)"
+   ]
+  },
+  {
+   "id": "apiproxy",
+   "node": "apim",
+   "nodes": [
+    "is",
+    "cpi"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "Expose a back-end API safely to a partner",
+   "situation": "A partner needs to call one of your back-end APIs. IT wants its own URL, security and a limit on how often it is called.",
+   "steps": [
+    {
+     "t": "Create the API proxy",
+     "node": "apim",
+     "what": "Integration Suite › Design › APIs › Create: from an API provider, a URL or a copy; or write OpenAPI or import a file."
+    },
+    {
+     "t": "Add policies",
+     "node": "apim",
+     "what": "For example OAuth 2.0 or API key checks, rate limits and spike arrest."
+    },
+    {
+     "t": "Deploy the proxy",
+     "node": "apim",
+     "what": "A proxy can be used and tested only after it is deployed."
+    },
+    {
+     "t": "Bundle it in a product",
+     "node": "apim",
+     "what": "The partner finds the product in the developer portal and subscribes."
+    }
+   ],
+   "je": [],
+   "sim": {
+    "note": "Nothing posts to the ledger. What has been done so far?",
+    "inputs": [
+     {
+      "k": "o",
+      "l": "Status",
+      "v": 0,
+      "opts": [
+       [
+        0,
+        "Proxy created, not deployed"
+       ],
+       [
+        1,
+        "Deployed and in a product"
+       ]
+      ]
+     }
+    ],
+    "entries": [
+     {
+      "when": "It cannot be used or tested yet: deploy it",
+      "if": "o==0",
+      "msg": 1,
+      "lines": []
+     },
+     {
+      "when": "The partner subscribes to the product and calls the proxy URL; policies apply to every call",
+      "if": "o==1",
+      "msg": 1,
+      "lines": []
+     }
+    ]
+   },
+   "changes": [
+    [
+     "API Management",
+     "An API proxy with its own URL and policies, bundled in a product."
+    ]
+   ],
+   "errors": [
+    [
+     "Partner cannot find the API",
+     "Consumers subscribe to products, not to proxies; add the proxy to a product."
+    ]
+   ],
+   "interview": [
+    [
+     "What does a consumer subscribe to in API Management: a proxy or a product?",
+     "A product, which bundles one or more API proxies."
+    ]
+   ],
+   "s": [
+    "LIS",
+    "L_APIM",
+    "L_APIP"
+   ],
+   "v": [
+    "SAP BTP (cloud)"
+   ]
+  },
+  {
+   "id": "convsand",
+   "node": "conv",
+   "nodes": [
+    "rc",
+    "mig"
+   ],
+   "level": "Advanced",
+   "cur": "INR",
+   "title": "First system conversion run on a sandbox",
+   "situation": "The company converts its SAP ERP to S/4HANA. The first run is on a sandbox copy of production.",
+   "steps": [
+    {
+     "t": "Readiness Check and Maintenance Planner",
+     "node": "rc",
+     "what": "Add-ons, custom code, data volume and sizing; incompatible add-ons block the path."
+    },
+    {
+     "t": "Load the check framework",
+     "tc": "SNOTE",
+     "node": "rc",
+     "what": "SAP Note 2502552 loads the simplification item check framework."
+    },
+    {
+     "t": "Run the simplification item check",
+     "tc": "/SDF/RC_START_CHECK",
+     "node": "rc",
+     "what": "Relevance and consistency; fix red messages or log an exemption where allowed."
+    },
+    {
+     "t": "Convert with SUM and DMO",
+     "node": "conv",
+     "what": "Database migration, update and data conversion in one step; SUM runs the same check in Prepare."
+    },
+    {
+     "t": "Adjust modifications",
+     "tc": "SPDD",
+     "node": "conv",
+     "what": "SPDD during the update, SPAU after it."
+    },
+    {
+     "t": "Migrate finance data",
+     "node": "conv",
+     "what": "Customizing and G/L, Asset Accounting, Controlling and Material Ledger data move into the universal journal."
+    }
+   ],
+   "je": [],
+   "sim": {
+    "note": "Nothing posts. What did the simplification item check show?",
+    "inputs": [
+     {
+      "k": "o",
+      "l": "Check result",
+      "v": 0,
+      "opts": [
+       [
+        0,
+        "Green and yellow only"
+       ],
+       [
+        1,
+        "A red message"
+       ]
+      ]
+     }
+    ],
+    "entries": [
+     {
+      "when": "Review the yellow items, then run SUM on the sandbox",
+      "if": "o==0",
+      "msg": 1,
+      "lines": []
+     },
+     {
+      "when": "Resolve it (or exempt it where allowed); SUM would stop on it in Prepare",
+      "if": "o==1",
+      "msg": 1,
+      "lines": []
+     }
+    ]
+   },
+   "changes": [
+    [
+     "System",
+     "Same business data, configuration and custom code, now on S/4HANA."
+    ],
+    [
+     "Finance",
+     "G/L, asset, CO and material ledger data in the universal journal."
+    ]
+   ],
+   "errors": [
+    [
+     "SUM stops in Prepare",
+     "A red simplification item; fix it and rerun until clean."
+    ],
+    [
+     "Conversion called done after the technical run",
+     "The finance data migration still has to run."
+    ]
+   ],
+   "interview": [
+    [
+     "Why convert a sandbox copy first?",
+     "SUM stops on unsuitable components; you fix and rerun until clean, then repeat for development, quality and production."
+    ],
+    [
+     "Which SUM option combines database migration, update and data conversion?",
+     "DMO (Database Migration Option)."
+    ]
+   ],
+   "s": [
+    "M_CONV",
+    "M_SIC",
+    "M_CCA"
+   ],
+   "v": [
+    "ECC 6.0 → S/4HANA"
+   ]
+  },
+  {
+   "id": "flpspace",
+   "node": "fiori",
+   "nodes": [
+    "s4hana"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "Give a business role its own launchpad space",
+   "situation": "Accounts payable clerks want one launchpad space with their daily apps, not a long list of tiles.",
+   "steps": [
+    {
+     "t": "Create the space",
+     "node": "fiori",
+     "what": "Manage Launchpad Spaces; customer IDs start with Z or Y and saving asks for a customizing transport."
+    },
+    {
+     "t": "Create pages and place tiles",
+     "node": "fiori",
+     "what": "Manage Launchpad Pages; SAP's guideline is 1 to 5 pages per space, 3 to 7 tiles per section, at most 25 tiles on a page."
+    },
+    {
+     "t": "Add the space to the role",
+     "tc": "PFCG",
+     "node": "fiori",
+     "what": "The space and the catalog with its apps go into the role menu."
+    }
+   ],
+   "je": [],
+   "sim": {
+    "note": "Nothing posts. What is in the users' role?",
+    "inputs": [
+     {
+      "k": "o",
+      "l": "Role menu",
+      "v": 1,
+      "opts": [
+       [
+        1,
+        "Space and catalog"
+       ],
+       [
+        0,
+        "Space only"
+       ]
+      ]
+     }
+    ],
+    "entries": [
+     {
+      "when": "Users see the space and can start its apps",
+      "if": "o==1",
+      "msg": 1,
+      "lines": []
+     },
+     {
+      "when": "Users do not get the apps: the catalog holding them must be in the role too",
+      "if": "o==0",
+      "msg": 1,
+      "lines": []
+     }
+    ]
+   },
+   "changes": [
+    [
+     "Launchpad",
+     "A new space with pages and tiles, on a customizing transport."
+    ],
+    [
+     "Roles",
+     "The role menu holds the space and the catalog."
+    ]
+   ],
+   "errors": [
+    [
+     "Users do not see the space",
+     "Add both the space and the catalog to the role menu in PFCG."
+    ]
+   ],
+   "interview": [
+    [
+     "Where do users get a launchpad space from?",
+     "From their role: the space and the catalog holding its apps are added to the role menu in PFCG."
+    ]
+   ],
+   "s": [
+    "L_FLP"
+   ],
+   "v": [
+    "S/4HANA (all)"
    ]
   }
  ],

@@ -2,6 +2,13 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 9.9.0 (2026-12-17)
+
+- 10 new scenarios for areas that had few: profit center derivation (with a posting simulator), one business partner as customer and supplier, extending a material to a new plant, recruiting to onboarding, a performance review cycle, a Service Cloud case that becomes an S/4HANA service order, shop events to Engagement Cloud, exposing an API through API Management, a first system conversion on a sandbox, and a Fiori launchpad space for a business role.
+- Every area of the map now has at least one scenario except the accounting concepts, which are covered inside other scenarios.
+- S/4HANA notes on 7 more T-code cards: profit center (KE51, KE52, KE53: part of the universal journal) and material master (MM02, MM50, MM17, FLETS: 40-character material number, MRP areas, commodity code).
+- All built from facts and sources already in the guide.
+
 ## 9.8.0 (2026-12-17)
 
 - Interview practice: type your answer before you open the model answer (optional). The model answer is split into key points; the points your words match are ticked, and you can change any tick.

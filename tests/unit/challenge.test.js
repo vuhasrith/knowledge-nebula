@@ -9,10 +9,11 @@ describe('ledger challenges', () => {
     let with0 = 0;
     for (const sc of KG.scenarios) for (const f of [1, 1.5, 2]) {
       const st = CH.steps(sc, CH.inputs(sc, f));
-      if (f === 1 && !st.length) with0++;
+      const msgOnly = (sc.sim?.entries || []).every((e) => e.msg);
+      if (f === 1 && !st.length) { with0++; expect(msgOnly, sc.id + ' has postings but no challenge step').toBe(true); }
       for (const s of st) expect(CH.check(s.lines, s.lines).ok, sc.id + ' ' + s.when).toBe(true);
     }
-    expect(with0).toBeLessThanOrEqual(8); // message-only scenarios (credit block, MRP, data tools) post nothing
+    expect(with0).toBe(KG.scenarios.filter((sc) => (sc.sim?.entries || []).every((e) => e.msg)).length); // only message-only scenarios post nothing
   });
   it('scaling keeps quantities and rates, scales amounts together', () => {
     const V = CH.inputs(p2p, 2);
