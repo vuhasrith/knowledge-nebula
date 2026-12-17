@@ -2,6 +2,12 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 9.8.0 (2026-12-17)
+
+- Interview practice: type your answer before you open the model answer (optional). The model answer is split into key points; the points your words match are ticked, and you can change any tick.
+- A rating is suggested from the points you covered: all of them Good, at least half Hard, fewer Again. You still choose the rating.
+- Typing in a text box no longer triggers the page's keyboard shortcuts.
+
 ## 9.7.0 (2026-12-17)
 
 - New: Ledger challenges (Practice ledger → Challenge, or "Challenge me" under any scenario simulator). Read the situation and post the journal entry for one step yourself: choose the accounts, debit or credit, and the amounts.

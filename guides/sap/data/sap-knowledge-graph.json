@@ -1,8 +1,17 @@
 {
  "meta": {
-  "guideVersion": "9.7.0",
+  "guideVersion": "9.8.0",
   "lastUpdated": "2026-12-17",
   "changelog": [
+   {
+    "version": "9.8.0",
+    "date": "2026-12-17",
+    "changes": [
+     "Interview practice: type your answer before you open the model answer (optional). The model answer is split into key points; the points your words match are ticked, and you can change any tick.",
+     "A rating is suggested from the points you covered: all of them Good, at least half Hard, fewer Again. You still choose the rating.",
+     "Typing in a text box no longer triggers the page's keyboard shortcuts."
+    ]
+   },
    {
     "version": "9.7.0",
     "date": "2026-12-17",
@@ -725,7 +734,7 @@
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
   "contentVersion": "7.0.0",
-  "appVersion": "9.7.0",
+  "appVersion": "9.8.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
    "config": "One needs settings or master data from the other",
