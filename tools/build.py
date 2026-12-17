@@ -213,8 +213,8 @@ def content_checks(data):
             need(f"card {code} S/4HANA note", c["ecc"].get("s"))
     for old_code, m in (data.get("eccmap") or {}).items():
         need(f"old code {old_code}", m.get("s"))
-    if data.get("ivwhy"):
-        need("interview 'Why' texts", ["RVW"])
+    for q, w in (data.get("ivwhy") or {}).items():
+        need(f"interview 'Why' for '{q[:40]}'", ["RVW"] if isinstance(w, str) else w.get("s"))
     for code, c in cards.items():
         for part in CARD_PARTS:
             if not c.get(part):

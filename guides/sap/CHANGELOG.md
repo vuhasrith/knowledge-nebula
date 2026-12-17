@@ -2,6 +2,12 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 9.17.0 (2026-12-17)
+
+- All 250 'Why' explanations in interview practice were read against the model answer and the guide's sources. 206 are fully supported by facts the guide already sources: they now show those sources and lose the unverified badge.
+- One was wrong and is fixed: the SAP Activate phases (the guide's source lists Prepare, Explore, Realize, Deploy and Run).
+- 44 add details the guide has no source for (for example extra T-codes, release history or rules of thumb); they keep the unverified badge.
+
 ## 9.16.0 (2026-12-17)
 
 - S/4HANA notes on 10 more T-code cards: asset master and Asset Explorer (AS01, AS02, AS03, AS11, AW01N: New Asset Accounting only), supplier and customer line items (FBL1N, FBL5N: item tables are views over the journal entry), product costing (CK11N, CK40N: Material Ledger always active) and cancelled material documents (MBSM: MATDOC).

@@ -12,4 +12,10 @@ describe('content', () => {
     const used = new Set(KG.scenarios.flatMap((s) => [s.node, ...(s.nodes || [])]));
     expect(KG.nodes.filter((n) => n.cluster !== 'acct' && !used.has(n.id)).map((n) => n.id)).toEqual([]);
   });
+  it('checked Why texts carry real sources; unchecked ones stay plain text (shown unverified)', () => {
+    const W = Object.values(KG.ivwhy || {});
+    const checked = W.filter((w) => typeof w === 'object');
+    expect(checked.length).toBeGreaterThan(150);
+    for (const w of checked) { expect(w.t.length).toBeGreaterThan(0); for (const s of w.s) { expect(KG.sources[s], s).toBeTruthy(); expect(s).not.toBe('RVW'); } }
+  });
 });

@@ -90,7 +90,7 @@
    "type": "object", "required": ["to", "t", "s"], "additionalProperties": false,
    "properties": {"to": {"type": "array", "items": {"type": "string"}}, "t": {"$ref": "#/$defs/text"},
     "s": {"$ref": "#/$defs/srcs"}, "m": {"type": "string"}, "k": {"enum": ["replaced", "changed", "obsolete"]}}}},
-  "ivwhy": {"type": "object", "additionalProperties": {"$ref": "#/$defs/text"}}
+  "ivwhy": {"type": "object", "additionalProperties": {"oneOf": [{"$ref": "#/$defs/text"}, {"type": "object", "required": ["t", "s"], "additionalProperties": false, "properties": {"t": {"$ref": "#/$defs/text"}, "s": {"type": "array", "items": {"type": "string"}, "minItems": 1}}}]}}
  },
  "$defs": {
   "semver": {"type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$"},

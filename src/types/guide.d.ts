@@ -261,7 +261,15 @@ export interface KnowledgeNebulaGuideData {
     };
   };
   ivwhy?: {
-    [k: string]: Text;
+    [k: string]:
+      | Text
+      | {
+          t: Text;
+          /**
+           * @minItems 1
+           */
+          s: [string, ...string[]];
+        };
   };
   [k: string]: unknown;
 }

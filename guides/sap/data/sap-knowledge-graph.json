@@ -1,8 +1,17 @@
 {
  "meta": {
-  "guideVersion": "9.16.0",
+  "guideVersion": "9.17.0",
   "lastUpdated": "2026-12-17",
   "changelog": [
+   {
+    "version": "9.17.0",
+    "date": "2026-12-17",
+    "changes": [
+     "All 250 'Why' explanations in interview practice were read against the model answer and the guide's sources. 206 are fully supported by facts the guide already sources: they now show those sources and lose the unverified badge.",
+     "One was wrong and is fixed: the SAP Activate phases (the guide's source lists Prepare, Explore, Realize, Deploy and Run).",
+     "44 add details the guide has no source for (for example extra T-codes, release history or rules of thumb); they keep the unverified badge."
+    ]
+   },
    {
     "version": "9.16.0",
     "date": "2026-12-17",
@@ -801,8 +810,8 @@
    "SAP changes quickly. Always check against SAP Help and the SAP Notes for your release before configuring a real system. Tax rates and legal rules (for example India GST) change by notification, so check the official government source too.",
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
-  "contentVersion": "7.7.0",
-  "appVersion": "9.15.0",
+  "contentVersion": "7.8.0",
+  "appVersion": "9.17.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
    "config": "One needs settings or master data from the other",
@@ -138514,252 +138523,1447 @@
   "What is the difference between a data element and a domain?": "Think of the domain as 'what can be stored' and the data element as 'what it means'. One domain, say a 10-character number, can serve several data elements, each with its own labels on screen.",
   "You need fast single-row lookups by a unique key in a large internal table. Which table kind do you use?": "A hashed table finds a row by computing its position from the key, so it never scans. A sorted table uses binary search, which slows a little as rows grow. A standard table without a sorted read checks rows one by one. Hashed needs the full unique key.",
   "Was BSEG a cluster table in S/4HANA?": "In ECC, BSEG lines were packed together inside a physical cluster, so you could not index or join them freely. HANA conversion unpacked them into a normal table. In the interview, add that S/4HANA reporting mostly reads ACDOCA, not BSEG.",
-  "What is a BTP entitlement?": "Buying or being granted a service in the global account is not enough. You pass part of that quantity (the quota) down to a subaccount, and only then can an instance be created there.",
-  "Where do users get a launchpad space from?": "Access follows the role. The role carries the catalog (what you may open) and the space (how the tiles are laid out). Assign the role to the user and both arrive together.",
+  "What is a BTP entitlement?": {
+   "t": "Buying or being granted a service in the global account is not enough. You pass part of that quantity (the quota) down to a subaccount, and only then can an instance be created there.",
+   "s": [
+    "L_BTPENT"
+   ]
+  },
+  "Where do users get a launchpad space from?": {
+   "t": "Access follows the role. The role carries the catalog (what you may open) and the space (how the tiles are laid out). Assign the role to the user and both arrive together.",
+   "s": [
+    "L_FLP"
+   ]
+  },
   "Which BP roles make a business partner a customer and a supplier?": "A business partner is one record that takes on roles. FLCU01 and FLVN01 open the sales and purchasing data. The company code (accounting) data sits in the FI roles, FLCU00 and FLVN00. So a full customer usually needs FLCU00 plus FLCU01.",
-  "Where are payment terms entered for a business partner?": "Each area can agree different terms. The company code terms apply to direct FI postings, the sales area terms flow into sales orders, and the purchasing organisation terms flow into purchase orders.",
-  "What does CVI do?": "Customer/Vendor Integration keeps the old tables (KNA1, LFA1 and related) filled, because many programs still read them. You edit the business partner and CVI writes the customer or supplier record behind it.",
-  "What is different in S/4HANA about BP (Maintain business partner)?": "There is now one entry point. One company that both buys from you and sells to you is a single business partner with two roles, instead of two unrelated master records.",
+  "Where are payment terms entered for a business partner?": {
+   "t": "Each area can agree different terms. The company code terms apply to direct FI postings, the sales area terms flow into sales orders, and the purchasing organisation terms flow into purchase orders.",
+   "s": [
+    "LPT"
+   ]
+  },
+  "What does CVI do?": {
+   "t": "Customer/Vendor Integration keeps the old tables (KNA1, LFA1 and related) filled, because many programs still read them. You edit the business partner and CVI writes the customer or supplier record behind it.",
+   "s": [
+    "LBPM"
+   ]
+  },
+  "What is different in S/4HANA about BP (Maintain business partner)?": {
+   "t": "There is now one entry point. One company that both buys from you and sells to you is a single business partner with two roles, instead of two unrelated master records.",
+   "s": [
+    "K_2629812",
+    "K_2517671"
+   ]
+  },
   "How long can a material number be in S/4HANA?": "ECC allowed 18 characters. The longer field is an opt-in switch, and custom code or interfaces that assume 18 characters need checking before you turn it on.",
   "Why must company codes in one controlling area share a fiscal year variant?": "Controlling moves costs between company codes, so their periods must line up: March in one must be March in all. Special periods may differ. The shared operational chart of accounts gives the same cost elements everywhere.",
   "Which assignment decides which company code receives revenue from a sale?": "A sales organisation belongs to exactly one company code. The order is created in a sales organisation, so the revenue books in that company code.",
-  "Can you report profitability across two operating concerns?": "The operating concern is the top level for profitability analysis, with its own characteristics and value fields. Two concerns are two separate worlds, so companies usually set up only one.",
-  "Which components write into ACDOCA?": "ACDOCA is the Universal Journal: one line-item table carrying the account, cost object, asset, profitability segment and material ledger details together.",
-  "Why is there no FI-CO reconciliation ledger in S/4HANA?": "In ECC, CO postings lived in separate tables, so totals could drift from FI and had to be reconciled. With one shared line item there is nothing to drift.",
-  "What are the main steps of an automatic payment run?": "The proposal is a dry run you can review: block an item or change a bank. Only the payment run posts and clears. The bank file or cheques come last.",
+  "Can you report profitability across two operating concerns?": {
+   "t": "The operating concern is the top level for profitability analysis, with its own characteristics and value fields. Two concerns are two separate worlds, so companies usually set up only one.",
+   "s": [
+    "LOPC"
+   ]
+  },
+  "Which components write into ACDOCA?": {
+   "t": "ACDOCA is the Universal Journal: one line-item table carrying the account, cost object, asset, profitability segment and material ledger details together.",
+   "s": [
+    "LUJ2"
+   ]
+  },
+  "Why is there no FI-CO reconciliation ledger in S/4HANA?": {
+   "t": "In ECC, CO postings lived in separate tables, so totals could drift from FI and had to be reconciled. With one shared line item there is nothing to drift.",
+   "s": [
+    "LUJ2",
+    "BTAC"
+   ]
+  },
+  "What are the main steps of an automatic payment run?": {
+   "t": "The proposal is a dry run you can review: block an item or change a bank. Only the payment run posts and clears. The bank file or cheques come last.",
+   "s": [
+    "LPRUN"
+   ]
+  },
   "Where is the house bank ranking for the payment program set?": "For each payment method and currency you list house banks in order. F110 takes the first one that has enough available amount set up. A house bank entered on the invoice or vendor master overrides this list.",
-  "Which tolerance wins when user, account and partner tolerances differ?": "SAP checks every limit that applies and the strictest one holds. Example: the user may write off 100 but the vendor group allows 50, so the limit is 50.",
-  "Under standard price, why is there a posting to price difference already at goods receipt?": "With standard price, stock always moves at the standard. Buy at 100 when the standard is 95: Dr Stock 95, Dr Price difference 5, Cr GR/IR 100.",
-  "What changes if the material uses moving average price?": "The average follows real prices. Goods receipt books stock at the PO price. If the invoice is 5 higher and the goods are still there, the 5 goes into stock and raises the average. If they are already used up, it goes to price difference.",
-  "How does the gross method differ from the net method for cash discount?": "Example: 1,000 with 2% discount. Gross posts the expense at 1,000 and records 20 income when you pay early. Net posts the expense at 980 from the start, and if you pay late the 20 shows as discount lost.",
+  "Which tolerance wins when user, account and partner tolerances differ?": {
+   "t": "SAP checks every limit that applies and the strictest one holds. Example: the user may write off 100 but the vendor group allows 50, so the limit is 50.",
+   "s": [
+    "LPDIF"
+   ]
+  },
+  "Under standard price, why is there a posting to price difference already at goods receipt?": {
+   "t": "With standard price, stock always moves at the standard. Buy at 100 when the standard is 95: Dr Stock 95, Dr Price difference 5, Cr GR/IR 100.",
+   "s": [
+    "L_P2PPOST",
+    "L_IVVAR",
+    "LAAD"
+   ]
+  },
+  "What changes if the material uses moving average price?": {
+   "t": "The average follows real prices. Goods receipt books stock at the PO price. If the invoice is 5 higher and the goods are still there, the 5 goes into stock and raises the average. If they are already used up, it goes to price difference.",
+   "s": [
+    "L_P2PPOST",
+    "L_IVVAR",
+    "LAAD"
+   ]
+  },
+  "How does the gross method differ from the net method for cash discount?": {
+   "t": "Example: 1,000 with 2% discount. Gross posts the expense at 1,000 and records 20 income when you pay early. Net posts the expense at 980 from the start, and if you pay late the 20 shows as discount lost.",
+   "s": [
+    "UAP1",
+    "LPRUN",
+    "LPT",
+    "NAP1"
+   ]
+  },
   "Which settings must exist before F110 can pay?": "F110 needs to know which company codes pay, how they pay (transfer, cheque) and from which bank. All three are in FBZP. The vendor master or invoice also needs a matching payment method.",
-  "Does a down payment request change any balance?": "A request is a memo saying 'pay this advance'. It has no accounting effect. F110 or F-48 then posts the real down payment, which does change balances.",
+  "Does a down payment request change any balance?": {
+   "t": "A request is a memo saying 'pay this advance'. It has no accounting effect. F110 or F-48 then posts the real down payment, which does change balances.",
+   "s": [
+    "NAP2",
+    "LDPA",
+    "LSGL",
+    "UAP1"
+   ]
+  },
   "Why post advances with a special G/L indicator?": "An advance is money the supplier owes you (goods still to come), so it is an asset. Netting it against what you owe would distort the balance sheet. The special G/L indicator redirects it to the right account.",
-  "How do you settle an invoice against a credit memo without a payment?": "F-44 offsets the two open items. Invoice 1,000 and credit memo 200 leaves 800 to pay or keep open. No bank posting happens.",
+  "How do you settle an invoice against a credit memo without a payment?": {
+   "t": "F-44 offsets the two open items. Invoice 1,000 and credit memo 200 leaves 800 to pay or keep open. No bank posting happens.",
+   "s": [
+    "UAP1",
+    "BBP",
+    "LPRUN",
+    "U_CLS"
+   ]
+  },
   "How many dunning levels can a procedure have?": "Each level can have a different text, charge and minimum days overdue. Level 1 is a polite reminder and higher levels get firmer.",
-  "What is the difference between special G/L indicators F and A?": "F is the request (memo only, no balance). A is the real money received, shown as a liability because you still owe the goods.",
-  "What does the automatic clearing program need to clear items?": "The program groups open items by fields such as assignment or reference. Where a group nets to zero it clears it. Example: +500 and -500 with the same assignment number.",
-  "Why does FAGL_FCV post to an adjustment account instead of the customer account?": "A reconciliation account only changes through customer or vendor postings. The valuation difference goes to a separate adjustment account that appears on the same financial statement line.",
-  "What is the difference between unrealised and realised exchange differences?": "Invoice USD 100 at 83. Month-end rate 84 gives an unrealised gain of 100 rupees, which is reversed or carried as a delta. Payment at 85 gives a realised gain of 200 rupees against the original rate.",
+  "What is the difference between special G/L indicators F and A?": {
+   "t": "F is the request (memo only, no balance). A is the real money received, shown as a liability because you still owe the goods.",
+   "s": [
+    "LDP"
+   ]
+  },
+  "What does the automatic clearing program need to clear items?": {
+   "t": "The program groups open items by fields such as assignment or reference. Where a group nets to zero it clears it. Example: +500 and -500 with the same assignment number.",
+   "s": [
+    "LOIC"
+   ]
+  },
+  "Why does FAGL_FCV post to an adjustment account instead of the customer account?": {
+   "t": "A reconciliation account only changes through customer or vendor postings. The valuation difference goes to a separate adjustment account that appears on the same financial statement line.",
+   "s": [
+    "UAR1",
+    "NFX",
+    "LFCV",
+    "L_FXDIF",
+    "IFRS_IAS21"
+   ]
+  },
+  "What is the difference between unrealised and realised exchange differences?": {
+   "t": "Invoice USD 100 at 83. Month-end rate 84 gives an unrealised gain of 100 rupees, which is reversed or carried as a delta. Payment at 85 gives a realised gain of 200 rupees against the original rate.",
+   "s": [
+    "UAR1",
+    "NFX",
+    "LFCV",
+    "L_FXDIF",
+    "IFRS_IAS21"
+   ]
+  },
   "What decides whether a payment difference is written off?": "The limits can be an amount, a percentage, or both. Inside them SAP writes off automatically. Outside them you choose a partial or residual payment.",
-  "What is a residual item?": "Invoice 1,000, customer pays 900. With a residual item, the 1,000 is cleared and a new 100 item is opened. With a partial payment, both the 1,000 and the 900 stay open.",
-  "How does an integrated asset acquisition post in S/4HANA?": "One business event creates an operational entry (vendor against the technical clearing account) and, for each accounting principle, a valuating entry (asset against that clearing account). The clearing account nets to zero and each ledger can value differently.",
+  "What is a residual item?": {
+   "t": "Invoice 1,000, customer pays 900. With a residual item, the 1,000 is cleared and a new 100 item is opened. With a partial payment, both the 1,000 and the 900 stay open.",
+   "s": [
+    "LPDIF",
+    "LOIC",
+    "UAR1"
+   ]
+  },
+  "How does an integrated asset acquisition post in S/4HANA?": {
+   "t": "One business event creates an operational entry (vendor against the technical clearing account) and, for each accounting principle, a valuating entry (asset against that clearing account). The clearing account nets to zero and each ledger can value differently.",
+   "s": [
+    "BNAA"
+   ]
+  },
   "Which year-end transaction replaced AJAB from 2020?": "Since 1909, FAA_CMP can close per ledger or area. From release 2020 the old AJAB redirects to FAA_CLOSE_FISC_YEARS.",
   "In S/4HANA Cloud Public, where do you run the monthly depreciation posting?": "Public Cloud has no AFAB menu; you pick the job template, run in test mode, check the log, then run live for the period.",
-  "What drives the start of depreciation?": "The asset value date is when the acquisition takes effect. The period control rule turns it into a start date. Example: first of the month, so an asset bought on 20 May starts from 1 May.",
-  "How is the gain or loss on a sale worked out?": "Cost 10,000, depreciation 6,000, so net book value 4,000. Sell for 5,000 and the gain is 1,000. Sell for 3,000 and the loss is 1,000.",
-  "What is different in S/4HANA about AB01L (Asset posting (S/4HANA general entry))?": "The L versions come with new Asset Accounting and let you post to a chosen ledger or depreciation area. Entering the old code takes you to the new one.",
+  "What drives the start of depreciation?": {
+   "t": "The asset value date is when the acquisition takes effect. The period control rule turns it into a start date. Example: first of the month, so an asset bought on 20 May starts from 1 May.",
+   "s": [
+    "L_AAACQ",
+    "L_AARET",
+    "LAACL",
+    "IFRS_IAS16",
+    "NPA"
+   ]
+  },
+  "How is the gain or loss on a sale worked out?": {
+   "t": "Cost 10,000, depreciation 6,000, so net book value 4,000. Sell for 5,000 and the gain is 1,000. Sell for 3,000 and the loss is 1,000.",
+   "s": [
+    "L_AAACQ",
+    "L_AARET",
+    "LAACL",
+    "IFRS_IAS16",
+    "NPA"
+   ]
+  },
+  "What is different in S/4HANA about AB01L (Asset posting (S/4HANA general entry))?": {
+   "t": "The L versions come with new Asset Accounting and let you post to a chosen ledger or depreciation area. Entering the old code takes you to the new one.",
+   "s": [
+    "H_NAA"
+   ]
+  },
   "What is different in S/4HANA about ABZU (Asset write-up)?": "A write-up increases an asset's book value, usually reversing earlier unplanned depreciation or impairment. ABZUL is the current screen for it.",
   "Where do you create bank account master data in S/4HANA?": "Since S/4HANA, bank accounts are master data maintained by treasury users in the app, with approval history, rather than as table settings in Customizing.",
   "Which lockbox format does SAP recommend?": "A lockbox is a bank service that collects customer cheques and sends you a file so incoming payments post automatically. BAI2 carries richer remittance detail than BAI.",
-  "What is a business transaction in the cash journal?": "It is a shortcut with the account already set. A cashier picks 'travel expense', types the amount, and the G/L posting is derived.",
-  "What is different in S/4HANA about FI12_HBANK (Manage house banks)?": "House bank = which bank you use. The individual accounts at that bank are maintained in Bank Account Management.",
+  "What is a business transaction in the cash journal?": {
+   "t": "It is a shortcut with the account already set. A cashier picks 'travel expense', types the amount, and the G/L posting is derived.",
+   "s": [
+    "K_FBCJ",
+    "U_CLS"
+   ]
+  },
+  "What is different in S/4HANA about FI12_HBANK (Manage house banks)?": {
+   "t": "House bank = which bank you use. The individual accounts at that bank are maintained in Bank Account Management.",
+   "s": [
+    "LBAM",
+    "KBH"
+   ]
+  },
   "Which IMG activity holds a company code's chart of accounts and fiscal year variant?": "Global parameters are the company code's core settings: chart of accounts, fiscal year variant, field status variant, posting period variant and so on.",
   "What decides the number range of a journal entry?": "You choose the document type, and it points to a number range. Example: SA for G/L, KR for vendor invoice, DR for customer invoice.",
-  "How many periods can a fiscal year variant have?": "12 monthly periods plus up to 4 special periods, used for audit and year-end adjustments without disturbing December's figures.",
-  "Which G/L account types exist in S/4HANA?": "The type decides where the account appears and whether it is also a cost element. Primary and secondary cost types are G/L accounts in S/4HANA.",
-  "What does zero-balance setting in document splitting give you?": "If an entry hits two profit centres, SAP adds balancing lines so each profit centre's debits equal its credits.",
-  "What is the standard document splitting method?": "Never edit SAP's delivered method. Copy it, then change your copy, so upgrades do not overwrite your settings.",
-  "Where do you configure the G/L in S/4HANA Cloud Public Edition, given there is no SPRO?": "Public Cloud hides the IMG (SPRO). You configure through the guided apps and scoping.",
-  "Three company codes post cross-company to each other. How many clearing accounts do you need?": "Each company code needs an account for each partner: 3 x 2 = 6 assignments. The formula is n x (n - 1). The same G/L number can be reused; the assignments are what count. Set up in OBYA.",
+  "How many periods can a fiscal year variant have?": {
+   "t": "12 monthly periods plus up to 4 special periods, used for audit and year-end adjustments without disturbing December's figures.",
+   "s": [
+    "LFYV"
+   ]
+  },
+  "Which G/L account types exist in S/4HANA?": {
+   "t": "The type decides where the account appears and whether it is also a cost element. Primary and secondary cost types are G/L accounts in S/4HANA.",
+   "s": [
+    "LGLA"
+   ]
+  },
+  "What does zero-balance setting in document splitting give you?": {
+   "t": "If an entry hits two profit centres, SAP adds balancing lines so each profit centre's debits equal its credits.",
+   "s": [
+    "LDSP",
+    "LPCA2"
+   ]
+  },
+  "What is the standard document splitting method?": {
+   "t": "Never edit SAP's delivered method. Copy it, then change your copy, so upgrades do not overwrite your settings.",
+   "s": [
+    "LDSP"
+   ]
+  },
+  "Where do you configure the G/L in S/4HANA Cloud Public Edition, given there is no SPRO?": {
+   "t": "Public Cloud hides the IMG (SPRO). You configure through the guided apps and scoping.",
+   "s": [
+    "J58"
+   ]
+  },
+  "Three company codes post cross-company to each other. How many clearing accounts do you need?": {
+   "t": "Each company code needs an account for each partner: 3 x 2 = 6 assignments. The formula is n x (n - 1). The same G/L number can be reused; the assignments are what count. Set up in OBYA.",
+   "s": [
+    "L_XCC"
+   ]
+  },
   "You want document type SA in company code 6310 to be rejected without a reference number. Validation or substitution, and how is it built?": "A validation checks and rejects. A substitution changes a value. Header level (call-up point 1) is enough because company code, document type and reference are all header fields.",
-  "What is the difference between interest calculation type S and P?": "S = interest on a G/L account's balance, such as a loan account. P = interest on individual overdue items.",
-  "What is the difference between a normal reversal and a negative posting?": "Original 100 debit. Normal reversal adds 100 credit, so both totals show 100. Negative posting books minus 100 debit, so the debit total returns to zero.",
-  "Why can't you just delete a wrong document?": "Deleting would leave gaps and no trace. Auditors need both the mistake and the correction, linked to each other.",
+  "What is the difference between interest calculation type S and P?": {
+   "t": "S = interest on a G/L account's balance, such as a loan account. P = interest on individual overdue items.",
+   "s": [
+    "NINT"
+   ]
+  },
+  "What is the difference between a normal reversal and a negative posting?": {
+   "t": "Original 100 debit. Normal reversal adds 100 credit, so both totals show 100. Negative posting books minus 100 debit, so the debit total returns to zero.",
+   "s": [
+    "L_REV",
+    "UREV",
+    "LDOC"
+   ]
+  },
+  "Why can't you just delete a wrong document?": {
+   "t": "Deleting would leave gaps and no trace. Auditors need both the mistake and the correction, linked to each other.",
+   "s": [
+    "L_REV",
+    "UREV",
+    "LDOC"
+   ]
+  },
   "What is different in S/4HANA about FS00 (Maintain G/L account (centrally))?": "One account now serves both FI and CO, so you no longer create cost elements in KA01/KA06.",
-  "What does the Consolidation Monitor do that the Data Monitor doesn't?": "Order matters: Data Monitor first (collect and check data from the units), then Consolidation Monitor (currency translation, eliminations).",
-  "Why eliminate intercompany sales?": "If company A sells to company B in the same group, nothing has left the group. Without elimination, revenue and cost would both be overstated.",
-  "Which keys find the stock and GR/IR accounts at goods receipt?": "These are transaction keys in OBYC. BSX picks the stock account and WRX picks GR/IR, based on the valuation class.",
-  "What does price determination 3 in the material ledger do?": "The material stays at standard price during the month. At period end the material ledger works out the real average cost, which you can use to revalue consumption and stock.",
-  "Name two ways lowest value determination can devalue stock.": "Lowest value rule: show stock at no more than it is worth. Slow-moving or overstocked items are written down too, not only those whose market price fell.",
-  "What happens to stock value when a standard price changes?": "100 units from 10 to 12: stock rises by 200 and the other side goes to a revaluation account. Quantity is unchanged.",
-  "Must you post an item with no difference?": "Posting zero tells the system the count is confirmed and closes the count document for that item.",
-  "What does Freeze Book Inventory do?": "It fixes the 'book' figure used for comparison. Without it, goods moved between counting and data entry can create a false difference.",
-  "What happens to open-item FX valuation postings next month?": "Valuation is only a month-end snapshot. Reversing it next period lets the real rate at payment determine the realised gain or loss. With delta logic nothing is reversed.",
-  "Why reclassify GR/IR at month end?": "Goods received but not invoiced is a liability. Invoiced but not received is an asset. Reclassifying shows each on its correct side.",
+  "What does the Consolidation Monitor do that the Data Monitor doesn't?": {
+   "t": "Order matters: Data Monitor first (collect and check data from the units), then Consolidation Monitor (currency translation, eliminations).",
+   "s": [
+    "L_GRPROC"
+   ]
+  },
+  "Why eliminate intercompany sales?": {
+   "t": "If company A sells to company B in the same group, nothing has left the group. Without elimination, revenue and cost would both be overstated.",
+   "s": [
+    "L_GRPROC",
+    "L_GRELIM",
+    "IFRS_10"
+   ]
+  },
+  "Which keys find the stock and GR/IR accounts at goods receipt?": {
+   "t": "These are transaction keys in OBYC. BSX picks the stock account and WRX picks GR/IR, based on the valuation class.",
+   "s": [
+    "LAAD2"
+   ]
+  },
+  "What does price determination 3 in the material ledger do?": {
+   "t": "The material stays at standard price during the month. At period end the material ledger works out the real average cost, which you can use to revalue consumption and stock.",
+   "s": [
+    "LML"
+   ]
+  },
+  "Name two ways lowest value determination can devalue stock.": {
+   "t": "Lowest value rule: show stock at no more than it is worth. Slow-moving or overstocked items are written down too, not only those whose market price fell.",
+   "s": [
+    "LMMCL"
+   ]
+  },
+  "What happens to stock value when a standard price changes?": {
+   "t": "100 units from 10 to 12: stock rises by 200 and the other side goes to a revaluation account. Quantity is unchanged.",
+   "s": [
+    "LAAD2",
+    "LMMCL",
+    "L_IVVAR"
+   ]
+  },
+  "Must you post an item with no difference?": {
+   "t": "Posting zero tells the system the count is confirmed and closes the count document for that item.",
+   "s": [
+    "L_PI",
+    "L_PIDIFF"
+   ]
+  },
+  "What does Freeze Book Inventory do?": {
+   "t": "It fixes the 'book' figure used for comparison. Without it, goods moved between counting and data entry can create a false difference.",
+   "s": [
+    "L_PI",
+    "L_PIDIFF"
+   ]
+  },
+  "What happens to open-item FX valuation postings next month?": {
+   "t": "Valuation is only a month-end snapshot. Reversing it next period lets the real rate at payment determine the realised gain or loss. With delta logic nothing is reversed.",
+   "s": [
+    "LFCV"
+   ]
+  },
+  "Why reclassify GR/IR at month end?": {
+   "t": "Goods received but not invoiced is a liability. Invoiced but not received is an asset. Reclassifying shows each on its correct side.",
+   "s": [
+    "LMMCL"
+   ]
+  },
   "Which program carries balances forward to the new year?": "It carries balance sheet balances forward and moves profit and loss totals to retained earnings.",
-  "Which app runs advanced foreign currency valuation in the Cloud close, and where do you check results?": "Schedule the job, then read the run log and results before treating the close step as done.",
-  "Your country doesn't allow FX valuation to be reversed at the start of the next month. What do you use?": "Delta logic posts only the change since last time. Example: 100 gain last month and 130 this month posts 30.",
-  "Why repost the GR/IR balance at period end?": "GR/IR is one account holding two opposite situations. Netted together they would hide both.",
-  "Why use an adjustment account instead of posting GR/IR directly?": "Posting on GR/IR itself would disturb the items that still need to be matched and cleared.",
-  "Why reverse an accrual at the start of the next period?": "Accrue 100 rent in March because March used it. Reverse on 1 April, then the real April-dated bill for 100 nets to zero in April.",
-  "What is different in S/4HANA about FAGLF101 (Regroup receivables and payables)?": "The T-code name stays familiar but the program behind it is FAGL_CL_REGROUP, which reclassifies items, for example by due date or changed reconciliation account.",
-  "Where are tax G/L accounts determined?": "In OB40 the account key from the tax procedure is linked to a G/L account. SD passes a tax code; FI decides the account.",
-  "An intrastate service in India is posted from Treasury. How many GST tax flows do you expect?": "Within one state the rate splits in half: for 18%, 9% central and 9% state. Across states it is one 18% integrated line.",
-  "Which Act governs GST on a sale from Maharashtra to Karnataka, and which tax type does SAP post?": "Seller and place of supply are in different states, so it is inter-state: IGST. Within one state the CGST and SGST laws apply.",
+  "Which app runs advanced foreign currency valuation in the Cloud close, and where do you check results?": {
+   "t": "Schedule the job, then read the run log and results before treating the close step as done.",
+   "s": [
+    "J58"
+   ]
+  },
+  "Your country doesn't allow FX valuation to be reversed at the start of the next month. What do you use?": {
+   "t": "Delta logic posts only the change since last time. Example: 100 gain last month and 130 this month posts 30.",
+   "s": [
+    "LFCV"
+   ]
+  },
+  "Why repost the GR/IR balance at period end?": {
+   "t": "GR/IR is one account holding two opposite situations. Netted together they would hide both.",
+   "s": [
+    "LMMCL",
+    "J58",
+    "L_P2PPOST",
+    "LAAD2"
+   ]
+  },
+  "Why use an adjustment account instead of posting GR/IR directly?": {
+   "t": "Posting on GR/IR itself would disturb the items that still need to be matched and cleared.",
+   "s": [
+    "LMMCL",
+    "J58",
+    "L_P2PPOST",
+    "LAAD2"
+   ]
+  },
+  "Why reverse an accrual at the start of the next period?": {
+   "t": "Accrue 100 rent in March because March used it. Reverse on 1 April, then the real April-dated bill for 100 nets to zero in April.",
+   "s": [
+    "IFRS_CF",
+    "L_REV",
+    "LACR",
+    "UREV"
+   ]
+  },
+  "What is different in S/4HANA about FAGLF101 (Regroup receivables and payables)?": {
+   "t": "The T-code name stays familiar but the program behind it is FAGL_CL_REGROUP, which reclassifies items, for example by due date or changed reconciliation account.",
+   "s": [
+    "L_REGRP",
+    "LUJ"
+   ]
+  },
+  "Where are tax G/L accounts determined?": {
+   "t": "In OB40 the account key from the tax procedure is linked to a G/L account. SD passes a tax code; FI decides the account.",
+   "s": [
+    "LBILLAD"
+   ]
+  },
+  "An intrastate service in India is posted from Treasury. How many GST tax flows do you expect?": {
+   "t": "Within one state the rate splits in half: for 18%, 9% central and 9% state. Across states it is one 18% integrated line.",
+   "s": [
+    "H_TRMIN"
+   ]
+  },
+  "Which Act governs GST on a sale from Maharashtra to Karnataka, and which tax type does SAP post?": {
+   "t": "Seller and place of supply are in different states, so it is inter-state: IGST. Within one state the CGST and SGST laws apply.",
+   "s": [
+    "U_GSTLAW",
+    "H_TRMIN"
+   ]
+  },
   "GST on cement changed on 22 Sept 2025. What do you change in SAP?": "Rate changes are date-driven: new condition records or tax codes from the effective date. Also check open orders, contracts and returns that cross 22.09.2025.",
   "Which three master data items decide the GST on a sales invoice?": "From these SAP works out who supplies, who receives, and what rate applies. A wrong region on the customer is a common cause of CGST/SGST appearing where IGST is expected.",
   "What does the IRP return when you register a B2B e-invoice?": "The Invoice Registration Portal validates the invoice. For covered businesses, a B2B invoice without an IRN is not a valid tax invoice.",
   "When is IGST charged instead of CGST + SGST?": "GST is destination based. SEZ supplies are also treated as inter-state, even within the same state.",
-  "What decides CGST + SGST versus IGST on a purchase?": "Same state: two half taxes. Different states: one integrated tax. Which state counts follows the place of supply rules.",
-  "What three views does the Cash Flow Analyzer combine?": "It shows what has happened (actuals), where the cash sits today (position) and what is expected (forecast).",
+  "What decides CGST + SGST versus IGST on a purchase?": {
+   "t": "Same state: two half taxes. Different states: one integrated tax. Which state counts follows the place of supply rules.",
+   "s": [
+    "K_3653105",
+    "K_2420891",
+    "K_2877942",
+    "G_FAQ"
+   ]
+  },
+  "What three views does the Cash Flow Analyzer combine?": {
+   "t": "It shows what has happened (actuals), where the cash sits today (position) and what is expected (forecast).",
+   "s": [
+    "L_CFA"
+   ]
+  },
   "How is a commercial paper different from a fixed-term deposit?": "You buy commercial paper below face value and get face value at maturity; the gap is your return. A fixed deposit pays stated interest.",
-  "Why read loan principal from Treasury flows and not from the bank account?": "A single bank line of 10,500 could be 10,000 principal and 500 interest. Only the flow type tells them apart.",
-  "Where do you create a secondary cost element in S/4HANA?": "There is no separate cost element master any more. Choose account type Secondary Costs and pick the cost element category (for example 42 assessment or 43 activity allocation).",
+  "Why read loan principal from Treasury flows and not from the bank account?": {
+   "t": "A single bank line of 10,500 could be 10,000 principal and 500 interest. Only the flow type tells them apart.",
+   "s": [
+    "K_3388878",
+    "K_3694927",
+    "H_TMLINK",
+    "FAL",
+    "X_VTB"
+   ]
+  },
+  "Where do you create a secondary cost element in S/4HANA?": {
+   "t": "There is no separate cost element master any more. Choose account type Secondary Costs and pick the cost element category (for example 42 assessment or 43 activity allocation).",
+   "s": [
+    "HCE",
+    "LCCMD"
+   ]
+  },
   "What does OKB9 do?": "When a posting hits a cost account without a cost object, SAP fills one in from OKB9, so users are not stopped. It works as a fallback; an entry typed by the user wins.",
-  "What is the difference between assessment and distribution?": "Rent of 100 and power of 50 to share: distribution passes them on as rent and power. Assessment passes on 150 as one 'allocated overhead' line.",
+  "What is the difference between assessment and distribution?": {
+   "t": "Rent of 100 and power of 50 to share: distribution passes them on as rent and power. Assessment passes on 150 as one 'allocated overhead' line.",
+   "s": [
+    "LALLOC"
+   ]
+  },
   "What does the cost center category control?": "It groups similar cost centres (production, sales, admin) and sets defaults and restrictions for them.",
   "Must an internal order be settled?": "The settlement profile decides whether an order must, may or must not be settled. An overhead order that only collects statistics may never settle; a capital order must.",
-  "Assessment or distribution: what is the difference?": "Choose distribution when receivers need to see the original cost types, assessment when one summarised amount is enough.",
-  "Can you rerun a cycle?": "Cycles are repeatable. Reverse first, otherwise you would charge receivers twice.",
-  "Which cost element category does activity allocation use?": "Activity allocation is quantity times price, for example 10 machine hours at 500, posted on a category 43 secondary account.",
-  "What is different in S/4HANA about KSU1 (Create assessment cycle)?": "KSU1 creates the assessment cycle (senders, receivers, rules). Universal allocation does the same work in one Fiori app.",
-  "What is different in S/4HANA about KSU2 (Change assessment cycle)?": "KSU2 edits an existing cycle, for example new receiver percentages.",
-  "What is different in S/4HANA about KSU5 (Run assessment)?": "KSU5 executes the cycle. Run in test mode first and read the sender and receiver lists.",
-  "What is different in S/4HANA about KSV1 (Create distribution cycle)?": "Same idea as KSU1 but for distribution, so original primary cost elements are kept.",
-  "What is different in S/4HANA about KSV2 (Change distribution cycle)?": "Edits an existing distribution cycle.",
-  "What is different in S/4HANA about KSV5 (Run distribution)?": "Executes the distribution cycle. Test run first.",
-  "Which order status allows actual postings?": "The status is the order's traffic light. A newly created order cannot take actual costs until you release it.",
-  "What does availability control compare?": "Commitments are money already promised (open purchase orders). Including them stops you spending the same budget twice.",
-  "What does availability control check?": "Example: budget 100, actual 60, open PO 30. Assigned value is 90, so a warning set at 90% fires.",
-  "Why use an asset under construction?": "Money spent on an unfinished asset is not yet in use. It waits in the AuC and starts depreciating only after transfer to the final asset.",
-  "When does an AuC with line item management settle with AIAB/AIBU instead?": "Line item settlement lets each invoice line go to a different final asset. You define the distribution rule in AIAB and post it with AIBU.",
-  "Where does Margin Analysis store profitability data?": "Profit reporting reads the same lines as the G/L, with extra fields such as customer and product. That is why it reconciles with FI.",
-  "Can you create new characteristics in the cloud way?": "Custom Fields lets you add a field to the coding block or profitability segment without modification.",
-  "How does COGS get its market segment in Margin Analysis?": "The delivery refers to the sales order item, so customer, product, region and so on are copied to the COGS line.",
-  "Which transaction creates a single material cost estimate?": "CK11N builds the estimate from the bill of materials (materials) and routing (activities) plus overhead.",
-  "What does CK24 do?": "Releasing makes the marked estimate the material's current standard price.",
-  "What is WIP and when is it calculated?": "Money already spent on things still on the shop floor. It is shown as stock-like on the balance sheet so the month's profit is not hit early.",
-  "What do mark and release each do?": "Think two steps: mark = 'next price', release = 'price now'. Stock on hand is revalued on release.",
-  "When are variances calculated on a production order?": "Variance = actual cost minus the value of goods delivered. Until the order is finished, the difference is just work in process. This describes order-based costing.",
-  "How does a balance sheet line (for example a receivable) get a profit center?": "Profit centre reporting needs both sides of the entry. Document splitting gives the receivable the revenue line's profit centre.",
-  "Where is the segment usually derived from?": "Each profit centre master can carry a segment, so choosing the profit centre also sets the segment.",
-  "How long is an EWM warehouse number, and how does it map to ERP?": "EWM has its own warehouse number. A mapping tells the system which ERP warehouse, plant and storage location it stands for.",
-  "What does the warehouse process type control?": "It is the 'how to move' key. It drives things such as source and destination storage types for each warehouse task.",
-  "When does EWM stock appear in accounting?": "Accounting cares about value and ownership. Moving pallets between bins changes neither.",
-  "Which three inputs decide the G/L account in MM automatic account determination?": "Example: valuation class 3000 (raw material) in your valuation area with key BSX points to the raw material stock account.",
-  "What does a price variance do to an invoice for a standard-price material?": "The stock stays at standard, so the extra or saved amount is shown separately as a price difference.",
+  "Assessment or distribution: what is the difference?": {
+   "t": "Choose distribution when receivers need to see the original cost types, assessment when one summarised amount is enough.",
+   "s": [
+    "LALLOC",
+    "LCCPEC",
+    "CTC"
+   ]
+  },
+  "Can you rerun a cycle?": {
+   "t": "Cycles are repeatable. Reverse first, otherwise you would charge receivers twice.",
+   "s": [
+    "LALLOC",
+    "LCCPEC",
+    "CTC"
+   ]
+  },
+  "Which cost element category does activity allocation use?": {
+   "t": "Activity allocation is quantity times price, for example 10 machine hours at 500, posted on a category 43 secondary account.",
+   "s": [
+    "LOKKP",
+    "CTC"
+   ]
+  },
+  "What is different in S/4HANA about KSU1 (Create assessment cycle)?": {
+   "t": "KSU1 creates the assessment cycle (senders, receivers, rules). Universal allocation does the same work in one Fiori app.",
+   "s": [
+    "LALLOC",
+    "CTC",
+    "H_FAL"
+   ]
+  },
+  "What is different in S/4HANA about KSU2 (Change assessment cycle)?": {
+   "t": "KSU2 edits an existing cycle, for example new receiver percentages.",
+   "s": [
+    "LALLOC",
+    "CTC",
+    "H_FAL"
+   ]
+  },
+  "What is different in S/4HANA about KSU5 (Run assessment)?": {
+   "t": "KSU5 executes the cycle. Run in test mode first and read the sender and receiver lists.",
+   "s": [
+    "LALLOC",
+    "H_FAL"
+   ]
+  },
+  "What is different in S/4HANA about KSV1 (Create distribution cycle)?": {
+   "t": "Same idea as KSU1 but for distribution, so original primary cost elements are kept.",
+   "s": [
+    "LALLOC",
+    "CTC",
+    "H_FAL"
+   ]
+  },
+  "What is different in S/4HANA about KSV2 (Change distribution cycle)?": {
+   "t": "Edits an existing distribution cycle.",
+   "s": [
+    "LALLOC",
+    "CTC",
+    "H_FAL"
+   ]
+  },
+  "What is different in S/4HANA about KSV5 (Run distribution)?": {
+   "t": "Executes the distribution cycle. Test run first.",
+   "s": [
+    "LALLOC",
+    "H_FAL"
+   ]
+  },
+  "Which order status allows actual postings?": {
+   "t": "The status is the order's traffic light. A newly created order cannot take actual costs until you release it.",
+   "s": [
+    "L_IOMD"
+   ]
+  },
+  "What does availability control compare?": {
+   "t": "Commitments are money already promised (open purchase orders). Including them stops you spending the same budget twice.",
+   "s": [
+    "L_IOBUD"
+   ]
+  },
+  "What does availability control check?": {
+   "t": "Example: budget 100, actual 60, open PO 30. Assigned value is 90, so a warning set at 90% fires.",
+   "s": [
+    "LIO1",
+    "LIO2",
+    "L_IOBUD",
+    "L_IOMD",
+    "H_KO88",
+    "LUJ"
+   ]
+  },
+  "Why use an asset under construction?": {
+   "t": "Money spent on an unfinished asset is not yet in use. It waits in the AuC and starts depreciating only after transfer to the final asset.",
+   "s": [
+    "NPA",
+    "L_AUC",
+    "LIO2",
+    "H_KO88",
+    "IFRS_IAS16"
+   ]
+  },
+  "When does an AuC with line item management settle with AIAB/AIBU instead?": {
+   "t": "Line item settlement lets each invoice line go to a different final asset. You define the distribution rule in AIAB and post it with AIBU.",
+   "s": [
+    "NPA",
+    "L_AUC",
+    "LIO2",
+    "H_KO88",
+    "IFRS_IAS16"
+   ]
+  },
+  "Where does Margin Analysis store profitability data?": {
+   "t": "Profit reporting reads the same lines as the G/L, with extra fields such as customer and product. That is why it reconciles with FI.",
+   "s": [
+    "LMA1"
+   ]
+  },
+  "Can you create new characteristics in the cloud way?": {
+   "t": "Custom Fields lets you add a field to the coding block or profitability segment without modification.",
+   "s": [
+    "LOPC"
+   ]
+  },
+  "How does COGS get its market segment in Margin Analysis?": {
+   "t": "The delivery refers to the sales order item, so customer, product, region and so on are copied to the COGS line.",
+   "s": [
+    "LSDPA",
+    "LMGA"
+   ]
+  },
+  "Which transaction creates a single material cost estimate?": {
+   "t": "CK11N builds the estimate from the bill of materials (materials) and routing (activities) plus overhead.",
+   "s": [
+    "LCV"
+   ]
+  },
+  "What does CK24 do?": {
+   "t": "Releasing makes the marked estimate the material's current standard price.",
+   "s": [
+    "LCV"
+   ]
+  },
+  "What is WIP and when is it calculated?": {
+   "t": "Money already spent on things still on the shop floor. It is shown as stock-like on the balance sheet so the month's profit is not hit early.",
+   "s": [
+    "LWIP"
+   ]
+  },
+  "What do mark and release each do?": {
+   "t": "Think two steps: mark = 'next price', release = 'price now'. Stock on hand is revalued on release.",
+   "s": [
+    "L_MARK",
+    "LPCP",
+    "LMMCL"
+   ]
+  },
+  "When are variances calculated on a production order?": {
+   "t": "Variance = actual cost minus the value of goods delivered. Until the order is finished, the difference is just work in process. This describes order-based costing.",
+   "s": [
+    "LVAR",
+    "LSETL",
+    "HKKS"
+   ]
+  },
+  "How does a balance sheet line (for example a receivable) get a profit center?": {
+   "t": "Profit centre reporting needs both sides of the entry. Document splitting gives the receivable the revenue line's profit centre.",
+   "s": [
+    "LDSP",
+    "LPCA2"
+   ]
+  },
+  "Where is the segment usually derived from?": {
+   "t": "Each profit centre master can carry a segment, so choosing the profit centre also sets the segment.",
+   "s": [
+    "LSEG"
+   ]
+  },
+  "How long is an EWM warehouse number, and how does it map to ERP?": {
+   "t": "EWM has its own warehouse number. A mapping tells the system which ERP warehouse, plant and storage location it stands for.",
+   "s": [
+    "X_EWM3"
+   ]
+  },
+  "What does the warehouse process type control?": {
+   "t": "It is the 'how to move' key. It drives things such as source and destination storage types for each warehouse task.",
+   "s": [
+    "X_EWM5"
+   ]
+  },
+  "When does EWM stock appear in accounting?": {
+   "t": "Accounting cares about value and ownership. Moving pallets between bins changes neither.",
+   "s": [
+    "L_EWMGR"
+   ]
+  },
+  "Which three inputs decide the G/L account in MM automatic account determination?": {
+   "t": "Example: valuation class 3000 (raw material) in your valuation area with key BSX points to the raw material stock account.",
+   "s": [
+    "LAAD2"
+   ]
+  },
+  "What does a price variance do to an invoice for a standard-price material?": {
+   "t": "The stock stays at standard, so the extra or saved amount is shown separately as a price difference.",
+   "s": [
+    "X_IVV"
+   ]
+  },
   "What happens when an invoice exceeds a tolerance?": "Posting keeps the books complete; the block stops money leaving until someone releases it (MRBR). Some checks can be set as hard errors that stop posting instead.",
-  "Which movement types post a two-step transfer between plants?": "303 removes stock from the sending plant and 305 puts it into storage at the receiving plant. Between them it shows as stock in transfer.",
+  "Which movement types post a two-step transfer between plants?": {
+   "t": "303 removes stock from the sending plant and 305 puts it into storage at the receiving plant. Between them it shows as stock in transfer.",
+   "s": [
+    "X_STO"
+   ]
+  },
   "In S/4HANA, where is a goods receipt's material document stored?": "MATDOC is one table for header and item data. Old reads of MKPF and MSEG are redirected to it through compatibility views.",
-  "What is the reversal movement type of 122?": "122 returns goods to the supplier. 123 undoes that return.",
-  "When does a stock transfer between plants post to FI?": "If both plants share one valuation area, value does not move, only location. Different valuation areas mean one loses value and the other gains it.",
-  "How is supplier consignment stock settled?": "The goods are the supplier's until you use them. MRKO collects the withdrawals and creates the amount to pay.",
-  "Why is scrapping a separate movement type from 201?": "If scrap counted as consumption, planning would think demand had risen and order more.",
-  "What is the reversal movement type of 201?": "Movement type 201 issues goods to a cost centre; 202 brings them back.",
-  "When does a liability arise in consignment?": "Stock in your warehouse is still the supplier's. You owe money only when you take ownership.",
-  "How is consignment settled?": "No supplier invoice is needed: SAP builds the settlement from your own withdrawal records.",
-  "One-step or two-step transfer: which movement types?": "One step: stock leaves and arrives in a single posting. Two step: use it when goods travel for a while and you want to see them on the way.",
-  "Stock in transfer vs stock in transit?": "Both mean goods on the way. The name depends on whether a stock transport order is behind it.",
-  "Cancellation (102) or return delivery (122)?": "102 says 'the receipt was a mistake'. 122 says 'the receipt was right, but we sent goods back'.",
-  "Which movement type reverses a 101 goods receipt?": "102 cancels a 101 and refers to the original document.",
-  "What is different in S/4HANA about MIGO (Goods movement (goods receipt for a PO))?": "One screen (MIGO) handles goods receipts, issues and transfers, and all of it is stored in MATDOC.",
-  "What is the difference between a functional location and equipment?": "A pump position on line 2 is a functional location. The actual pump with a serial number is equipment, and it can be moved elsewhere.",
-  "Where do maintenance costs end up?": "The order collects labour and parts, then passes them to whoever owns the object.",
-  "Which notification type does an employee's maintenance request start as, and what does the planner change it to?": "The request is just 'something is wrong'. The planner confirms it is a breakdown or fault by turning it into a malfunction report.",
-  "After technical completion, can a maintenance order still receive costs?": "TECO means the technical work is done, not that the accounting is finished.",
-  "You settled maintenance orders in ledger 0L but IFRS ledger 2L still shows balances. Why?": "This is release-specific (2105 is a Cloud release number). Check your system's settlement jobs cover every ledger.",
+  "What is the reversal movement type of 122?": {
+   "t": "122 returns goods to the supplier. 123 undoes that return.",
+   "s": [
+    "L_CANC"
+   ]
+  },
+  "When does a stock transfer between plants post to FI?": {
+   "t": "If both plants share one valuation area, value does not move, only location. Different valuation areas mean one loses value and the other gains it.",
+   "s": [
+    "X_STO"
+   ]
+  },
+  "How is supplier consignment stock settled?": {
+   "t": "The goods are the supplier's until you use them. MRKO collects the withdrawals and creates the amount to pay.",
+   "s": [
+    "L_CONS"
+   ]
+  },
+  "Why is scrapping a separate movement type from 201?": {
+   "t": "If scrap counted as consumption, planning would think demand had risen and order more.",
+   "s": [
+    "X_UGI",
+    "X_MVT",
+    "L_CANC"
+   ]
+  },
+  "What is the reversal movement type of 201?": {
+   "t": "Movement type 201 issues goods to a cost centre; 202 brings them back.",
+   "s": [
+    "X_UGI",
+    "X_MVT",
+    "L_CANC"
+   ]
+  },
+  "When does a liability arise in consignment?": {
+   "t": "Stock in your warehouse is still the supplier's. You owe money only when you take ownership.",
+   "s": [
+    "L_CONS",
+    "L_PI"
+   ]
+  },
+  "How is consignment settled?": {
+   "t": "No supplier invoice is needed: SAP builds the settlement from your own withdrawal records.",
+   "s": [
+    "L_CONS",
+    "L_PI"
+   ]
+  },
+  "One-step or two-step transfer: which movement types?": {
+   "t": "One step: stock leaves and arrives in a single posting. Two step: use it when goods travel for a while and you want to see them on the way.",
+   "s": [
+    "X_STO"
+   ]
+  },
+  "Stock in transfer vs stock in transit?": {
+   "t": "Both mean goods on the way. The name depends on whether a stock transport order is behind it.",
+   "s": [
+    "X_STO"
+   ]
+  },
+  "Cancellation (102) or return delivery (122)?": {
+   "t": "102 says 'the receipt was a mistake'. 122 says 'the receipt was right, but we sent goods back'.",
+   "s": [
+    "L_CANC",
+    "LAAD2",
+    "L_P2PPOST"
+   ]
+  },
+  "Which movement type reverses a 101 goods receipt?": {
+   "t": "102 cancels a 101 and refers to the original document.",
+   "s": [
+    "L_CANC",
+    "LAAD",
+    "K_3094159"
+   ]
+  },
+  "What is different in S/4HANA about MIGO (Goods movement (goods receipt for a PO))?": {
+   "t": "One screen (MIGO) handles goods receipts, issues and transfers, and all of it is stored in MATDOC.",
+   "s": [
+    "K_MATDOC",
+    "K_3757564",
+    "K_3424807",
+    "H_FAL"
+   ]
+  },
+  "What is the difference between a functional location and equipment?": {
+   "t": "A pump position on line 2 is a functional location. The actual pump with a serial number is equipment, and it can be moved elsewhere.",
+   "s": [
+    "X_EAM1"
+   ]
+  },
+  "Where do maintenance costs end up?": {
+   "t": "The order collects labour and parts, then passes them to whoever owns the object.",
+   "s": [
+    "X_EAM5"
+   ]
+  },
+  "Which notification type does an employee's maintenance request start as, and what does the planner change it to?": {
+   "t": "The request is just 'something is wrong'. The planner confirms it is a breakdown or fault by turning it into a malfunction report.",
+   "s": [
+    "BH1"
+   ]
+  },
+  "After technical completion, can a maintenance order still receive costs?": {
+   "t": "TECO means the technical work is done, not that the accounting is finished.",
+   "s": [
+    "BH1"
+   ]
+  },
+  "You settled maintenance orders in ledger 0L but IFRS ledger 2L still shows balances. Why?": {
+   "t": "This is release-specific (2105 is a Cloud release number). Check your system's settlement jobs cover every ledger.",
+   "s": [
+    "BF7"
+   ]
+  },
   "What does technical completion (TECO) do to a maintenance order?": "TECO removes open requirements and stops further planning while late costs can still arrive. 'Closed' is the final status.",
-  "What are the steps of a production order?": "Plan it, permit it, give it materials, record the work, receive the product, then clear the remaining cost.",
+  "What are the steps of a production order?": {
+   "t": "Plan it, permit it, give it materials, record the work, receive the product, then clear the remaining cost.",
+   "s": [
+    "X_POP"
+   ]
+  },
   "What do procurement types E, F and X mean?": "E = make it yourself, F = buy it, X = either. Set in the MRP 2 view of the material.",
-  "Which movement type issues components to a production order?": "261 issues components to the order; 262 reverses. The finished product comes in with 101.",
-  "In make-to-stock, what turns raw material demand into a purchasing task?": "The bill of materials tells MRP what raw materials a finished product needs. Where stock is short, it raises a purchase requisition.",
-  "Why decouple processes from production confirmation?": "The operator only records quantities and times; heavy postings follow in the background.",
-  "What must happen before goods issues and confirmations can post to a production order?": "Release is the permission step. A created order can be planned but not executed.",
-  "What does MRP Live create for externally procured materials?": "It skips the planned order for bought items and goes straight to a document purchasing can use.",
-  "Name two things MRP Live doesn't support.": "If a material needs those features, plan it with the classic MRP logic.",
-  "What is different in S/4HANA about MD04 (Stock/requirements list)?": "MD04 is calculated live each time you open it, so it is always current.",
-  "What is different in S/4HANA about MD01N (MRP Live)?": "MRP Live runs in the HANA database and is much faster for large volumes.",
-  "Which WBS element indicator allows actual costs?": "WBS elements can be planning, account assignment or billing elements. Only the account assignment one can receive costs.",
-  "Where do capital costs of an investment project go at period end?": "During construction, costs move to the asset under construction each period. At completion they go to the finished assets.",
-  "Direct or multi-level project settlement?": "Multi-level: child elements pass costs up, then the top element settles once. Direct: each settles by its own rule.",
-  "Where does stock go while an inspection lot is open?": "Quality stock is there but cannot be used or sold until cleared.",
-  "What does the usage decision do?": "It is the pass or fail verdict and it moves the stock accordingly.",
-  "After goods receipt with QM active, where is the stock until the usage decision?": "Unrestricted = usable. Blocked = not usable. Quality inspection = waiting.",
-  "When is an inspection lot created at goods receipt?": "Both switches are needed. Origin 01 means inspection at goods receipt for a purchase order.",
-  "Which three things determine the pricing procedure?": "Three keys: who is selling (sales area), what kind of document, and what kind of customer. Set in OVKK.",
-  "What does goods issue for a delivery post?": "Goods issue is the moment ownership leaves your stock. It triggers Dr cost of goods sold, Cr inventory.",
-  "What replaced KONV for pricing results?": "S/4HANA moved pricing results to a new table. Custom reports reading KONV need changing.",
-  "Which BP role is needed for credit management?": "The credit role holds the credit limit and risk data used by SAP Credit Management.",
+  "Which movement type issues components to a production order?": {
+   "t": "261 issues components to the order; 262 reverses. The finished product comes in with 101.",
+   "s": [
+    "X_GIPO"
+   ]
+  },
+  "In make-to-stock, what turns raw material demand into a purchasing task?": {
+   "t": "The bill of materials tells MRP what raw materials a finished product needs. Where stock is short, it raises a purchase requisition.",
+   "s": [
+    "BJ5"
+   ]
+  },
+  "Why decouple processes from production confirmation?": {
+   "t": "The operator only records quantities and times; heavy postings follow in the background.",
+   "s": [
+    "BJ5"
+   ]
+  },
+  "What must happen before goods issues and confirmations can post to a production order?": {
+   "t": "Release is the permission step. A created order can be planned but not executed.",
+   "s": [
+    "L_PORD"
+   ]
+  },
+  "What does MRP Live create for externally procured materials?": {
+   "t": "It skips the planned order for bought items and goes straight to a document purchasing can use.",
+   "s": [
+    "L_MRPI",
+    "LMRPL",
+    "BJ5"
+   ]
+  },
+  "Name two things MRP Live doesn't support.": {
+   "t": "If a material needs those features, plan it with the classic MRP logic.",
+   "s": [
+    "L_MRPI",
+    "LMRPL",
+    "BJ5"
+   ]
+  },
+  "What is different in S/4HANA about MD04 (Stock/requirements list)?": {
+   "t": "MD04 is calculated live each time you open it, so it is always current.",
+   "s": [
+    "LMRPL",
+    "L_MRPI",
+    "H_FAL"
+   ]
+  },
+  "What is different in S/4HANA about MD01N (MRP Live)?": {
+   "t": "MRP Live runs in the HANA database and is much faster for large volumes.",
+   "s": [
+    "K_2640393",
+    "L_MRPI"
+   ]
+  },
+  "Which WBS element indicator allows actual costs?": {
+   "t": "WBS elements can be planning, account assignment or billing elements. Only the account assignment one can receive costs.",
+   "s": [
+    "L_PSWBS"
+   ]
+  },
+  "Where do capital costs of an investment project go at period end?": {
+   "t": "During construction, costs move to the asset under construction each period. At completion they go to the finished assets.",
+   "s": [
+    "L_PSSET"
+   ]
+  },
+  "Direct or multi-level project settlement?": {
+   "t": "Multi-level: child elements pass costs up, then the top element settles once. Direct: each settles by its own rule.",
+   "s": [
+    "L_PSSET",
+    "L_PSSTR",
+    "L_PSBUD",
+    "L_PSPEC"
+   ]
+  },
+  "Where does stock go while an inspection lot is open?": {
+   "t": "Quality stock is there but cannot be used or sold until cleared.",
+   "s": [
+    "X_QM3"
+   ]
+  },
+  "What does the usage decision do?": {
+   "t": "It is the pass or fail verdict and it moves the stock accordingly.",
+   "s": [
+    "X_QM4"
+   ]
+  },
+  "After goods receipt with QM active, where is the stock until the usage decision?": {
+   "t": "Unrestricted = usable. Blocked = not usable. Quality inspection = waiting.",
+   "s": [
+    "1FM"
+   ]
+  },
+  "When is an inspection lot created at goods receipt?": {
+   "t": "Both switches are needed. Origin 01 means inspection at goods receipt for a purchase order.",
+   "s": [
+    "L_QMGR",
+    "X_QM4",
+    "X_QM5",
+    "1FM",
+    "X_UGI"
+   ]
+  },
+  "Which three things determine the pricing procedure?": {
+   "t": "Three keys: who is selling (sales area), what kind of document, and what kind of customer. Set in OVKK.",
+   "s": [
+    "X_PRC1"
+   ]
+  },
+  "What does goods issue for a delivery post?": {
+   "t": "Goods issue is the moment ownership leaves your stock. It triggers Dr cost of goods sold, Cr inventory.",
+   "s": [
+    "X_DLV2"
+   ]
+  },
+  "What replaced KONV for pricing results?": {
+   "t": "S/4HANA moved pricing results to a new table. Custom reports reading KONV need changing.",
+   "s": [
+    "X_SDDM"
+   ]
+  },
+  "Which BP role is needed for credit management?": {
+   "t": "The credit role holds the credit limit and risk data used by SAP Credit Management.",
+   "s": [
+    "X_CRM"
+   ]
+  },
   "In which order does SAP look for a price?": "Example: first look for a price for this customer and material, then a price list, then a base price. It stops at the first hit if the exclusive indicator is set.",
-  "What happens at post goods issue?": "After this the goods have left and the invoice can be raised.",
-  "What does SAP RAR allocate the transaction price by?": "A bundle sold for 100 containing items worth 80 and 40 on their own is split 66.7 and 33.3.",
-  "When is cost of goods sold posted in SD?": "At goods issue, not at invoicing. Revenue posts later at billing.",
+  "What happens at post goods issue?": {
+   "t": "After this the goods have left and the invoice can be raised.",
+   "s": [
+    "L_SHIP"
+   ]
+  },
+  "What does SAP RAR allocate the transaction price by?": {
+   "t": "A bundle sold for 100 containing items worth 80 and 40 on their own is split 66.7 and 33.3.",
+   "s": [
+    "L_RAR"
+   ]
+  },
+  "When is cost of goods sold posted in SD?": {
+   "t": "At goods issue, not at invoicing. Revenue posts later at billing.",
+   "s": [
+    "L_SHIP",
+    "LBILL",
+    "USD",
+    "LSDPA"
+   ]
+  },
   "What drives the revenue account at billing?": "VKOA uses keys such as chart of accounts, sales organisation, customer and material assignment groups and account key (for example ERL for revenue).",
-  "What can a credit analyst do with a blocked order?": "Credit checks block orders over the limit; the analyst decides and records why.",
-  "What does a standard returns order (RE) do?": "RE = return order, then return delivery and goods receipt, then credit memo.",
-  "What does Advanced Returns Management add?": "It adds a proper workflow: receive, inspect, decide what to refund or replace, and create those documents.",
-  "Why cancel instead of editing a posted invoice?": "Cancellation creates a reverse invoice (VF11) that offsets the original in the books.",
-  "What is different in S/4HANA about VA01 (Create sales order)?": "Same screen for the user; the change is in tables, which matters for custom reports.",
-  "What is different in S/4HANA about VL01N (Create outbound delivery)?": "Delivery status now lives in LIKP and LIPS.",
-  "What is different in S/4HANA about VL10 (Delivery due list)?": "The due list still picks orders ready for delivery; only the status storage changed.",
-  "What is different in S/4HANA about VF01 (Create billing document)?": "Billing reads status and pricing from the new places.",
-  "What is different in S/4HANA about VF04 (Maintain billing due list)?": "VF04 lists deliveries and orders ready to bill.",
-  "What is a freight unit?": "Example: one pallet of an order that must travel together. Planning builds trucks from freight units.",
-  "How is a carrier paid?": "The carrier cost goes through normal purchasing: PO, service entry, invoice. ERS means SAP creates the invoice itself.",
-  "Why does a freight settlement document create a purchase order?": "The PO is the vehicle for MM to hold the accrual and check the carrier's bill.",
-  "What middleware connects S/4HANA and SAP Ariba?": "It connects S/4HANA with Ariba and the Business Network without building your own middleware maps.",
-  "Where does the payment run when buying through Ariba?": "Ariba handles sourcing and buying. Money and accounting stay in S/4HANA.",
-  "What comes between the order confirmation and the goods receipt?": "The supplier says 'it has shipped, expect this', so the warehouse can prepare.",
-  "Which direction do cost objects go between SAP and Concur?": "SAP is the master for cost centres, orders and projects; Concur only picks from them.",
+  "What can a credit analyst do with a blocked order?": {
+   "t": "Credit checks block orders over the limit; the analyst decides and records why.",
+   "s": [
+    "L_CRMOPS",
+    "X_CRM",
+    "L_SHIP",
+    "LBILL"
+   ]
+  },
+  "What does a standard returns order (RE) do?": {
+   "t": "RE = return order, then return delivery and goods receipt, then credit memo.",
+   "s": [
+    "L_RET",
+    "L_CMR",
+    "L_DLVC"
+   ]
+  },
+  "What does Advanced Returns Management add?": {
+   "t": "It adds a proper workflow: receive, inspect, decide what to refund or replace, and create those documents.",
+   "s": [
+    "L_RET",
+    "L_CMR",
+    "L_DLVC"
+   ]
+  },
+  "Why cancel instead of editing a posted invoice?": {
+   "t": "Cancellation creates a reverse invoice (VF11) that offsets the original in the books.",
+   "s": [
+    "X_BIL2",
+    "LBILL"
+   ]
+  },
+  "What is different in S/4HANA about VA01 (Create sales order)?": {
+   "t": "Same screen for the user; the change is in tables, which matters for custom reports.",
+   "s": [
+    "L_SDDM",
+    "H_FAL"
+   ]
+  },
+  "What is different in S/4HANA about VL01N (Create outbound delivery)?": {
+   "t": "Delivery status now lives in LIKP and LIPS.",
+   "s": [
+    "L_SDDM",
+    "H_FAL"
+   ]
+  },
+  "What is different in S/4HANA about VL10 (Delivery due list)?": {
+   "t": "The due list still picks orders ready for delivery; only the status storage changed.",
+   "s": [
+    "L_SDDM",
+    "H_FAL"
+   ]
+  },
+  "What is different in S/4HANA about VF01 (Create billing document)?": {
+   "t": "Billing reads status and pricing from the new places.",
+   "s": [
+    "L_SDDM",
+    "H_FAL"
+   ]
+  },
+  "What is different in S/4HANA about VF04 (Maintain billing due list)?": {
+   "t": "VF04 lists deliveries and orders ready to bill.",
+   "s": [
+    "L_SDDM",
+    "H_FAL"
+   ]
+  },
+  "What is a freight unit?": {
+   "t": "Example: one pallet of an order that must travel together. Planning builds trucks from freight units.",
+   "s": [
+    "X_TM1"
+   ]
+  },
+  "How is a carrier paid?": {
+   "t": "The carrier cost goes through normal purchasing: PO, service entry, invoice. ERS means SAP creates the invoice itself.",
+   "s": [
+    "X_TM5"
+   ]
+  },
+  "Why does a freight settlement document create a purchase order?": {
+   "t": "The PO is the vehicle for MM to hold the accrual and check the carrier's bill.",
+   "s": [
+    "L_TMSET",
+    "L_TMFF"
+   ]
+  },
+  "What middleware connects S/4HANA and SAP Ariba?": {
+   "t": "It connects S/4HANA with Ariba and the Business Network without building your own middleware maps.",
+   "s": [
+    "L_ARINT"
+   ]
+  },
+  "Where does the payment run when buying through Ariba?": {
+   "t": "Ariba handles sourcing and buying. Money and accounting stay in S/4HANA.",
+   "s": [
+    "L_ARITX",
+    "L_ARIMD",
+    "LAAD",
+    "LARI"
+   ]
+  },
+  "What comes between the order confirmation and the goods receipt?": {
+   "t": "The supplier says 'it has shipped, expect this', so the warehouse can prepare.",
+   "s": [
+    "L_BNPO"
+   ]
+  },
+  "Which direction do cost objects go between SAP and Concur?": {
+   "t": "SAP is the master for cost centres, orders and projects; Concur only picks from them.",
+   "s": [
+    "L_ICS"
+   ]
+  },
   "What must be the last step of the Concur approval workflow for posting?": "The processor is the finance check that approves the report for payment and posting.",
-  "What three kinds of data does Fieldglass exchange with other systems?": "Who may log in, the company structure, and the actual work and billing.",
-  "In the hybrid model, which system is the master for employee data?": "Enter employee changes once in Employee Central; do not edit them again in S/4HANA.",
-  "In the core hybrid model, which system is the system of record for employee data?": "'Core hybrid' means SuccessFactors holds core HR and the ERP system still runs payroll.",
-  "What triggers onboarding from Recruiting?": "A hirable status tells the system the offer is settled, so pre-hire tasks can start.",
-  "Why simulate the payroll posting run first?": "A simulation shows errors such as missing accounts or locked cost centres before anything posts.",
-  "Where are prices calculated when a Sales Cloud V2 user builds a quote?": "Pricing rules live in one place, so the quote and the order show the same price.",
-  "Where do billing and accounting happen when Sales Cloud V2 is integrated with S/4HANA?": "CRM manages the selling; the ERP system manages delivery, invoice and accounts.",
+  "What three kinds of data does Fieldglass exchange with other systems?": {
+   "t": "Who may log in, the company structure, and the actual work and billing.",
+   "s": [
+    "L_FGWF",
+    "L_FGDC",
+    "L_FGINT",
+    "H_22K"
+   ]
+  },
+  "In the hybrid model, which system is the master for employee data?": {
+   "t": "Enter employee changes once in Employee Central; do not edit them again in S/4HANA.",
+   "s": [
+    "L_ECHYB"
+   ]
+  },
+  "In the core hybrid model, which system is the system of record for employee data?": {
+   "t": "'Core hybrid' means SuccessFactors holds core HR and the ERP system still runs payroll.",
+   "s": [
+    "L_ECHIRE",
+    "L_ECFLOW",
+    "L_ECHYB",
+    "L_ECQ",
+    "L_ECS4"
+   ]
+  },
+  "What triggers onboarding from Recruiting?": {
+   "t": "A hirable status tells the system the offer is settled, so pre-hire tasks can start.",
+   "s": [
+    "L_SFINT"
+   ]
+  },
+  "Why simulate the payroll posting run first?": {
+   "t": "A simulation shows errors such as missing accounts or locked cost centres before anything posts.",
+   "s": [
+    "L_PYPOST"
+   ]
+  },
+  "Where are prices calculated when a Sales Cloud V2 user builds a quote?": {
+   "t": "Pricing rules live in one place, so the quote and the order show the same price.",
+   "s": [
+    "L_CXINT"
+   ]
+  },
+  "Where do billing and accounting happen when Sales Cloud V2 is integrated with S/4HANA?": {
+   "t": "CRM manages the selling; the ERP system manages delivery, invoice and accounts.",
+   "s": [
+    "L_CXINT",
+    "L_SCV2",
+    "LBILL",
+    "K_3653105"
+   ]
+  },
   "Can you SELECT directly from table MARA in ABAP Cloud?": "ABAP Cloud only allows released objects. Use the released product view (for example I_Product) instead of MARA.",
-  "Who reviews what a firefighter did?": "Firefighter is temporary emergency access. A second person reviews the log, which keeps it controlled.",
-  "What are the three access risk types?": "SoD = one person can do two conflicting steps (create vendor and pay it). Critical action = a risky transaction on its own. Critical permission = a risky authorisation value.",
-  "A user has the new role but still gets 'no authorization'. Which two checks come first?": "SU53 shows what was missing. If the role is right but the profile was never compared onto the user, the access is not there yet.",
-  "Which annotation value makes a missing CDS role cause a runtime error?": "With #MANDATORY, reading the view without an access control role definition fails, so the protection cannot be forgotten.",
-  "A Fiori app fails with a bad key format. Which log first?": "/IWFND/ is the gateway front end, where the request is checked first. /IWBEP/ERROR_LOG is the back end.",
-  "What does the Activate draft action do?": "A draft is a saved work in progress. Activate checks it and turns it into the real record.",
-  "Which system holds TMS configuration for the whole landscape?": "One controller system holds the landscape layout and shares it, so all systems agree on the transport routes.",
-  "In S/4HANA Cloud Public, where do you configure business processes: client 080 or 100?": "Public Cloud separates business configuration (client 100) from developer work (client 080).",
-  "Why are customizing changes made in development and transported?": "Changing production by hand risks differences and untested settings.",
-  "What does a consumer subscribe to in API Management: a proxy or a product?": "An API proxy wraps one back-end API. A product groups proxies so an app can subscribe and get a key.",
-  "Which transaction links a message type to the port a partner receives on?": "The partner profile says which message type goes to which partner through which port.",
-  "What changes when an ALE interface is routed through middleware?": "The application and message stay the same; only the delivery address changes.",
-  "Which RFC type guarantees exactly-once and order across calls?": "tRFC: delivered once. qRFC and bgRFC: delivered once and in the order sent.",
-  "What three objects do you create to connect an external system to S/4HANA Cloud Public?": "User = who logs in. System = who is calling. Arrangement = which APIs are opened to them.",
-  "Which Integration Suite capability helps when moving from SAP Process Orchestration?": "It reads your existing Process Orchestration objects and estimates what can move and how much work it is.",
-  "You need to enter plan data. Import or live model?": "An import model stores data inside SAC, so users can write plan numbers. A live model reads from the source.",
-  "When do you choose a live model over an import model?": "Live means no copy: data and security stay at the source.",
-  "Which object do you actually run to load data into a DataStore object?": "The transformation defines the rules; the DTP actually moves the rows.",
-  "Repair or Repeat: which creates a new process instance?": "Repeat starts again with a fresh instance. Repair continues the failed one.",
-  "What is the difference between Repair and Repeat for a failed process?": "Use Repair when a step can safely resume, Repeat when it must start over.",
-  "What is a data product in Business Data Cloud?": "It is a ready-made, described dataset you consume, instead of building extraction yourself.",
-  "Which replication flow load type keeps sending changes until stopped?": "It loads everything once, then keeps sending new changes. 'Initial only' stops after the first load.",
-  "What are the three ways to provide data in SAP Datasphere?": "Federate = query in place. Replicate = keep a copy. Transform = reshape into a new table.",
+  "Who reviews what a firefighter did?": {
+   "t": "Firefighter is temporary emergency access. A second person reviews the log, which keeps it controlled.",
+   "s": [
+    "L_EAM"
+   ]
+  },
+  "What are the three access risk types?": {
+   "t": "SoD = one person can do two conflicting steps (create vendor and pay it). Critical action = a risky transaction on its own. Critical permission = a risky authorisation value.",
+   "s": [
+    "L_ACRULE"
+   ]
+  },
+  "A user has the new role but still gets 'no authorization'. Which two checks come first?": {
+   "t": "SU53 shows what was missing. If the role is right but the profile was never compared onto the user, the access is not there yet.",
+   "s": [
+    "L_AUTH"
+   ]
+  },
+  "Which annotation value makes a missing CDS role cause a runtime error?": {
+   "t": "With #MANDATORY, reading the view without an access control role definition fails, so the protection cannot be forgotten.",
+   "s": [
+    "L_CDSAC"
+   ]
+  },
+  "A Fiori app fails with a bad key format. Which log first?": {
+   "t": "/IWFND/ is the gateway front end, where the request is checked first. /IWBEP/ERROR_LOG is the back end.",
+   "s": [
+    "L_GW"
+   ]
+  },
+  "What does the Activate draft action do?": {
+   "t": "A draft is a saved work in progress. Activate checks it and turns it into the real record.",
+   "s": [
+    "L_RAPDR"
+   ]
+  },
+  "Which system holds TMS configuration for the whole landscape?": {
+   "t": "One controller system holds the landscape layout and shares it, so all systems agree on the transport routes.",
+   "s": [
+    "L_TMS"
+   ]
+  },
+  "In S/4HANA Cloud Public, where do you configure business processes: client 080 or 100?": {
+   "t": "Public Cloud separates business configuration (client 100) from developer work (client 080).",
+   "s": [
+    "L_LAND"
+   ]
+  },
+  "Why are customizing changes made in development and transported?": {
+   "t": "Changing production by hand risks differences and untested settings.",
+   "s": [
+    "L_TRP"
+   ]
+  },
+  "What does a consumer subscribe to in API Management: a proxy or a product?": {
+   "t": "An API proxy wraps one back-end API. A product groups proxies so an app can subscribe and get a key.",
+   "s": [
+    "L_APIM"
+   ]
+  },
+  "Which transaction links a message type to the port a partner receives on?": {
+   "t": "The partner profile says which message type goes to which partner through which port.",
+   "s": [
+    "H_IDOC"
+   ]
+  },
+  "What changes when an ALE interface is routed through middleware?": {
+   "t": "The application and message stay the same; only the delivery address changes.",
+   "s": [
+    "H_IDOC",
+    "L_CPIMON",
+    "L_CPI"
+   ]
+  },
+  "Which RFC type guarantees exactly-once and order across calls?": {
+   "t": "tRFC: delivered once. qRFC and bgRFC: delivered once and in the order sent.",
+   "s": [
+    "H_RFC"
+   ]
+  },
+  "What three objects do you create to connect an external system to S/4HANA Cloud Public?": {
+   "t": "User = who logs in. System = who is calling. Arrangement = which APIs are opened to them.",
+   "s": [
+    "J45"
+   ]
+  },
+  "Which Integration Suite capability helps when moving from SAP Process Orchestration?": {
+   "t": "It reads your existing Process Orchestration objects and estimates what can move and how much work it is.",
+   "s": [
+    "L_ISCAP"
+   ]
+  },
+  "You need to enter plan data. Import or live model?": {
+   "t": "An import model stores data inside SAC, so users can write plan numbers. A live model reads from the source.",
+   "s": [
+    "L_SACM"
+   ]
+  },
+  "When do you choose a live model over an import model?": {
+   "t": "Live means no copy: data and security stay at the source.",
+   "s": [
+    "L_SACM",
+    "L_SACMOD"
+   ]
+  },
+  "Which object do you actually run to load data into a DataStore object?": {
+   "t": "The transformation defines the rules; the DTP actually moves the rows.",
+   "s": [
+    "L_BW"
+   ]
+  },
+  "Repair or Repeat: which creates a new process instance?": {
+   "t": "Repeat starts again with a fresh instance. Repair continues the failed one.",
+   "s": [
+    "L_BWPC"
+   ]
+  },
+  "What is the difference between Repair and Repeat for a failed process?": {
+   "t": "Use Repair when a step can safely resume, Repeat when it must start over.",
+   "s": [
+    "L_BWPC",
+    "L_BWT",
+    "L_BW",
+    "X_RSMON"
+   ]
+  },
+  "What is a data product in Business Data Cloud?": {
+   "t": "It is a ready-made, described dataset you consume, instead of building extraction yourself.",
+   "s": [
+    "N_BDC"
+   ]
+  },
+  "Which replication flow load type keeps sending changes until stopped?": {
+   "t": "It loads everything once, then keeps sending new changes. 'Initial only' stops after the first load.",
+   "s": [
+    "L_DSPRF"
+   ]
+  },
+  "What are the three ways to provide data in SAP Datasphere?": {
+   "t": "Federate = query in place. Replicate = keep a copy. Transform = reshape into a new table.",
+   "s": [
+    "L_DSP",
+    "L_DSPRF"
+   ]
+  },
   "How long is an SAP certification valid before it must be renewed?": "Keep it valid with the Stay Certified assessment, which needs SAP Learning Hub. Without that you retake the exam.",
   "Which ATC check variant finds S/4HANA issues in remote custom code?": "The central ATC system checks another system's code remotely with this variant (release-specific variants also exist).",
-  "Which migration approach reads data straight from an SAP ERP system?": "Direct transfer pulls data over a connection; the other route is staging with files or tables.",
-  "Which path keeps full historical data?": "Conversion upgrades the existing system, so history stays. A new implementation starts clean.",
-  "What data comes over in a new implementation?": "You start with clean masters and unfinished business, such as unpaid invoices, not years of closed documents.",
-  "What does a red simplification item message mean?": "Red = must act before conversion. Yellow = check. Green = no action.",
-  "In which phase do fit-to-standard workshops happen?": "Activate phases: Discover, Prepare, Explore, Realize, Deploy, Run. Explore is where standard is shown and gaps are recorded.",
-  "Shell conversion or mix and match: which reuses most existing processes?": "Shell conversion keeps your configuration and code in an empty copy; mix and match picks and redesigns.",
-  "Which SUM option combines database migration, update and data conversion?": "Software Update Manager with DMO does the database move to HANA and the upgrade in one go.",
-  "Under accrual accounting, when is an expense recorded?": "March electricity paid in April is a March expense.",
-  "How is the gain or loss on disposal worked out?": "Proceeds 500, less selling cost 20, carrying amount 400: gain 80.",
-  "Is a repair to an existing machine capital or revenue spending?": "Repair restores; improvement adds capacity or life. Only the improvement is capitalised.",
-  "Which three intercompany items does Group Reporting eliminate?": "All three are dealings the group has with itself.",
-  "Why is account-based Margin Analysis easy to reconcile with Finance?": "It uses the same accounts and the same lines as FI.",
-  "What is the difference between a cost centre and an internal order?": "Cost centre = a place (maintenance department). Internal order = a job or event (annual day).",
-  "Which document posts the cost of goods sold in order-to-cash?": "Delivery moves cost from stock to expense, matching it with the sale.",
+  "Which migration approach reads data straight from an SAP ERP system?": {
+   "t": "Direct transfer pulls data over a connection; the other route is staging with files or tables.",
+   "s": [
+    "M_DMC"
+   ]
+  },
+  "Which path keeps full historical data?": {
+   "t": "Conversion upgrades the existing system, so history stays. A new implementation starts clean.",
+   "s": [
+    "M_PATHS"
+   ]
+  },
+  "What data comes over in a new implementation?": {
+   "t": "You start with clean masters and unfinished business, such as unpaid invoices, not years of closed documents.",
+   "s": [
+    "M_PATHS"
+   ]
+  },
+  "What does a red simplification item message mean?": {
+   "t": "Red = must act before conversion. Yellow = check. Green = no action.",
+   "s": [
+    "M_SIC"
+   ]
+  },
+  "In which phase do fit-to-standard workshops happen?": {
+   "t": "Explore is the phase where SAP standard is shown in fit-to-standard workshops and only real gaps are recorded.",
+   "s": [
+    "M_ACT"
+   ]
+  },
+  "Shell conversion or mix and match: which reuses most existing processes?": {
+   "t": "Shell conversion keeps your configuration and code in an empty copy; mix and match picks and redesigns.",
+   "s": [
+    "M_SDT"
+   ]
+  },
+  "Which SUM option combines database migration, update and data conversion?": {
+   "t": "Software Update Manager with DMO does the database move to HANA and the upgrade in one go.",
+   "s": [
+    "M_CONV"
+   ]
+  },
+  "Under accrual accounting, when is an expense recorded?": {
+   "t": "March electricity paid in April is a March expense.",
+   "s": [
+    "IFRS_CF"
+   ]
+  },
+  "How is the gain or loss on disposal worked out?": {
+   "t": "Proceeds 500, less selling cost 20, carrying amount 400: gain 80.",
+   "s": [
+    "IFRS_IAS16"
+   ]
+  },
+  "Is a repair to an existing machine capital or revenue spending?": {
+   "t": "Repair restores; improvement adds capacity or life. Only the improvement is capitalised.",
+   "s": [
+    "IFRS_IAS16"
+   ]
+  },
+  "Which three intercompany items does Group Reporting eliminate?": {
+   "t": "All three are dealings the group has with itself.",
+   "s": [
+    "L_GRELIM"
+   ]
+  },
+  "Why is account-based Margin Analysis easy to reconcile with Finance?": {
+   "t": "It uses the same accounts and the same lines as FI.",
+   "s": [
+    "LPA"
+   ]
+  },
+  "What is the difference between a cost centre and an internal order?": {
+   "t": "Cost centre = a place (maintenance department). Internal order = a job or event (annual day).",
+   "s": [
+    "LMGA"
+   ]
+  },
+  "Which document posts the cost of goods sold in order-to-cash?": {
+   "t": "Delivery moves cost from stock to expense, matching it with the sale.",
+   "s": [
+    "L_P2PPOST"
+   ]
+  },
   "Which posting keys does SAP propose by default for a G/L debit and a G/L credit?": "For G/L lines: 40 debit, 50 credit. Vendor invoice uses 31 and customer invoice 01.",
-  "Why is no FI–CO reconciliation needed in S/4HANA?": "There is one set of line items, so FI and CO cannot disagree.",
-  "When does depreciation begin under IAS 16?": "Ready for use, even if it is not yet being used.",
-  "Name three depreciation methods IAS 16 mentions.": "Pick the method that matches how the asset's benefit is used up.",
+  "Why is no FI–CO reconciliation needed in S/4HANA?": {
+   "t": "There is one set of line items, so FI and CO cannot disagree.",
+   "s": [
+    "LUJ"
+   ]
+  },
+  "When does depreciation begin under IAS 16?": {
+   "t": "Ready for use, even if it is not yet being used.",
+   "s": [
+    "IFRS_IAS16"
+   ]
+  },
+  "Name three depreciation methods IAS 16 mentions.": {
+   "t": "Pick the method that matches how the asset's benefit is used up.",
+   "s": [
+    "IFRS_IAS16"
+   ]
+  },
   "Which rate does IAS 21 use when a foreign-currency transaction is first recorded?": "An average rate for a period may be used if rates do not move much.",
-  "What does the GR/IR account show at month end?": "It is a waiting room between receipt and invoice; old balances need follow-up.",
-  "Which transaction keys post the goods receipt for a PO?": "Dr stock (BSX), Cr GR/IR (WRX). The invoice later clears GR/IR.",
+  "What does the GR/IR account show at month end?": {
+   "t": "It is a waiting room between receipt and invoice; old balances need follow-up.",
+   "s": [
+    "L_P2PPOST"
+   ]
+  },
+  "Which transaction keys post the goods receipt for a PO?": {
+   "t": "Dr stock (BSX), Cr GR/IR (WRX). The invoice later clears GR/IR.",
+   "s": [
+    "LAAD"
+   ]
+  },
   "Which tax procedure does India GST use in S/4HANA?": "TAXINN calculates through condition records. The older TAXINJ used formulas.",
-  "Are Ind AS the same as IFRS?": "Ind AS follows IFRS closely but has carve-outs for Indian conditions.",
-  "Does IAS 2 allow standard cost?": "Allowed only if reviewed regularly and close to actual cost.",
-  "What happens to a price variance under moving average price when stock is still on hand?": "Stock value changes, so the average cost of each unit changes.",
-  "Why doesn't FAGL_FCV post to the customer reconciliation account?": "The reconciliation account must always equal the customer sub-ledger.",
+  "Are Ind AS the same as IFRS?": {
+   "t": "Ind AS follows IFRS closely but has carve-outs for Indian conditions.",
+   "s": [
+    "D_INDAS"
+   ]
+  },
+  "Does IAS 2 allow standard cost?": {
+   "t": "Allowed only if reviewed regularly and close to actual cost.",
+   "s": [
+    "IFRS_IAS2"
+   ]
+  },
+  "What happens to a price variance under moving average price when stock is still on hand?": {
+   "t": "Stock value changes, so the average cost of each unit changes.",
+   "s": [
+    "L_IVVAR"
+   ]
+  },
+  "Why doesn't FAGL_FCV post to the customer reconciliation account?": {
+   "t": "The reconciliation account must always equal the customer sub-ledger.",
+   "s": [
+    "LFCV"
+   ]
+  },
   "Name three typical month-end tasks in SAP.": "Add GR/IR review, bank reconciliation and intercompany matching for a fuller answer.",
-  "Under standard price, where does an invoice price variance go?": "Stock stays at standard, so the difference is reported on its own.",
-  "Under moving average price, what if only part of the goods is still in stock?": "100 bought, 40 still in stock, variance 50: 20 goes to stock and 30 to price difference.",
-  "What three conditions must hold to recognise a provision?": "Example: a lawsuit you will probably lose and can estimate. If only possible, disclose it instead.",
-  "Where does SAP post the difference when a foreign-currency invoice is paid at a new rate?": "The exchange gain or loss account set up for that reconciliation account (OBA1).",
-  "What are the five steps of IFRS 15?": "Memory aid: contract, promises, price, split, recognise.",
-  "Why does a standard price give a variance at all?": "Standard is a plan. Reality differs, and the gap is the variance.",
-  "Can you post directly to a reconciliation account?": "Posting to a customer or vendor updates it automatically, so the two always match.",
-  "What happens to the supplier payable when TDS is deducted?": "Invoice 1,000 with 10% TDS: supplier gets 900, government gets 100."
+  "Under standard price, where does an invoice price variance go?": {
+   "t": "Stock stays at standard, so the difference is reported on its own.",
+   "s": [
+    "L_IVVAR"
+   ]
+  },
+  "Under moving average price, what if only part of the goods is still in stock?": {
+   "t": "100 bought, 40 still in stock, variance 50: 20 goes to stock and 30 to price difference.",
+   "s": [
+    "L_IVVAR"
+   ]
+  },
+  "What three conditions must hold to recognise a provision?": {
+   "t": "Example: a lawsuit you will probably lose and can estimate. If only possible, disclose it instead.",
+   "s": [
+    "IFRS_IAS37"
+   ]
+  },
+  "Where does SAP post the difference when a foreign-currency invoice is paid at a new rate?": {
+   "t": "The exchange gain or loss account set up for that reconciliation account (OBA1).",
+   "s": [
+    "L_FXDIF"
+   ]
+  },
+  "What are the five steps of IFRS 15?": {
+   "t": "Memory aid: contract, promises, price, split, recognise.",
+   "s": [
+    "IFRS_15"
+   ]
+  },
+  "Why does a standard price give a variance at all?": {
+   "t": "Standard is a plan. Reality differs, and the gap is the variance.",
+   "s": [
+    "LVAR"
+   ]
+  },
+  "Can you post directly to a reconciliation account?": {
+   "t": "Posting to a customer or vendor updates it automatically, so the two always match.",
+   "s": [
+    "LFCV",
+    "UAR1"
+   ]
+  },
+  "What happens to the supplier payable when TDS is deducted?": {
+   "t": "Invoice 1,000 with 10% TDS: supplier gets 900, government gets 100.",
+   "s": [
+    "K_WHTIN",
+    "BBP"
+   ]
+  }
  }
 }
