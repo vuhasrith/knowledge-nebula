@@ -1,8 +1,16 @@
 {
  "meta": {
-  "guideVersion": "9.12.0",
+  "guideVersion": "9.13.0",
   "lastUpdated": "2026-12-17",
   "changelog": [
+   {
+    "version": "9.13.0",
+    "date": "2026-12-17",
+    "changes": [
+     "Posting simulators (and ledger challenges) for three scenarios that only showed a message: Business Network order collaboration (goods receipt, invoice, payment), extending a material to a new plant (the first goods receipt, or the error when the accounting view is missing), and the credit block (goods issue and billing post only once the order passes or the analyst releases it).",
+     "The other message-only scenarios stay that way on purpose: setup, security, data, integration and project work posts nothing to the ledger."
+    ]
+   },
    {
     "version": "9.12.0",
     "date": "2026-12-17",
@@ -767,7 +775,7 @@
    "SAP changes quickly. Always check against SAP Help and the SAP Notes for your release before configuring a real system. Tax rates and legal rules (for example India GST) change by notification, so check the official government source too.",
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
-  "contentVersion": "7.4.0",
+  "contentVersion": "7.5.0",
   "appVersion": "9.8.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
@@ -53408,7 +53416,7 @@
    "level": "Core",
    "cur": "INR",
    "title": "Order blocked by the credit check",
-   "situation": "A customer has a credit limit of 5,00,000 and already owes 4,20,000. A new order of 1,50,000 arrives.",
+   "situation": "A customer has a credit limit of 5,00,000 and already owes 4,20,000. A new order of 1,50,000 arrives; the goods cost 1,00,000. Tax is left out to keep it simple.",
    "steps": [
     {
      "t": "Sales order",
@@ -53425,11 +53433,55 @@
      "t": "Or raise the limit",
      "node": "ar",
      "what": "Credit limit request, approved in Manage Credit Limit Requests."
+    },
+    {
+     "t": "Delivery and goods issue",
+     "node": "sd",
+     "what": "Only once the order passes or is released: stock out, cost of goods sold in.",
+     "je": 0
+    },
+    {
+     "t": "Billing",
+     "tc": "VF01",
+     "node": "ar",
+     "what": "Customer receivable and revenue.",
+     "je": 1
     }
    ],
-   "je": [],
+   "je": [
+    {
+     "when": "Goods issue (after release)",
+     "lines": [
+      [
+       "Cost of goods sold",
+       100000,
+       0
+      ],
+      [
+       "Finished goods stock",
+       0,
+       100000
+      ]
+     ]
+    },
+    {
+     "when": "Billing (after release)",
+     "lines": [
+      [
+       "Customer",
+       150000,
+       0
+      ],
+      [
+       "Revenue",
+       0,
+       150000
+      ]
+     ]
+    }
+   ],
    "sim": {
-    "note": "Change the numbers. The check compares credit exposure plus the new order with the limit.",
+    "note": "Change the numbers. The check compares credit exposure plus the new order with the limit; nothing posts until the order passes or the analyst releases it.",
     "inputs": [
      {
       "k": "l",
@@ -53445,6 +53497,26 @@
       "k": "o",
       "l": "New order",
       "v": 150000
+     },
+     {
+      "k": "r",
+      "l": "Credit analyst decision",
+      "v": 1,
+      "opts": [
+       [
+        1,
+        "Released"
+       ],
+       [
+        0,
+        "Not released (yet)"
+       ]
+      ]
+     },
+     {
+      "k": "c",
+      "l": "Cost of the goods",
+      "v": 100000
      }
     ],
     "entries": [
@@ -53459,7 +53531,45 @@
       "if": "e+o>l",
       "msg": 1,
       "lines": []
+     },
+     {
+      "when": "Goods issue",
+      "if": "go==1",
+      "lines": [
+       [
+        "Cost of goods sold",
+        "c",
+        ""
+       ],
+       [
+        "Finished goods stock",
+        "",
+        "c"
+       ]
+      ]
+     },
+     {
+      "when": "Billing",
+      "if": "go==1",
+      "lines": [
+       [
+        "Customer",
+        "o",
+        ""
+       ],
+       [
+        "Revenue",
+        "",
+        "o"
+       ]
+      ]
      }
+    ],
+    "vars": [
+     [
+      "go",
+      "1-(1-(e+o<=l))*(1-r)"
+     ]
     ]
    },
    "changes": [
@@ -53468,12 +53578,12 @@
      "Credit status on the order; delivery blocked until release."
     ],
     [
-     "FI",
-     "Nothing posts."
-    ],
-    [
      "Credit Management",
      "A documented credit decision (case) with status Blocked."
+    ],
+    [
+     "FI",
+     "Nothing posts while blocked; after release, goods issue and billing post."
     ]
    ],
    "errors": [
@@ -53490,7 +53600,9 @@
    ],
    "s": [
     "L_CRMOPS",
-    "X_CRM"
+    "X_CRM",
+    "L_SHIP",
+    "LBILL"
    ],
    "v": [
     "S/4HANA (all)",
@@ -57360,7 +57472,7 @@
    "level": "Core",
    "cur": "INR",
    "title": "Extend a material to a new plant before the first goods receipt",
-   "situation": "A material used in plant A must now be bought and stocked in plant B. The first goods receipt in plant B is next week.",
+   "situation": "A material used in plant A must now be bought and stocked in plant B. The first goods receipt in plant B is next week: 40 units at 300 each.",
    "steps": [
     {
      "t": "Find the missing views",
@@ -57379,11 +57491,34 @@
      "tc": "MM02",
      "node": "inv",
      "what": "Valuation class and price for plant B's valuation area; the valuation class drives automatic G/L account determination."
+    },
+    {
+     "t": "First goods receipt in plant B",
+     "tc": "MIGO",
+     "node": "mm",
+     "what": "With the accounting view in place, stock is valued and the accounts are found from the valuation class.",
+     "je": 0
     }
    ],
-   "je": [],
+   "je": [
+    {
+     "when": "Goods receipt in plant B",
+     "lines": [
+      [
+       "Stock (BSX)",
+       12000,
+       0
+      ],
+      [
+       "GR/IR clearing (WRX)",
+       0,
+       12000
+      ]
+     ]
+    }
+   ],
    "sim": {
-    "note": "Master data posts nothing. What is in place for plant B?",
+    "note": "Say what is in place for plant B and change the receipt. Without the accounting view nothing can post.",
     "inputs": [
      {
       "k": "o",
@@ -57399,17 +57534,37 @@
         "Accounting view missing"
        ]
       ]
+     },
+     {
+      "k": "q",
+      "l": "Quantity received",
+      "v": 40
+     },
+     {
+      "k": "p",
+      "l": "PO price per unit",
+      "v": 300
      }
     ],
     "entries": [
      {
-      "when": "The goods receipt can post: stock is valued and the G/L accounts are found from the valuation class",
+      "when": "Goods receipt in plant B: accounts found from the valuation class",
       "if": "o==1",
-      "msg": 1,
-      "lines": []
+      "lines": [
+       [
+        "Stock (BSX)",
+        "q*p",
+        ""
+       ],
+       [
+        "GR/IR clearing (WRX)",
+        "",
+        "q*p"
+       ]
+      ]
      },
      {
-      "when": "Goods movements in plant B fail: a missing accounting view is a top cause of posting errors",
+      "when": "Goods movement fails: a missing accounting view is a top cause of posting errors",
       "if": "o==0",
       "msg": 1,
       "lines": []
@@ -57420,6 +57575,10 @@
     [
      "Master data",
      "New plant-level and valuation-area data for the same material number."
+    ],
+    [
+     "MM and FI",
+     "Stock in plant B and GR/IR credited at the first receipt."
     ]
    ],
    "errors": [
@@ -57441,10 +57600,12 @@
    "s": [
     "LMAT",
     "LAAD",
-    "LORG"
+    "LORG",
+    "L_P2PPOST"
    ],
    "v": [
-    "S/4HANA (all)"
+    "S/4HANA (all)",
+    "Illustration (sample amounts)"
    ]
   },
   {
@@ -58947,7 +59108,7 @@
    "level": "Core",
    "cur": "INR",
    "title": "Purchase order collaboration with a supplier on Business Network",
-   "situation": "A supplier works with you on SAP Business Network. You want to see each document of an order in one place.",
+   "situation": "A supplier works with you on SAP Business Network. You order 20 units at 2,500 each and want to see each document of the order in one place.",
    "steps": [
     {
      "t": "Purchase order sent",
@@ -58965,53 +59126,143 @@
      "what": "The supplier announces the shipment."
     },
     {
-     "t": "Goods receipt, then invoice",
+     "t": "Goods receipt",
+     "node": "mm",
+     "tc": "MIGO",
+     "what": "The goods receipt follows the ship notice: stock in, GR/IR credited.",
+     "je": 0
+    },
+    {
+     "t": "Invoice on the network",
      "node": "ap",
-     "what": "The goods receipt follows; the supplier submits the invoice on the network; after matching, the buyer's ERP pays."
+     "what": "The supplier submits the invoice on the network; it is matched in the buyer's ERP and clears GR/IR.",
+     "je": 1
+    },
+    {
+     "t": "Pay the supplier",
+     "node": "bank",
+     "tc": "F110",
+     "what": "After matching, the buyer's ERP pays.",
+     "je": 2
     }
    ],
-   "je": [],
+   "je": [
+    {
+     "when": "Goods receipt",
+     "lines": [
+      [
+       "Stock (BSX)",
+       50000,
+       0
+      ],
+      [
+       "GR/IR clearing (WRX)",
+       0,
+       50000
+      ]
+     ]
+    },
+    {
+     "when": "Invoice",
+     "lines": [
+      [
+       "GR/IR clearing",
+       50000,
+       0
+      ],
+      [
+       "Supplier",
+       0,
+       50000
+      ]
+     ]
+    },
+    {
+     "when": "Payment",
+     "lines": [
+      [
+       "Supplier",
+       50000,
+       0
+      ],
+      [
+       "Bank",
+       0,
+       50000
+      ]
+     ]
+    }
+   ],
    "sim": {
-    "note": "Nothing posts to the ledger. Where is the order now?",
+    "note": "Change the quantity and price. Order confirmation and ship notice post nothing; the goods receipt, invoice and payment do.",
     "inputs": [
      {
-      "k": "o",
-      "l": "Stage",
-      "v": 0,
-      "opts": [
-       [
-        0,
-        "Confirmed, not shipped"
-       ],
-       [
-        1,
-        "Ship notice sent"
-       ],
-       [
-        2,
-        "Invoice submitted"
-       ]
-      ]
+      "k": "q",
+      "l": "Quantity",
+      "v": 20
+     },
+     {
+      "k": "p",
+      "l": "PO price per unit",
+      "v": 2500
      }
+    ],
+    "vars": [
+     [
+      "a",
+      "q*p"
+     ]
     ],
     "entries": [
      {
-      "when": "Next comes the advance ship notice",
-      "if": "o==0",
+      "when": "Order confirmation and advance ship notice: tracked on the network, nothing posts",
       "msg": 1,
       "lines": []
      },
      {
-      "when": "Next comes the goods receipt",
-      "if": "o==1",
-      "msg": 1,
-      "lines": []
+      "when": "Goods receipt",
+      "lines": [
+       [
+        "Stock (BSX)",
+        "a",
+        ""
+       ],
+       [
+        "GR/IR clearing (WRX)",
+        "",
+        "a"
+       ]
+      ]
      },
      {
-      "when": "After matching, the buyer's ERP pays; both sides see every document on one PO tracking page",
-      "if": "o==2",
-      "msg": 1,
-      "lines": []
+      "when": "Invoice",
+      "lines": [
+       [
+        "GR/IR clearing",
+        "a",
+        ""
+       ],
+       [
+        "Supplier",
+        "",
+        "a"
+       ]
+      ]
+     },
+     {
+      "when": "Payment",
+      "lines": [
+       [
+        "Supplier",
+        "a",
+        ""
+       ],
+       [
+        "Bank",
+        "",
+        "a"
+       ]
+      ]
      }
     ]
    },
@@ -59021,8 +59272,12 @@
      "Order, confirmation, ship notice and invoice on one PO tracking page."
     ],
     [
-     "ERP",
-     "Purchase order, goods receipt, invoice and payment."
+     "MM",
+     "Stock in at the goods receipt; PO history shows the receipt and invoice."
+    ],
+    [
+     "FI",
+     "GR/IR cleared by the invoice; supplier open item cleared by the payment."
     ]
    ],
    "errors": [
@@ -59039,10 +59294,13 @@
    ],
    "s": [
     "LBN",
-    "L_BNPO"
+    "L_BNPO",
+    "LAAD",
+    "L_P2PPOST"
    ],
    "v": [
-    "Cloud (SaaS)"
+    "Cloud (SaaS)",
+    "Illustration (sample amounts)"
    ]
   },
   {

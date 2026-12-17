@@ -2,6 +2,11 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 9.13.0 (2026-12-17)
+
+- Posting simulators (and ledger challenges) for three scenarios that only showed a message: Business Network order collaboration (goods receipt, invoice, payment), extending a material to a new plant (the first goods receipt, or the error when the accounting view is missing), and the credit block (goods issue and billing post only once the order passes or the analyst releases it).
+- The other message-only scenarios stay that way on purpose: setup, security, data, integration and project work posts nothing to the ledger.
+
 ## 9.12.0 (2026-12-17)
 
 - Interview practice no longer asks 24 questions twice: scenario questions that repeated a topic question are replaced by new questions about the scenario itself (for example why a correct role still fails, where a service quotation is accepted, or what a BTP entitlement is missing).
