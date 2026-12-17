@@ -2,6 +2,13 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 9.20.0 (2026-12-17)
+
+- Maintenance deepened: technical asset structure, install/dismantle, serial numbers, maintenance strategies and plan types, plan scheduling, confirmations (PCNF/CNF) and completion (TECO, NOCO).
+- Warehouse (EWM) deepened: warehouse structure, quants, supply chain unit, warehouse process types, goods issue with outbound delivery orders, waves.
+- New Run steps with 26 T-code cards (IW21, IW22, IW31, IW32, IW38, IW41, IW42, IW44, IE01-03, IL01-03, IQ01-03, IP01, IP10, IP11, /SCWM/MON, /SCWM/PRDI, /SCWM/PRDO, /SCWM/TO_CONF, /SCWM/WAVE, /SCWM/LS01) and 9 quiz questions.
+- New sources: fourteen SAP Learning lessons.
+
 ## 9.19.0 (2026-12-17)
 
 - Production planning deepened: production master data (BOM, routing, work center, production version), planned order conversion, availability check and checking control, order release, lot sizing and scheduling.

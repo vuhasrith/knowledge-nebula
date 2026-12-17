@@ -1,8 +1,18 @@
 {
  "meta": {
-  "guideVersion": "9.19.0",
+  "guideVersion": "9.20.0",
   "lastUpdated": "2026-12-17",
   "changelog": [
+   {
+    "version": "9.20.0",
+    "date": "2026-12-17",
+    "changes": [
+     "Maintenance deepened: technical asset structure, install/dismantle, serial numbers, maintenance strategies and plan types, plan scheduling, confirmations (PCNF/CNF) and completion (TECO, NOCO).",
+     "Warehouse (EWM) deepened: warehouse structure, quants, supply chain unit, warehouse process types, goods issue with outbound delivery orders, waves.",
+     "New Run steps with 26 T-code cards (IW21, IW22, IW31, IW32, IW38, IW41, IW42, IW44, IE01-03, IL01-03, IQ01-03, IP01, IP10, IP11, /SCWM/MON, /SCWM/PRDI, /SCWM/PRDO, /SCWM/TO_CONF, /SCWM/WAVE, /SCWM/LS01) and 9 quiz questions.",
+     "New sources: fourteen SAP Learning lessons."
+    ]
+   },
    {
     "version": "9.19.0",
     "date": "2026-12-17",
@@ -836,7 +846,7 @@
    "SAP changes quickly. Always check against SAP Help and the SAP Notes for your release before configuring a real system. Tax rates and legal rules (for example India GST) change by notification, so check the official government source too.",
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
-  "contentVersion": "7.10.0",
+  "contentVersion": "7.11.0",
   "appVersion": "9.17.1",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
@@ -4022,6 +4032,90 @@
   "X_QMPLN": {
    "label": "SAP Learning: Creating an inspection plan",
    "url": "https://learning.sap.com/courses/implementing-sap-s-4hana-quality-management/creating-an-inspection-plan_ceaec3e7-4eca-4815-acf6-f52a0f0e4fbe",
+   "tier": 2,
+   "checked": "2026-12-17"
+  },
+  "X_PMEQ": {
+   "label": "SAP Learning: Using equipment and serial numbers",
+   "url": "https://learning.sap.com/courses/exploring-business-processes-in-sap-s-4hana-asset-management/using-equipment-and-serial-numbers_edd6b2ef-0a26-4eb9-8e0b-b1f8ee03e41c",
+   "tier": 2,
+   "checked": "2026-12-17"
+  },
+  "X_PMTAS": {
+   "label": "SAP Learning: Explaining technical asset structures",
+   "url": "https://learning.sap.com/courses/discovering-sap-enterprise-asset-management/explaining-technical-asset-structures_bcb5b28f-a3a4-4ad6-bd20-1510a79a0517",
+   "tier": 2,
+   "checked": "2026-12-17"
+  },
+  "X_PMSTR": {
+   "label": "SAP Learning: Describing a maintenance strategy",
+   "url": "https://learning.sap.com/learning-journeys/configuring-sap-s-4hana-cloud-private-edition-asset-management/describing-a-maintenance-strategy",
+   "tier": 2,
+   "checked": "2026-12-17"
+  },
+  "X_PMPLN": {
+   "label": "SAP Learning: Creating maintenance plans",
+   "url": "https://learning.sap.com/courses/identifying-business-processes-in-sap-s4hana-service/creating-maintenance-plans_c9832769-e607-48b0-b91f-4bf4632cee2d",
+   "tier": 2,
+   "checked": "2026-12-17"
+  },
+  "X_PMSCH": {
+   "label": "SAP Learning: Scheduling maintenance plans",
+   "url": "https://learning.sap.com/courses/identifying-business-processes-in-sap-s4hana-service/scheduling-maintenance-plans_c7f6dae4-065d-4032-89d8-06d6994f4e03",
+   "tier": 2,
+   "checked": "2026-12-17"
+  },
+  "X_PMMOD": {
+   "label": "SAP Learning: Modeling maintenance processing",
+   "url": "https://learning.sap.com/courses/exploring-business-processes-in-sap-s-4hana-asset-management/modelling-maintenance-processing_b8e0e043-315c-42e3-bc4f-7f0dfaa12325",
+   "tier": 2,
+   "checked": "2026-12-17"
+  },
+  "X_PMCNF": {
+   "label": "SAP Learning: Confirming notifications and orders",
+   "url": "https://learning.sap.com/courses/exploring-business-processes-in-sap-s-4hana-asset-management/confirming-notifications-and-orders_a770ddba-efe8-4cec-8153-085703160e68",
+   "tier": 2,
+   "checked": "2026-12-17"
+  },
+  "X_PMCMP": {
+   "label": "SAP Learning: Completing notifications and orders",
+   "url": "https://learning.sap.com/courses/exploring-business-processes-in-sap-s-4hana-asset-management/completing-notifications-and-orders_c6be4198-202f-4b3d-bba7-e2069b460e70",
+   "tier": 2,
+   "checked": "2026-12-17"
+  },
+  "X_EWSTR": {
+   "label": "SAP Learning: Outlining warehouse structures (EWM)",
+   "url": "https://learning.sap.com/courses/processes-in-sap-s-4hana-ewm/outlining-warehouse-structures",
+   "tier": 2,
+   "checked": "2026-12-17"
+  },
+  "X_EWWH": {
+   "label": "SAP Learning: Defining the warehouse (EWM)",
+   "url": "https://learning.sap.com/courses/basic-customizing-in-sap-s-4hana-ewm/defining-the-warehouse",
+   "tier": 2,
+   "checked": "2026-12-17"
+  },
+  "X_EWWPT": {
+   "label": "SAP Learning: Applying warehouse process types (EWM)",
+   "url": "https://learning.sap.com/courses/basic-customizing-in-sap-s-4hana-ewm/applying-warehouse-process-types",
+   "tier": 2,
+   "checked": "2026-12-17"
+  },
+  "X_EWBIN": {
+   "label": "SAP Learning: Creating storage bins (EWM)",
+   "url": "https://learning.sap.com/courses/basic-customizing-in-sap-s-4hana-ewm/creating-storage-bins",
+   "tier": 2,
+   "checked": "2026-12-17"
+  },
+  "X_EWGI": {
+   "label": "SAP Learning: Outlining the goods issue process in SAP EWM",
+   "url": "https://learning.sap.com/courses/basic-customizing-in-sap-s-4hana-ewm/outlining-the-goods-issue-process-in-sap-ewm",
+   "tier": 2,
+   "checked": "2026-12-17"
+  },
+  "X_EWWAV": {
+   "label": "SAP Learning: Applying wave management (EWM)",
+   "url": "https://learning.sap.com/courses/processes-in-sap-s-4hana-ewm/applying-wave-management",
    "tier": 2,
    "checked": "2026-12-17"
   }
@@ -23116,6 +23210,63 @@
       [
        "L_PMCONF"
       ]
+     ],
+     [
+      "Technical asset structure",
+      "Functional locations (a hierarchy set by a structure indicator), equipment installed at them, and maintenance BOMs for spare parts.",
+      [
+       "X_PMTAS"
+      ]
+     ],
+     [
+      "Install and dismantle",
+      "Equipment can be installed at a functional location if its category allows it and the location allows installation; each move is kept in the equipment's usage list.",
+      [
+       "X_PMEQ"
+      ]
+     ],
+     [
+      "Serial numbers",
+      "Linking equipment to a material and serial number lets inventory management handle it: dismantled equipment can go to stock, installed equipment leaves stock.",
+      [
+       "X_PMEQ"
+      ]
+     ],
+     [
+      "Maintenance plan types",
+      "Single cycle plan (one fixed interval), strategy plan (packages with different intervals from a maintenance strategy), multiple counter plan.",
+      [
+       "X_PMPLN"
+      ]
+     ],
+     [
+      "Maintenance strategy",
+      "Packages with cycles and a scheduling indicator (key date, factory calendar or performance-based). When packages coincide, the higher hierarchy wins.",
+      [
+       "X_PMSTR",
+       "X_PMPLN"
+      ]
+     ],
+     [
+      "Scheduling a plan",
+      "Start, new start, scheduling (next call after the last is completed) and manual call. Call dates fall before planned dates so work can be prepared.",
+      [
+       "X_PMSCH"
+      ]
+     ],
+     [
+      "Confirmations",
+      "Time confirmations debit the order and credit the work center's cost center. Partly confirmed operations get PCNF; all confirmed gives CNF.",
+      [
+       "X_PMCNF"
+      ]
+     ],
+     [
+      "Completion statuses",
+      "TECO ends the order technically; NOCO completes the notification (not while tasks are open, OSTS). Business completion follows settlement.",
+      [
+       "X_PMCMP"
+      ]
      ]
     ],
     "where": [
@@ -23272,6 +23423,164 @@
       [
        "BF7"
       ]
+     ],
+     [
+      "Create / change maintenance notification",
+      "IW21 / IW22",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "X_PMMOD",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Create / change maintenance order",
+      "IW31 / IW32",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "X_PMMOD",
+       "X_PMCMP",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Change maintenance orders in a list (confirm, complete)",
+      "IW38",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "X_PMCNF",
+       "X_PMCMP",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Confirm time on an order",
+      "IW41",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "X_PMCNF",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Overall completion confirmation",
+      "IW42",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "X_PMCNF",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Collective time confirmation",
+      "IW44",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "X_PMCNF",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Equipment",
+      "IE01 / IE02 / IE03",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "X_PMEQ",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Functional location",
+      "IL01 / IL02 / IL03",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "X_PMTAS",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Serial numbers",
+      "IQ01 / IQ02 / IQ03",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "X_PMEQ",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Create maintenance plan",
+      "IP01",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "X_PMPLN",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Schedule maintenance plan",
+      "IP10",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "X_PMSCH",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Maintain maintenance strategies",
+      "IP11",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "X_PMSTR",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Notifications and orders in one place",
+      "",
+      "Manage Maintenance Notifications and Orders (F4604)",
+      [
+       "Cloud editions (private)"
+      ],
+      [
+       "X_PMMOD",
+       "H_FAL"
+      ]
      ]
     ],
     "work": [
@@ -23397,6 +23706,26 @@
        "S/4HANA Cloud Public (2608)"
       ],
       "c": "high"
+     },
+     {
+      "t": "Packages in one strategy should share a cycle unit: define one month and one year as 1 and 12 months.",
+      "s": [
+       "X_PMSTR"
+      ],
+      "v": [
+       "S/4HANA (all)"
+      ],
+      "c": "medium"
+     },
+     {
+      "t": "After TECO only limited changes are allowed: lock/unlock, deletion flag, missing time confirmations, outstanding goods movements and invoices, and the settlement rule.",
+      "s": [
+       "X_PMCMP"
+      ],
+      "v": [
+       "S/4HANA (all)"
+      ],
+      "c": "medium"
      }
     ],
     "quiz": [
@@ -23433,6 +23762,41 @@
       "For orders created since 2105, each ledger must be settled separately; schedule another settlement job for 2L.",
       [
        "BF7"
+      ]
+     ],
+     [
+      "What do PCNF and CNF mean on a maintenance order?",
+      "PCNF: some operations are confirmed; CNF: all operations are finally confirmed.",
+      [
+       "X_PMCNF"
+      ]
+     ],
+     [
+      "What does a time confirmation post?",
+      "A debit on the maintenance order and a credit on the performing work center's cost center.",
+      [
+       "X_PMCNF"
+      ]
+     ],
+     [
+      "Name three maintenance plan types.",
+      "Single cycle plan, strategy plan, multiple counter plan.",
+      [
+       "X_PMPLN"
+      ]
+     ],
+     [
+      "What happens to open reservations at technical completion?",
+      "They are closed; purchase requisitions without a purchase order get a deletion flag.",
+      [
+       "X_PMCMP"
+      ]
+     ],
+     [
+      "When can equipment be installed at a functional location?",
+      "When the equipment category allows installation and the functional location has installation allowed.",
+      [
+       "X_PMEQ"
       ]
      ]
     ],
@@ -23870,6 +24234,49 @@
       [
        "L_EWMGR"
       ]
+     ],
+     [
+      "Warehouse structure",
+      "Warehouse number (4 characters in EWM) → storage types (4-character, each with a role) → storage sections → storage bins (coordinate up to 18 characters). Activity areas group bins for putaway, picking and counting.",
+      [
+       "X_EWSTR"
+      ]
+     ],
+     [
+      "Quant",
+      "Stock of one product, batch and stock type in a bin, resource or transportation unit; created at putaway, deleted when emptied.",
+      [
+       "X_EWSTR"
+      ]
+     ],
+     [
+      "Supply chain unit",
+      "Every warehouse number needs its own supply chain unit with attribute INV - warehouse; its time zone drives dates and times.",
+      [
+       "X_EWSTR",
+       "X_EWWH"
+      ]
+     ],
+     [
+      "Warehouse process type",
+      "Assigned to every warehouse request item; links a process category (putaway, stock removal, internal move, posting change) and an activity. Found from document type, item type, delivery priority and the product's indicator.",
+      [
+       "X_EWWPT"
+      ]
+     ],
+     [
+      "Goods issue in EWM",
+      "The S/4HANA outbound delivery is replicated as an outbound delivery request (decentralized) and becomes an outbound delivery order; warehouse tasks from it drive picking, packing, staging and loading.",
+      [
+       "X_EWGI"
+      ]
+     ],
+     [
+      "Waves",
+      "Group request items to process them together; a wave template sets the release method (automatic, immediate, manual). Releasing a wave creates warehouse tasks and orders.",
+      [
+       "X_EWWAV"
+      ]
      ]
     ],
     "change": {
@@ -23906,6 +24313,80 @@
       ],
       [
        "L_EWMGR"
+      ]
+     ],
+     [
+      "Warehouse monitor",
+      "/SCWM/MON",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "L_EWMGR",
+       "X_EWWAV",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Inbound deliveries",
+      "/SCWM/PRDI",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "L_EWMGR",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Outbound delivery orders",
+      "/SCWM/PRDO",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "X_EWGI",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Confirm warehouse tasks",
+      "/SCWM/TO_CONF",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "L_EWMGR",
+       "X_EWGI",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Process waves",
+      "/SCWM/WAVE",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "X_EWWAV",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Create storage bins",
+      "/SCWM/LS01",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "X_EWBIN",
+       "H_FAL"
       ]
      ]
     ],
@@ -23969,6 +24450,36 @@
        "S/4HANA (all)"
       ],
       "c": "medium"
+     },
+     {
+      "t": "Embedded EWM has no outbound delivery request; decentralized EWM uses one (optional since EWM 9.5).",
+      "s": [
+       "X_EWGI"
+      ],
+      "v": [
+       "S/4HANA (all)"
+      ],
+      "c": "medium"
+     },
+     {
+      "t": "Bin sorting is stored in the bin, so it must be rerun after bins or activity areas change.",
+      "s": [
+       "X_EWBIN"
+      ],
+      "v": [
+       "S/4HANA (all)"
+      ],
+      "c": "medium"
+     },
+     {
+      "t": "Changing a warehouse's supply chain unit after product or document data exists can cause errors: set it once.",
+      "s": [
+       "X_EWWH"
+      ],
+      "v": [
+       "S/4HANA (all)"
+      ],
+      "c": "medium"
      }
     ],
     "quiz": [
@@ -23984,6 +24495,35 @@
       "Each warehouse movement; it is found from document type, item type and other indicators.",
       [
        "X_EWM5"
+      ]
+     ],
+     [
+      "What is a quant?",
+      "Stock of one product, batch and stock type in one bin, resource or transportation unit.",
+      [
+       "X_EWSTR"
+      ]
+     ],
+     [
+      "What creates warehouse tasks for picking in a wave?",
+      "Releasing the wave.",
+      [
+       "X_EWWAV"
+      ]
+     ],
+     [
+      "What does a storage bin coordinate look like?",
+      "Up to 18 characters, unique in the warehouse, for example 01-02-03 for aisle, stack, level.",
+      [
+       "X_EWSTR",
+       "X_EWBIN"
+      ]
+     ],
+     [
+      "Which document drives goods issue in EWM?",
+      "The outbound delivery order; its warehouse tasks drive picking, packing, staging and loading.",
+      [
+       "X_EWGI"
       ]
      ]
     ],
@@ -50552,6 +51092,632 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "IW21": {
+   "t": "Create maintenance notification",
+   "what": "Records a malfunction or a maintenance request against a technical object.",
+   "how": [
+    "Choose the notification type.",
+    "Enter the functional location or equipment and describe the problem.",
+    "Save; the planner can create an order from it."
+   ],
+   "why": "The notification is the start of corrective maintenance.",
+   "changes": [
+    [
+     "Status",
+     "Notification created; no posting."
+    ]
+   ],
+   "s": [
+    "X_PMMOD",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "IW22": {
+   "t": "Change maintenance notification",
+   "what": "Changes a notification: damage, cause, tasks and status, including completing it (NOCO).",
+   "how": [
+    "Enter the notification.",
+    "Add damage, cause, activities or tasks.",
+    "Save or complete the notification."
+   ],
+   "why": "Keeps the record of what broke and why.",
+   "changes": [
+    [
+     "Status",
+     "Notification data and status updated; no posting."
+    ]
+   ],
+   "s": [
+    "X_PMMOD",
+    "X_PMCMP",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "pre": "Completion needs all tasks closed (no OSTS)."
+  },
+  "IW31": {
+   "t": "Create maintenance order",
+   "what": "Creates a maintenance order: operations, required material and the reference object.",
+   "how": [
+    "Choose order type and the technical object (or start from the notification).",
+    "Plan operations, work centers and materials.",
+    "Save and release when checks pass."
+   ],
+   "why": "Plans the work and collects its costs.",
+   "changes": [
+    [
+     "Status",
+     "Order created with reservations and capacity requirements; no posting yet."
+    ]
+   ],
+   "s": [
+    "X_PMMOD",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "ed": "Fiori (Cloud Private): Manage Maintenance Notifications and Orders (F4604)."
+  },
+  "IW32": {
+   "t": "Change maintenance order",
+   "what": "Changes a maintenance order, releases it, or sets technical completion (TECO).",
+   "how": [
+    "Enter the order.",
+    "Change operations or materials, or release the order.",
+    "When work is done, set TECO with a reference date and save."
+   ],
+   "why": "Releases the order for execution and closes it from the maintenance view.",
+   "changes": [
+    [
+     "Status",
+     "Order status changes (released, TECO)."
+    ],
+    [
+     "Stock",
+     "At TECO open reservations are closed; requisitions without a PO get a deletion flag."
+    ]
+   ],
+   "s": [
+    "X_PMMOD",
+    "X_PMCMP",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "undo": "Reverse TECO to restore the previous status; reservations and capacities are rebuilt."
+  },
+  "IW38": {
+   "t": "Change maintenance orders (list)",
+   "what": "Lists maintenance orders by selection for mass changes such as confirmation or technical completion.",
+   "how": [
+    "Enter selection criteria.",
+    "Select orders in the list.",
+    "Choose the function, for example complete technically."
+   ],
+   "why": "Planners work through many orders at month end.",
+   "changes": [
+    [
+     "Status",
+     "Statuses of the selected orders change."
+    ]
+   ],
+   "s": [
+    "X_PMCNF",
+    "X_PMCMP",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "IW41": {
+   "t": "Enter maintenance order confirmation",
+   "what": "Records actual work time for an order operation; can also record technical data and final confirmation.",
+   "how": [
+    "Enter order and operation.",
+    "Enter actual work and whether it is a final confirmation.",
+    "Save."
+   ],
+   "why": "Actual labour cost lands on the order.",
+   "changes": [
+    [
+     "CO",
+     "Order debited and the work center's cost center credited (activity allocation)."
+    ],
+    [
+     "Status",
+     "Operation PCNF or CNF."
+    ]
+   ],
+   "s": [
+    "X_PMCNF",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "undo": "Confirmations can be reversed."
+  },
+  "IW42": {
+   "t": "Overall completion confirmation",
+   "what": "One screen for time, technical findings (damage, cause), goods movements and measurement readings.",
+   "how": [
+    "Enter the order.",
+    "Enter times, damage and cause, and materials used.",
+    "Save."
+   ],
+   "why": "Technicians record everything about the job at once.",
+   "changes": [
+    [
+     "CO",
+     "Order debited for time and material."
+    ],
+    [
+     "Stock",
+     "Unplanned or reserved material issued to the order."
+    ]
+   ],
+   "s": [
+    "X_PMCNF",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "IW44": {
+   "t": "Collective time confirmation",
+   "what": "Enters time confirmations for several orders or operations in one list.",
+   "how": [
+    "Enter order and operation lines.",
+    "Enter actual work per line.",
+    "Save."
+   ],
+   "why": "Faster when a team reports many jobs at once.",
+   "changes": [
+    [
+     "CO",
+     "Orders debited and cost centers credited."
+    ]
+   ],
+   "s": [
+    "X_PMCNF",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "IE01": {
+   "t": "Create equipment",
+   "what": "Creates an equipment master record: an individual object such as a pump or vehicle, maintained and recorded on its own.",
+   "how": [
+    "Enter equipment category and plant.",
+    "Maintain location, organization and installation data.",
+    "Save."
+   ],
+   "why": "Keeps the history, costs and installation trail of each important object.",
+   "changes": [
+    [
+     "Status",
+     "Master data saved; no posting."
+    ]
+   ],
+   "s": [
+    "X_PMEQ",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "IE02": {
+   "t": "Change equipment",
+   "what": "Changes an equipment master record: an individual object such as a pump or vehicle, maintained and recorded on its own.",
+   "how": [
+    "Enter equipment category and plant.",
+    "Maintain location, organization and installation data.",
+    "Save."
+   ],
+   "why": "Keeps the history, costs and installation trail of each important object.",
+   "changes": [
+    [
+     "Status",
+     "Master data saved; no posting."
+    ]
+   ],
+   "s": [
+    "X_PMEQ",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "IE03": {
+   "t": "Display equipment",
+   "what": "Displays an equipment master record: an individual object such as a pump or vehicle, maintained and recorded on its own.",
+   "how": [
+    "Enter equipment category and plant.",
+    "Read the data and its history.",
+    "Jump to related objects."
+   ],
+   "why": "Keeps the history, costs and installation trail of each important object.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "X_PMEQ",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "IL01": {
+   "t": "Create functional location",
+   "what": "Creates a functional location: a place in the technical structure where equipment is installed, coded by the structure indicator.",
+   "how": [
+    "Enter the label and structure indicator.",
+    "Maintain location, organization and whether installation is allowed.",
+    "Save."
+   ],
+   "why": "Gives every maintenance cost and history a place in the plant structure.",
+   "changes": [
+    [
+     "Status",
+     "Master data saved; no posting."
+    ]
+   ],
+   "s": [
+    "X_PMTAS",
+    "X_PMEQ",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "IL02": {
+   "t": "Change functional location",
+   "what": "Changes a functional location: a place in the technical structure where equipment is installed, coded by the structure indicator.",
+   "how": [
+    "Enter the label and structure indicator.",
+    "Maintain location, organization and whether installation is allowed.",
+    "Save."
+   ],
+   "why": "Gives every maintenance cost and history a place in the plant structure.",
+   "changes": [
+    [
+     "Status",
+     "Master data saved; no posting."
+    ]
+   ],
+   "s": [
+    "X_PMTAS",
+    "X_PMEQ",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "IL03": {
+   "t": "Display functional location",
+   "what": "Displays a functional location: a place in the technical structure where equipment is installed, coded by the structure indicator.",
+   "how": [
+    "Enter the label and structure indicator.",
+    "Read the data and its history.",
+    "Jump to related objects."
+   ],
+   "why": "Gives every maintenance cost and history a place in the plant structure.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "X_PMTAS",
+    "X_PMEQ",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "IQ01": {
+   "t": "Create serial number",
+   "what": "Creates a serial number for one unit of a material, which can be linked to equipment.",
+   "how": [
+    "Enter material and serial number.",
+    "Maintain equipment and stock data.",
+    "Save."
+   ],
+   "why": "Tracks individual units through stock and installation.",
+   "changes": [
+    [
+     "Status",
+     "Master data saved; no posting."
+    ]
+   ],
+   "s": [
+    "X_PMEQ",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "IQ02": {
+   "t": "Change serial number",
+   "what": "Changes a serial number for one unit of a material, which can be linked to equipment.",
+   "how": [
+    "Enter material and serial number.",
+    "Maintain equipment and stock data.",
+    "Save."
+   ],
+   "why": "Tracks individual units through stock and installation.",
+   "changes": [
+    [
+     "Status",
+     "Master data saved; no posting."
+    ]
+   ],
+   "s": [
+    "X_PMEQ",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "IQ03": {
+   "t": "Display serial number",
+   "what": "Displays a serial number for one unit of a material, which can be linked to equipment.",
+   "how": [
+    "Enter material and serial number.",
+    "Read the data and its history.",
+    "Jump to related objects."
+   ],
+   "why": "Tracks individual units through stock and installation.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "X_PMEQ",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "IP01": {
+   "t": "Create maintenance plan",
+   "what": "Creates a maintenance plan: cycle or strategy, scheduling parameters and maintenance items.",
+   "how": [
+    "Choose the plan type (single cycle, strategy or multiple counter).",
+    "Enter cycles or strategy and scheduling parameters.",
+    "Add maintenance items with reference object and task list, then save."
+   ],
+   "why": "Preventive maintenance runs from the plan instead of waiting for breakdowns.",
+   "changes": [
+    [
+     "Status",
+     "Master data saved; no posting."
+    ]
+   ],
+   "s": [
+    "X_PMPLN",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "IP10": {
+   "t": "Schedule maintenance plan",
+   "what": "Starts or continues scheduling: creates call dates and, when due, call objects such as maintenance orders.",
+   "how": [
+    "Enter the plan.",
+    "Choose Start (enter cycle start) or continue scheduling; release, fix or skip calls.",
+    "Save."
+   ],
+   "why": "Turns the plan into dated work.",
+   "changes": [
+    [
+     "Status",
+     "Call dates saved; due calls create orders or notifications."
+    ]
+   ],
+   "s": [
+    "X_PMSCH",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "IP11": {
+   "t": "Maintain maintenance strategies",
+   "what": "Maintains strategies: packages, cycles, hierarchy, scheduling indicator, call horizon and tolerances.",
+   "how": [
+    "Enter or create the strategy.",
+    "Define packages with cycle length, unit and hierarchy.",
+    "Save."
+   ],
+   "why": "One strategy serves many plans with mixed intervals.",
+   "changes": [
+    [
+     "Status",
+     "Master data saved; no posting."
+    ]
+   ],
+   "s": [
+    "X_PMSTR",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "/SCWM/MON": {
+   "t": "Warehouse monitor",
+   "what": "Central monitor for warehouse documents, warehouse tasks and orders, stock and waves; actions can be started from it.",
+   "how": [
+    "Enter the warehouse number.",
+    "Open a node such as documents, stock or waves.",
+    "Select objects and run an action if needed."
+   ],
+   "why": "One place to see and fix what is happening in the warehouse.",
+   "changes": [
+    [
+     "Status",
+     "Display; actions you start change the objects."
+    ]
+   ],
+   "s": [
+    "L_EWMGR",
+    "X_EWWAV",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "/SCWM/PRDI": {
+   "t": "Maintain inbound deliveries",
+   "what": "Processes EWM inbound deliveries: unloading, goods receipt posting and putaway tasks.",
+   "how": [
+    "Select the inbound delivery.",
+    "Post unloading and goods receipt.",
+    "Create putaway warehouse tasks."
+   ],
+   "why": "Goods receipt in EWM posts the material and accounting documents in S/4HANA.",
+   "changes": [
+    [
+     "Stock",
+     "Goods receipt posted in S/4HANA."
+    ],
+    [
+     "GL",
+     "Accounting document from the goods receipt."
+    ]
+   ],
+   "s": [
+    "L_EWMGR",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "/SCWM/PRDO": {
+   "t": "Outbound delivery orders",
+   "what": "Processes outbound delivery orders, the warehouse request for goods issue: picking tasks, then packing, staging and loading.",
+   "how": [
+    "Select the outbound delivery order.",
+    "Create picking warehouse tasks (or let the wave do it).",
+    "Follow up packing, staging, loading and goods issue."
+   ],
+   "why": "Goods issue in EWM is driven by the outbound delivery order.",
+   "changes": [
+    [
+     "Status",
+     "Warehouse tasks and status on the order."
+    ]
+   ],
+   "s": [
+    "X_EWGI",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "/SCWM/TO_CONF": {
+   "t": "Confirm warehouse tasks",
+   "what": "Confirms warehouse tasks, recording that the stock movement (putaway, pick, move) actually happened.",
+   "how": [
+    "Select warehouse tasks or orders.",
+    "Enter actual quantities and bins if they differ.",
+    "Confirm."
+   ],
+   "why": "A task only moves stock in the system when it is confirmed.",
+   "changes": [
+    [
+     "Stock",
+     "Quants move from source to destination bin."
+    ]
+   ],
+   "s": [
+    "L_EWMGR",
+    "X_EWGI",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "/SCWM/WAVE": {
+   "t": "Process waves",
+   "what": "Creates, locks, merges, releases or deletes waves; release can be simulated first.",
+   "how": [
+    "Select waves or create one.",
+    "Simulate the release to see the workload.",
+    "Release: warehouse tasks and orders are created."
+   ],
+   "why": "Creates warehouse tasks 'as early as necessary, but as late as possible'.",
+   "changes": [
+    [
+     "Status",
+     "Wave status; release creates warehouse tasks and orders."
+    ]
+   ],
+   "s": [
+    "X_EWWAV",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "/SCWM/LS01": {
+   "t": "Create storage bins",
+   "what": "Creates a storage bin by hand with storage type, section, bin type and capacity data.",
+   "how": [
+    "Enter warehouse number and bin coordinate.",
+    "Assign storage type and optional attributes.",
+    "Save, then rerun bin sorting for activity areas."
+   ],
+   "why": "Bins can also be generated from a structure template or uploaded; this is the one-by-one way.",
+   "changes": [
+    [
+     "Status",
+     "Master data saved; no posting."
+    ]
+   ],
+   "s": [
+    "X_EWBIN",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
    ]
   }
  },
