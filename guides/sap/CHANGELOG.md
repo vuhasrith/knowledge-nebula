@@ -2,6 +2,11 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 9.11.0 (2026-12-17)
+
+- 9 new scenarios for the last topics without one: setting up the structure for a new legal entity, a demand plan in SAP IBP's Excel add-in, first steps in ABAP Cloud, choosing the path from ECC to S/4HANA, RISE with SAP or SAP GROW, running a project with SAP Activate, a slow report on SAP HANA, switching on Joule, and planning an SAP certification.
+- Every topic on the map, apart from the accounting concept topics, now has at least one scenario. All built from facts and sources already in the guide.
+
 ## 9.10.0 (2026-12-17)
 
 - 9 new scenarios for topics that had none: a user who still lacks authorization after getting a role, finding where a failing Fiori OData call breaks, building a small app the RAP way, an access request with a segregation-of-duties risk, checking custom code for S/4HANA, loading data with the migration cockpit, adding a custom field the clean core way, giving a team a BTP service, and purchase order collaboration on SAP Business Network.

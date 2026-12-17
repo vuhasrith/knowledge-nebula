@@ -1,8 +1,16 @@
 {
  "meta": {
-  "guideVersion": "9.10.0",
+  "guideVersion": "9.11.0",
   "lastUpdated": "2026-12-17",
   "changelog": [
+   {
+    "version": "9.11.0",
+    "date": "2026-12-17",
+    "changes": [
+     "9 new scenarios for the last topics without one: setting up the structure for a new legal entity, a demand plan in SAP IBP's Excel add-in, first steps in ABAP Cloud, choosing the path from ECC to S/4HANA, RISE with SAP or SAP GROW, running a project with SAP Activate, a slow report on SAP HANA, switching on Joule, and planning an SAP certification.",
+     "Every topic on the map, apart from the accounting concept topics, now has at least one scenario. All built from facts and sources already in the guide."
+    ]
+   },
    {
     "version": "9.10.0",
     "date": "2026-12-17",
@@ -751,7 +759,7 @@
    "SAP changes quickly. Always check against SAP Help and the SAP Notes for your release before configuring a real system. Tax rates and legal rules (for example India GST) change by notification, so check the official government source too.",
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
-  "contentVersion": "7.2.0",
+  "contentVersion": "7.3.0",
   "appVersion": "9.8.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
@@ -49054,7 +49062,8 @@
    "id": "glrev",
    "node": "gl",
    "nodes": [
-    "ac-double"
+    "ac-double",
+    "fi"
    ],
    "level": "Core",
    "cur": "INR",
@@ -51614,7 +51623,8 @@
    "id": "alloc",
    "node": "cca",
    "nodes": [
-    "ac-costalloc"
+    "ac-costalloc",
+    "co"
    ],
    "level": "Core",
    "cur": "INR",
@@ -57064,7 +57074,8 @@
    "nodes": [
     "gl",
     "cca",
-    "ap"
+    "ap",
+    "uj"
    ],
    "level": "Core",
    "cur": "INR",
@@ -59024,6 +59035,894 @@
    ],
    "v": [
     "Cloud (SaaS)"
+   ]
+  },
+  {
+   "id": "pathpick",
+   "node": "mig",
+   "nodes": [
+    "ecc",
+    "conv",
+    "greenf",
+    "sdt"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "Choose the path from ECC to S/4HANA",
+   "situation": "A company runs SAP ECC 6.0. The board asks which way to move to S/4HANA and how much time is left.",
+   "steps": [
+    {
+     "t": "Know the clock",
+     "node": "ecc",
+     "what": "Mainstream maintenance ends 31 Dec 2027; optional extended maintenance runs 2028 to the end of 2030; a paid Transition Option bridges 2031 to 2033 for large customers mid-transformation."
+    },
+    {
+     "t": "System conversion",
+     "node": "conv",
+     "what": "Keeps business data, configuration and custom code; usually needs new hardware sized at the start."
+    },
+    {
+     "t": "New implementation",
+     "node": "greenf",
+     "what": "Fit-to-standard and Best Practices scope items; master data and open items come over, legacy stays for history."
+    },
+    {
+     "t": "Selective data transition",
+     "node": "sdt",
+     "what": "Chosen configuration, code and data (for example open items plus a two-year slice); fits consolidation and phased rollouts."
+    }
+   ],
+   "je": [],
+   "sim": {
+    "note": "Nothing posts to the ledger. What matters most to the company?",
+    "inputs": [
+     {
+      "k": "o",
+      "l": "Priority",
+      "v": 0,
+      "opts": [
+       [
+        0,
+        "Keep today's processes, data and custom code"
+       ],
+       [
+        1,
+        "Go back to SAP standard processes"
+       ],
+       [
+        2,
+        "Merge several ERPs or move in phases"
+       ]
+      ]
+     }
+    ],
+    "entries": [
+     {
+      "when": "System conversion (brownfield)",
+      "if": "o==0",
+      "msg": 1,
+      "lines": []
+     },
+     {
+      "when": "New implementation (greenfield): master data and open items only",
+      "if": "o==1",
+      "msg": 1,
+      "lines": []
+     },
+     {
+      "when": "Selective data transition: closed history is not moved and the source must be on a recent release",
+      "if": "o==2",
+      "msg": 1,
+      "lines": []
+     }
+    ]
+   },
+   "changes": [
+    [
+     "Project",
+     "The path decides what data, configuration and code come over."
+    ]
+   ],
+   "errors": [
+    [
+     "Expecting full history in a new implementation",
+     "Only master data and open items come over; legacy stays for history."
+    ]
+   ],
+   "interview": [
+    [
+     "Shell conversion or mix and match: which reuses most existing processes?",
+     "Shell conversion."
+    ],
+    [
+     "When does mainstream maintenance for SAP ECC 6.0 end?",
+     "31 Dec 2027; optional extended maintenance runs 2028 to the end of 2030."
+    ]
+   ],
+   "s": [
+    "SUP",
+    "NBS7",
+    "M_CONV",
+    "M_PATHS",
+    "M_SDT",
+    "M_ACT"
+   ],
+   "v": [
+    "ECC 6.0 → S/4HANA"
+   ]
+  },
+  {
+   "id": "cloudpick",
+   "node": "cloud",
+   "nodes": [
+    "s4hana",
+    "greenf",
+    "conv"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "RISE with SAP or SAP GROW?",
+   "situation": "Two companies want cloud ERP: one already runs SAP ERP, the other has never used SAP.",
+   "steps": [
+    {
+     "t": "Existing SAP customer",
+     "node": "cloud",
+     "what": "RISE with SAP: private edition, greenfield or brownfield; upgrade every 2 years, at least once in 7 years."
+    },
+    {
+     "t": "New customer",
+     "node": "cloud",
+     "what": "SAP GROW: public edition, always greenfield; upgrades every 6 months."
+    }
+   ],
+   "je": [],
+   "sim": {
+    "note": "Nothing posts to the ledger. Which package?",
+    "inputs": [
+     {
+      "k": "o",
+      "l": "Company",
+      "v": 0,
+      "opts": [
+       [
+        0,
+        "Runs SAP ERP and wants to keep its system"
+       ],
+       [
+        1,
+        "New to SAP, wants standard processes"
+       ]
+      ]
+     }
+    ],
+    "entries": [
+     {
+      "when": "RISE with SAP (private edition): brownfield is possible; upgrade at least once in 7 years",
+      "if": "o==0",
+      "msg": 1,
+      "lines": []
+     },
+     {
+      "when": "SAP GROW (public edition): always greenfield, upgrades every 6 months",
+      "if": "o==1",
+      "msg": 1,
+      "lines": []
+     }
+    ]
+   },
+   "changes": [
+    [
+     "Contract",
+     "Which edition, how it is implemented and how often it upgrades."
+    ]
+   ],
+   "errors": [
+    [
+     "Planning a brownfield move into the public edition",
+     "SAP GROW is always greenfield."
+    ]
+   ],
+   "interview": [
+    [
+     "How do RISE with SAP and SAP GROW differ on implementation and upgrades?",
+     "RISE (private edition) can be greenfield or brownfield and upgrades every 2 years, at least once in 7 years. SAP GROW (public edition) is always greenfield and upgrades every 6 months."
+    ]
+   ],
+   "s": [
+    "LRG",
+    "NSAP"
+   ],
+   "v": [
+    "Cloud editions"
+   ]
+  },
+  {
+   "id": "actproj",
+   "node": "activate",
+   "nodes": [
+    "greenf"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "Run an S/4HANA project with SAP Activate",
+   "situation": "You join an S/4HANA project as a finance consultant. The project manager asks you to explain the phases to the business.",
+   "steps": [
+    {
+     "t": "Prepare",
+     "node": "activate",
+     "what": "Scope document, work breakdown structure and project plans."
+    },
+    {
+     "t": "Explore",
+     "node": "activate",
+     "what": "Fit-to-standard workshops: show SAP standard first, log only real gaps in a backlog."
+    },
+    {
+     "t": "Realize",
+     "node": "activate",
+     "what": "Waves of 1 to 3 months made of 2 to 4 week sprints; integration and user acceptance tests."
+    },
+    {
+     "t": "Deploy",
+     "node": "activate",
+     "what": "Cutover on the last weekend before go-live (template in the Roadmap Viewer), then hypercare."
+    },
+    {
+     "t": "Run",
+     "node": "activate",
+     "what": "Operate with SAP's sixteen standards for operations."
+    }
+   ],
+   "je": [],
+   "sim": {
+    "note": "Nothing posts to the ledger. A business user asks for a change. Which phase are you in?",
+    "inputs": [
+     {
+      "k": "o",
+      "l": "Phase",
+      "v": 0,
+      "opts": [
+       [
+        0,
+        "Explore"
+       ],
+       [
+        1,
+        "Realize"
+       ]
+      ]
+     }
+    ],
+    "entries": [
+     {
+      "when": "Show the standard first; log it in the backlog only if the gap justifies its value",
+      "if": "o==0",
+      "msg": 1,
+      "lines": []
+     },
+     {
+      "when": "It goes into the backlog for a later sprint and is tested in integration and user acceptance tests",
+      "if": "o==1",
+      "msg": 1,
+      "lines": []
+     }
+    ]
+   },
+   "changes": [
+    [
+     "Project",
+     "Scope, backlog, sprints, tests and cutover plan."
+    ]
+   ],
+   "errors": [
+    [
+     "Workshops turn into requirement lists",
+     "Fit-to-standard demos standard SAP and logs only gaps that justify value."
+    ]
+   ],
+   "interview": [
+    [
+     "In which phase do fit-to-standard workshops happen?",
+     "Explore."
+    ]
+   ],
+   "s": [
+    "M_ACT"
+   ],
+   "v": [
+    "All releases"
+   ]
+  },
+  {
+   "id": "hanaslow",
+   "node": "hana",
+   "nodes": [
+    "s4hana"
+   ],
+   "level": "Advanced",
+   "cur": "INR",
+   "title": "A report is slow: look at the database side",
+   "situation": "A custom report has become slow. The basis team checks the SAP HANA side on an on-premise system.",
+   "steps": [
+    {
+     "t": "Open SAP HANA cockpit",
+     "node": "hana",
+     "what": "The main web tool to monitor the database; SAP HANA studio is deprecated (SAP Note 2396214)."
+    },
+    {
+     "t": "Run the statement",
+     "node": "hana",
+     "what": "Database explorer runs SQL and browses database objects."
+    },
+    {
+     "t": "Analyse the statement",
+     "node": "hana",
+     "what": "SQL analyzer shows why a statement is slow."
+    }
+   ],
+   "je": [],
+   "sim": {
+    "note": "Nothing posts to the ledger. Which tool?",
+    "inputs": [
+     {
+      "k": "o",
+      "l": "Task",
+      "v": 0,
+      "opts": [
+       [
+        0,
+        "Monitor the database, users and backups"
+       ],
+       [
+        1,
+        "Find why one SQL statement is slow"
+       ],
+       [
+        2,
+        "Run SQL from a script"
+       ]
+      ]
+     }
+    ],
+    "entries": [
+     {
+      "when": "SAP HANA cockpit",
+      "if": "o==0",
+      "msg": 1,
+      "lines": []
+     },
+     {
+      "when": "SQL analyzer",
+      "if": "o==1",
+      "msg": 1,
+      "lines": []
+     },
+     {
+      "when": "hdbsql on the command line",
+      "if": "o==2",
+      "msg": 1,
+      "lines": []
+     }
+    ]
+   },
+   "changes": [
+    [
+     "Database",
+     "Nothing, unless the statement is then tuned."
+    ]
+   ],
+   "errors": [
+    [
+     "Team still uses SAP HANA studio",
+     "It is deprecated; move to SAP HANA cockpit."
+    ]
+   ],
+   "interview": [
+    [
+     "Which tool do you use to administer SAP HANA today?",
+     "SAP HANA cockpit, the main web tool. SAP HANA studio is deprecated (SAP Note 2396214)."
+    ]
+   ],
+   "s": [
+    "L_HANAT"
+   ],
+   "v": [
+    "On-premise"
+   ]
+  },
+  {
+   "id": "jouleon",
+   "node": "joule",
+   "nodes": [
+    "btp",
+    "fiori"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "Switch on Joule for a cloud system",
+   "situation": "A company on a cloud edition wants users to try Joule.",
+   "steps": [
+    {
+     "t": "Activate",
+     "node": "joule",
+     "what": "SAP for Me › Portfolio and Products dashboard: a short guided activation."
+    },
+    {
+     "t": "SAP sets it up",
+     "node": "btp",
+     "what": "SAP BTP, the application integrations, and identity and roles."
+    },
+    {
+     "t": "Users open Joule",
+     "node": "fiori",
+     "what": "Diamond icon, top right of the SAP Fiori launchpad."
+    }
+   ],
+   "je": [],
+   "sim": {
+    "note": "Nothing posts to the ledger. What does the company want Joule to do?",
+    "inputs": [
+     {
+      "k": "o",
+      "l": "Need",
+      "v": 0,
+      "opts": [
+       [
+        0,
+        "Carry out one specific task"
+       ],
+       [
+        1,
+        "Help across a whole domain"
+       ],
+       [
+        2,
+        "A task SAP does not deliver"
+       ]
+      ]
+     }
+    ],
+    "entries": [
+     {
+      "when": "A Joule Agent",
+      "if": "o==0",
+      "msg": 1,
+      "lines": []
+     },
+     {
+      "when": "A Joule Assistant, which orchestrates agents",
+      "if": "o==1",
+      "msg": 1,
+      "lines": []
+     },
+     {
+      "when": "Build and govern a custom agent in Joule Studio",
+      "if": "o==2",
+      "msg": 1,
+      "lines": []
+     }
+    ]
+   },
+   "changes": [
+    [
+     "Cloud system",
+     "Joule available in the launchpad; BTP, integrations, identity and roles set up by SAP."
+    ]
+   ],
+   "errors": [
+    [
+     "No diamond icon",
+     "Joule has not been activated, or the user lacks the role."
+    ]
+   ],
+   "interview": [
+    [
+     "What is the difference between Joule Agents, Joule Assistants and Joule Studio?",
+     "Agents carry out specific tasks, Assistants are domain experts that orchestrate agents, and Joule Studio is where you build and govern custom agents."
+    ]
+   ],
+   "s": [
+    "L_JOULE",
+    "L_JOPEN",
+    "NAI3"
+   ],
+   "v": [
+    "Cloud editions"
+   ]
+  },
+  {
+   "id": "certplan",
+   "node": "career",
+   "nodes": [
+    "activate"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "Plan an SAP certification",
+   "situation": "You have studied the Finance learning path in this guide and want to get certified.",
+   "steps": [
+    {
+     "t": "Pick the role path",
+     "node": "career",
+     "what": "Use the cluster's learning path and Check yourself questions first (the guide's suggestion, not an SAP rule)."
+    },
+    {
+     "t": "Create the account",
+     "node": "career",
+     "what": "SAP Universal ID with two email addresses."
+    },
+    {
+     "t": "Choose how to buy",
+     "node": "career",
+     "what": "Learning Hub: four exam attempts, practice systems and stay-certified assessments. Single exam: two attempts and 10 hours of practice system access."
+    },
+    {
+     "t": "Stay certified",
+     "node": "career",
+     "what": "Valid 12 months; renew through a stay-certified assessment (90-day window)."
+    }
+   ],
+   "je": [],
+   "sim": {
+    "note": "Nothing posts to the ledger. How do you buy the exam?",
+    "inputs": [
+     {
+      "k": "o",
+      "l": "Option",
+      "v": 0,
+      "opts": [
+       [
+        0,
+        "SAP Learning Hub subscription"
+       ],
+       [
+        1,
+        "Single exam"
+       ]
+      ]
+     }
+    ],
+    "entries": [
+     {
+      "when": "Four attempts, practice systems and stay-certified assessments included",
+      "if": "o==0",
+      "msg": 1,
+      "lines": []
+     },
+     {
+      "when": "Two attempts and 10 hours of practice system access, no stay-certified assessments",
+      "if": "o==1",
+      "msg": 1,
+      "lines": []
+     }
+    ]
+   },
+   "changes": [
+    [
+     "You",
+     "A certification valid for 12 months."
+    ]
+   ],
+   "errors": [
+    [
+     "Certification lapses",
+     "Renew within 12 months through the stay-certified assessment."
+    ]
+   ],
+   "interview": [
+    [
+     "How long is an SAP certification valid before it must be renewed?",
+     "12 months from the initial exam, renewed through a stay-certified assessment."
+    ]
+   ],
+   "s": [
+    "M_CERT"
+   ],
+   "v": [
+    "As of 2026-12"
+   ]
+  },
+  {
+   "id": "orgdesign",
+   "node": "ent",
+   "nodes": [
+    "fi",
+    "co",
+    "mm",
+    "sd"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "Set up the structure for a new legal entity",
+   "situation": "The group opens a new company with one factory that sells and buys locally. Finance wants it in the same cost reporting as the rest of the group.",
+   "steps": [
+    {
+     "t": "Company code",
+     "tc": "OX02",
+     "node": "ent",
+     "what": "The legal entity with its own balance sheet; assign it to the company (OX16)."
+    },
+    {
+     "t": "Controlling area",
+     "node": "co",
+     "what": "Join the group's controlling area only if the company code shares its operational chart of accounts and fiscal year variant."
+    },
+    {
+     "t": "Plant and storage location",
+     "node": "mm",
+     "what": "The plant belongs to exactly one company code; every plant needs at least one storage location."
+    },
+    {
+     "t": "Sales and purchasing",
+     "node": "sd",
+     "what": "Sales organisation assigned to the company code (this decides which company code gets the revenue); sales area is mandatory; purchasing organisation central, per company code or per plant."
+    },
+    {
+     "t": "Open posting periods",
+     "tc": "OB52",
+     "node": "fi",
+     "what": "Before the first posting."
+    }
+   ],
+   "je": [],
+   "sim": {
+    "note": "Nothing posts to the ledger. Does the new company code share the group's chart of accounts and fiscal year variant?",
+    "inputs": [
+     {
+      "k": "o",
+      "l": "Shared settings",
+      "v": 1,
+      "opts": [
+       [
+        1,
+        "Yes, both"
+       ],
+       [
+        0,
+        "No"
+       ]
+      ]
+     }
+    ],
+    "entries": [
+     {
+      "when": "It can join the group's controlling area, so costs can be allocated across company codes",
+      "if": "o==1",
+      "msg": 1,
+      "lines": []
+     },
+     {
+      "when": "It cannot join that controlling area: CO needs one period calendar and one operational chart of accounts",
+      "if": "o==0",
+      "msg": 1,
+      "lines": []
+     }
+    ]
+   },
+   "changes": [
+    [
+     "Enterprise structure",
+     "New company code, plant, storage location, sales and purchasing assignments."
+    ]
+   ],
+   "errors": [
+    [
+     "Structure changed after go-live",
+     "Company codes, controlling area and operating concern are very hard to change once there are postings: design first."
+    ],
+    [
+     "Profitability not comparable",
+     "You cannot report across operating concerns, so most groups use one."
+    ]
+   ],
+   "interview": [
+    [
+     "Why must company codes in one controlling area share a fiscal year variant?",
+     "Because costs are allocated across them period by period; CO needs one period calendar. They must also share the operational chart of accounts."
+    ]
+   ],
+   "s": [
+    "LORG",
+    "UGL1",
+    "LCCCR",
+    "LCCA_MC",
+    "LOPC",
+    "LPLANT",
+    "NSD"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  {
+   "id": "ibpplan",
+   "node": "ibp",
+   "nodes": [
+    "pp",
+    "mm"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "A planner updates the demand plan in Excel",
+   "situation": "A demand planner wants to adjust next quarter's forecast in Excel and see the effect before saving.",
+   "steps": [
+    {
+     "t": "Connect",
+     "node": "ibp",
+     "what": "SAP IBP tab › Log On Connection › Connection Manager: server URL, user and planning area; user settings (currency, unit, time zone) are per connection."
+    },
+    {
+     "t": "Open a planning view",
+     "node": "ibp",
+     "what": "New View › From Template; reusable Planning Filters narrow the data."
+    },
+    {
+     "t": "Change and simulate",
+     "node": "ibp",
+     "what": "Simulate shows the effect without saving; Refresh reloads."
+    },
+    {
+     "t": "Save and run the algorithms",
+     "node": "ibp",
+     "what": "Save Data, then run or schedule planning algorithms in Application Jobs."
+    }
+   ],
+   "je": [],
+   "sim": {
+    "note": "Nothing posts to the ledger. What does the planner press?",
+    "inputs": [
+     {
+      "k": "o",
+      "l": "Action",
+      "v": 0,
+      "opts": [
+       [
+        0,
+        "Simulate"
+       ],
+       [
+        1,
+        "Save Data"
+       ]
+      ]
+     }
+    ],
+    "entries": [
+     {
+      "when": "See the effect of the change without saving it",
+      "if": "o==0",
+      "msg": 1,
+      "lines": []
+     },
+     {
+      "when": "The change is saved to the plan for everyone",
+      "if": "o==1",
+      "msg": 1,
+      "lines": []
+     }
+    ]
+   },
+   "changes": [
+    [
+     "IBP",
+     "Demand plan values in the planning area."
+    ]
+   ],
+   "errors": [
+    [
+     "Numbers in an unexpected currency",
+     "User settings are per connection; check them for this connection."
+    ]
+   ],
+   "interview": [
+    [
+     "Name the planning steps SAP IBP covers.",
+     "Demand, inventory, supply, sales and operations planning, and response and monitoring."
+    ]
+   ],
+   "s": [
+    "LIBP",
+    "L_IBPX"
+   ],
+   "v": [
+    "Cloud (SaaS)"
+   ]
+  },
+  {
+   "id": "abapcloud",
+   "node": "abapc",
+   "nodes": [
+    "btp",
+    "rap",
+    "clean"
+   ],
+   "level": "Advanced",
+   "cur": "INR",
+   "title": "First steps in ABAP Cloud on SAP BTP",
+   "situation": "A classic ABAP developer starts on the SAP BTP ABAP environment and tries to read table MARA as usual.",
+   "steps": [
+    {
+     "t": "Create the environment and a service key",
+     "node": "btp",
+     "what": "SAP BTP cockpit › Instances and Subscriptions; the service key (JSON) is what ADT logs on with."
+    },
+    {
+     "t": "Connect Eclipse",
+     "node": "abapc",
+     "what": "ADT › File › New › ABAP Cloud Project with the service key."
+    },
+    {
+     "t": "Follow the ABAP Cloud rules",
+     "node": "abapc",
+     "what": "Released APIs only, no modifications, no Dynpros, no direct SELECTs on SAP tables; compiler, runtime and ATC enforce them."
+    },
+    {
+     "t": "Build with CDS and RAP",
+     "node": "rap",
+     "what": "Use released CDS views or APIs and build the app with RAP and Fiori."
+    }
+   ],
+   "je": [],
+   "sim": {
+    "note": "Nothing posts to the ledger. How does the code read material data?",
+    "inputs": [
+     {
+      "k": "o",
+      "l": "Code",
+      "v": 0,
+      "opts": [
+       [
+        0,
+        "SELECT directly from MARA"
+       ],
+       [
+        1,
+        "A released CDS view or API"
+       ]
+      ]
+     }
+    ],
+    "entries": [
+     {
+      "when": "Not allowed in ABAP for Cloud Development: the checks reject it",
+      "if": "o==0",
+      "msg": 1,
+      "lines": []
+     },
+     {
+      "when": "Allowed: released objects are stable across upgrades",
+      "if": "o==1",
+      "msg": 1,
+      "lines": []
+     }
+    ]
+   },
+   "changes": [
+    [
+     "Development",
+     "ABAP Cloud objects in ADT."
+    ]
+   ],
+   "errors": [
+    [
+     "Cannot find SE38 or SE80",
+     "ABAP Cloud is developed only in ABAP Development Tools for Eclipse."
+    ]
+   ],
+   "interview": [
+    [
+     "Can you SELECT directly from table MARA in ABAP Cloud?",
+     "No. Direct reads of SAP tables are not allowed; use released CDS views or APIs."
+    ]
+   ],
+   "s": [
+    "LABAP",
+    "L_ABAPC",
+    "L_ADTC"
+   ],
+   "v": [
+    "SAP BTP (cloud)",
+    "S/4HANA Cloud"
    ]
   }
  ],
