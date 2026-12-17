@@ -2,6 +2,12 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 9.18.0 (2026-12-17)
+
+- Controlling deepened (first module of the 'beyond Finance' work): planning (plan categories, ACDOCP, plan sequence, classic vs SAC), statistical key figures, activity type categories, indirect allocation, cost component structure, periodic costs and manufacturing period-end order, profitability segments and characteristic derivation.
+- 15 new Run steps with T-code cards (KB31N, KP26, KSPI, KSB1, KO8G, KGI2, KKAO, KKS2, CO88, KK87, CK74N, KKPAN, CKR1, KEDR, KE30) and 3 app steps; 2 new setup steps; 14 new quiz questions.
+- New sources: four SAP Learning lessons (planning setup, cost component split, derivation strategy, periodic costs).
+
 ## 9.17.1 (2026-12-17)
 
 - T-code index: long T-codes (for example FAA_CLOSE_FISC_YEARS, ACEPOSTINGRUN) no longer overlap their description; they wrap inside a wider code column, at underscores where possible.

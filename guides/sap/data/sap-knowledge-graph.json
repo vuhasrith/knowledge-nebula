@@ -1,8 +1,17 @@
 {
  "meta": {
-  "guideVersion": "9.17.1",
+  "guideVersion": "9.18.0",
   "lastUpdated": "2026-12-17",
   "changelog": [
+   {
+    "version": "9.18.0",
+    "date": "2026-12-17",
+    "changes": [
+     "Controlling deepened (first module of the 'beyond Finance' work): planning (plan categories, ACDOCP, plan sequence, classic vs SAC), statistical key figures, activity type categories, indirect allocation, cost component structure, periodic costs and manufacturing period-end order, profitability segments and characteristic derivation.",
+     "15 new Run steps with T-code cards (KB31N, KP26, KSPI, KSB1, KO8G, KGI2, KKAO, KKS2, CO88, KK87, CK74N, KKPAN, CKR1, KEDR, KE30) and 3 app steps; 2 new setup steps; 14 new quiz questions.",
+     "New sources: four SAP Learning lessons (planning setup, cost component split, derivation strategy, periodic costs)."
+    ]
+   },
    {
     "version": "9.17.1",
     "date": "2026-12-17",
@@ -817,7 +826,7 @@
    "SAP changes quickly. Always check against SAP Help and the SAP Notes for your release before configuring a real system. Tax rates and legal rules (for example India GST) change by notification, so check the official government source too.",
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
-  "contentVersion": "7.8.0",
+  "contentVersion": "7.9.0",
   "appVersion": "9.17.1",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
@@ -3938,6 +3947,30 @@
    "label": "SAP Online Tutorials: How to maintain activity control key",
    "url": "https://www.saponlinetutorials.com/?p=7339",
    "tier": 4,
+   "checked": "2026-12-17"
+  },
+  "X_CCPLN": {
+   "label": "SAP Learning: Implementing Planning for Cost Centers",
+   "url": "https://learning.sap.com/courses/configuring-cost-center-accounting/implementing-planning-for-cost-centers_c3aaf983-c275-48a3-92e6-ba0d9bd6ea3f",
+   "tier": 2,
+   "checked": "2026-12-17"
+  },
+  "X_CCS": {
+   "label": "SAP Learning: Explaining the Cost Component Split",
+   "url": "https://learning.sap.com/courses/product-cost-planning-in-sap-s-4hana/explaining-the-cost-component-split",
+   "tier": 2,
+   "checked": "2026-12-17"
+  },
+  "X_DERIV": {
+   "label": "SAP Learning: Defining a Derivation Strategy",
+   "url": "https://learning.sap.com/courses/profitability-analysis-in-sap-s-4hana/defining-a-derivation-strategy",
+   "tier": 2,
+   "checked": "2026-12-17"
+  },
+  "X_PERCO": {
+   "label": "SAP Learning: Using Periodic Costs for Manufacturing Orders",
+   "url": "https://learning.sap.com/courses/cost-object-controlling-in-sap-s-4hana/using-periodic-costs-for-manufacturing-orders",
+   "tier": 2,
    "checked": "2026-12-17"
   }
  },
@@ -13630,6 +13663,20 @@
        "LMGA",
        "LUJ"
       ]
+     ],
+     [
+      "Plan data",
+      "Plan values sit in ACDOCP, plan cost rates in ACCOSTRATE and statistical key figures in FINSSKF; actuals stay in ACDOCA.",
+      [
+       "X_CCPLN"
+      ]
+     ],
+     [
+      "Plan categories",
+      "Every plan is saved under a plan category (for example PLN, BUDGET01, BUDGET02). ACT01 is reserved for actual data.",
+      [
+       "X_CCPLN"
+      ]
      ]
     ],
     "change": {
@@ -13724,6 +13771,23 @@
         ]
        ]
       ]
+     },
+     {
+      "g": "Planning",
+      "rows": [
+       [
+        "Maintain category for planning",
+        "Controlling > General Controlling > Planning > Maintain Category for Planning",
+        "",
+        "Defines the plan categories (such as PLN or BUDGET01) that planning apps and SAP Analytics Cloud save plan data under.",
+        [
+         "On-premise & private (IMG)"
+        ],
+        [
+         "X_CCPLN"
+        ]
+       ]
+      ]
      }
     ],
     "arch": [
@@ -13757,6 +13821,16 @@
        "S/4HANA (all)"
       ],
       "c": "medium"
+     },
+     {
+      "t": "SAP Analytics Cloud is the recommended planning tool; plan data flows back into ACDOCP through APIs. The classic planning transactions (KP06, KP26, KSPI) are not recommended, and KSPI is not supported with universal parallel accounting.",
+      "s": [
+       "X_CCPLN"
+      ],
+      "v": [
+       "S/4HANA (all)"
+      ],
+      "c": "medium"
      }
     ],
     "quiz": [
@@ -13773,6 +13847,20 @@
       "Sets default account assignments, such as a cost center for a cost account.",
       [
        "NCLR"
+      ]
+     ],
+     [
+      "Which table holds plan data in S/4HANA?",
+      "ACDOCP. Actual data stays in ACDOCA, plan cost rates in ACCOSTRATE.",
+      [
+       "X_CCPLN"
+      ]
+     ],
+     [
+      "What is a plan category?",
+      "The label plan data is saved under, such as PLN or BUDGET01; it is set up in Maintain Category for Planning.",
+      [
+       "X_CCPLN"
       ]
      ]
     ],
@@ -14001,6 +14089,36 @@
       [
        "LOKKP"
       ]
+     ],
+     [
+      "Activity type category",
+      "Controls whether and how an activity is recorded and allocated. Direct allocation values it at the plan price; category 2 or 3 is used for indirect allocation.",
+      [
+       "LCCMD",
+       "LCCPEC"
+      ]
+     ],
+     [
+      "Statistical key figures",
+      "Non-money values (employees, square metres) used as allocation bases. Fixed values carry forward to later periods; totals values are entered per period.",
+      [
+       "LCCMD",
+       "LCCPEC"
+      ]
+     ],
+     [
+      "Indirect activity allocation",
+      "Charges an activity whose quantity is not recorded directly, using a cycle; the sender quantity is spread to receivers by a tracing factor.",
+      [
+       "LCCPEC"
+      ]
+     ],
+     [
+      "Plan sequence",
+      "Import financial plan data, plan cost rates, plan statistical key figures, plan activities, then run plan assessments.",
+      [
+       "X_CCPLN"
+      ]
      ]
     ],
     "where": [
@@ -14086,6 +14204,77 @@
       ],
       [
        "BBP"
+      ]
+     ],
+     [
+      "Import financial plan data (CSV upload)",
+      "",
+      "Import Financial Plan Data (F1711)",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "X_CCPLN",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Import statistical key figure plan data",
+      "",
+      "Import Statistical Key Figures Plan Data (F3779)",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "X_CCPLN",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Enter actual statistical key figures",
+      "KB31N",
+      "Manage Statistical Key Figure Values (F3915)",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "LCCMD",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Plan prices for activity types (classic)",
+      "KP26",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "X_CCPLN",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Plan price calculation (classic)",
+      "KSPI",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "X_CCPLN",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Cost center actual line items",
+      "KSB1",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "H_FAL"
       ]
      ]
     ],
@@ -14174,6 +14363,26 @@
        "S/4HANA (all)"
       ],
       "c": "medium"
+     },
+     {
+      "t": "Keep plan and actual cycles separate; set the iteration indicator when senders also receive from each other in the same cycle.",
+      "s": [
+       "LCCPEC"
+      ],
+      "v": [
+       "S/4HANA (all)"
+      ],
+      "c": "medium"
+     },
+     {
+      "t": "Periods are locked by controlling area, fiscal year and version, so closed periods take no more CO postings.",
+      "s": [
+       "LCCPEC"
+      ],
+      "v": [
+       "S/4HANA (all)"
+      ],
+      "c": "medium"
      }
     ],
     "quiz": [
@@ -14196,6 +14405,35 @@
       "No; settlement is optional, so an order can keep a balance.",
       [
        "LIO2"
+      ]
+     ],
+     [
+      "What is the difference between a fixed-value and a totals-value statistical key figure?",
+      "A fixed value carries forward to later periods (the year total is the average); a totals value is entered each period (the year total is the sum).",
+      [
+       "LCCMD",
+       "LCCPEC"
+      ]
+     ],
+     [
+      "Which cost element category does indirect activity allocation post on?",
+      "Category 43, the same as direct activity allocation.",
+      [
+       "LCCPEC"
+      ]
+     ],
+     [
+      "Can distribution move secondary costs?",
+      "No. Distribution moves primary costs only and keeps the original cost element; assessment moves primary and secondary costs.",
+      [
+       "LCCPEC"
+      ]
+     ],
+     [
+      "What order do you plan cost centers in?",
+      "Financial plan data, cost rates, statistical key figures, activities, then plan assessments.",
+      [
+       "X_CCPLN"
       ]
      ]
     ],
@@ -14734,6 +14972,34 @@
       [
        "LPCP"
       ]
+     ],
+     [
+      "Cost component structure",
+      "Groups a cost estimate into up to 40 cost components (120 cost fields) such as material, labour and overhead; costs keep their components as they roll up a multilevel BOM.",
+      [
+       "X_CCS"
+      ]
+     ],
+     [
+      "Main and auxiliary split",
+      "Only the main cost component split updates the material master's standard price; an auxiliary split is statistical, for example for profitability analysis.",
+      [
+       "X_CCS"
+      ]
+     ],
+     [
+      "Periodic costs",
+      "Overhead from a costing sheet, process costs from template allocation and revaluation at actual prices, charged to manufacturing orders at period end.",
+      [
+       "X_PERCO"
+      ]
+     ],
+     [
+      "Period-end order for manufacturing orders",
+      "Template allocation, revaluation at actual prices, overhead, preliminary settlement of co-products, WIP, target costs and variances, then settlement.",
+      [
+       "X_PERCO"
+      ]
      ]
     ],
     "where": [
@@ -14790,6 +15056,103 @@
       ],
       [
        "LAAD2"
+      ]
+     ],
+     [
+      "Overhead calculation on orders",
+      "KGI2",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "X_PERCO",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Work in process (collective)",
+      "KKAO",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "LWIP",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Variance calculation (single order)",
+      "KKS2",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "LVAR",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Settle manufacturing orders (collective)",
+      "CO88",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "LSETL",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Settle product cost collectors",
+      "KK87",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "LSETL",
+       "LCOC",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Additive costs for a cost estimate",
+      "CK74N",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "LCV",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Unit cost estimate without quantity structure",
+      "KKPAN",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "LCV",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Reorganize cost estimates",
+      "CKR1",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "LCV",
+       "H_FAL"
       ]
      ]
     ],
@@ -14927,6 +15290,26 @@
        "S/4HANA (all)"
       ],
       "c": "medium"
+     },
+     {
+      "t": "Standard cost estimates use one cost component structure per company code; costing variants with the same costing type and valuation variant must share it.",
+      "s": [
+       "X_CCS"
+      ],
+      "v": [
+       "S/4HANA (all)"
+      ],
+      "c": "medium"
+     },
+     {
+      "t": "Settlement of manufacturing orders posts to the universal journal and the Material Ledger, which is mandatory.",
+      "s": [
+       "X_PERCO"
+      ],
+      "v": [
+       "S/4HANA (all)"
+      ],
+      "c": "medium"
      }
     ],
     "quiz": [
@@ -14949,6 +15332,35 @@
       "Costs on unfinished orders, valued at period end via results analysis categories and posted to balance sheet and P&L accounts.",
       [
        "LWIP"
+      ]
+     ],
+     [
+      "How many cost components can a cost component structure have?",
+      "Up to 40 (120 cost fields); full-cost components use a second field for fixed costs.",
+      [
+       "X_CCS"
+      ]
+     ],
+     [
+      "Which cost component split updates the standard price?",
+      "Only the main split; the auxiliary split is statistical.",
+      [
+       "X_CCS"
+      ]
+     ],
+     [
+      "In what order do manufacturing order period-end steps run?",
+      "Template allocation, revaluation at actual prices, overhead, preliminary co-product settlement, WIP, variances, settlement.",
+      [
+       "X_PERCO"
+      ]
+     ],
+     [
+      "Where do overhead rates for orders come from?",
+      "The costing sheet: base, overhead rate and credit object.",
+      [
+       "X_PERCO",
+       "LCCPEC"
       ]
      ]
     ],
@@ -15189,6 +15601,20 @@
        "K_3803037",
        "FAL"
       ]
+     ],
+     [
+      "Profitability segment",
+      "The combination of characteristic values on a transaction (customer, product, region...). It is the account assignment object of profitability analysis.",
+      [
+       "X_DERIV"
+      ]
+     ],
+     [
+      "Characteristic derivation",
+      "A strategy of ordered steps fills characteristics the transaction does not carry: table lookups (for example country from KNA1), derivation rules, move and clear, fixed values, hierarchies.",
+      [
+       "X_DERIV"
+      ]
      ]
     ],
     "change": {
@@ -15225,6 +15651,40 @@
       ],
       [
        "LMA2"
+      ]
+     ],
+     [
+      "Edit the derivation strategy",
+      "KEDR",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "X_DERIV",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Margin Analysis line items",
+      "",
+      "Display Line Items - Margin Analysis (F4818)",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "Market segment actuals report",
+      "KE30",
+      "Market Segments - Actuals (F0943)",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "H_FAL"
       ]
      ]
     ],
@@ -15289,6 +15749,23 @@
         ]
        ]
       ]
+     },
+     {
+      "g": "Derivation",
+      "rows": [
+       [
+        "Activate derivation for items without profitability segment",
+        "Controlling > Profitability Analysis > Master Data > Activate Derivation for Items without Profitability Segment",
+        "",
+        "Lets the system derive characteristics for journal entry lines posted to cost centers, orders or WBS elements, when Margin Analysis is active.",
+        [
+         "On-premise & private (IMG)"
+        ],
+        [
+         "X_DERIV"
+        ]
+       ]
+      ]
      }
     ],
     "arch": [
@@ -15323,6 +15800,16 @@
        "S/4HANA 1809+"
       ],
       "c": "medium"
+     },
+     {
+      "t": "Derivation steps run in sequence; a step that needs another characteristic must come after the step that derives it. The dummy profit center is usually the last step.",
+      "s": [
+       "X_DERIV"
+      ],
+      "v": [
+       "S/4HANA (all)"
+      ],
+      "c": "medium"
      }
     ],
     "quiz": [
@@ -15346,6 +15833,27 @@
       "Yes, SAP recommends the Custom Fields app.",
       [
        "LOPC"
+      ]
+     ],
+     [
+      "What is a profitability segment?",
+      "The combination of characteristic values on a transaction; the account assignment object of profitability analysis.",
+      [
+       "X_DERIV"
+      ]
+     ],
+     [
+      "What happens if derivation finds no value?",
+      "The characteristic stays blank (unassigned) unless the step is set to raise an error.",
+      [
+       "X_DERIV"
+      ]
+     ],
+     [
+      "Name three derivation step types.",
+      "Table lookup, derivation rule, move and clear (also fixed values and hierarchies).",
+      [
+       "X_DERIV"
       ]
      ]
     ],
@@ -34420,6 +34928,18 @@
        "H_KO88",
        "NPA"
       ]
+     ],
+     [
+      "Settle many internal orders at once",
+      "KO8G",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "LIO2",
+       "H_FAL"
+      ]
      ]
     ],
     "quiz": [
@@ -34444,10 +34964,30 @@
       [
        "L_IOBUD"
       ]
+     ],
+     [
+      "Which transaction settles many internal orders in one run?",
+      "KO8G (single order: KO88).",
+      [
+       "LIO2",
+       "H_FAL"
+      ]
      ]
     ],
     "cat": [
      "CO-OM-OPA"
+    ],
+    "arch": [
+     {
+      "t": "Order settlement to another CO object stays inside Controlling; settlement to an asset or G/L account also creates a financial accounting document.",
+      "s": [
+       "LIO2"
+      ],
+      "v": [
+       "S/4HANA (all)"
+      ],
+      "c": "medium"
+     }
     ]
    }
   },
@@ -48530,6 +49070,384 @@
    "v": [
     "SAP BW/4HANA"
    ]
+  },
+  "KB31N": {
+   "t": "Enter statistical key figures",
+   "what": "Posts statistical key figure values, such as headcount or floor space, to cost centers or other objects for a period.",
+   "how": [
+    "Enter the posting date and the statistical key figure.",
+    "Enter the receiver objects and the quantity for each.",
+    "Post."
+   ],
+   "why": "Allocation cycles use these values as tracing factors, for example rent shared by square metres.",
+   "changes": [
+    [
+     "CO",
+     "A statistical quantity on the object; no money amount and no G/L posting."
+    ]
+   ],
+   "s": [
+    "LCCMD",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "pre": "Statistical key figure defined as fixed value or totals value.",
+   "ed": "Fiori: Manage Statistical Key Figure Values (F3915)."
+  },
+  "KP26": {
+   "t": "Plan activity prices (classic)",
+   "what": "Classic planning screen for activity type prices per cost center and period.",
+   "how": [
+    "Enter version, periods, fiscal year and cost center.",
+    "Enter the planned price per activity type.",
+    "Save."
+   ],
+   "why": "Plan prices value direct activity allocations.",
+   "changes": [
+    [
+     "CO",
+     "Plan prices stored for the version; no actual posting."
+    ]
+   ],
+   "s": [
+    "X_CCPLN",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "ed": "SAP recommends the Manage Cost Rates – Plan app or SAP Analytics Cloud instead; KP26 is a legacy transaction."
+  },
+  "KSPI": {
+   "t": "Plan price calculation (classic)",
+   "what": "Calculates plan activity prices from the planned costs and planned activity quantities of cost centers.",
+   "how": [
+    "Enter version, periods and fiscal year.",
+    "Select the cost centers or a group.",
+    "Run as a test first, read the log, then run for real."
+   ],
+   "why": "Gives a cost rate that recovers the planned cost when no manual price is set.",
+   "changes": [
+    [
+     "CO",
+     "Calculated plan prices stored for the version."
+    ]
+   ],
+   "s": [
+    "X_CCPLN",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "ed": "Legacy: not recommended, and not supported with universal parallel accounting."
+  },
+  "KSB1": {
+   "t": "Cost center actual line items",
+   "what": "Lists actual cost line items posted to cost centers.",
+   "how": [
+    "Enter the cost centers or a group, cost elements and the posting period.",
+    "Run the report and change the layout as needed.",
+    "Drill down to the source document."
+   ],
+   "why": "Answers which postings make up a cost center's actual costs.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "KO8G": {
+   "t": "Actual settlement: internal orders (collective)",
+   "what": "Settles the costs on many internal orders at once to the receivers in their settlement rules.",
+   "how": [
+    "Enter a selection variant for the orders, settlement period and fiscal year.",
+    "Choose the processing type.",
+    "Run as a test first, read the log, then run for real."
+   ],
+   "why": "Month-end: settling orders one by one with KO88 does not scale.",
+   "changes": [
+    [
+     "CO",
+     "Orders credited and receivers debited on the settlement cost element."
+    ],
+    [
+     "GL",
+     "External receivers (asset, G/L account) get a financial accounting document."
+    ]
+   ],
+   "s": [
+    "LIO2",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "pre": "Settlement rules on the orders; period open.",
+   "undo": "Reverse the settlement run, then settle again."
+  },
+  "KGI2": {
+   "t": "Overhead calculation: orders (actual)",
+   "what": "Applies overhead to orders with the costing sheet: a base (for example material cost), an overhead rate and a credit object.",
+   "how": [
+    "Enter plant or order selection, period and fiscal year.",
+    "Run as a test first, read the log, then run for real.",
+    "Check the overhead amounts per order."
+   ],
+   "why": "Production orders carry their share of indirect costs before WIP and variances are calculated.",
+   "changes": [
+    [
+     "CO",
+     "Orders debited and the credit object (usually a cost center) credited on an overhead cost element."
+    ]
+   ],
+   "s": [
+    "X_PERCO",
+    "LCCPEC",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "pre": "Costing sheet on the order (via the costing variant or order type); period open.",
+   "undo": "Run the calculation again after correcting; it adjusts earlier results."
+  },
+  "KKAO": {
+   "t": "Work in process (collective)",
+   "what": "Calculates work in process for many orders that are not yet fully delivered, using results analysis.",
+   "how": [
+    "Enter plant, period and results analysis version.",
+    "Run as a test first, read the log, then run for real.",
+    "Settlement later posts the WIP to the balance sheet."
+   ],
+   "why": "Unfinished production must sit as an asset at month end, not as expense.",
+   "changes": [
+    [
+     "Status",
+     "WIP values stored on the orders; settlement posts them to Financial Accounting."
+    ]
+   ],
+   "s": [
+    "LWIP",
+    "X_PERCO",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "pre": "Overhead and periodic costs posted first; results analysis key on the orders."
+  },
+  "KKS2": {
+   "t": "Variance calculation (single order)",
+   "what": "Calculates target against actual cost for one manufacturing order and splits the difference into variance categories.",
+   "how": [
+    "Enter the order, period and target cost version.",
+    "Run as a test first, read the log, then run for real.",
+    "Read the variance categories."
+   ],
+   "why": "Explains one order's cost overrun before it settles.",
+   "changes": [
+    [
+     "Status",
+     "Variance results stored on the order; nothing posts until settlement."
+    ]
+   ],
+   "s": [
+    "LVAR",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "pre": "Order delivered or technically complete; WIP calculated first."
+  },
+  "CO88": {
+   "t": "Settle orders (collective)",
+   "what": "Settles manufacturing orders for a plant and period: WIP, variances and other costs go to their receivers.",
+   "how": [
+    "Enter plant, settlement period and fiscal year.",
+    "Run as a test first, read the log, then run for real.",
+    "Check the settled amounts per order."
+   ],
+   "why": "Final step of the manufacturing period-end: production variances reach the P&L and the Material Ledger.",
+   "changes": [
+    [
+     "CO",
+     "Orders credited."
+    ],
+    [
+     "GL",
+     "WIP and variances post to Financial Accounting in the universal journal."
+    ],
+    [
+     "Stock",
+     "With price control S, variances update the Material Ledger."
+    ]
+   ],
+   "s": [
+    "LSETL",
+    "X_PERCO",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "pre": "Overhead, WIP and variances calculated; settlement rule on the orders.",
+   "undo": "Reverse the settlement, correct, then settle again."
+  },
+  "KK87": {
+   "t": "Settle product cost collectors",
+   "what": "Settles product cost collectors (cost object by period): WIP and variances to their receivers.",
+   "how": [
+    "Enter plant, settlement period and fiscal year.",
+    "Run as a test first, read the log, then run for real.",
+    "Check the settled amounts."
+   ],
+   "why": "Repetitive or period-based production uses a product cost collector instead of an order.",
+   "changes": [
+    [
+     "CO",
+     "Product cost collectors credited."
+    ],
+    [
+     "GL",
+     "WIP and variances post to Financial Accounting."
+    ]
+   ],
+   "s": [
+    "LSETL",
+    "LCOC",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "pre": "WIP and variances calculated for the period."
+  },
+  "CK74N": {
+   "t": "Create additive costs",
+   "what": "Adds manual cost items, such as freight or packaging, to a material's cost estimate.",
+   "how": [
+    "Enter material, plant and costing variant.",
+    "Enter the extra cost items.",
+    "Save; the next cost estimate includes them."
+   ],
+   "why": "Some costs are not in the BOM or routing but still belong in the product cost.",
+   "changes": [
+    [
+     "Status",
+     "Additive cost estimate saved; no posting."
+    ]
+   ],
+   "s": [
+    "LCV",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "KKPAN": {
+   "t": "Unit cost estimate (single)",
+   "what": "Builds a cost estimate by hand, without a BOM or routing, item by item.",
+   "how": [
+    "Enter material, plant and costing variant.",
+    "Enter the items: materials, activities, variable items.",
+    "Save the estimate."
+   ],
+   "why": "Useful for new products before master data exists.",
+   "changes": [
+    [
+     "Status",
+     "Cost estimate saved; no posting."
+    ]
+   ],
+   "s": [
+    "LCV",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "CKR1": {
+   "t": "Reorganize cost estimates",
+   "what": "Deletes old cost estimates that are no longer needed.",
+   "how": [
+    "Select the cost estimates (material, plant, costing variant, dates).",
+    "Run as a test first, read the log, then run for real.",
+    "Delete for real."
+   ],
+   "why": "Keeps the cost estimate list clean; released estimates in use should not be removed.",
+   "changes": [
+    [
+     "Status",
+     "Cost estimates deleted; no posting."
+    ]
+   ],
+   "s": [
+    "LCV",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "KEDR": {
+   "t": "Edit derivation strategy",
+   "what": "Maintains the steps that derive profitability characteristics for each operating concern.",
+   "how": [
+    "Enter the operating concern.",
+    "Add or change steps: table lookup, derivation rule, move/clear; keep dependent steps after their source.",
+    "Save and test the strategy."
+   ],
+   "why": "If derivation cannot find a value, the characteristic stays unassigned and margin reports lose detail.",
+   "changes": [
+    [
+     "Status",
+     "Customising setting; no business posting."
+    ]
+   ],
+   "s": [
+    "X_DERIV",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "ed": "The system creates a standard strategy per operating concern; you extend it."
+  },
+  "KE30": {
+   "t": "Run profitability report",
+   "what": "Runs profitability reports on market segments: revenue, cost of sales and margin by characteristic.",
+   "how": [
+    "Choose the report.",
+    "Enter selection values such as period and characteristics.",
+    "Drill down by characteristic."
+   ],
+   "why": "Answers which customers, products or regions earn the margin.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "ed": "Fiori: Market Segments – Actuals (F0943) and related reports."
   }
  },
  "scenarios": [
