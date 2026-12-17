@@ -23,3 +23,14 @@ test('phone: every galaxy on the Nebula home has a visible name', async ({ page 
   const hidden = await page.evaluate(() => [...document.querySelectorAll('#labels .cl, #labels > *')].filter((e) => /study guide|Atlas/.test(e.textContent) && getComputedStyle(e).display === 'none').map((e) => e.textContent));
   expect(hidden).toEqual([]);
 });
+for (const vp of [{ width: 360, height: 740 }, { width: 1200, height: 800 }]) {
+  test(`T-code index: long codes stay inside their column (${vp.width}px)`, async ({ page }) => {
+    await page.setViewportSize(vp);
+    await page.goto(url('guides/sap/index.html'));
+    await page.click('#tixbtn');
+    await page.fill('#tixq', 'ACE');
+    await page.waitForTimeout(300);
+    const bad = await page.evaluate(() => [...document.querySelectorAll('#tixl li')].filter((li) => { const b = li.querySelector('button.tc'), d = li.querySelector('.d'); return b && d && b.getBoundingClientRect().right > d.getBoundingClientRect().left + 1; }).map((li) => li.textContent.slice(0, 30)));
+    expect(bad).toEqual([]);
+  });
+}

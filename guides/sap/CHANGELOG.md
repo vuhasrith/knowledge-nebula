@@ -2,6 +2,10 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 9.17.1 (2026-12-17)
+
+- T-code index: long T-codes (for example FAA_CLOSE_FISC_YEARS, ACEPOSTINGRUN) no longer overlap their description; they wrap inside a wider code column, at underscores where possible.
+
 ## 9.17.0 (2026-12-17)
 
 - All 250 'Why' explanations in interview practice were read against the model answer and the guide's sources. 206 are fully supported by facts the guide already sources: they now show those sources and lose the unverified badge.
