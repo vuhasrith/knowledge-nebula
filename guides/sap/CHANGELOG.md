@@ -2,6 +2,12 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 9.4.0 (2026-12-17)
+
+- Interview practice now uses FSRS spaced repetition. After you check an answer, rate it Again, Hard, Good or Easy; each button shows when the question will come back. Questions come back just before you are likely to forget them, with the weakest ones first.
+- Set your interview date to see how much you are likely to remember on that day and how many questions need a refresh before then.
+- Your earlier progress carries over, and the page keeps an untouched copy of it in this browser.
+
 ## 9.3.0 (2026-12-17)
 
 - Easier with a keyboard or screen reader: windows such as About, Settings and the T-code index take the focus when they open, keep Tab inside, and give focus back when they close. Escape closes Settings and About even from a field. Some button names now match what the button shows.

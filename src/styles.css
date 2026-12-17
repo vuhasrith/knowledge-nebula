@@ -317,7 +317,7 @@ body.v3 #stage{background:#0b1424}
 #jcard .speed{font-size:13px}
 .jl button[data-learn]{border-left:5px solid var(--cc)}
 .ivf{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}.ivf label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:var(--mute)}
-.ivbx{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:0 0 14px}.ivbx span{background:var(--soft);border-radius:10px;padding:6px 8px;font-size:12px;color:var(--mute);text-align:center}.ivbx b{display:block;font-size:18px;color:var(--ink)}
+.ivbx{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:0 0 14px}.ivbx span{background:var(--soft);border-radius:10px;padding:6px 8px;font-size:12px;color:var(--mute);text-align:center}.ivbx b{display:block;font-size:18px;color:var(--ink)}
 .ivcard{border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:0 0 14px}.ivcard h3{font-size:20px;line-height:1.25;margin:8px 0 12px}
 .ivopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ivopts .btn{min-height:52px}.ivopts .good{background:#2e7d4f;color:#fff;border-color:#2e7d4f}.ivopts .bad{background:var(--warn);color:#fff;border-color:var(--warn)}.ivopts .btn:disabled{cursor:default}.ivopts code{font-size:16px;font-weight:800}
 .ans{background:var(--soft);border-radius:12px;padding:12px 14px;margin:12px 0 0;font-size:15px}.ans b{display:block;font-size:12px;color:var(--mute);margin-bottom:4px}.ans code{font-weight:800}
@@ -338,3 +338,10 @@ body.v3 #stage{background:#0b1424}
 #fix label{display:block;font-weight:700;margin:12px 0 4px;font-size:13px}
 #fix select,#fix textarea,#fix input{width:100%;box-sizing:border-box;font:inherit;font-size:14px;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink)}
 #fix textarea{min-height:110px}#fix .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+
+/* 9.4 FSRS interview practice */
+.ivrate{flex-wrap:wrap}.ivrate .btn{display:inline-flex;flex-direction:column;align-items:center;gap:2px;min-width:84px}
+.ivrate small{font-size:11px;font-weight:500;opacity:.75}
+.ivday{margin:-4px 0 14px;font-size:13px;color:var(--mute)}.ivday input{font:inherit;margin-left:6px;padding:3px 6px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.ivfc{margin:6px 0 0;color:var(--ink)}
+@media (max-width:520px){.ivbx{grid-template-columns:repeat(3,minmax(0,1fr))}}

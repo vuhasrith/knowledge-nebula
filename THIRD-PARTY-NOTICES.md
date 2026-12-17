@@ -8,3 +8,5 @@ Every built page (`index.html`, `guides/*/index.html`, `engine/template.html`) i
 | Manrope font (variable, Latin + Latin Extended) | via npm `@fontsource-variable/manrope` | SIL Open Font License 1.1, Copyright 2019 The Manrope Project Authors (`src/fonts/OFL-Manrope.txt`) | https://github.com/googlefonts/manrope |
 
 Build tools (Vite, vite-plugin-singlefile, TypeScript, Playwright) are used only to build and test, and are not part of the pages.
+
+Since 9.4.0 the pages also include **ts-fsrs** 6 (MIT, Copyright (c) 2026 Open Spaced Repetition, https://github.com/open-spaced-repetition/ts-fsrs), the FSRS scheduler used by Interview practice.

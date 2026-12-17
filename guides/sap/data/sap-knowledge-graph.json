@@ -1,8 +1,17 @@
 {
  "meta": {
-  "guideVersion": "9.3.0",
+  "guideVersion": "9.4.0",
   "lastUpdated": "2026-12-17",
   "changelog": [
+   {
+    "version": "9.4.0",
+    "date": "2026-12-17",
+    "changes": [
+     "Interview practice now uses FSRS spaced repetition. After you check an answer, rate it Again, Hard, Good or Easy; each button shows when the question will come back. Questions come back just before you are likely to forget them, with the weakest ones first.",
+     "Set your interview date to see how much you are likely to remember on that day and how many questions need a refresh before then.",
+     "Your earlier progress carries over, and the page keeps an untouched copy of it in this browser."
+    ]
+   },
    {
     "version": "9.3.0",
     "date": "2026-12-17",
@@ -689,7 +698,7 @@
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
   "contentVersion": "7.0.0",
-  "appVersion": "9.3.0",
+  "appVersion": "9.4.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
    "config": "One needs settings or master data from the other",
