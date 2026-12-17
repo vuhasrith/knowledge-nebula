@@ -2,6 +2,13 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 9.19.0 (2026-12-17)
+
+- Production planning deepened: production master data (BOM, routing, work center, production version), planned order conversion, availability check and checking control, order release, lot sizing and scheduling.
+- Quality management deepened: master inspection characteristics, inspection plans and plan selection, the inspection lot lifecycle and usage decision.
+- New Run steps with 25 T-code cards (CO01, CO02, CO05N, COHV, CO24, MD61, CS01-03, CA01-03, CR01-03, C223, QS21, QS23, QS31, QP01, QP02, QA32, QE51N, QA11, QM01), 5 setup steps, 10 quiz questions.
+- New sources: seven SAP Learning lessons.
+
 ## 9.18.0 (2026-12-17)
 
 - Controlling deepened (first module of the 'beyond Finance' work): planning (plan categories, ACDOCP, plan sequence, classic vs SAC), statistical key figures, activity type categories, indirect allocation, cost component structure, periodic costs and manufacturing period-end order, profitability segments and characteristic derivation.

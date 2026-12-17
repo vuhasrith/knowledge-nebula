@@ -1,8 +1,18 @@
 {
  "meta": {
-  "guideVersion": "9.18.0",
+  "guideVersion": "9.19.0",
   "lastUpdated": "2026-12-17",
   "changelog": [
+   {
+    "version": "9.19.0",
+    "date": "2026-12-17",
+    "changes": [
+     "Production planning deepened: production master data (BOM, routing, work center, production version), planned order conversion, availability check and checking control, order release, lot sizing and scheduling.",
+     "Quality management deepened: master inspection characteristics, inspection plans and plan selection, the inspection lot lifecycle and usage decision.",
+     "New Run steps with 25 T-code cards (CO01, CO02, CO05N, COHV, CO24, MD61, CS01-03, CA01-03, CR01-03, C223, QS21, QS23, QS31, QP01, QP02, QA32, QE51N, QA11, QM01), 5 setup steps, 10 quiz questions.",
+     "New sources: seven SAP Learning lessons."
+    ]
+   },
    {
     "version": "9.18.0",
     "date": "2026-12-17",
@@ -826,7 +836,7 @@
    "SAP changes quickly. Always check against SAP Help and the SAP Notes for your release before configuring a real system. Tax rates and legal rules (for example India GST) change by notification, so check the official government source too.",
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
-  "contentVersion": "7.9.0",
+  "contentVersion": "7.10.0",
   "appVersion": "9.17.1",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
@@ -3970,6 +3980,48 @@
   "X_PERCO": {
    "label": "SAP Learning: Using Periodic Costs for Manufacturing Orders",
    "url": "https://learning.sap.com/courses/cost-object-controlling-in-sap-s-4hana/using-periodic-costs-for-manufacturing-orders",
+   "tier": 2,
+   "checked": "2026-12-17"
+  },
+  "X_POCONV": {
+   "label": "SAP Learning: Creating production orders by planned order conversion",
+   "url": "https://learning.sap.com/courses/manage-production-orders-in-sap-s-4hana-manufacturing/creating-production-orders-by-planned-order-conversion",
+   "tier": 2,
+   "checked": "2026-12-17"
+  },
+  "X_POMD": {
+   "label": "SAP Learning: Master data relevant to create production orders",
+   "url": "https://learning.sap.com/courses/manage-production-orders-in-sap-s-4hana-manufacturing/analyzing-the-master-data-relevant-to-create-production-orders",
+   "tier": 2,
+   "checked": "2026-12-17"
+  },
+  "X_PORL": {
+   "label": "SAP Learning: Releasing production orders",
+   "url": "https://learning.sap.com/courses/manage-production-orders-in-sap-s-4hana-manufacturing/releasing-production-orders",
+   "tier": 2,
+   "checked": "2026-12-17"
+  },
+  "X_POATP": {
+   "label": "SAP Learning: Executing material availability checks (production orders)",
+   "url": "https://learning.sap.com/courses/manage-production-orders-in-sap-s-4hana-manufacturing/executing-material-availability-checks",
+   "tier": 2,
+   "checked": "2026-12-17"
+  },
+  "X_POATPC": {
+   "label": "SAP Learning: Configuring material availability checks for production orders (cloud)",
+   "url": "https://learning.sap.com/courses/configuring-sap-s-4hana-cloud-public-edition-manufacturing-execution/configuring-material-availability-checks-for-production-orders_f4e899c7-b3f6-4748-928c-3579439b52dc",
+   "tier": 2,
+   "checked": "2026-12-17"
+  },
+  "X_QMMIC": {
+   "label": "SAP Learning: Setting up master inspection characteristics",
+   "url": "https://learning.sap.com/learning-journeys/configuring-sap-s-4hana-quality-management/setting-up-master-inspection-characteristics",
+   "tier": 2,
+   "checked": "2026-12-17"
+  },
+  "X_QMPLN": {
+   "label": "SAP Learning: Creating an inspection plan",
+   "url": "https://learning.sap.com/courses/implementing-sap-s-4hana-quality-management/creating-an-inspection-plan_ceaec3e7-4eca-4815-acf6-f52a0f0e4fbe",
    "tier": 2,
    "checked": "2026-12-17"
   }
@@ -20673,6 +20725,55 @@
       [
        "L_MRPI"
       ]
+     ],
+     [
+      "Master data for production",
+      "Materials, BOMs, routings, work centers, production resources/tools and production versions. A production version pairs one routing with one BOM.",
+      [
+       "X_POMD"
+      ]
+     ],
+     [
+      "Work center",
+      "Supplies the scheduling, capacity planning and costing parameters for the operations that run there.",
+      [
+       "X_POMD"
+      ]
+     ],
+     [
+      "Converting planned orders",
+      "Individual (one to one), partial (one planned order into several production orders), collective, or time-oriented by opening date. The planned order is deleted and its dependent requirements become reservations.",
+      [
+       "X_POCONV"
+      ]
+     ],
+     [
+      "Availability check",
+      "An ATP material check at order creation and/or release. Committed quantities are recorded; a shortage sets status 'Material shortage' and shows in the missing parts list.",
+      [
+       "X_POATP"
+      ]
+     ],
+     [
+      "Order release",
+      "Release one order or operation, release many together, or schedule a release run. Only a released order can be printed, have goods issued, be confirmed or receive goods.",
+      [
+       "X_PORL"
+      ]
+     ],
+     [
+      "Lot size and safety stock",
+      "Lot sizing (exact, fixed, weekly and others) sits in the MRP 1 view; safety stock per plant in MRP 2 or per MRP area.",
+      [
+       "LMRP"
+      ]
+     ],
+     [
+      "Basic vs lead-time scheduling",
+      "Basic date scheduling uses goods receipt processing time and in-house production time; lead-time scheduling uses routing durations and also creates capacity requirements.",
+      [
+       "LMRP"
+      ]
      ]
     ],
     "change": {
@@ -20911,6 +21012,126 @@
       [
        "BJ5"
       ]
+     ],
+     [
+      "Create production order (without a planned order)",
+      "CO01",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "X_POCONV",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Change production order, check availability",
+      "CO02",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "X_POATP",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Release production orders (collective)",
+      "CO05N",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "X_PORL",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Mass processing of production orders",
+      "COHV",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "X_POATP",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Missing parts list",
+      "CO24",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "X_POATP",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Create planned independent requirements",
+      "MD61",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "LPO",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Bill of material",
+      "CS01 / CS02 / CS03",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "X_POMD",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Routing",
+      "CA01 / CA02 / CA03",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "X_POMD",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Work center",
+      "CR01 / CR02 / CR03",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "X_POMD",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Production versions",
+      "C223",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "X_POMD",
+       "H_FAL"
+      ]
      ]
     ],
     "work": [
@@ -20989,6 +21210,47 @@
         ]
        ]
       ]
+     },
+     {
+      "g": "Availability check",
+      "rows": [
+       [
+        "Define checking control",
+        "SAP Central Business Configuration › search: Define Checking Control",
+        "",
+        "Per plant, order type and business function (creation or release): whether the check runs, which checking rule, whether conversion and release are allowed with shortages, and the same for PRTs.",
+        [
+         "Cloud editions (public)"
+        ],
+        [
+         "X_POATPC"
+        ]
+       ],
+       [
+        "Define availability checking group",
+        "SAP Central Business Configuration › search: Define Availability Checking Group",
+        "",
+        "Groups of materials checked by the same criteria; the group is set in the material master.",
+        [
+         "Cloud editions (public)"
+        ],
+        [
+         "X_POATPC"
+        ]
+       ],
+       [
+        "Define scope of check",
+        "SAP Central Business Configuration › search: Define Scope of Check",
+        "",
+        "Per checking rule and checking group: which stocks, requirements and future receipts count, and the check horizon.",
+        [
+         "Cloud editions (public)"
+        ],
+        [
+         "X_POATPC"
+        ]
+       ]
+      ]
      }
     ],
     "arch": [
@@ -21061,6 +21323,27 @@
        "S/4HANA Cloud Public (2608)"
       ],
       "c": "high"
+     },
+     {
+      "t": "Checking rule plus checking group define the scope of an availability check, so creation and release can count different receipts (for example planned purchase orders at creation, only stock at release).",
+      "s": [
+       "X_POATP",
+       "X_POATPC"
+      ],
+      "v": [
+       "S/4HANA (all)"
+      ],
+      "c": "medium"
+     },
+     {
+      "t": "Planned orders and purchase requisitions stay changeable in later MRP runs; production, process and purchase orders do not.",
+      "s": [
+       "LMRP"
+      ],
+      "v": [
+       "S/4HANA (all)"
+      ],
+      "c": "medium"
      }
     ],
     "quiz": [
@@ -21104,6 +21387,42 @@
       "The order must be released.",
       [
        "L_PORD"
+      ]
+     ],
+     [
+      "What happens to a planned order when it is converted?",
+      "It is deleted and replaced by the production order; its dependent requirements become reservations.",
+      [
+       "X_POCONV"
+      ]
+     ],
+     [
+      "What does a production version link?",
+      "One routing and one BOM for a material, chosen by quantity and date.",
+      [
+       "X_POMD"
+      ]
+     ],
+     [
+      "When does the material availability check run on a production order?",
+      "At creation and/or release, as set in checking control, or manually at any time.",
+      [
+       "X_POATP"
+      ]
+     ],
+     [
+      "Which transaction releases many production orders at once?",
+      "CO05N (collective release); mass processing is COHV.",
+      [
+       "X_PORL",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Where is the lot-sizing procedure set?",
+      "In the material master, MRP 1 view.",
+      [
+       "LMRP"
       ]
      ]
     ],
@@ -22037,6 +22356,34 @@
       [
        "L_QMGR"
       ]
+     ],
+     [
+      "Master inspection characteristic",
+      "Reusable inspection criterion (length, surface quality). Quantitative with limits, or qualitative with values or accept/reject. Must be released before use.",
+      [
+       "X_QMMIC"
+      ]
+     ],
+     [
+      "Inspection plan",
+      "Task list type N: header (material, plant, usage, lot size), operations with control key and work center, and inspection characteristics per operation.",
+      [
+       "X_QMPLN"
+      ]
+     ],
+     [
+      "Inspection lot lifecycle",
+      "Creation, plan assignment, sample size, results recording, defects, usage decision, stock posting, follow-up actions.",
+      [
+       "X_QM4"
+      ]
+     ],
+     [
+      "Plan selection",
+      "At goods receipt the system looks first for a plan for material and supplier, then for the material alone; the lot size picks among plans.",
+      [
+       "X_QMPLN"
+      ]
      ]
     ],
     "where": [
@@ -22139,6 +22486,91 @@
       ],
       [
        "1FM"
+      ]
+     ],
+     [
+      "Create / change master inspection characteristic",
+      "QS21 / QS23",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "X_QMMIC",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Create inspection method",
+      "QS31",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "X_QMMIC",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Create / change inspection plan",
+      "QP01 / QP02",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "X_QMPLN",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Process inspection lots (worklist)",
+      "QA32",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "X_QM4",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Record inspection results (worklist)",
+      "QE51N",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "X_QM4",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Record usage decision",
+      "QA11",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "X_QM4",
+       "X_QM5",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Create quality notification",
+      "QM01",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "LQM",
+       "H_FAL"
       ]
      ]
     ],
@@ -22248,6 +22680,35 @@
         ]
        ]
       ]
+     },
+     {
+      "g": "Quality planning",
+      "rows": [
+       [
+        "Default values for control indicators",
+        "Quality Management > Quality Planning > Basic Data > Inspection Characteristic, Inspection Method > Define Default Values for Control Indicators",
+        "",
+        "Presets the control indicators new master inspection characteristics start with.",
+        [
+         "On-premise & private (IMG)"
+        ],
+        [
+         "X_QMMIC"
+        ]
+       ],
+       [
+        "Settings at plant level",
+        "Quality Management > Basic Settings > Maintain Settings at Plant Level",
+        "",
+        "Plant-level QM settings, including history management for master inspection characteristics.",
+        [
+         "On-premise & private (IMG)"
+        ],
+        [
+         "X_QMMIC"
+        ]
+       ]
+      ]
      }
     ],
     "arch": [
@@ -22290,6 +22751,26 @@
        "S/4HANA Cloud Public (2608)"
       ],
       "c": "high"
+     },
+     {
+      "t": "A reference master characteristic is locked once used in a plan; copy models let plans adapt the copy instead.",
+      "s": [
+       "X_QMMIC"
+      ],
+      "v": [
+       "S/4HANA (all)"
+      ],
+      "c": "medium"
+     },
+     {
+      "t": "Results are locked once the usage decision is made; revoking the decision does not undo follow-up actions.",
+      "s": [
+       "X_QM4"
+      ],
+      "v": [
+       "S/4HANA (all)"
+      ],
+      "c": "medium"
      }
     ],
     "quiz": [
@@ -22312,6 +22793,41 @@
       "In quality inspection stock; the usage decision moves it to unrestricted, blocked or another storage location.",
       [
        "1FM"
+      ]
+     ],
+     [
+      "What is the difference between a quantitative and a qualitative characteristic?",
+      "Quantitative has measured values with upper and/or lower limits; qualitative has a value list or just accepted/rejected.",
+      [
+       "X_QMMIC"
+      ]
+     ],
+     [
+      "Which task list type is an inspection plan?",
+      "Type N.",
+      [
+       "X_QMPLN"
+      ]
+     ],
+     [
+      "Which plan does goods receipt pick first?",
+      "A plan for the material and supplier; if none, one for the material alone.",
+      [
+       "X_QMPLN"
+      ]
+     ],
+     [
+      "Name the steps of an inspection lot.",
+      "Creation, plan assignment, sample size, results, defects, usage decision, stock posting, follow-up actions.",
+      [
+       "X_QM4"
+      ]
+     ],
+     [
+      "Where can stock go at the usage decision?",
+      "From quality inspection stock to unrestricted-use (accepted) or blocked stock (rejected).",
+      [
+       "X_QM4"
       ]
      ]
     ],
@@ -49448,6 +49964,595 @@
     "S/4HANA Private / on-premise (SAP GUI)"
    ],
    "ed": "Fiori: Market Segments – Actuals (F0943) and related reports."
+  },
+  "CO01": {
+   "t": "Create production order",
+   "what": "Creates a production order by hand, without a planned order: material, quantity and dates are entered directly.",
+   "how": [
+    "Enter material, plant and order type.",
+    "Enter quantity and dates; the system selects a production version (BOM and routing).",
+    "Save; check availability if needed."
+   ],
+   "why": "For urgent work such as repairs or a rush customer order that MRP has not planned.",
+   "changes": [
+    [
+     "Status",
+     "Order created with operations and component reservations; no posting yet."
+    ]
+   ],
+   "s": [
+    "X_POCONV",
+    "X_POMD",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "pre": "Material, BOM, routing and work centers exist.",
+   "ed": "Fiori: Manage Production Orders (F2336) for follow-up."
+  },
+  "CO02": {
+   "t": "Change production order",
+   "what": "Changes an existing production order and runs functions on it such as the material availability check or release.",
+   "how": [
+    "Enter the order number.",
+    "Change quantities, dates or operations, or choose Check material availability or Release.",
+    "Save."
+   ],
+   "why": "Orders change after creation: dates move, components are short, the order is ready to release.",
+   "changes": [
+    [
+     "Status",
+     "Order data, committed quantities and status updated (for example 'Material committed' or 'Material shortage'); no posting."
+    ]
+   ],
+   "s": [
+    "X_POATP",
+    "X_PORL",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "CO05N": {
+   "t": "Release production orders (collective)",
+   "what": "Selects many production orders by plant, scheduler, release date or material and releases them together.",
+   "how": [
+    "Enter selection criteria.",
+    "Pick the orders from the list.",
+    "Release; shop papers print if configured."
+   ],
+   "why": "Release is the go signal: only released orders can have goods issued, be confirmed and receive goods.",
+   "changes": [
+    [
+     "Status",
+     "Order status changes from created to released."
+    ]
+   ],
+   "s": [
+    "X_PORL",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "pre": "Availability check and capacity check done as your process requires."
+  },
+  "COHV": {
+   "t": "Mass processing: production orders",
+   "what": "Runs one function, such as an availability check or release, on many production orders in one go, in the foreground or background.",
+   "how": [
+    "Select the orders.",
+    "Choose the mass function, for example availability check.",
+    "Execute and read the log."
+   ],
+   "why": "Daily shop-floor control covers hundreds of orders; one by one does not scale.",
+   "changes": [
+    [
+     "Status",
+     "Order statuses and committed quantities updated; no posting."
+    ]
+   ],
+   "s": [
+    "X_POATP",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "CO24": {
+   "t": "Missing parts list",
+   "what": "Lists components that are short on production orders after the availability check.",
+   "how": [
+    "Enter plant and selection (material, order, dates).",
+    "Run the list.",
+    "Follow up each shortage with purchasing or production."
+   ],
+   "why": "A shortage blocks release when checking control says so; this list shows what to chase.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "X_POATP",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "MD61": {
+   "t": "Create planned independent requirements",
+   "what": "Enters forecast demand (PIRs) per material, plant and period for MRP to plan against.",
+   "how": [
+    "Enter material or product group, plant and version.",
+    "Enter quantities per period.",
+    "Save; the next MRP run covers them."
+   ],
+   "why": "Make-to-stock starts from forecast demand, not from a customer order.",
+   "changes": [
+    [
+     "Status",
+     "Planned independent requirements saved; MRP picks them up. No posting."
+    ]
+   ],
+   "s": [
+    "LPO",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "ed": "Fiori: Maintain PIRs (F3445)."
+  },
+  "CS01": {
+   "t": "Create bill of material",
+   "what": "Creates the BOM of a product or assembly: its components and their quantities, for example two wheels per bike.",
+   "how": [
+    "Enter material, plant and BOM usage.",
+    "Enter or check the component items and quantities.",
+    "Save."
+   ],
+   "why": "MRP, production orders and product costing all read the BOM.",
+   "changes": [
+    [
+     "Status",
+     "Master data saved; no posting."
+    ]
+   ],
+   "s": [
+    "X_POMD",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "CS02": {
+   "t": "Change bill of material",
+   "what": "Changes the BOM of a product or assembly: its components and their quantities, for example two wheels per bike.",
+   "how": [
+    "Enter material, plant and BOM usage.",
+    "Enter or check the component items and quantities.",
+    "Save."
+   ],
+   "why": "MRP, production orders and product costing all read the BOM.",
+   "changes": [
+    [
+     "Status",
+     "Master data saved; no posting."
+    ]
+   ],
+   "s": [
+    "X_POMD",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "CS03": {
+   "t": "Display bill of material",
+   "what": "Displays the BOM of a product or assembly: its components and their quantities, for example two wheels per bike.",
+   "how": [
+    "Enter material, plant and BOM usage.",
+    "Read the items and quantities.",
+    "Explode levels as needed."
+   ],
+   "why": "MRP, production orders and product costing all read the BOM.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "X_POMD",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "CA01": {
+   "t": "Create routing",
+   "what": "Creates a routing: the operations to make a product, each at a work center, optionally with production resources/tools.",
+   "how": [
+    "Enter material and plant.",
+    "Maintain operations with work center and standard values.",
+    "Save."
+   ],
+   "why": "Scheduling, capacity planning and costing come from the routing's operations.",
+   "changes": [
+    [
+     "Status",
+     "Master data saved; no posting."
+    ]
+   ],
+   "s": [
+    "X_POMD",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "CA02": {
+   "t": "Change routing",
+   "what": "Changes a routing: the operations to make a product, each at a work center, optionally with production resources/tools.",
+   "how": [
+    "Enter material and plant.",
+    "Maintain operations with work center and standard values.",
+    "Save."
+   ],
+   "why": "Scheduling, capacity planning and costing come from the routing's operations.",
+   "changes": [
+    [
+     "Status",
+     "Master data saved; no posting."
+    ]
+   ],
+   "s": [
+    "X_POMD",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "CA03": {
+   "t": "Display routing",
+   "what": "Displays a routing: the operations to make a product, each at a work center, optionally with production resources/tools.",
+   "how": [
+    "Enter material and plant.",
+    "Read operations and work centers.",
+    "Check the assigned production versions."
+   ],
+   "why": "Scheduling, capacity planning and costing come from the routing's operations.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "X_POMD",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "CR01": {
+   "t": "Create work center",
+   "what": "Creates a work center: the place where operations run, with its scheduling, capacity and costing data.",
+   "how": [
+    "Enter plant and work center.",
+    "Maintain basic data, capacities, scheduling and costing.",
+    "Save."
+   ],
+   "why": "Operations take their scheduling and costing parameters from the work center.",
+   "changes": [
+    [
+     "Status",
+     "Master data saved; no posting."
+    ]
+   ],
+   "s": [
+    "X_POMD",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "CR02": {
+   "t": "Change work center",
+   "what": "Changes a work center: the place where operations run, with its scheduling, capacity and costing data.",
+   "how": [
+    "Enter plant and work center.",
+    "Maintain basic data, capacities, scheduling and costing.",
+    "Save."
+   ],
+   "why": "Operations take their scheduling and costing parameters from the work center.",
+   "changes": [
+    [
+     "Status",
+     "Master data saved; no posting."
+    ]
+   ],
+   "s": [
+    "X_POMD",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "CR03": {
+   "t": "Display work center",
+   "what": "Displays a work center: the place where operations run, with its scheduling, capacity and costing data.",
+   "how": [
+    "Enter plant and work center.",
+    "Read the tabs.",
+    "Check the linked cost center."
+   ],
+   "why": "Operations take their scheduling and costing parameters from the work center.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "X_POMD",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "C223": {
+   "t": "Manage production versions",
+   "what": "Maintains production versions: which routing and which BOM to use for a material, by lot size and validity.",
+   "how": [
+    "Enter material and plant.",
+    "Assign a routing and an alternative BOM, with lot-size range and validity dates.",
+    "Run the consistency check and save."
+   ],
+   "why": "Production orders reference a production version; the system picks one by quantity and date.",
+   "changes": [
+    [
+     "Status",
+     "Master data saved; no posting."
+    ]
+   ],
+   "s": [
+    "X_POMD",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "QS21": {
+   "t": "Create master inspection characteristic",
+   "what": "Creates a reusable inspection characteristic: quantitative (with limits) or qualitative (values or accept/reject), with control indicators.",
+   "how": [
+    "Enter plant and characteristic.",
+    "Choose quantitative or qualitative and set control indicators (results recording type, required or optional, sampling).",
+    "Set status Released and save."
+   ],
+   "why": "Define a criterion once and reuse it in many inspection plans.",
+   "changes": [
+    [
+     "Status",
+     "Master data saved; no posting."
+    ]
+   ],
+   "s": [
+    "X_QMMIC",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "QS23": {
+   "t": "Change master inspection characteristic",
+   "what": "Changes a master inspection characteristic; with history management a new version is created.",
+   "how": [
+    "Enter plant and characteristic.",
+    "Change texts, limits or control indicators.",
+    "Save."
+   ],
+   "why": "Specifications change over time; versions keep the old ones traceable.",
+   "changes": [
+    [
+     "Status",
+     "Master data saved; no posting."
+    ]
+   ],
+   "s": [
+    "X_QMMIC",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "QS31": {
+   "t": "Create inspection method",
+   "what": "Creates an inspection method that describes how a characteristic is measured; it can be linked to master inspection characteristics.",
+   "how": [
+    "Enter plant and method.",
+    "Describe the method.",
+    "Release and save."
+   ],
+   "why": "Inspectors need to know how to measure, not only what.",
+   "changes": [
+    [
+     "Status",
+     "Master data saved; no posting."
+    ]
+   ],
+   "s": [
+    "X_QMMIC",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "QP01": {
+   "t": "Create inspection plan",
+   "what": "Creates an inspection plan (task list type N): header, operations and the characteristics to inspect.",
+   "how": [
+    "Enter material, plant and usage.",
+    "Add operations with control key and work center.",
+    "Assign inspection characteristics per operation and save."
+   ],
+   "why": "The plan tells the inspection lot what to check and how many samples to take.",
+   "changes": [
+    [
+     "Status",
+     "Master data saved; no posting."
+    ]
+   ],
+   "s": [
+    "X_QMPLN",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "QP02": {
+   "t": "Change inspection plan",
+   "what": "Changes an inspection plan's header, operations or characteristics.",
+   "how": [
+    "Enter material and plant (or task list group).",
+    "Change operations or characteristics.",
+    "Save."
+   ],
+   "why": "Keep plans in line with current specifications.",
+   "changes": [
+    [
+     "Status",
+     "Master data saved; no posting."
+    ]
+   ],
+   "s": [
+    "X_QMPLN",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "QA32": {
+   "t": "Process inspection lots (worklist)",
+   "what": "Lists inspection lots by selection and opens them for results recording, defects or the usage decision.",
+   "how": [
+    "Enter plant, material, dates or lot origin.",
+    "Select lots from the list.",
+    "Choose the next step: results, defects or usage decision."
+   ],
+   "why": "The quality team's daily list of what is waiting.",
+   "changes": [
+    [
+     "Status",
+     "Shows and opens lots; changes come from the step you open."
+    ]
+   ],
+   "s": [
+    "X_QM4",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "QE51N": {
+   "t": "Record inspection results (worklist)",
+   "what": "Records results per inspection characteristic for many lots; each result is valued accepted or rejected.",
+   "how": [
+    "Select lots by plant, material or work center.",
+    "Enter measured values or attributes per characteristic.",
+    "Save; rejected characteristics can create defects."
+   ],
+   "why": "Results drive the usage decision and the quality level.",
+   "changes": [
+    [
+     "Status",
+     "Results and valuations saved on the lot; no stock posting."
+    ]
+   ],
+   "s": [
+    "X_QM4",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "undo": "Results cannot be changed after the usage decision."
+  },
+  "QA11": {
+   "t": "Record usage decision",
+   "what": "Records the final decision on an inspection lot (code group and code, accepted or rejected) and posts the stock.",
+   "how": [
+    "Enter the inspection lot.",
+    "Choose the usage decision code.",
+    "Check the stock posting (unrestricted or blocked) and save."
+   ],
+   "why": "Releases good stock for use or blocks bad stock.",
+   "changes": [
+    [
+     "Status",
+     "Usage decision saved; results are locked."
+    ],
+    [
+     "Stock",
+     "Stock-relevant lots: quality inspection stock moves to unrestricted-use or blocked stock."
+    ]
+   ],
+   "s": [
+    "X_QM4",
+    "X_QM5",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "undo": "Revoke in the Manage Usage Decisions app; follow-up actions already run are not undone.",
+   "ed": "Fiori: Manage Usage Decisions (F2345)."
+  },
+  "QM01": {
+   "t": "Create quality notification",
+   "what": "Records a quality problem, its defects and the corrective actions.",
+   "how": [
+    "Choose the notification type.",
+    "Enter material, supplier or customer and the problem.",
+    "Add defects, tasks and save."
+   ],
+   "why": "Gives a trail from defect to corrective action.",
+   "changes": [
+    [
+     "Status",
+     "Notification created; no posting."
+    ]
+   ],
+   "s": [
+    "LQM",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
   }
  },
  "scenarios": [
