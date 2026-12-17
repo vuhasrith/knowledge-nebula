@@ -1,8 +1,17 @@
 {
  "meta": {
-  "guideVersion": "9.21.0",
+  "guideVersion": "9.22.0",
   "lastUpdated": "2026-12-17",
   "changelog": [
+   {
+    "version": "9.22.0",
+    "date": "2026-12-17",
+    "changes": [
+     "People: performance form route maps, step types and rating scales; recruiting applicant status sets and rules.",
+     "Customer experience: service level agreements in SAP Service Cloud. Integration: IDoc type vs message type, inbound/outbound flow, qRFC monitors (SMQ1, SMQ2 cards).",
+     "4 setup steps and 10 quiz questions. New sources: four SAP Learning lessons."
+    ]
+   },
    {
     "version": "9.21.0",
     "date": "2026-12-17",
@@ -856,7 +865,7 @@
    "SAP changes quickly. Always check against SAP Help and the SAP Notes for your release before configuring a real system. Tax rates and legal rules (for example India GST) change by notification, so check the official government source too.",
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
-  "contentVersion": "7.12.0",
+  "contentVersion": "7.13.0",
   "appVersion": "9.17.1",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
@@ -4162,6 +4171,30 @@
   "X_CRPT": {
    "label": "SAP Learning: Using reports for condition records",
    "url": "https://learning.sap.com/courses/configuring-pricing-in-sap-s-4hana-sales/using-reports-for-condition-records",
+   "tier": 2,
+   "checked": "2026-12-17"
+  },
+  "X_SFRM": {
+   "label": "SAP Learning: Establishing workflow and recording evaluations with the performance form",
+   "url": "https://learning.sap.com/courses/sap-successfactors-performance-and-goals-academy/establishing-workflow-and-recording-evaluations-with-the-performance-form_cddd6f75-e7fa-4ae4-ab51-d4dd20009325",
+   "tier": 2,
+   "checked": "2026-12-17"
+  },
+  "X_SFAPS": {
+   "label": "SAP Learning: Creating applicant statuses for candidate application",
+   "url": "https://learning.sap.com/courses/sap-successfactors-recruiting-recruiter-experience-academy/creating-applicant-statuses-for-candidate-application_ca99f6d9-933b-403d-9a8e-1e1a903cc9f2",
+   "tier": 2,
+   "checked": "2026-12-17"
+  },
+  "X_SCSLA": {
+   "label": "SAP Learning: Configuring service level agreements in SAP Service Cloud",
+   "url": "https://learning.sap.com/courses/implementing-sap-service-cloud/configuring-service-level-agreements-slas-in-sap-service-cloud_b7f34359-3666-4427-94ac-c1b454403dea",
+   "tier": 2,
+   "checked": "2026-12-17"
+  },
+  "X_IDOC": {
+   "label": "SAP Learning: Understanding IDoc",
+   "url": "https://learning.sap.com/courses/configuring-sap-business-network-inbound-idoc-transaction-data-integration/understanding-idoc-1",
    "tier": 2,
    "checked": "2026-12-17"
   }
@@ -25565,6 +25598,20 @@
       [
        "LSF"
       ]
+     ],
+     [
+      "Applicant status set",
+      "A base set in Provisioning lists all statuses (types In Progress, Disqualified, Onboard); each job requisition template uses one status set built from it.",
+      [
+       "X_SFAPS"
+      ]
+     ],
+     [
+      "Status rules",
+      "Default system statuses cannot be removed; added statuses and configured sets cannot be deleted. A Required status must be reached before later steps.",
+      [
+       "X_SFAPS"
+      ]
      ]
     ],
     "change": null,
@@ -25613,6 +25660,23 @@
         ]
        ]
       ]
+     },
+     {
+      "g": "Recruiting",
+      "rows": [
+       [
+        "Applicant status configuration",
+        "Provisioning › base status set, then status sets per job requisition template",
+        "",
+        "Internal and candidate-facing labels, required statuses, status groups, who can select and see a status, and status-triggered emails.",
+        [
+         "Cloud (SaaS)"
+        ],
+        [
+         "X_SFAPS"
+        ]
+       ]
+      ]
      }
     ],
     "arch": [
@@ -25620,6 +25684,16 @@
       "t": "Recruiting hands hirable candidates to Onboarding, carrying the candidate data over; Onboarding uses the Employee Central data model, and its data is exported to Learning so new hires can take courses before day one.",
       "s": [
        "L_SFINT"
+      ],
+      "v": [
+       "Cloud (SaaS)"
+      ],
+      "c": "medium"
+     },
+     {
+      "t": "Statuses cannot be deleted once added, so agree the hiring pipeline before configuring it.",
+      "s": [
+       "X_SFAPS"
       ],
       "v": [
        "Cloud (SaaS)"
@@ -25640,6 +25714,20 @@
       "Recruiting passes hirable candidates with their data to Onboarding; Onboarding uses the Employee Central data model and exports data to Learning, so new hires can take courses before day one.",
       [
        "L_SFINT"
+      ]
+     ],
+     [
+      "What are the three applicant status types?",
+      "In Progress, Disqualified and Onboard.",
+      [
+       "X_SFAPS"
+      ]
+     ],
+     [
+      "Can you delete an applicant status after adding it?",
+      "No; statuses and configured status sets cannot be deleted, and default system statuses cannot be removed.",
+      [
+       "X_SFAPS"
       ]
      ]
     ]
@@ -25725,6 +25813,27 @@
       "Talent gaps, succession plans and career paths.",
       [
        "LSF"
+      ]
+     ],
+     [
+      "Route map",
+      "Sets the order a performance form moves between people and what each can do: Modify stage (edit), Signature stage (main sections read-only), Completion stage (all read-only).",
+      [
+       "X_SFRM"
+      ]
+     ],
+     [
+      "Step types",
+      "Single role, iterative (form passes back and forth within a group) and collaborative (several get it at once, one edits at a time).",
+      [
+       "X_SFRM"
+      ]
+     ],
+     [
+      "Rating scale",
+      "Default 5 points; 3, 4, 5 and 7 are common. Ratings can be switched off per section.",
+      [
+       "X_SFRM"
       ]
      ]
     ],
@@ -25821,6 +25930,23 @@
         ]
        ]
       ]
+     },
+     {
+      "g": "Performance forms",
+      "rows": [
+       [
+        "Route maps",
+        "Admin Center › Manage Route Maps",
+        "",
+        "Create route maps and their steps: roles, dates, step mode and Step ID (used in form permissions; do not change it once referenced).",
+        [
+         "Cloud (SaaS)"
+        ],
+        [
+         "X_SFRM"
+        ]
+       ]
+      ]
      }
     ],
     "arch": [
@@ -25833,9 +25959,41 @@
        "Cloud (SaaS)"
       ],
       "c": "medium"
+     },
+     {
+      "t": "Several form templates can share one route map, so design route maps once per review process, not per form.",
+      "s": [
+       "X_SFRM"
+      ],
+      "v": [
+       "Cloud (SaaS)"
+      ],
+      "c": "medium"
      }
     ],
-    "quiz": []
+    "quiz": [
+     [
+      "What are the three stages of a performance form route map?",
+      "Modify, Signature and Completion.",
+      [
+       "X_SFRM"
+      ]
+     ],
+     [
+      "What is the difference between an iterative and a collaborative step?",
+      "Iterative: the form passes back and forth within a group. Collaborative: several people get it at the same time but only one can edit at once.",
+      [
+       "X_SFRM"
+      ]
+     ],
+     [
+      "What is the default rating scale in a performance form?",
+      "Five points; 3, 4, 5 and 7 points are common choices.",
+      [
+       "X_SFRM"
+      ]
+     ]
+    ]
    },
    "facts": [],
    "archive": [],
@@ -27498,6 +27656,13 @@
       [
        "LCX"
       ]
+     ],
+     [
+      "Service level agreements",
+      "An SLA sets due dates for first response and resolution; determination rules pick the SLA per ticket (for example by country calendar), then work distribution routes it.",
+      [
+       "X_SCSLA"
+      ]
      ]
     ],
     "change": null,
@@ -27534,6 +27699,23 @@
         ]
        ]
       ]
+     },
+     {
+      "g": "Service levels",
+      "rows": [
+       [
+        "SLA setup",
+        "Administrator › Service and Social › SLA Setup",
+        "",
+        "Enable SLAs in scoping, create the SLA with response and resolution times, then activate determination rules (Determine Service Levels).",
+        [
+         "Cloud (SaaS)"
+        ],
+        [
+         "X_SCSLA"
+        ]
+       ]
+      ]
      }
     ],
     "arch": [
@@ -27555,6 +27737,20 @@
       "A case can create a service order in S/4HANA, updated from either side; service quotations are created in S/4HANA and accepted or rejected in the cloud.",
       [
        "L_CXINT"
+      ]
+     ],
+     [
+      "Which two key dates does a service level agreement set?",
+      "The first response due date and the resolution due date.",
+      [
+       "X_SCSLA"
+      ]
+     ],
+     [
+      "How does the system choose which SLA applies?",
+      "Determination rules, for example by the customer's country and its holiday calendar.",
+      [
+       "X_SCSLA"
       ]
      ]
     ]
@@ -30967,6 +31163,18 @@
       [
        "H_IDOC"
       ]
+     ],
+     [
+      "qRFC queues (outbound / inbound)",
+      "SMQ1 / SMQ2",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "LRFC",
+       "H_FAL"
+      ]
      ]
     ],
     "work": [],
@@ -30992,6 +31200,14 @@
       "qRFC, or its successor bgRFC; plain tRFC is exactly-once but doesn't guarantee order between LUWs.",
       [
        "H_RFC"
+      ]
+     ],
+     [
+      "Where do you look when a qRFC call is stuck?",
+      "In the qRFC monitors: SMQ1 for outbound queues, SMQ2 for inbound queues.",
+      [
+       "LRFC",
+       "H_FAL"
       ]
      ]
     ],
@@ -31090,6 +31306,20 @@
       "Asynchronous SAP-to-SAP distribution; BAPIs can get generated IDoc interfaces for it.",
       [
        "LRFC"
+      ]
+     ],
+     [
+      "IDoc type vs message type",
+      "The basic (IDoc) type defines the structure: segments, fields and sizes. The message type says what kind of business document it is, such as a purchase order.",
+      [
+       "X_IDOC"
+      ]
+     ],
+     [
+      "Outbound and inbound",
+      "Outbound IDocs are usually triggered by output (message) control; inbound IDocs post the business document once processed. Status records log each stage.",
+      [
+       "X_IDOC"
       ]
      ]
     ],
@@ -31225,6 +31455,21 @@
       "WE20 (partner profile).",
       [
        "H_IDOC"
+      ]
+     ],
+     [
+      "What is the difference between an IDoc type and a message type?",
+      "The IDoc (basic) type is the structure; the message type is the kind of business document.",
+      [
+       "X_IDOC"
+      ]
+     ],
+     [
+      "Where does an IDoc keep its processing history?",
+      "In its status records.",
+      [
+       "X_IDOC",
+       "LRFC"
       ]
      ]
     ]
@@ -52397,6 +52642,52 @@
    ],
    "s": [
     "LBILL",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "SMQ1": {
+   "t": "qRFC monitor: outbound queue",
+   "what": "Shows outbound qRFC queues and their entries, so stuck or failed calls in a queue can be found.",
+   "how": [
+    "Enter the queue name or a pattern (or * for all).",
+    "Open a queue to see its entries and errors.",
+    "Fix the cause, then restart or process the queue."
+   ],
+   "why": "qRFC keeps calls in a fixed order; one failed entry holds up everything behind it in the queue.",
+   "changes": [
+    [
+     "Status",
+     "Display; restarting a queue processes its calls."
+    ]
+   ],
+   "s": [
+    "LRFC",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "SMQ2": {
+   "t": "qRFC monitor: inbound queue",
+   "what": "Shows inbound qRFC queues and their entries, so stuck or failed calls in a queue can be found.",
+   "how": [
+    "Enter the queue name or a pattern (or * for all).",
+    "Open a queue to see its entries and errors.",
+    "Fix the cause, then restart or process the queue."
+   ],
+   "why": "qRFC keeps calls in a fixed order; one failed entry holds up everything behind it in the queue.",
+   "changes": [
+    [
+     "Status",
+     "Display; restarting a queue processes its calls."
+    ]
+   ],
+   "s": [
+    "LRFC",
     "H_FAL"
    ],
    "v": [

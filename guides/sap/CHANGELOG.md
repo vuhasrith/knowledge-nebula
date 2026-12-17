@@ -2,6 +2,12 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 9.22.0 (2026-12-17)
+
+- People: performance form route maps, step types and rating scales; recruiting applicant status sets and rules.
+- Customer experience: service level agreements in SAP Service Cloud. Integration: IDoc type vs message type, inbound/outbound flow, qRFC monitors (SMQ1, SMQ2 cards).
+- 4 setup steps and 10 quiz questions. New sources: four SAP Learning lessons.
+
 ## 9.21.0 (2026-12-17)
 
 - Procurement: evaluated receipt settlement and automatic purchase orders from requisitions.
