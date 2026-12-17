@@ -801,7 +801,10 @@ const LEDK='kn-ledger:'+document.title;let LED=LG.empty(),LT='j',LACC=null,LCLR=
 const ledSave=()=>{try{localStorage.setItem(LEDK,JSON.stringify(LED))}catch(e){}};
 if(SCN.some(x=>x.sim))$('ledw').hidden=false;
 function ledOpen(tab){if(tab)LT=tab;ledRender();$('led').classList.add('show')}
-function ledDL(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+let DLNS=null;try{if(window.claude&&typeof window.claude.use==='function')window.claude.use('downloads').then(n=>{DLNS=n},()=>{})}catch(e){}
+function ledDL(name,text,type){const msg=t=>{const m=$('ledmsg');if(m)m.textContent=t};
+ if(DLNS){DLNS.save({filename:name,data:text}).then(()=>msg('Saved '+name+'.'),e=>msg(e&&e.code==='declined'?'Download cancelled.':'This view cannot save files. Open the guide from GitHub Pages or your own copy to download.'));return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
 function ledRender(){document.querySelectorAll('#led [data-lt]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.lt===LT)});
  const D=LED.docs;let h='';
  if(!D.length&&LT!=='x'){$('ledbody').innerHTML=`<div class="ivcard"><h3>Nothing posted yet</h3><p>Open a topic's Scenarios tab, change the simulator numbers if you like, and press "Post to my practice ledger". Every entry becomes a numbered document here.</p>${SCN.filter(x=>x.sim).slice(0,6).map(x=>`<button class="lk" data-scn="${esc(x.id)}">${esc(x.title)}</button>`).join(' · ')}</div>`;return}
