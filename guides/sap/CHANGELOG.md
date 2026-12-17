@@ -2,6 +2,11 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 9.3.0 (2026-12-17)
+
+- Easier with a keyboard or screen reader: windows such as About, Settings and the T-code index take the focus when they open, keep Tab inside, and give focus back when they close. Escape closes Settings and About even from a field. Some button names now match what the button shows.
+- Behind the scenes: automatic accessibility checks (WCAG 2.1 AA rules) on 12 views, a test that tries to inject HTML through every text in the guide, and unit tests that check the posting simulator gives the same results on the page as in the build.
+
 ## 9.2.0 (2026-12-16)
 
 - Works fully offline: the 3D map library (three.js, upgraded from r128 to r187) and the Manrope font are now built into the page, so nothing is downloaded from the internet. The page file is larger (about 2.7 MB) but needs no connection after it opens.

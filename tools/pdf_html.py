@@ -65,7 +65,7 @@ P('<p class="sub">How SAP modules, master data and processes fit together, with 
 P('<p class="ver">Version ' + E(meta["guideVersion"]) + " · " + E((meta.get("changelog") or [{}])[0].get("date") or meta.get("lastUpdated", "")) + "</p>")
 P('<p class="ver">' + str(len(d["nodes"])) + " topics · " + str(len(d["clusters"])) + " areas · "
   + str(len(d["edges"])) + " connections · " + str(len(d["flows"])) + " journeys</p>")
-P('<p class="links">Interactive version: https://vuhasrith.github.io/erp-knowledge-atlas/<br>Source: https://github.com/vuhasrith/erp-knowledge-atlas</p>')
+P('<p class="links">Interactive version: https://vuhasrith.github.io/ERP-Knowledge-Atlas/<br>Source: https://github.com/vuhasrith/ERP-Knowledge-Atlas</p>')
 P('<div class="about">' + "".join("<p>" + E(a) + "</p>" for a in meta.get("about", [])) + "</div>")
 P('<p class="lic">Content licensed CC BY 4.0. Not official SAP documentation; not affiliated with or endorsed by SAP SE.</p></section>')
 

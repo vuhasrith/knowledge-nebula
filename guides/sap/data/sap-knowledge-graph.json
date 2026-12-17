@@ -1,8 +1,16 @@
 {
  "meta": {
-  "guideVersion": "9.2.0",
-  "lastUpdated": "2026-12-16",
+  "guideVersion": "9.3.0",
+  "lastUpdated": "2026-12-17",
   "changelog": [
+   {
+    "version": "9.3.0",
+    "date": "2026-12-17",
+    "changes": [
+     "Easier with a keyboard or screen reader: windows such as About, Settings and the T-code index take the focus when they open, keep Tab inside, and give focus back when they close. Escape closes Settings and About even from a field. Some button names now match what the button shows.",
+     "Behind the scenes: automatic accessibility checks (WCAG 2.1 AA rules) on 12 views, a test that tries to inject HTML through every text in the guide, and unit tests that check the posting simulator gives the same results on the page as in the build."
+    ]
+   },
    {
     "version": "9.2.0",
     "date": "2026-12-16",
@@ -681,7 +689,7 @@
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
   "contentVersion": "7.0.0",
-  "appVersion": "9.2.0",
+  "appVersion": "9.3.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
    "config": "One needs settings or master data from the other",

@@ -30,6 +30,7 @@ jobs:
       - run: npm ci
       - name: Engine source builds to the committed engine/template.html
         run: npm run typecheck && npm run engine && git diff --exit-code engine/template.html
+      - run: npm run test:unit
       - run: npx playwright install --with-deps chromium
       - run: npx playwright test --trace off
       - if: failure()

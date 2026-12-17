@@ -3,4 +3,6 @@
 // Guide data types: src/types/guide.d.ts (generated from schema/guide.schema.json by `npm run types`).
 import './fonts.css';
 import './styles.css';
+import { initDialogFocus } from './dialog-focus.js';
 import './engine.js';
+initDialogFocus();
