@@ -2,6 +2,11 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 9.10.0 (2026-12-17)
+
+- 9 new scenarios for topics that had none: a user who still lacks authorization after getting a role, finding where a failing Fiori OData call breaks, building a small app the RAP way, an access request with a segregation-of-duties risk, checking custom code for S/4HANA, loading data with the migration cockpit, adding a custom field the clean core way, giving a team a BTP service, and purchase order collaboration on SAP Business Network.
+- All built from facts and sources already in the guide.
+
 ## 9.9.0 (2026-12-17)
 
 - 10 new scenarios for areas that had few: profit center derivation (with a posting simulator), one business partner as customer and supplier, extending a material to a new plant, recruiting to onboarding, a performance review cycle, a Service Cloud case that becomes an S/4HANA service order, shop events to Engagement Cloud, exposing an API through API Management, a first system conversion on a sandbox, and a Fiori launchpad space for a business role.

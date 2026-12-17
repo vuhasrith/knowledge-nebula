@@ -1,8 +1,16 @@
 {
  "meta": {
-  "guideVersion": "9.9.0",
+  "guideVersion": "9.10.0",
   "lastUpdated": "2026-12-17",
   "changelog": [
+   {
+    "version": "9.10.0",
+    "date": "2026-12-17",
+    "changes": [
+     "9 new scenarios for topics that had none: a user who still lacks authorization after getting a role, finding where a failing Fiori OData call breaks, building a small app the RAP way, an access request with a segregation-of-duties risk, checking custom code for S/4HANA, loading data with the migration cockpit, adding a custom field the clean core way, giving a team a BTP service, and purchase order collaboration on SAP Business Network.",
+     "All built from facts and sources already in the guide."
+    ]
+   },
    {
     "version": "9.9.0",
     "date": "2026-12-17",
@@ -743,7 +751,7 @@
    "SAP changes quickly. Always check against SAP Help and the SAP Notes for your release before configuring a real system. Tax rates and legal rules (for example India GST) change by notification, so check the official government source too.",
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
-  "contentVersion": "7.1.0",
+  "contentVersion": "7.2.0",
   "appVersion": "9.8.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
@@ -58126,6 +58134,896 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ]
+  },
+  {
+   "id": "authfix",
+   "node": "auth",
+   "nodes": [
+    "grc"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "A user has the new role but still gets 'no authorization'",
+   "situation": "An accountant was given a new role this morning to maintain supplier master data, but the transaction still says they are not authorized.",
+   "steps": [
+    {
+     "t": "See which check failed",
+     "tc": "SU53",
+     "node": "auth",
+     "what": "Shows the last failed authorization check: the object (for example F_LFA1_APP) and the field values asked for."
+    },
+    {
+     "t": "Check the role",
+     "tc": "PFCG",
+     "node": "auth",
+     "what": "Are the values maintained (traffic lights) and is the profile generated?"
+    },
+    {
+     "t": "Run the user comparison",
+     "tc": "PFUD",
+     "node": "auth",
+     "what": "Adds the generated profile to the user master; schedule it daily."
+    },
+    {
+     "t": "Check the user master",
+     "tc": "SU01",
+     "node": "auth",
+     "what": "The role and its profile are on the user."
+    }
+   ],
+   "je": [],
+   "sim": {
+    "note": "Nothing posts to the ledger. What did you find?",
+    "inputs": [
+     {
+      "k": "o",
+      "l": "Finding",
+      "v": 0,
+      "opts": [
+       [
+        0,
+        "Profile not generated"
+       ],
+       [
+        1,
+        "Profile generated, user comparison not run"
+       ],
+       [
+        2,
+        "Both done, SU53 shows another object"
+       ]
+      ]
+     }
+    ],
+    "entries": [
+     {
+      "when": "Maintain the open values and generate the profile in PFCG",
+      "if": "o==0",
+      "msg": 1,
+      "lines": []
+     },
+     {
+      "when": "Run the user comparison (PFCG User tab or PFUD): the user master carries the profile, not the role",
+      "if": "o==1",
+      "msg": 1,
+      "lines": []
+     },
+     {
+      "when": "The role lacks that authorization object or value; add it to the role and generate again",
+      "if": "o==2",
+      "msg": 1,
+      "lines": []
+     }
+    ]
+   },
+   "changes": [
+    [
+     "Security",
+     "Role values, generated profile and user master assignment."
+    ]
+   ],
+   "errors": [
+    [
+     "Changed an SAP_ role directly",
+     "Copy SAP_ template roles into your own namespace before changing them."
+    ]
+   ],
+   "interview": [
+    [
+     "A user has the new role but still gets 'no authorization'. Which two checks come first?",
+     "SU53 for the failed check, and whether user comparison (PFUD) has added the generated profile."
+    ]
+   ],
+   "s": [
+    "LAUTH",
+    "L_AUTH"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "ECC 6.0"
+   ]
+  },
+  {
+   "id": "odatafail",
+   "node": "odata",
+   "nodes": [
+    "fiori",
+    "auth"
+   ],
+   "level": "Advanced",
+   "cur": "INR",
+   "title": "A Fiori app fails: find where the OData call breaks",
+   "situation": "A Fiori app shows an error when it loads its list. The app was working before a service was transported.",
+   "steps": [
+    {
+     "t": "Is the service active?",
+     "tc": "/IWFND/MAINT_SERVICE",
+     "node": "odata",
+     "what": "The service must be in the service catalog (and, in a hub setup, point to the back end through a system alias)."
+    },
+    {
+     "t": "Reproduce the call",
+     "tc": "/IWFND/GW_CLIENT",
+     "node": "odata",
+     "what": "Send the same request and see the response."
+    },
+    {
+     "t": "Front-end error log",
+     "tc": "/IWFND/ERROR_LOG",
+     "node": "odata",
+     "what": "Errors caught before your code runs, such as a bad key format."
+    },
+    {
+     "t": "Back-end error log",
+     "node": "odata",
+     "what": "/IWBEP/ERROR_LOG for errors inside the implementation; in hub setups check both logs."
+    }
+   ],
+   "je": [],
+   "sim": {
+    "note": "Nothing posts to the ledger. Where does the error show up?",
+    "inputs": [
+     {
+      "k": "o",
+      "l": "Error found in",
+      "v": 0,
+      "opts": [
+       [
+        0,
+        "/IWFND/ERROR_LOG"
+       ],
+       [
+        1,
+        "/IWBEP/ERROR_LOG"
+       ]
+      ]
+     }
+    ],
+    "entries": [
+     {
+      "when": "The request never reached the implementation: check the request, the catalog entry and the system alias",
+      "if": "o==0",
+      "msg": 1,
+      "lines": []
+     },
+     {
+      "when": "The error is inside the implementation: debug the service code or its CDS views",
+      "if": "o==1",
+      "msg": 1,
+      "lines": []
+     }
+    ]
+   },
+   "changes": [
+    [
+     "Gateway",
+     "None unless the service was missing from the catalog."
+    ]
+   ],
+   "errors": [
+    [
+     "Both logs look empty",
+     "In hub setups each log can be empty for the other's errors; check both systems."
+    ]
+   ],
+   "interview": [
+    [
+     "In which order do you troubleshoot a failing OData call?",
+     "Reproduce in /IWFND/GW_CLIENT, then check /IWFND/ERROR_LOG (request never reached your code), then /IWBEP/ERROR_LOG (error inside the implementation)."
+    ]
+   ],
+   "s": [
+    "L_GW",
+    "LGW"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "ECC 6.0"
+   ]
+  },
+  {
+   "id": "rapapp",
+   "node": "rap",
+   "nodes": [
+    "cds",
+    "odata",
+    "fiori"
+   ],
+   "level": "Advanced",
+   "cur": "INR",
+   "title": "Build a small app the RAP way",
+   "situation": "A team needs a simple app to create and approve requests. New development must follow ABAP Cloud rules.",
+   "steps": [
+    {
+     "t": "Data model",
+     "node": "cds",
+     "what": "CDS view entities (DEFINE VIEW ENTITY) for the business object, a root entity with its composition tree."
+    },
+    {
+     "t": "Behavior",
+     "node": "rap",
+     "what": "A behavior definition (managed or unmanaged) declares create, update and actions; the behavior pool class (prefix BP_) holds the logic."
+    },
+    {
+     "t": "Projection and service definition",
+     "node": "rap",
+     "what": "The projection shapes the object for this app; the service definition picks the entities to expose."
+    },
+    {
+     "t": "Service binding and preview",
+     "node": "odata",
+     "what": "Bind as OData V2 or V4, UI service or Web API; preview the Fiori elements app."
+    },
+    {
+     "t": "Protect the rows",
+     "node": "cds",
+     "what": "A CDS role with pfcg_auth ties rows to the user's authorization objects."
+    }
+   ],
+   "je": [],
+   "sim": {
+    "note": "Nothing posts to the ledger. Should users be able to pause unsaved work?",
+    "inputs": [
+     {
+      "k": "o",
+      "l": "Draft",
+      "v": 1,
+      "opts": [
+       [
+        1,
+        "Yes, with draft"
+       ],
+       [
+        0,
+        "No draft"
+       ]
+      ]
+     }
+    ],
+    "entries": [
+     {
+      "when": "A draft table sits next to the active table; Edit, Prepare, Activate, Discard and Resume; unused drafts are deleted after 28 days by default",
+      "if": "o==1",
+      "msg": 1,
+      "lines": []
+     },
+     {
+      "when": "Changes are saved straight to the active data",
+      "if": "o==0",
+      "msg": 1,
+      "lines": []
+     }
+    ]
+   },
+   "changes": [
+    [
+     "Development",
+     "CDS views, behavior definition and pool, service definition and binding."
+    ]
+   ],
+   "errors": [
+    [
+     "Runtime error about access control",
+     "With @AccessControl.authorization #MANDATORY a missing CDS role causes a runtime error."
+    ]
+   ],
+   "interview": [
+    [
+     "What does a RAP business object consist of?",
+     "A root CDS view entity with its composition tree, one behavior definition (managed or unmanaged) and a behavior pool class (prefix BP_) whose logic sits in local classes."
+    ]
+   ],
+   "s": [
+    "LRAP",
+    "L_RAPBO",
+    "L_RAPDR",
+    "L_CDS",
+    "L_CDSAC"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "SAP BTP (cloud)"
+   ]
+  },
+  {
+   "id": "grcreq",
+   "node": "grc",
+   "nodes": [
+    "auth"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "An access request that creates a segregation-of-duties risk",
+   "situation": "A buyer who creates purchase orders asks for a role that also lets them pay suppliers.",
+   "steps": [
+    {
+     "t": "Request the role",
+     "node": "grc",
+     "what": "In Access Request the requester sees the risks before submitting."
+    },
+    {
+     "t": "Risk analysis",
+     "node": "grc",
+     "what": "Real-time check against the rule set: functions combined into access risks (segregation of duties, critical action, critical permission)."
+    },
+    {
+     "t": "Approval workflow",
+     "node": "grc",
+     "what": "Multistage, multipath approval; after the last approval access is provisioned automatically."
+    },
+    {
+     "t": "Review later",
+     "node": "grc",
+     "what": "Periodic review confirms users' access and SoD risks."
+    }
+   ],
+   "je": [],
+   "sim": {
+    "note": "Nothing posts to the ledger. What does the approver decide?",
+    "inputs": [
+     {
+      "k": "o",
+      "l": "Decision",
+      "v": 0,
+      "opts": [
+       [
+        0,
+        "Reject the conflicting role"
+       ],
+       [
+        1,
+        "Approve"
+       ]
+      ]
+     }
+    ],
+    "entries": [
+     {
+      "when": "No conflict is created; the buyer keeps only purchasing access",
+      "if": "o==0",
+      "msg": 1,
+      "lines": []
+     },
+     {
+      "when": "Access is provisioned in the target systems; the SoD risk shows in the Risk Violation dashboard and in periodic review",
+      "if": "o==1",
+      "msg": 1,
+      "lines": []
+     }
+    ]
+   },
+   "changes": [
+    [
+     "Access Control",
+     "Request, risk analysis result and approval trail."
+    ],
+    [
+     "Target system",
+     "Role assigned after the last approval."
+    ]
+   ],
+   "errors": [
+    [
+     "A new risk is not found in analysis",
+     "Generate the rules after creating or changing a risk or function."
+    ]
+   ],
+   "interview": [
+    [
+     "What happens to an access request in SAP Access Control?",
+     "It runs a real-time risk analysis, then a multistage, multipath approval workflow; after the last approval the access is provisioned in the target systems automatically."
+    ]
+   ],
+   "s": [
+    "LGRC",
+    "L_ACREQ",
+    "L_ACRULE",
+    "L_ARA",
+    "L_GRC"
+   ],
+   "v": [
+    "On-premise"
+   ]
+  },
+  {
+   "id": "ccmatc",
+   "node": "ccm",
+   "nodes": [
+    "conv",
+    "abap"
+   ],
+   "level": "Advanced",
+   "cur": "INR",
+   "title": "Check custom code for S/4HANA before the conversion",
+   "situation": "The ERP system has years of custom Z code. The team must know what breaks in S/4HANA before converting.",
+   "steps": [
+    {
+     "t": "Delete unused code",
+     "node": "ccm",
+     "what": "Deletion transports during scoping shrink the work."
+    },
+    {
+     "t": "Import the simplification database",
+     "tc": "SYCM",
+     "node": "ccm",
+     "what": "ZIP file from SAP Note 2241080."
+    },
+    {
+     "t": "Run the remote ATC check",
+     "tc": "ATC",
+     "node": "ccm",
+     "what": "Variant S4HANA_READINESS_REMOTE, filtered by package such as Z*; findings link to SAP Notes."
+    },
+    {
+     "t": "Adjust modifications after the update",
+     "tc": "SPAU",
+     "node": "conv",
+     "what": "SPDD during the update, SPAU after it; tune expensive SQL for HANA."
+    }
+   ],
+   "je": [],
+   "sim": {
+    "note": "Nothing posts to the ledger. What did scoping find?",
+    "inputs": [
+     {
+      "k": "o",
+      "l": "Scoping",
+      "v": 0,
+      "opts": [
+       [
+        0,
+        "Much code is never used"
+       ],
+       [
+        1,
+        "Almost all code is used"
+       ]
+      ]
+     }
+    ],
+    "entries": [
+     {
+      "when": "Delete it first: less to analyse and adapt",
+      "if": "o==0",
+      "msg": 1,
+      "lines": []
+     },
+     {
+      "when": "Analyse it all with ATC and fix findings using the linked SAP Notes",
+      "if": "o==1",
+      "msg": 1,
+      "lines": []
+     }
+    ]
+   },
+   "changes": [
+    [
+     "Custom code",
+     "Unused objects deleted; findings fixed; modifications adjusted."
+    ]
+   ],
+   "errors": [
+    [
+     "ATC checks only the local system",
+     "Set the ATC system role to checks by object providers and define the RFC object providers."
+    ]
+   ],
+   "interview": [
+    [
+     "Which ATC check variant finds S/4HANA issues in remote custom code?",
+     "S4HANA_READINESS_REMOTE."
+    ]
+   ],
+   "s": [
+    "M_CCA",
+    "L_ABAPC"
+   ],
+   "v": [
+    "ECC 6.0 → S/4HANA"
+   ]
+  },
+  {
+   "id": "dmcload",
+   "node": "dmc",
+   "nodes": [
+    "greenf",
+    "bp"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "Load suppliers and open items into a new S/4HANA system",
+   "situation": "A new implementation goes live next month. Master data and open items must come over from the old system.",
+   "steps": [
+    {
+     "t": "Create the migration project",
+     "node": "dmc",
+     "what": "Migrate Your Data: choose staging tables (XML or CSV templates, or a remote HANA schema) or direct transfer over RFC."
+    },
+    {
+     "t": "Fill and map",
+     "node": "dmc",
+     "what": "Fill the templates and map source values to target values."
+    },
+    {
+     "t": "Validate and load",
+     "node": "dmc",
+     "what": "Background checks, then migration."
+    },
+    {
+     "t": "Check the result",
+     "node": "dmc",
+     "what": "Each object's post-processing section names the app to verify the data."
+    }
+   ],
+   "je": [],
+   "sim": {
+    "note": "Nothing posts to the ledger. Where does the data come from?",
+    "inputs": [
+     {
+      "k": "o",
+      "l": "Source",
+      "v": 0,
+      "opts": [
+       [
+        0,
+        "A non-SAP or older system"
+       ],
+       [
+        1,
+        "A compatible SAP ERP"
+       ]
+      ]
+     }
+    ],
+    "entries": [
+     {
+      "when": "Staging tables: fill templates or a remote HANA schema with your ETL",
+      "if": "o==0",
+      "msg": 1,
+      "lines": []
+     },
+     {
+      "when": "Direct transfer reads the SAP ERP over an RFC connection",
+      "if": "o==1",
+      "msg": 1,
+      "lines": []
+     }
+    ]
+   },
+   "changes": [
+    [
+     "New system",
+     "Master data and open items loaded; legacy stays for history."
+    ]
+   ],
+   "errors": [
+    [
+     "Migration user cannot load an object",
+     "The authorisation is usually the same business role as the app for creating that data by hand."
+    ]
+   ],
+   "interview": [
+    [
+     "What data comes over in a new implementation?",
+     "Master data and open items."
+    ]
+   ],
+   "s": [
+    "M_DMC",
+    "M_PATHS"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  {
+   "id": "keyfield",
+   "node": "clean",
+   "nodes": [
+    "fiori"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "Add a custom field without touching SAP code",
+   "situation": "Sales wants an extra field on a screen and in reports. The system follows clean core rules.",
+   "steps": [
+    {
+     "t": "Create the field",
+     "node": "clean",
+     "what": "Custom Fields: choose where it is used (apps, reports, email and form templates, APIs), then Save and Publish, which can take up to 30 minutes."
+    },
+    {
+     "t": "Put it on the screen",
+     "node": "clean",
+     "what": "Adapt UI from the user menu, with the Administrator or Extensibility Specialist role; activate a new app version and publish it to the transport log."
+    },
+    {
+     "t": "Keep track",
+     "node": "clean",
+     "what": "Extensibility Inventory lists all extensions and exports them."
+    }
+   ],
+   "je": [],
+   "sim": {
+    "note": "Nothing posts to the ledger. How is the change made?",
+    "inputs": [
+     {
+      "k": "o",
+      "l": "Approach",
+      "v": 0,
+      "opts": [
+       [
+        0,
+        "Key-user field and released APIs"
+       ],
+       [
+        1,
+        "Modification or direct table write"
+       ]
+      ]
+     }
+    ],
+    "entries": [
+     {
+      "when": "Clean core level A: released, stable APIs only",
+      "if": "o==0",
+      "msg": 1,
+      "lines": []
+     },
+     {
+      "when": "Level D: highest risk at every upgrade",
+      "if": "o==1",
+      "msg": 1,
+      "lines": []
+     }
+    ]
+   },
+   "changes": [
+    [
+     "Extensions",
+     "A custom field, available where chosen, on a transport."
+    ]
+   ],
+   "errors": [
+    [
+     "Field not visible yet",
+     "Publishing can take up to 30 minutes, and the screen needs Adapt UI."
+    ]
+   ],
+   "interview": [
+    [
+     "What are SAP's clean core levels A to D?",
+     "A: released, stable APIs only. B: also documented classic APIs. C: some internal objects, tolerated for legacy. D: modifications or direct table writes, highest risk."
+    ]
+   ],
+   "s": [
+    "L_KUEXT",
+    "NCC"
+   ],
+   "v": [
+    "Cloud editions (public)"
+   ]
+  },
+  {
+   "id": "btpsub",
+   "node": "btp",
+   "nodes": [
+    "is"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "Give a project team a BTP service",
+   "situation": "A project team needs an SAP BTP service in its own subaccount.",
+   "steps": [
+    {
+     "t": "Structure the accounts",
+     "node": "btp",
+     "what": "Global account, optional directory, subaccount; services run in subaccounts."
+    },
+    {
+     "t": "Assign the entitlement",
+     "node": "btp",
+     "what": "A service plan with a quota, defined for the global account, then added to the subaccount."
+    },
+    {
+     "t": "Create the instance or subscribe",
+     "node": "btp",
+     "what": "Service Marketplace in the subaccount."
+    },
+    {
+     "t": "Check",
+     "node": "btp",
+     "what": "Instances and Subscriptions shows what is subscribed and running."
+    }
+   ],
+   "je": [],
+   "sim": {
+    "note": "Nothing posts to the ledger. Has the subaccount got the service plan?",
+    "inputs": [
+     {
+      "k": "o",
+      "l": "Entitlement",
+      "v": 1,
+      "opts": [
+       [
+        1,
+        "Yes, with quota"
+       ],
+       [
+        0,
+        "No"
+       ]
+      ]
+     }
+    ],
+    "entries": [
+     {
+      "when": "The team can create the instance or subscribe in Service Marketplace",
+      "if": "o==1",
+      "msg": 1,
+      "lines": []
+     },
+     {
+      "when": "The service plan must first be added to the subaccount from the global account's entitlements",
+      "if": "o==0",
+      "msg": 1,
+      "lines": []
+     }
+    ]
+   },
+   "changes": [
+    [
+     "BTP cockpit",
+     "Entitlement on the subaccount; a new instance or subscription."
+    ]
+   ],
+   "errors": [
+    [
+     "Service not in the marketplace",
+     "The subaccount has no entitlement (service plan and quota) for it."
+    ]
+   ],
+   "interview": [
+    [
+     "What is a BTP entitlement?",
+     "The right to use a service plan, with a quota, assigned from the global account to subaccounts."
+    ]
+   ],
+   "s": [
+    "L_BTPENT"
+   ],
+   "v": [
+    "SAP BTP (cloud)"
+   ]
+  },
+  {
+   "id": "bnpo",
+   "node": "bn",
+   "nodes": [
+    "mm",
+    "ap",
+    "ariba"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "Purchase order collaboration with a supplier on Business Network",
+   "situation": "A supplier works with you on SAP Business Network. You want to see each document of an order in one place.",
+   "steps": [
+    {
+     "t": "Purchase order sent",
+     "node": "mm",
+     "what": "Created in the buyer's ERP and received on the network."
+    },
+    {
+     "t": "Order confirmation",
+     "node": "bn",
+     "what": "The supplier confirms the order."
+    },
+    {
+     "t": "Advance ship notice",
+     "node": "bn",
+     "what": "The supplier announces the shipment."
+    },
+    {
+     "t": "Goods receipt, then invoice",
+     "node": "ap",
+     "what": "The goods receipt follows; the supplier submits the invoice on the network; after matching, the buyer's ERP pays."
+    }
+   ],
+   "je": [],
+   "sim": {
+    "note": "Nothing posts to the ledger. Where is the order now?",
+    "inputs": [
+     {
+      "k": "o",
+      "l": "Stage",
+      "v": 0,
+      "opts": [
+       [
+        0,
+        "Confirmed, not shipped"
+       ],
+       [
+        1,
+        "Ship notice sent"
+       ],
+       [
+        2,
+        "Invoice submitted"
+       ]
+      ]
+     }
+    ],
+    "entries": [
+     {
+      "when": "Next comes the advance ship notice",
+      "if": "o==0",
+      "msg": 1,
+      "lines": []
+     },
+     {
+      "when": "Next comes the goods receipt",
+      "if": "o==1",
+      "msg": 1,
+      "lines": []
+     },
+     {
+      "when": "After matching, the buyer's ERP pays; both sides see every document on one PO tracking page",
+      "if": "o==2",
+      "msg": 1,
+      "lines": []
+     }
+    ]
+   },
+   "changes": [
+    [
+     "Business Network",
+     "Order, confirmation, ship notice and invoice on one PO tracking page."
+    ],
+    [
+     "ERP",
+     "Purchase order, goods receipt, invoice and payment."
+    ]
+   ],
+   "errors": [
+    [
+     "Goods receipt expected but nothing shipped",
+     "Check the advance ship notice on the PO tracking page."
+    ]
+   ],
+   "interview": [
+    [
+     "What comes between the order confirmation and the goods receipt?",
+     "The advance ship notice."
+    ]
+   ],
+   "s": [
+    "LBN",
+    "L_BNPO"
+   ],
+   "v": [
+    "Cloud (SaaS)"
    ]
   }
  ],
