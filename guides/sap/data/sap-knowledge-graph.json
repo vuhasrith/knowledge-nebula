@@ -1,8 +1,18 @@
 {
  "meta": {
-  "guideVersion": "9.20.0",
+  "guideVersion": "9.21.0",
   "lastUpdated": "2026-12-17",
   "changelog": [
+   {
+    "version": "9.21.0",
+    "date": "2026-12-17",
+    "changes": [
+     "Procurement: evaluated receipt settlement and automatic purchase orders from requisitions.",
+     "Sales: presales documents, copying control and completion rules, condition record maintenance.",
+     "17 T-code cards for everyday transactions (MRRL, ME57, ME5A, ME28, ME2M, ME2L, MB51, VA21, VA02, VA03, VA05, VK12, VK13, VL02N, VL03N, VF02, VF03) and 5 quiz questions.",
+     "New sources: six SAP Learning lessons."
+    ]
+   },
    {
     "version": "9.20.0",
     "date": "2026-12-17",
@@ -846,7 +856,7 @@
    "SAP changes quickly. Always check against SAP Help and the SAP Notes for your release before configuring a real system. Tax rates and legal rules (for example India GST) change by notification, so check the official government source too.",
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
-  "contentVersion": "7.11.0",
+  "contentVersion": "7.12.0",
   "appVersion": "9.17.1",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
@@ -4116,6 +4126,42 @@
   "X_EWWAV": {
    "label": "SAP Learning: Applying wave management (EWM)",
    "url": "https://learning.sap.com/courses/processes-in-sap-s-4hana-ewm/applying-wave-management",
+   "tier": 2,
+   "checked": "2026-12-17"
+  },
+  "X_ERS": {
+   "label": "SAP Learning: Creating invoices automatically using evaluated receipt settlement",
+   "url": "https://learning.sap.com/courses/business-processes-in-sap-s-4hana-sourcing-procurement/creating-invoices-automatically-using-evaluated-receipt-settlement",
+   "tier": 2,
+   "checked": "2026-12-17"
+  },
+  "X_AUTOPO": {
+   "label": "SAP Learning: Generating purchase orders automatically",
+   "url": "https://learning.sap.com/courses/business-processes-in-sap-s-4hana-sourcing-procurement/generating-purchase-orders-automatically",
+   "tier": 2,
+   "checked": "2026-12-17"
+  },
+  "X_PRES": {
+   "label": "SAP Learning: Using presales documents",
+   "url": "https://learning.sap.com/courses/exploring-sap-s-4hana-sales-essentials/using-presales-documents_b23b2418-88db-4494-99d1-bda90e0af1f1",
+   "tier": 2,
+   "checked": "2026-12-17"
+  },
+  "X_CPYA": {
+   "label": "SAP Learning: Analyzing the copying control for sales documents",
+   "url": "https://learning.sap.com/courses/fundamental-customizing-in-sap-s-4hana-sales/analyzing-the-copying-control-for-sales-documents_c9bc5197-f6df-4793-b0a8-000fcbb1684b",
+   "tier": 2,
+   "checked": "2026-12-17"
+  },
+  "X_CPYC": {
+   "label": "SAP Learning: Configuring copying control for sales documents",
+   "url": "https://learning.sap.com/courses/fundamental-customizing-in-sap-s-4hana-sales/configuring-copying-control-for-sales-documents",
+   "tier": 2,
+   "checked": "2026-12-17"
+  },
+  "X_CRPT": {
+   "label": "SAP Learning: Using reports for condition records",
+   "url": "https://learning.sap.com/courses/configuring-pricing-in-sap-s-4hana-sales/using-reports-for-condition-records",
    "tier": 2,
    "checked": "2026-12-17"
   }
@@ -16162,6 +16208,20 @@
       [
        "L_CONTR"
       ]
+     ],
+     [
+      "Evaluated receipt settlement (ERS)",
+      "Buyer and supplier agree that no invoice is sent: the system builds the invoice (a credit memo for the supplier) from goods receipts, using PO price, PO tax data and the payment terms.",
+      [
+       "X_ERS"
+      ]
+     ],
+     [
+      "Automatic PO from requisitions",
+      "A requisition item with an assigned source of supply (supplier and price) can be converted into a purchase order automatically; it needs MRP data and a valid source for the material.",
+      [
+       "X_AUTOPO"
+      ]
      ]
     ],
     "where": [
@@ -16456,6 +16516,76 @@
       ],
       [
        "X_STO"
+      ]
+     ],
+     [
+      "Evaluated receipt settlement",
+      "MRRL",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "X_ERS",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Assign source and process requisitions",
+      "ME57",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "X_AUTOPO",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Display purchase requisitions",
+      "ME5A",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "Release purchase orders (collective)",
+      "ME28",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "BBP",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Purchasing documents by material / by supplier",
+      "ME2M / ME2L",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "Material document list",
+      "MB51",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "K_MATDOC",
+       "H_FAL"
       ]
      ]
     ],
@@ -16984,6 +17114,20 @@
       "With MRKO, without a supplier invoice, at the consignment info record price on the withdrawal date.",
       [
        "L_CONS"
+      ]
+     ],
+     [
+      "What does evaluated receipt settlement create?",
+      "Supplier invoices (credit memos for the supplier) from unsettled goods receipts, priced from the PO.",
+      [
+       "X_ERS"
+      ]
+     ],
+     [
+      "What does a requisition need before it can become a purchase order automatically?",
+      "An assigned source of supply (supplier and price), plus MRP data and a valid source for the material.",
+      [
+       "X_AUTOPO"
       ]
      ]
     ],
@@ -18862,6 +19006,28 @@
        "L_RAR",
        "IFRS_15"
       ]
+     ],
+     [
+      "Presales documents",
+      "Inquiries and quotations record what a customer asked or was offered; they can reference each other and are optional.",
+      [
+       "X_PRES"
+      ]
+     ],
+     [
+      "Copying control",
+      "Says which document types can be copied into which, at header, item and schedule line level, with copying requirements (checked first), data transfer routines and switches.",
+      [
+       "X_CPYC"
+      ]
+     ],
+     [
+      "Completion rules",
+      "An inquiry item is completed once referenced in a quotation; a quotation item only when its full quantity is copied (else 'partially referred'). A reason for rejection also completes it.",
+      [
+       "X_CPYA",
+       "X_PRES"
+      ]
      ]
     ],
     "where": [
@@ -19148,6 +19314,77 @@
       ],
       [
        "L_CMR"
+      ]
+     ],
+     [
+      "Create quotation",
+      "VA21",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "X_PRES",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Change / display sales order (document flow)",
+      "VA02 / VA03",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "X_CPYA",
+       "H_FAL"
+      ]
+     ],
+     [
+      "List sales orders",
+      "VA05",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "Change / display price condition records",
+      "VK12 / VK13",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "X_CRPT",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Change / display outbound delivery",
+      "VL02N / VL03N",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "L_DLVC",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Change / display billing document",
+      "VF02 / VF03",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "LBILL",
+       "H_FAL"
       ]
      ]
     ],
@@ -19477,6 +19714,26 @@
        "S/4HANA Cloud Public (2608)"
       ],
       "c": "high"
+     },
+     {
+      "t": "Copying requirements are ABAP routines (VOFM); data is copied only when they are met, so changing them needs ABAP skills.",
+      "s": [
+       "X_CPYC"
+      ],
+      "v": [
+       "S/4HANA (all)"
+      ],
+      "c": "medium"
+     },
+     {
+      "t": "Manage Prices - Sales replaces most classic mass maintenance (VK31-VK33) with filtering, mass edit and spreadsheet import.",
+      "s": [
+       "X_CRPT"
+      ],
+      "v": [
+       "S/4HANA (all)"
+      ],
+      "c": "medium"
      }
     ],
     "quiz": [
@@ -19534,6 +19791,28 @@
       "Standalone selling prices of the performance obligations.",
       [
        "L_RAR"
+      ]
+     ],
+     [
+      "At which levels is copying control set?",
+      "Header, item and schedule line.",
+      [
+       "X_CPYC"
+      ]
+     ],
+     [
+      "When is a quotation item 'completed'?",
+      "When its full quantity is copied into an order, or it gets a reason for rejection; partial copies show 'partially referred'.",
+      [
+       "X_CPYA",
+       "X_PRES"
+      ]
+     ],
+     [
+      "What runs first in copying control: requirements or data transfer routines?",
+      "Requirements; data transfer routines run only when they are met.",
+      [
+       "X_CPYC"
       ]
      ]
     ],
@@ -51718,6 +51997,410 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ]
+  },
+  "MRRL": {
+   "t": "Evaluated receipt settlement",
+   "what": "Creates supplier invoices automatically from goods receipts not yet settled, for PO items agreed for ERS.",
+   "how": [
+    "Select by company code, plant, supplier or document.",
+    "Run as a test and check the invoices to be created.",
+    "Run for real; a credit memo message can inform the supplier."
+   ],
+   "why": "Saves invoice entry and matching when the supplier agrees not to invoice.",
+   "changes": [
+    [
+     "Document",
+     "Supplier invoice documents created."
+    ],
+    [
+     "GL",
+     "GR/IR cleared, supplier payable created, tax from the PO item."
+    ]
+   ],
+   "s": [
+    "X_ERS",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "pre": "ERS agreed for the supplier and PO items; unsettled goods receipts.",
+   "ed": "Fiori: Create Evaluated Receipt Settlement; jobs in Schedule Supplier Invoice Jobs - Advanced."
+  },
+  "ME57": {
+   "t": "Assign and process purchase requisitions",
+   "what": "Lists open requisitions so a buyer can assign a source of supply and convert them to purchase orders.",
+   "how": [
+    "Select requisitions by plant, purchasing group or material.",
+    "Assign sources (supplier, contract or info record).",
+    "Create purchase orders from the assigned items."
+   ],
+   "why": "Requisitions without a source cannot be converted automatically.",
+   "changes": [
+    [
+     "Status",
+     "Source assigned; purchase orders created in the next step."
+    ]
+   ],
+   "s": [
+    "X_AUTOPO",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "ME5A": {
+   "t": "Display purchase requisitions",
+   "what": "Lists purchase requisitions by plant, material, purchasing group or status.",
+   "how": [
+    "Enter plant, material or purchasing group.",
+    "Run the list and change the layout as needed.",
+    "Drill down to the document."
+   ],
+   "why": "See open demand before it becomes an order.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "ME28": {
+   "t": "Release purchase orders (collective)",
+   "what": "Lists purchase orders waiting for the user's release code and releases them together.",
+   "how": [
+    "Enter the release code and selection.",
+    "Select the orders.",
+    "Release and save."
+   ],
+   "why": "Approval of many orders in one go.",
+   "changes": [
+    [
+     "Status",
+     "Release status on the purchase orders; output can then be sent."
+    ]
+   ],
+   "s": [
+    "BBP",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "pre": "Release strategy applies to the orders.",
+   "ed": "Single order: ME29N."
+  },
+  "ME2M": {
+   "t": "Purchasing documents by material",
+   "what": "Lists purchase orders and other purchasing documents for one or more materials.",
+   "how": [
+    "Enter material and plant.",
+    "Run the list and change the layout as needed.",
+    "Drill down to the document."
+   ],
+   "why": "Shows what is on order for a material.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "ME2L": {
+   "t": "Purchasing documents by supplier",
+   "what": "Lists purchase orders and other purchasing documents for one or more suppliers.",
+   "how": [
+    "Enter supplier.",
+    "Run the list and change the layout as needed.",
+    "Drill down to the document."
+   ],
+   "why": "Shows what is on order from a supplier.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "MB51": {
+   "t": "Material document list",
+   "what": "Lists material documents (goods movements) by material, plant, movement type and date.",
+   "how": [
+    "Enter material, plant, movement type or posting dates.",
+    "Run the list and change the layout as needed.",
+    "Drill down to the document."
+   ],
+   "why": "Answers what moved, when and with which movement type.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "K_MATDOC",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "VA21": {
+   "t": "Create quotation",
+   "what": "Creates a quotation: a binding offer to a customer that a sales order can later reference.",
+   "how": [
+    "Choose quotation type and sales area.",
+    "Enter customer, materials, quantities and validity.",
+    "Save; later create the order with reference to it."
+   ],
+   "why": "Copying from the quotation keeps prices and items and tracks what was ordered.",
+   "changes": [
+    [
+     "Status",
+     "Quotation saved; no posting."
+    ]
+   ],
+   "s": [
+    "X_PRES",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "VA02": {
+   "t": "Change sales order",
+   "what": "Changes a sales order and shows its document flow (quotation, delivery, billing).",
+   "how": [
+    "Enter the order.",
+    "Change items, quantities or a reason for rejection.",
+    "Save; check the document flow."
+   ],
+   "why": "Orders change after entry; a rejection reason completes items that will not be delivered.",
+   "changes": [
+    [
+     "Status",
+     "Order data and statuses updated; no posting."
+    ]
+   ],
+   "s": [
+    "X_CPYA",
+    "X_PRES",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "VA03": {
+   "t": "Display sales order",
+   "what": "Displays a sales order with its items, pricing and document flow.",
+   "how": [
+    "Enter the order.",
+    "Open items, conditions or the document flow.",
+    "Jump to follow-on documents."
+   ],
+   "why": "Answers what was ordered and what happened next.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "X_CPYA",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "VA05": {
+   "t": "List sales orders",
+   "what": "Lists sales orders by customer, material or dates.",
+   "how": [
+    "Enter customer or material and dates.",
+    "Run the list.",
+    "Open an order from the list."
+   ],
+   "why": "Quick view of open and past orders.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "VK12": {
+   "t": "Change condition records",
+   "what": "Changes price or discount condition records, including amounts, validity periods and descriptions.",
+   "how": [
+    "Enter the condition type and key combination.",
+    "Change amounts or validity.",
+    "Save; overlapping validity periods are adjusted."
+   ],
+   "why": "Prices change; pricing reads the record valid on the pricing date.",
+   "changes": [
+    [
+     "Status",
+     "Condition records changed; new documents use them. No posting."
+    ]
+   ],
+   "s": [
+    "X_CRPT",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "ed": "Fiori: Manage Prices - Sales."
+  },
+  "VK13": {
+   "t": "Display condition records",
+   "what": "Displays condition records for a condition type and key.",
+   "how": [
+    "Enter the condition type and key combination.",
+    "Read amounts, scales and validity.",
+    "Check the change history if needed."
+   ],
+   "why": "Shows which price applies and since when.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "X_CRPT",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "VL02N": {
+   "t": "Change outbound delivery",
+   "what": "Changes an outbound delivery: picking quantities, and posting goods issue.",
+   "how": [
+    "Enter the delivery.",
+    "Enter picked quantities.",
+    "Post goods issue (or save)."
+   ],
+   "why": "The delivery is where goods leave stock.",
+   "changes": [
+    [
+     "Stock",
+     "At goods issue stock goes down."
+    ],
+    [
+     "GL",
+     "Goods issue posts cost of goods sold against inventory."
+    ]
+   ],
+   "s": [
+    "L_DLVC",
+    "L_SHIP",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "undo": "Goods issue is reversed with VL09 (Reverse GI - Outbound Delivery in SAP's apps library).",
+   "ed": "Lists: VL06O."
+  },
+  "VL03N": {
+   "t": "Display outbound delivery",
+   "what": "Displays an outbound delivery with items, status and document flow.",
+   "how": [
+    "Enter the delivery.",
+    "Read items and status.",
+    "Open the document flow."
+   ],
+   "why": "Shows picking and goods issue status.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "L_DLVC",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "VF02": {
+   "t": "Change billing document",
+   "what": "Changes a billing document, for example to release it to accounting or reprint output.",
+   "how": [
+    "Enter the billing document.",
+    "Change header data or output, or release to accounting.",
+    "Save."
+   ],
+   "why": "Fixes output or releases billing documents that did not post.",
+   "changes": [
+    [
+     "GL",
+     "Release to accounting creates the accounting document."
+    ]
+   ],
+   "s": [
+    "LBILL",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "VF03": {
+   "t": "Display billing document",
+   "what": "Displays a billing document with items, pricing and its accounting documents.",
+   "how": [
+    "Enter the billing document.",
+    "Read items and conditions.",
+    "Open the accounting document."
+   ],
+   "why": "Links the invoice to its journal entry.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "LBILL",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
    ]
   }
  },

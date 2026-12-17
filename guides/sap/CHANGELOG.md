@@ -2,6 +2,13 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 9.21.0 (2026-12-17)
+
+- Procurement: evaluated receipt settlement and automatic purchase orders from requisitions.
+- Sales: presales documents, copying control and completion rules, condition record maintenance.
+- 17 T-code cards for everyday transactions (MRRL, ME57, ME5A, ME28, ME2M, ME2L, MB51, VA21, VA02, VA03, VA05, VK12, VK13, VL02N, VL03N, VF02, VF03) and 5 quiz questions.
+- New sources: six SAP Learning lessons.
+
 ## 9.20.0 (2026-12-17)
 
 - Maintenance deepened: technical asset structure, install/dismantle, serial numbers, maintenance strategies and plan types, plan scheduling, confirmations (PCNF/CNF) and completion (TECO, NOCO).
