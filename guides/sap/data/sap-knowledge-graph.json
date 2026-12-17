@@ -1,8 +1,17 @@
 {
  "meta": {
-  "guideVersion": "9.5.0",
+  "guideVersion": "9.6.0",
   "lastUpdated": "2026-12-17",
   "changelog": [
+   {
+    "version": "9.6.0",
+    "date": "2026-12-17",
+    "changes": [
+     "New: Practice ledger. Every scenario simulator has a \"Post to my practice ledger\" button. Posted entries become numbered documents in your own sandbox ledger (header: Practice ledger), with a journal, a trial balance per currency, account line items with a running balance, and the process paths your postings took.",
+     "Reverse any posted document (a new document with debit and credit swapped), and export the ledger as CSV or as an OCEL 2.0 event log for process-mining tools.",
+     "The ledger is a study model built only from the guide's sourced scenarios, not SAP's universal journal (ACDOCA); accounts are the scenario's account names. It is saved only in your browser."
+    ]
+   },
    {
     "version": "9.5.0",
     "date": "2026-12-17",
@@ -706,7 +715,7 @@
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
   "contentVersion": "7.0.0",
-  "appVersion": "9.5.0",
+  "appVersion": "9.6.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
    "config": "One needs settings or master data from the other",

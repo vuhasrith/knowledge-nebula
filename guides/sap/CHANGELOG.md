@@ -2,6 +2,12 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 9.6.0 (2026-12-17)
+
+- New: Practice ledger. Every scenario simulator has a "Post to my practice ledger" button. Posted entries become numbered documents in your own sandbox ledger (header: Practice ledger), with a journal, a trial balance per currency, account line items with a running balance, and the process paths your postings took.
+- Reverse any posted document (a new document with debit and credit swapped), and export the ledger as CSV or as an OCEL 2.0 event log for process-mining tools.
+- The ledger is a study model built only from the guide's sourced scenarios, not SAP's universal journal (ACDOCA); accounts are the scenario's account names. It is saved only in your browser.
+
 ## 9.5.0 (2026-12-17)
 
 - Smaller page: the guide data is stored compressed inside the page and unpacked when it opens. The page file went from about 2.7 MB to 1.4 MB.

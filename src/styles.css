@@ -345,3 +345,13 @@ body.v3 #stage{background:#0b1424}
 .ivday{margin:-4px 0 14px;font-size:13px;color:var(--mute)}.ivday input{font:inherit;margin-left:6px;padding:3px 6px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
 .ivfc{margin:6px 0 0;color:var(--ink)}
 @media (max-width:520px){.ivbx{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* 9.6 practice ledger */
+.simled{margin-top:10px;flex-wrap:wrap;align-items:center}.simledn{margin:0}
+.ledtabs{margin:6px 0 12px;display:inline-flex}.ledtabs [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.ldoc{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 10px}.ldoc .lh{display:flex;flex-wrap:wrap;gap:6px;align-items:baseline}.ldoc .lh .mini{margin-left:auto}
+.lrev{opacity:.7}
+.ltb{width:100%;border-collapse:collapse;font-size:14px;margin:4px 0 8px}.ltb th,.ltb td{text-align:left;padding:5px 6px;border-bottom:1px solid var(--line)}.ltb td:nth-child(n+2),.ltb th:nth-child(n+2){text-align:right}.ltb tr.on td{background:var(--soft)}.ltb .tot td{font-weight:700}.ltb small{color:var(--mute)}
+.lpath{margin:0 0 12px}.lpath h3 small{font-weight:500;color:var(--mute);font-size:13px}
+.lsteps{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0}.lsteps span{background:var(--soft);border-radius:999px;padding:3px 10px;font-size:13px}.lsteps i{color:var(--mute);font-style:normal}.lsteps b{margin-left:6px;font-size:13px}
+.ltb .lk{border:0;background:none;padding:0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
