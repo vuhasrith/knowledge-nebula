@@ -1,8 +1,16 @@
 {
  "meta": {
-  "guideVersion": "9.11.0",
+  "guideVersion": "9.12.0",
   "lastUpdated": "2026-12-17",
   "changelog": [
+   {
+    "version": "9.12.0",
+    "date": "2026-12-17",
+    "changes": [
+     "Interview practice no longer asks 24 questions twice: scenario questions that repeated a topic question are replaced by new questions about the scenario itself (for example why a correct role still fails, where a service quotation is accepted, or what a BTP entitlement is missing).",
+     "Built only from each scenario's sourced steps and problems."
+    ]
+   },
    {
     "version": "9.11.0",
     "date": "2026-12-17",
@@ -759,7 +767,7 @@
    "SAP changes quickly. Always check against SAP Help and the SAP Notes for your release before configuring a real system. Tax rates and legal rules (for example India GST) change by notification, so check the official government source too.",
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
-  "contentVersion": "7.3.0",
+  "contentVersion": "7.4.0",
   "appVersion": "9.8.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
@@ -56752,8 +56760,8 @@
    ],
    "interview": [
     [
-     "What are the three ways to provide data in SAP Datasphere?",
-     "Federation (remote tables), replication (copy) and transformation (reshape)."
+     "Which connection type do you need in SAP Datasphere for a replication flow from S/4HANA?",
+     "An SAP ABAP connection. An SAP BW connection does not support replication flows."
     ]
    ],
    "s": [
@@ -57328,8 +57336,8 @@
      "FLCU01 (Customer) and FLVN01 (Supplier), plus the FI-AR and FI-AP roles for company code data."
     ],
     [
-     "What does CVI do?",
-     "It keeps a 1:1 link between the BP and the classic customer and vendor records, updated in the background."
+     "A company is both your customer and your supplier. How many business partners do you create in S/4HANA?",
+     "One business partner with customer roles (FLCU01 and FI-AR) and supplier roles (FLVN01 and FI-AP); CVI keeps the classic customer and vendor records in step."
     ]
    ],
    "s": [
@@ -57544,8 +57552,8 @@
    ],
    "interview": [
     [
-     "What triggers onboarding from Recruiting?",
-     "A recruiter starts onboarding for a candidate marked hirable."
+     "How can a new hire take courses before their first day?",
+     "Onboarding data, in the Employee Central data model, is exported to Learning on a schedule, so courses can be assigned before day one."
     ]
    ],
    "s": [
@@ -57731,8 +57739,8 @@
    ],
    "interview": [
     [
-     "How does SAP Service Cloud V2 work with S/4HANA service orders?",
-     "A case can create a service order in S/4HANA, updated from either side; service quotations are created in S/4HANA and accepted or rejected in the cloud."
+     "Where is a service quotation created and where is it accepted, with Service Cloud V2 and S/4HANA?",
+     "Created in S/4HANA; accepted or rejected in the cloud."
     ]
    ],
    "s": [
@@ -57922,8 +57930,8 @@
    ],
    "interview": [
     [
-     "What does a consumer subscribe to in API Management: a proxy or a product?",
-     "A product, which bundles one or more API proxies."
+     "You created an API proxy but cannot test it. What is missing?",
+     "It must be deployed first; a proxy can be used and tested only after deployment."
     ]
    ],
    "s": [
@@ -58042,8 +58050,8 @@
      "SUM stops on unsuitable components; you fix and rerun until clean, then repeat for development, quality and production."
     ],
     [
-     "Which SUM option combines database migration, update and data conversion?",
-     "DMO (Database Migration Option)."
+     "The technical conversion to S/4HANA has finished. Is the conversion done?",
+     "No. Finance customizing and G/L, Asset Accounting, Controlling and Material Ledger data still have to be migrated into the universal journal."
     ]
    ],
    "s": [
@@ -58136,8 +58144,8 @@
    ],
    "interview": [
     [
-     "Where do users get a launchpad space from?",
-     "From their role: the space and the catalog holding its apps are added to the role menu in PFCG."
+     "Users have the new launchpad space in their role but cannot start its apps. Why?",
+     "The catalog holding the apps must be in the role menu too, not only the space."
     ]
    ],
    "s": [
@@ -58242,8 +58250,8 @@
    ],
    "interview": [
     [
-     "A user has the new role but still gets 'no authorization'. Which two checks come first?",
-     "SU53 for the failed check, and whether user comparison (PFUD) has added the generated profile."
+     "Why can a correct role still fail to give access?",
+     "The user master carries the generated profile, not the role; if the profile was not generated or the user comparison (PFUD) was not run, the role does not take effect."
     ]
    ],
    "s": [
@@ -58340,8 +58348,8 @@
    ],
    "interview": [
     [
-     "In which order do you troubleshoot a failing OData call?",
-     "Reproduce in /IWFND/GW_CLIENT, then check /IWFND/ERROR_LOG (request never reached your code), then /IWBEP/ERROR_LOG (error inside the implementation)."
+     "An OData error is in /IWBEP/ERROR_LOG, not /IWFND/ERROR_LOG. What does that tell you?",
+     "The request reached the implementation and failed inside it, so debug the service code or its CDS views."
     ]
    ],
    "s": [
@@ -58441,8 +58449,8 @@
    ],
    "interview": [
     [
-     "What does a RAP business object consist of?",
-     "A root CDS view entity with its composition tree, one behavior definition (managed or unmanaged) and a behavior pool class (prefix BP_) whose logic sits in local classes."
+     "Why does RAP offer draft, and what happens to unused drafts by default?",
+     "OData is stateless, so draft lets users pause unsaved work in a draft table next to the active table; unused drafts are deleted after 28 days by default."
     ]
    ],
    "s": [
@@ -58542,8 +58550,8 @@
    ],
    "interview": [
     [
-     "What happens to an access request in SAP Access Control?",
-     "It runs a real-time risk analysis, then a multistage, multipath approval workflow; after the last approval the access is provisioned in the target systems automatically."
+     "You added a new access risk, but risk analysis does not find it. Why?",
+     "A new or changed risk or function is used in analysis only after its rules are generated."
     ]
    ],
    "s": [
@@ -58642,8 +58650,8 @@
    ],
    "interview": [
     [
-     "Which ATC check variant finds S/4HANA issues in remote custom code?",
-     "S4HANA_READINESS_REMOTE."
+     "What should you do with custom code that is never used, before an S/4HANA conversion?",
+     "Delete it during scoping with deletion transports, so there is less to analyse and adapt."
     ]
    ],
    "s": [
@@ -58736,8 +58744,8 @@
    ],
    "interview": [
     [
-     "What data comes over in a new implementation?",
-     "Master data and open items."
+     "A migration user cannot load one migration object. Where do you look first?",
+     "At their roles: authorisation for a migration object is usually the same business role as the app for creating that data by hand."
     ]
    ],
    "s": [
@@ -58824,8 +58832,8 @@
    ],
    "interview": [
     [
-     "What are SAP's clean core levels A to D?",
-     "A: released, stable APIs only. B: also documented classic APIs. C: some internal objects, tolerated for legacy. D: modifications or direct table writes, highest risk."
+     "You published a custom field but it is not on the screen. What is still missing?",
+     "Publishing can take up to 30 minutes, and the field must be placed on the screen with Adapt UI, then the new app version published to the transport log."
     ]
    ],
    "s": [
@@ -58917,8 +58925,8 @@
    ],
    "interview": [
     [
-     "What is a BTP entitlement?",
-     "The right to use a service plan, with a quota, assigned from the global account to subaccounts."
+     "A BTP service does not appear in the subaccount's Service Marketplace. Why?",
+     "The subaccount has no entitlement for it: add the service plan with a quota from the global account's entitlements."
     ]
    ],
    "s": [
@@ -59025,8 +59033,8 @@
    ],
    "interview": [
     [
-     "What comes between the order confirmation and the goods receipt?",
-     "The advance ship notice."
+     "Which documents does a supplier send on SAP Business Network for one purchase order?",
+     "An order confirmation, an advance ship notice and the invoice; both sides see every document on one PO tracking page."
     ]
    ],
    "s": [
@@ -59131,8 +59139,8 @@
    ],
    "interview": [
     [
-     "Shell conversion or mix and match: which reuses most existing processes?",
-     "Shell conversion."
+     "A company wants to merge several ERPs into S/4HANA in phases. Which path fits, and what is its limit?",
+     "Selective data transition. Closed history is not moved and the source must be on a recent release."
     ],
     [
      "When does mainstream maintenance for SAP ECC 6.0 end?",
@@ -59224,8 +59232,8 @@
    ],
    "interview": [
     [
-     "How do RISE with SAP and SAP GROW differ on implementation and upgrades?",
-     "RISE (private edition) can be greenfield or brownfield and upgrades every 2 years, at least once in 7 years. SAP GROW (public edition) is always greenfield and upgrades every 6 months."
+     "Can a company move its existing SAP ERP into SAP GROW by brownfield conversion?",
+     "No. SAP GROW (public edition) is always greenfield; brownfield is possible with RISE with SAP (private edition)."
     ]
    ],
    "s": [
@@ -59322,8 +59330,8 @@
    ],
    "interview": [
     [
-     "In which phase do fit-to-standard workshops happen?",
-     "Explore."
+     "When does the cutover happen in an SAP Activate project?",
+     "In Deploy, on the last weekend before go-live, as planned in Realize; hypercare follows."
     ]
    ],
    "s": [
@@ -59419,8 +59427,8 @@
    ],
    "interview": [
     [
-     "Which tool do you use to administer SAP HANA today?",
-     "SAP HANA cockpit, the main web tool. SAP HANA studio is deprecated (SAP Note 2396214)."
+     "Which SAP HANA tool shows why one SQL statement is slow?",
+     "The SQL analyzer."
     ]
    ],
    "s": [
@@ -59517,8 +59525,8 @@
    ],
    "interview": [
     [
-     "What is the difference between Joule Agents, Joule Assistants and Joule Studio?",
-     "Agents carry out specific tasks, Assistants are domain experts that orchestrate agents, and Joule Studio is where you build and govern custom agents."
+     "After a customer activates Joule, what does SAP set up?",
+     "SAP BTP, the application integrations, and identity and roles. Users then open Joule from the diamond icon in the launchpad."
     ]
    ],
    "s": [
@@ -59611,8 +59619,8 @@
    ],
    "interview": [
     [
-     "How long is an SAP certification valid before it must be renewed?",
-     "12 months from the initial exam, renewed through a stay-certified assessment."
+     "What is the difference between a SAP Learning Hub subscription and a single exam?",
+     "Learning Hub gives four exam attempts, practice systems and stay-certified assessments; a single exam gives two attempts and 10 hours of practice system access, without stay-certified assessments."
     ]
    ],
    "s": [
@@ -59717,8 +59725,8 @@
    ],
    "interview": [
     [
-     "Why must company codes in one controlling area share a fiscal year variant?",
-     "Because costs are allocated across them period by period; CO needs one period calendar. They must also share the operational chart of accounts."
+     "Which assignment decides which company code receives the revenue from a sale?",
+     "The sales organization to company code assignment."
     ]
    ],
    "s": [
@@ -59911,8 +59919,8 @@
    ],
    "interview": [
     [
-     "Can you SELECT directly from table MARA in ABAP Cloud?",
-     "No. Direct reads of SAP tables are not allowed; use released CDS views or APIs."
+     "How does Eclipse log on to an SAP BTP ABAP environment?",
+     "With an ABAP Cloud Project in ADT that uses the environment's service key (JSON)."
     ]
    ],
    "s": [

@@ -2,6 +2,11 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 9.12.0 (2026-12-17)
+
+- Interview practice no longer asks 24 questions twice: scenario questions that repeated a topic question are replaced by new questions about the scenario itself (for example why a correct role still fails, where a service quotation is accepted, or what a BTP entitlement is missing).
+- Built only from each scenario's sourced steps and problems.
+
 ## 9.11.0 (2026-12-17)
 
 - 9 new scenarios for the last topics without one: setting up the structure for a new legal entity, a demand plan in SAP IBP's Excel add-in, first steps in ABAP Cloud, choosing the path from ECC to S/4HANA, RISE with SAP or SAP GROW, running a project with SAP Activate, a slow report on SAP HANA, switching on Joule, and planning an SAP certification.
