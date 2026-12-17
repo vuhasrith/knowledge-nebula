@@ -2,6 +2,13 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 9.7.0 (2026-12-17)
+
+- New: Ledger challenges (Practice ledger → Challenge, or "Challenge me" under any scenario simulator). Read the situation and post the journal entry for one step yourself: choose the accounts, debit or credit, and the amounts.
+- Your entry is checked line by line against the scenario's sourced simulator: right, wrong side, wrong amount, missing or not part of the entry. You then see the correct entry with its sources, can post it to your practice ledger, and move on to the next step.
+- "Same step, new numbers" scales the amounts so you practise the logic, not the figures. Score and streak are saved in your browser.
+- Green and red result text is easier to read in dark mode.
+
 ## 9.6.0 (2026-12-17)
 
 - New: Practice ledger. Every scenario simulator has a "Post to my practice ledger" button. Posted entries become numbered documents in your own sandbox ledger (header: Practice ledger), with a journal, a trial balance per currency, account line items with a running balance, and the process paths your postings took.

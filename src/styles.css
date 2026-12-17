@@ -235,7 +235,7 @@ button.mini{font:600 12px/1.2 inherit;border:1px solid var(--line);background:va
 .sin{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:8px 0}
 .sin label{display:flex;flex-direction:column;font-size:12px;font-weight:700;color:var(--mute);gap:3px}
 .sin input,.sin select{font:15px inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);min-height:36px}
-.bal{font-size:13px;font-weight:800;margin:6px 0}.bal.ok{color:#2e7d4f}.bal.no{color:var(--warn)}
+.bal{font-size:13px;font-weight:800;margin:6px 0}.bal.ok{color:light-dark(#1e6b40,#7bd389)}.bal.no{color:var(--warn)}
 .tacc{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin-top:8px}
 .tacc>div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 8px;font-size:13px}
 .tacc b{display:block;text-align:center;border-bottom:2px solid var(--ink);padding-bottom:3px;margin-bottom:3px}
@@ -355,3 +355,11 @@ body.v3 #stage{background:#0b1424}
 .lpath{margin:0 0 12px}.lpath h3 small{font-weight:500;color:var(--mute);font-size:13px}
 .lsteps{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0}.lsteps span{background:var(--soft);border-radius:999px;padding:3px 10px;font-size:13px}.lsteps i{color:var(--mute);font-style:normal}.lsteps b{margin-left:6px;font-size:13px}
 .ltb .lk{border:0;background:none;padding:0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+
+/* 9.7 ledger challenges */
+.chc p{margin:6px 0}.chn ul{margin:6px 0;padding-left:18px;columns:2}.chn summary{cursor:pointer;font-weight:600}
+.chst{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:10px 0}.chst li{background:var(--soft);border-radius:999px;padding:3px 10px;font-size:13px;color:var(--mute)}.chst li.on{background:var(--ink);color:var(--bg)}.chst li.done{text-decoration:line-through}
+.chg select,.chg input{font:inherit;width:100%;padding:5px 6px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}.chg td{text-align:left!important}.chg input{text-align:right}
+.chg td:last-child{width:36px}.chpick select{margin-left:6px;font:inherit;padding:4px 6px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);max-width:260px}
+.chfb{margin:8px 0;padding-left:18px}.okc{color:light-dark(#1e6b40,#7bd389)}.noc{color:light-dark(#a8361d,#ff9a7a)}
+@media (max-width:560px){.chn ul{columns:1}}

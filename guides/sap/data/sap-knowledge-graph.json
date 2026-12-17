@@ -1,8 +1,18 @@
 {
  "meta": {
-  "guideVersion": "9.6.0",
+  "guideVersion": "9.7.0",
   "lastUpdated": "2026-12-17",
   "changelog": [
+   {
+    "version": "9.7.0",
+    "date": "2026-12-17",
+    "changes": [
+     "New: Ledger challenges (Practice ledger → Challenge, or \"Challenge me\" under any scenario simulator). Read the situation and post the journal entry for one step yourself: choose the accounts, debit or credit, and the amounts.",
+     "Your entry is checked line by line against the scenario's sourced simulator: right, wrong side, wrong amount, missing or not part of the entry. You then see the correct entry with its sources, can post it to your practice ledger, and move on to the next step.",
+     "\"Same step, new numbers\" scales the amounts so you practise the logic, not the figures. Score and streak are saved in your browser.",
+     "Green and red result text is easier to read in dark mode."
+    ]
+   },
    {
     "version": "9.6.0",
     "date": "2026-12-17",
@@ -715,7 +725,7 @@
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
   "contentVersion": "7.0.0",
-  "appVersion": "9.6.0",
+  "appVersion": "9.7.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
    "config": "One needs settings or master data from the other",

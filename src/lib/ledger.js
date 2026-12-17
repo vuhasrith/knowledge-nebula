@@ -33,6 +33,14 @@ export function post(L, sc, V, now = Date.now()) {
   return made;
 }
 
+/** Post one entry (e.g. a correct challenge answer) as its own run. Returns the document number. */
+export function postLines(L, sc, when, lines, now = Date.now()) {
+  if (!lines.length || !balanced(lines)) return null;
+  const no = docNo(L.next++);
+  L.docs.push({ no, t: now, run: 'R' + ++L.runs, scn: sc.id, title: sc.title, when, cur: sc.cur || '', lines: lines.map(([a, d, c]) => [a, XF.round(+d || 0), XF.round(+c || 0)]) });
+  return no;
+}
+
 /** Reverse a document: a new document with debit and credit swapped (like FB08 / MR8M). */
 export function reverse(L, no, now = Date.now()) {
   const d = L.docs.find((x) => x.no === no);
