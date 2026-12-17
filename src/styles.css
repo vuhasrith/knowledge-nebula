@@ -195,6 +195,9 @@ body.po #legend,body.po #hint,body.jo #hint,body.jo #zoom{display:none}
  header{padding:10px 12px;gap:8px}
  .ctrl{width:100%}
  input[type=search]{flex:1;width:auto}
+ #jump{flex:1 1 100%;min-width:0}
+ .wt th:nth-child(3),.wt td:nth-child(3){display:none}.vap{color:var(--mute);font-size:13px}
+ .wt .chip{white-space:normal;display:inline-block}.wt td{overflow-wrap:anywhere}
  .seg button{padding:0 10px;font-size:13px}
  body.po header{padding-right:12px}
  #panel{top:auto;height:90vh;width:100%;border-left:0;border-top:1px solid var(--line);border-radius:18px 18px 0 0;transform:translateY(105%)}
@@ -348,7 +351,7 @@ body.v3 #stage{background:#0b1424}
 
 /* 9.6 practice ledger */
 .simled{margin-top:10px;flex-wrap:wrap;align-items:center}.simledn{margin:0}
-.ledtabs{margin:6px 0 12px;display:inline-flex}.ledtabs [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.ledtabs{margin:6px 0 12px;display:inline-flex;max-width:100%;overflow-x:auto;scrollbar-width:none}.ledtabs button{white-space:nowrap;flex:0 0 auto}.ledempty{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.ledempty .btn{text-align:left}.ledtabs [aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .ldoc{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 10px}.ldoc .lh{display:flex;flex-wrap:wrap;gap:6px;align-items:baseline}.ldoc .lh .mini{margin-left:auto}
 .lrev{opacity:.7}
 .ltb{width:100%;border-collapse:collapse;font-size:14px;margin:4px 0 8px}.ltb th,.ltb td{text-align:left;padding:5px 6px;border-bottom:1px solid var(--line)}.ltb td:nth-child(n+2),.ltb th:nth-child(n+2){text-align:right}.ltb tr.on td{background:var(--soft)}.ltb .tot td{font-weight:700}.ltb small{color:var(--mute)}

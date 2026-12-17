@@ -2,6 +2,13 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 9.15.0 (2026-12-17)
+
+- Phones: the Ask box has its own full-width row instead of a tiny square next to the mode buttons.
+- Phones: Run tables show the Fiori app under each task; before, that column was hidden off the right edge.
+- Phones: the practice ledger's tabs scroll sideways instead of being cut off, and the starter scenario buttons are styled.
+- Area and galaxy names that would collide or sit at the screen edge move to a free spot instead of disappearing (the MySQL galaxy had no name on phones).
+
 ## 9.14.0 (2026-12-17)
 
 - The last 2 setup steps marked unverified now have sources and lose the badge: where the India GST access sequences JGSI/JGSO are kept (inside Check Calculation Procedure under Tax on Sales/Purchases › Basic Settings) and the Project System path to Define Control Key for network activities.

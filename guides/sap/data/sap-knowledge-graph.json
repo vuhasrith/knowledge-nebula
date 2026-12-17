@@ -1,8 +1,18 @@
 {
  "meta": {
-  "guideVersion": "9.14.0",
+  "guideVersion": "9.15.0",
   "lastUpdated": "2026-12-17",
   "changelog": [
+   {
+    "version": "9.15.0",
+    "date": "2026-12-17",
+    "changes": [
+     "Phones: the Ask box has its own full-width row instead of a tiny square next to the mode buttons.",
+     "Phones: Run tables show the Fiori app under each task; before, that column was hidden off the right edge.",
+     "Phones: the practice ledger's tabs scroll sideways instead of being cut off, and the starter scenario buttons are styled.",
+     "Area and galaxy names that would collide or sit at the screen edge move to a free spot instead of disappearing (the MySQL galaxy had no name on phones)."
+    ]
+   },
    {
     "version": "9.14.0",
     "date": "2026-12-17",
@@ -784,7 +794,7 @@
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
   "contentVersion": "7.6.0",
-  "appVersion": "9.8.0",
+  "appVersion": "9.15.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
    "config": "One needs settings or master data from the other",
