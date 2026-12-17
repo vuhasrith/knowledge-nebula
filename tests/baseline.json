@@ -1,36 +1,36 @@
 {
- "date": "2026-12-16T17:06:31.620Z",
+ "date": "2026-12-17T08:20:13.842Z",
  "pages": {
   "index.html": {
-   "bytes": 795393,
-   "gzip": 234973,
+   "bytes": 828166,
+   "gzip": 244482,
    "dataBytes": 28483,
-   "codeBytes": 766910,
-   "readyMs": 652,
+   "codeBytes": 799683,
+   "readyMs": 850,
    "heapMB": 10
   },
   "guides/sap/index.html": {
-   "bytes": 2732715,
-   "gzip": 717286,
-   "dataBytes": 1965488,
-   "codeBytes": 767227,
-   "readyMs": 784,
+   "bytes": 1447141,
+   "gzip": 727339,
+   "dataBytes": 647141,
+   "codeBytes": 800000,
+   "readyMs": 943,
    "heapMB": 15
   },
   "guides/python/index.html": {
-   "bytes": 1010979,
-   "gzip": 282539,
-   "dataBytes": 244109,
-   "codeBytes": 766870,
-   "readyMs": 690,
-   "heapMB": 10
+   "bytes": 869952,
+   "gzip": 292645,
+   "dataBytes": 70309,
+   "codeBytes": 799643,
+   "readyMs": 563,
+   "heapMB": 11
   },
   "guides/mysql/index.html": {
-   "bytes": 837225,
-   "gzip": 246326,
-   "dataBytes": 70364,
-   "codeBytes": 766861,
-   "readyMs": 616,
+   "bytes": 822131,
+   "gzip": 256680,
+   "dataBytes": 22497,
+   "codeBytes": 799634,
+   "readyMs": 468,
    "heapMB": 10
   }
  }

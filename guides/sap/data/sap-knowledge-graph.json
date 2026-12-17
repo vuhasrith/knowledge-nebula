@@ -1,8 +1,16 @@
 {
  "meta": {
-  "guideVersion": "9.4.0",
+  "guideVersion": "9.5.0",
   "lastUpdated": "2026-12-17",
   "changelog": [
+   {
+    "version": "9.5.0",
+    "date": "2026-12-17",
+    "changes": [
+     "Smaller page: the guide data is stored compressed inside the page and unpacked when it opens. The page file went from about 2.7 MB to 1.4 MB.",
+     "Ask the guide: questions such as \"what is a company code\" or \"explain the universal journal\" now lead to the topic that explains it. An exact task name such as \"create material\" finds its T-code (MM01). Run steps without a T-code (for example the depreciation run) and Fiori apps can now be the best match."
+    ]
+   },
    {
     "version": "9.4.0",
     "date": "2026-12-17",
@@ -698,7 +706,7 @@
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
   "contentVersion": "7.0.0",
-  "appVersion": "9.4.0",
+  "appVersion": "9.5.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
    "config": "One needs settings or master data from the other",

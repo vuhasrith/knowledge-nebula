@@ -16,3 +16,12 @@ export function evalX(src,V){const t=String(src).match(/\d+(?:\.\d+)?|[A-Za-z_]\
  const add=()=>{let v=mul();while(pk()==='+'||pk()==='-'){const o=nx(),r=mul();v=o==='+'?v+r:v-r}return v};
  const cmp=()=>{let v=add();while(['<','>','<=','>=','=='].includes(pk())){const o=nx(),r=add();v=+(o==='<'?v<r:o==='>'?v>r:o==='<='?v<=r:o==='>='?v>=r:v===r)}return v};
  const v=cmp();if(i<t.length)throw Error('extra');return v}
+
+/** Read the guide data from the page: plain JSON, or "gz:" + base64 of gzipped JSON (tools/build.py pack()). */
+export async function readKG(text) {
+  text = String(text).trim();
+  if (!text.startsWith('gz:')) return JSON.parse(text);
+  const bin = Uint8Array.from(atob(text.slice(3)), (c) => c.charCodeAt(0));
+  const stream = new Blob([bin]).stream().pipeThrough(new DecompressionStream('gzip'));
+  return JSON.parse(await new Response(stream).text());
+}

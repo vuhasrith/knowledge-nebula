@@ -277,13 +277,29 @@ def gap_report(data, gaps):
     return "\n".join(lines) + "\n"
 
 
+def pack(data):
+    """The guide data as it goes into the page: gzip (level 9, fixed timestamp so builds are
+    repeatable) then base64, marked "gz:". The page unpacks it with the browser's DecompressionStream.
+    About a quarter of the size of the plain JSON."""
+    import base64, gzip
+    raw = json.dumps(data, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    return "gz:" + base64.b64encode(gzip.compress(raw, compresslevel=9, mtime=0)).decode("ascii")
+
+
+def unpack(text):
+    """Inverse of pack(); also reads plain JSON from older pages."""
+    import base64, gzip
+    text = text.strip()
+    if text.startswith("gz:"):
+        return json.loads(gzip.decompress(base64.b64decode(text[3:])).decode("utf-8"))
+    return json.loads(text)
+
+
 def render(data):
     template = TEMPLATE.read_text(encoding="utf-8")
     if template.count(PLACEHOLDER) != 1:
         sys.exit(f"{TEMPLATE} must contain {PLACEHOLDER} exactly once")
-    payload = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
-    # Keep the JSON from closing its <script> element early.
-    payload = payload.replace("</", "<\\/")
+    payload = pack(data)
     ui = data["meta"].get("ui", {})
     title = html_escape(ui.get("title", "Knowledge Graph"))
     search = html_escape(ui.get("search", ""))
@@ -309,7 +325,7 @@ def extract():
     page = PAGE.read_text(encoding="utf-8")
     start = page.index(OPEN_TAG) + len(OPEN_TAG)
     end = page.index("</script>", start)
-    data = json.loads(page[start:end])
+    data = unpack(page[start:end])
     DATA.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"wrote {DATA.relative_to(ROOT)} (guide version {data['meta'].get('guideVersion')})")
 

@@ -2,6 +2,11 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 9.5.0 (2026-12-17)
+
+- Smaller page: the guide data is stored compressed inside the page and unpacked when it opens. The page file went from about 2.7 MB to 1.4 MB.
+- Ask the guide: questions such as "what is a company code" or "explain the universal journal" now lead to the topic that explains it. An exact task name such as "create material" finds its T-code (MM01). Run steps without a T-code (for example the depreciation run) and Fiori apps can now be the best match.
+
 ## 9.4.0 (2026-12-17)
 
 - Interview practice now uses FSRS spaced repetition. After you check an answer, rate it Again, Hard, Good or Easy; each button shows when the question will come back. Questions come back just before you are likely to forget them, with the weakest ones first.

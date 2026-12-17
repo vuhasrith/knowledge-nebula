@@ -35,3 +35,13 @@ describe('evalX', () => {
     cases.forEach(([f, v], i) => expect(evalX(f, v), f).toBeCloseTo(py[i], 6));
   });
 });
+
+import { readKG } from '../../src/lib/core.js';
+describe('readKG', () => {
+  it('reads plain JSON and the packed form made by tools/build.py', async () => {
+    expect(await readKG('{"a":1}')).toEqual({ a: 1 });
+    const packed = execFileSync('python3', ['-c', `import sys;sys.path.insert(0,'tools');import build;print(build.pack({"a":[1,"é<\/x>"]}))`]).toString();
+    expect(packed.startsWith('gz:')).toBe(true);
+    expect(await readKG(packed)).toEqual({ a: [1, 'é</x>'] });
+  });
+});

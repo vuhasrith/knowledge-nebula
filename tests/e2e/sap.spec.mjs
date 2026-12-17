@@ -88,3 +88,21 @@ test('saved progress under the old name carries over', async ({ page }) => {
   expect(v[0]).toContain('gl');
   expect(v[1]).toContain('my note');
 });
+
+test('Ask the guide: concept questions lead to topics, tasks to T-codes', async ({ page }) => {
+  await open(page);
+  const golden = {
+    'what is a company code': 'Organisational structure', 'explain the universal journal': 'Universal Journal',
+    'what is a business partner': 'Business Partner', 'create material': 'MM01', 'create cost center': 'KS01',
+    'create purchase order': 'ME21N', 'run MRP': 'MD01N', 'asset depreciation run': 'Depreciation run',
+  };
+  for (const [q, want] of Object.entries(golden)) expect((await ask(page, q)).replace(/\s+/g, ' '), q).toContain('Best match ' + want);
+});
+
+test('page data is packed (gzip + base64) and unpacks', async ({ page }) => {
+  const { readFileSync } = await import('node:fs');
+  const html = readFileSync(new URL('../../guides/sap/index.html', import.meta.url), 'utf8');
+  expect(html).toMatch(/<script type="application\/json" id="kg">\s*gz:[A-Za-z0-9+/=]+\s*<\/script>/);
+  await open(page);
+  await expect(page.locator('#ver')).toContainText(KG.meta.guideVersion);
+});
