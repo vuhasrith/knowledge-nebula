@@ -2,6 +2,11 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 9.16.0 (2026-12-17)
+
+- S/4HANA notes on 10 more T-code cards: asset master and Asset Explorer (AS01, AS02, AS03, AS11, AW01N: New Asset Accounting only), supplier and customer line items (FBL1N, FBL5N: item tables are views over the journal entry), product costing (CK11N, CK40N: Material Ledger always active) and cancelled material documents (MBSM: MATDOC).
+- Each note repeats a change the guide's sources already state.
+
 ## 9.15.0 (2026-12-17)
 
 - Phones: the Ask box has its own full-width row instead of a tiny square next to the mode buttons.

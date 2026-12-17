@@ -1,8 +1,16 @@
 {
  "meta": {
-  "guideVersion": "9.15.0",
+  "guideVersion": "9.16.0",
   "lastUpdated": "2026-12-17",
   "changelog": [
+   {
+    "version": "9.16.0",
+    "date": "2026-12-17",
+    "changes": [
+     "S/4HANA notes on 10 more T-code cards: asset master and Asset Explorer (AS01, AS02, AS03, AS11, AW01N: New Asset Accounting only), supplier and customer line items (FBL1N, FBL5N: item tables are views over the journal entry), product costing (CK11N, CK40N: Material Ledger always active) and cancelled material documents (MBSM: MATDOC).",
+     "Each note repeats a change the guide's sources already state."
+    ]
+   },
    {
     "version": "9.15.0",
     "date": "2026-12-17",
@@ -793,7 +801,7 @@
    "SAP changes quickly. Always check against SAP Help and the SAP Notes for your release before configuring a real system. Tax rates and legal rules (for example India GST) change by notification, so check the official government source too.",
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
-  "contentVersion": "7.6.0",
+  "contentVersion": "7.7.0",
   "appVersion": "9.15.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
@@ -40422,7 +40430,17 @@
    "v": [
     "S/4HANA (all)",
     "ECC 6.0"
-   ]
+   ],
+   "ecc": {
+    "k": "changed",
+    "t": "Same T-code in ECC 6.0 and S/4HANA. What changed: the open and cleared item tables it reads (BSIK/BSAK for suppliers, BSID/BSAD for customers) are no longer stored tables but views over the journal entry; the partner itself is maintained as a business partner. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
+    "s": [
+     "H_SFINV",
+     "LBPM",
+     "H_FAL"
+    ],
+    "by": []
+   }
   },
   "F-47": {
    "t": "Supplier down payment request",
@@ -40829,7 +40847,17 @@
    "v": [
     "S/4HANA (all)",
     "ECC 6.0"
-   ]
+   ],
+   "ecc": {
+    "k": "changed",
+    "t": "Same T-code in ECC 6.0 and S/4HANA. What changed: the open and cleared item tables it reads (BSIK/BSAK for suppliers, BSID/BSAD for customers) are no longer stored tables but views over the journal entry; the partner itself is maintained as a business partner. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
+    "s": [
+     "H_SFINV",
+     "LBPM",
+     "H_FAL"
+    ],
+    "by": []
+   }
   },
   "FD10N": {
    "t": "Customer balance",
@@ -41062,7 +41090,16 @@
    "v": [
     "S/4HANA (all)",
     "ECC 6.0"
-   ]
+   ],
+   "ecc": {
+    "k": "changed",
+    "t": "Same T-code in ECC 6.0 and S/4HANA. What changed: S/4HANA has only New Asset Accounting, so every depreciation area posts in real time and delta areas are no longer needed. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
+    "s": [
+     "BNAA",
+     "H_FAL"
+    ],
+    "by": []
+   }
   },
   "F-90": {
    "t": "Asset acquisition with supplier (integrated)",
@@ -41293,7 +41330,16 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
-   ]
+   ],
+   "ecc": {
+    "k": "changed",
+    "t": "Same T-code in ECC 6.0 and S/4HANA. What changed: S/4HANA has only New Asset Accounting, so every depreciation area posts in real time and delta areas are no longer needed. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
+    "s": [
+     "BNAA",
+     "H_FAL"
+    ],
+    "by": []
+   }
   },
   "AS03": {
    "t": "Display asset master",
@@ -41314,7 +41360,16 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
-   ]
+   ],
+   "ecc": {
+    "k": "changed",
+    "t": "Same T-code in ECC 6.0 and S/4HANA. What changed: S/4HANA has only New Asset Accounting, so every depreciation area posts in real time and delta areas are no longer needed. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
+    "s": [
+     "BNAA",
+     "H_FAL"
+    ],
+    "by": []
+   }
   },
   "AS11": {
    "t": "Create sub-asset",
@@ -41336,7 +41391,16 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
-   ]
+   ],
+   "ecc": {
+    "k": "changed",
+    "t": "Same T-code in ECC 6.0 and S/4HANA. What changed: S/4HANA has only New Asset Accounting, so every depreciation area posts in real time and delta areas are no longer needed. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
+    "s": [
+     "BNAA",
+     "H_FAL"
+    ],
+    "by": []
+   }
   },
   "ABAVN": {
    "t": "Asset retirement by scrapping",
@@ -42352,7 +42416,17 @@
    ],
    "v": [
     "S/4HANA (all)"
-   ]
+   ],
+   "ecc": {
+    "k": "changed",
+    "t": "Same T-code in ECC 6.0 and S/4HANA. What changed: the Material Ledger is always active in S/4HANA (actual costing on top of it stays optional), so material values are kept in the Material Ledger. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
+    "s": [
+     "LML",
+     "X_P2PS",
+     "H_FAL"
+    ],
+    "by": []
+   }
   },
   "KS01": {
    "t": "Create cost center",
@@ -42820,7 +42894,17 @@
    ],
    "v": [
     "S/4HANA (all)"
-   ]
+   ],
+   "ecc": {
+    "k": "changed",
+    "t": "Same T-code in ECC 6.0 and S/4HANA. What changed: the Material Ledger is always active in S/4HANA (actual costing on top of it stays optional), so material values are kept in the Material Ledger. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
+    "s": [
+     "LML",
+     "X_P2PS",
+     "H_FAL"
+    ],
+    "by": []
+   }
   },
   "CK24": {
    "t": "Price update: mark and release",
@@ -43085,7 +43169,16 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
-   ]
+   ],
+   "ecc": {
+    "k": "changed",
+    "t": "Same T-code in ECC 6.0 and S/4HANA. What changed: S/4HANA has only New Asset Accounting, so every depreciation area posts in real time and delta areas are no longer needed. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
+    "s": [
+     "BNAA",
+     "H_FAL"
+    ],
+    "by": []
+   }
   },
   "AIAB": {
    "t": "Distribute asset under construction (line items)",
@@ -43764,7 +43857,16 @@
    ],
    "v": [
     "S/4HANA (all)"
-   ]
+   ],
+   "ecc": {
+    "k": "changed",
+    "t": "Same T-code in ECC 6.0 and S/4HANA. What changed: material documents, including cancelled ones, are stored in one table, MATDOC; MKPF and MSEG are no longer the storage tables. Listed in SAP's Fiori apps library as a classic transaction in S/4HANA 2025.",
+    "s": [
+     "K_MATDOC",
+     "H_FAL"
+    ],
+    "by": []
+   }
   },
   "VA01": {
    "t": "Create sales order",
