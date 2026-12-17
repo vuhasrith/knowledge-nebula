@@ -2,6 +2,11 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 9.14.0 (2026-12-17)
+
+- The last 2 setup steps marked unverified now have sources and lose the badge: where the India GST access sequences JGSI/JGSO are kept (inside Check Calculation Procedure under Tax on Sales/Purchases › Basic Settings) and the Project System path to Define Control Key for network activities.
+- Both rest on third-party references (tier 4), since SAP's own pages for these paths are not readable from here. Nothing in the guide now comes only from Claude's own knowledge.
+
 ## 9.13.0 (2026-12-17)
 
 - Posting simulators (and ledger challenges) for three scenarios that only showed a message: Business Network order collaboration (goods receipt, invoice, payment), extending a material to a new plant (the first goods receipt, or the error when the accounting view is missing), and the credit block (goods issue and billing post only once the order passes or the analyst releases it).

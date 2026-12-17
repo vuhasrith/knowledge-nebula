@@ -1,8 +1,16 @@
 {
  "meta": {
-  "guideVersion": "9.13.0",
+  "guideVersion": "9.14.0",
   "lastUpdated": "2026-12-17",
   "changelog": [
+   {
+    "version": "9.14.0",
+    "date": "2026-12-17",
+    "changes": [
+     "The last 2 setup steps marked unverified now have sources and lose the badge: where the India GST access sequences JGSI/JGSO are kept (inside Check Calculation Procedure under Tax on Sales/Purchases › Basic Settings) and the Project System path to Define Control Key for network activities.",
+     "Both rest on third-party references (tier 4), since SAP's own pages for these paths are not readable from here. Nothing in the guide now comes only from Claude's own knowledge."
+    ]
+   },
    {
     "version": "9.13.0",
     "date": "2026-12-17",
@@ -775,7 +783,7 @@
    "SAP changes quickly. Always check against SAP Help and the SAP Notes for your release before configuring a real system. Tax rates and legal rules (for example India GST) change by notification, so check the official government source too.",
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
-  "contentVersion": "7.5.0",
+  "contentVersion": "7.6.0",
   "appVersion": "9.8.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
@@ -3873,6 +3881,30 @@
    "url": "",
    "tier": 5,
    "checked": "2026-12-16"
+  },
+  "X_OBYZ": {
+   "label": "sapdatasheet.org (third-party mirror of the SAP data dictionary): IMG activity Check Calculation Procedure (includes Access Sequences)",
+   "url": "https://www.sapdatasheet.org/abap/cus0/simg_cfmenuorfbobyz.html",
+   "tier": 4,
+   "checked": "2026-12-17"
+  },
+  "T_ACCSQ": {
+   "label": "SAP Online Tutorials: How to define access sequence in SAP (tax, Basic Settings)",
+   "url": "https://www.saponlinetutorials.com/?p=9122",
+   "tier": 4,
+   "checked": "2026-12-17"
+  },
+  "T_PSCK1": {
+   "label": "Tutorialspoint: SAP PS, maintain activity control key",
+   "url": "https://www.tutorialspoint.com/sap_ps/sap_ps_maintain_activity_control_key.htm",
+   "tier": 4,
+   "checked": "2026-12-17"
+  },
+  "T_PSCK2": {
+   "label": "SAP Online Tutorials: How to maintain activity control key",
+   "url": "https://www.saponlinetutorials.com/?p=7339",
+   "tier": 4,
+   "checked": "2026-12-17"
   }
  },
  "nodes": [
@@ -13163,8 +13195,9 @@
         [
          "K_JGS",
          "K_GSTFI",
-         "CK",
-         "K_2877942"
+         "K_2877942",
+         "X_OBYZ",
+         "T_ACCSQ"
         ]
        ],
        [
@@ -34800,8 +34833,9 @@
         ],
         [
          "L_PSNETC",
-         "CK",
-         "H_CKEY"
+         "H_CKEY",
+         "T_PSCK1",
+         "T_PSCK2"
         ]
        ]
       ]
