@@ -2,6 +2,11 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 10.12.0 (2026-12-18)
+
+- 9 second scenarios: F.19 invoiced not delivered, J1INCHLN one challan for two suppliers, KB11N cost center to order, CO11N partial and final confirmation, FAGLF101 customer credit balance, F.52 interest income, TBB1 fixed-term deposit, VL06O goods issue for two deliveries, KB31N headcount then assessment.
+- Each step shows its entry or why there is none, plus tables; each scenario has a simulator.
+
 ## 10.11.0 (2026-12-18)
 
 - New scenario: customer pays a 20% advance (request F-37, receipt and clearing with the Fiori apps Post Customer Down Payment and Clear Customer Down Payment, final payment F-28).

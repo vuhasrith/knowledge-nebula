@@ -1,8 +1,16 @@
 {
  "meta": {
-  "guideVersion": "10.11.0",
+  "guideVersion": "10.12.0",
   "lastUpdated": "2026-12-18",
   "changelog": [
+   {
+    "version": "10.12.0",
+    "date": "2026-12-18",
+    "changes": [
+     "9 second scenarios: F.19 invoiced not delivered, J1INCHLN one challan for two suppliers, KB11N cost center to order, CO11N partial and final confirmation, FAGLF101 customer credit balance, F.52 interest income, TBB1 fixed-term deposit, VL06O goods issue for two deliveries, KB31N headcount then assessment.",
+     "Each step shows its entry or why there is none, plus tables; each scenario has a simulator."
+    ]
+   },
    {
     "version": "10.11.0",
     "date": "2026-12-18",
@@ -986,7 +994,7 @@
    "SAP changes quickly. Always check against SAP Help and the SAP Notes for your release before configuring a real system. Tax rates and legal rules (for example India GST) change by notification, so check the official government source too.",
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
-  "contentVersion": "8.11.0",
+  "contentVersion": "8.12.0",
   "appVersion": "10.0.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
@@ -94121,6 +94129,1883 @@
         "Customer",
         "",
         "n*(100-p)/100"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "f19ind",
+   "node": "close",
+   "nodes": [
+    "mm"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "Invoice received before the goods at period end",
+   "situation": "A supplier invoice of 25,000 arrives on 30 March; the goods come on 3 April. At the key date the GR/IR balance is reposted to invoiced, not delivered, and reversed on 1 April.",
+   "steps": [
+    {
+     "t": "Invoice before goods receipt",
+     "tc": "MIRO",
+     "what": "GR/IR debited ahead of the receipt.",
+     "je": 0,
+     "tb": [
+      [
+       "RBKP",
+       [
+        "BELNR",
+        "GJAHR",
+        "BUKRS",
+        "LIFNR",
+        "XBLNR",
+        "RMWWR",
+        "WMWST",
+        "ZTERM",
+        "ZLSPR"
+       ],
+       "Invoice header."
+      ],
+      [
+       "RSEG",
+       [
+        "BELNR",
+        "GJAHR",
+        "BUZEI",
+        "EBELN",
+        "EBELP",
+        "MENGE",
+        "WRBTR",
+        "MWSKZ",
+        "LFBNR"
+       ],
+       "Invoice items per PO item."
+      ],
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "KTOSL",
+        "MATNR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Invoice lines: GR/IR, tax, supplier."
+      ],
+      [
+       "EKBE",
+       [
+        "EBELN",
+        "EBELP",
+        "VGABE",
+        "BELNR",
+        "MENGE",
+        "WRBTR",
+        "LFBNR"
+       ],
+       "Invoice receipt event on the PO item."
+      ]
+     ]
+    },
+    {
+     "t": "GR/IR analysis and reposting",
+     "tc": "F.19",
+     "what": "Key date 31 March; open GR/IR balance reposted.",
+     "je": 1,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "RCNTR",
+        "PRCTR",
+        "SEGMENT",
+        "SGTXT"
+       ],
+       "One row per entry line, in every ledger the posting reaches."
+      ]
+     ]
+    },
+    {
+     "t": "Automatic reversal",
+     "tc": "F.19",
+     "what": "Reversed on the first day of the next period.",
+     "je": 2,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "RCNTR",
+        "PRCTR",
+        "SEGMENT",
+        "SGTXT"
+       ],
+       "One row per entry line, in every ledger the posting reaches."
+      ]
+     ]
+    },
+    {
+     "t": "Goods receipt",
+     "tc": "MIGO",
+     "what": "3 April; GR/IR cleared.",
+     "je": 3,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry (valuated movements only)."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KTOSL",
+        "MATNR",
+        "WERKS",
+        "MSL",
+        "RUNIT",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Journal entry of the goods movement; the material document itself is stored in MATDOC."
+      ],
+      [
+       "EKBE",
+       [
+        "EBELN",
+        "EBELP",
+        "VGABE",
+        "BELNR",
+        "BUDAT",
+        "MENGE",
+        "DMBTR"
+       ],
+       "Goods receipt event on the PO item (for PO receipts)."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Invoice, 30 March",
+     "lines": [
+      [
+       "GR/IR clearing",
+       25000,
+       0
+      ],
+      [
+       "Supplier",
+       0,
+       25000
+      ]
+     ]
+    },
+    {
+     "when": "Reposting, 31 March",
+     "lines": [
+      [
+       "Invoiced, not delivered",
+       25000,
+       0
+      ],
+      [
+       "GR/IR adjustment",
+       0,
+       25000
+      ]
+     ]
+    },
+    {
+     "when": "Reversal, 1 April",
+     "lines": [
+      [
+       "GR/IR adjustment",
+       25000,
+       0
+      ],
+      [
+       "Invoiced, not delivered",
+       0,
+       25000
+      ]
+     ]
+    },
+    {
+     "when": "Goods receipt, 3 April",
+     "lines": [
+      [
+       "Stock",
+       25000,
+       0
+      ],
+      [
+       "GR/IR clearing",
+       0,
+       25000
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "GL",
+     "At the key date the debit GR/IR balance shows as invoiced, not delivered."
+    ],
+    [
+     "Document",
+     "Adjustment reversed next period."
+    ]
+   ],
+   "errors": [
+    [
+     "Balance not reposted",
+     "The GR/IR account is not in the F.19 selection."
+    ]
+   ],
+   "interview": [
+    [
+     "What does F.19 do with a debit balance on GR/IR at the key date?",
+     "Reposts it to invoiced, not delivered (against an adjustment account), and the posting reverses on the first day of the next period."
+    ]
+   ],
+   "s": [
+    "J58",
+    "LMMCL",
+    "L_P2PPOST",
+    "Q_ACDOCA",
+    "Q_BKPF",
+    "Q_EKBE",
+    "Q_RBKP",
+    "Q_RSEG"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "The mirror case of goods delivered, not invoiced.",
+    "inputs": [
+     {
+      "k": "a",
+      "l": "Invoice amount",
+      "v": 25000
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Invoice",
+      "lines": [
+       [
+        "GR/IR clearing",
+        "a",
+        ""
+       ],
+       [
+        "Supplier",
+        "",
+        "a"
+       ]
+      ]
+     },
+     {
+      "when": "Reposting",
+      "lines": [
+       [
+        "Invoiced, not delivered",
+        "a",
+        ""
+       ],
+       [
+        "GR/IR adjustment",
+        "",
+        "a"
+       ]
+      ]
+     },
+     {
+      "when": "Reversal",
+      "lines": [
+       [
+        "GR/IR adjustment",
+        "a",
+        ""
+       ],
+       [
+        "Invoiced, not delivered",
+        "",
+        "a"
+       ]
+      ]
+     },
+     {
+      "when": "Goods receipt",
+      "lines": [
+       [
+        "Stock",
+        "a",
+        ""
+       ],
+       [
+        "GR/IR clearing",
+        "",
+        "a"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "tdsmonth",
+   "node": "tax",
+   "nodes": [
+    "ap"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "One TDS challan for two suppliers' deductions",
+   "situation": "In April, TDS of 5,000 and 3,000 was deducted on two suppliers' invoices of 50,000 and 30,000. One challan pays the month's 8,000 to the government.",
+   "steps": [
+    {
+     "t": "Invoice from supplier 1",
+     "tc": "FB60",
+     "what": "10% TDS deducted at invoice.",
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "PRCTR",
+        "ZUONR"
+       ],
+       "One row per entry line, in every ledger the posting reaches."
+      ]
+     ]
+    },
+    {
+     "t": "Invoice from supplier 2",
+     "tc": "FB60",
+     "what": "10% TDS deducted at invoice.",
+     "je": 1,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "PRCTR",
+        "ZUONR"
+       ],
+       "One row per entry line, in every ledger the posting reaches."
+      ]
+     ]
+    },
+    {
+     "t": "Challan",
+     "tc": "J1INCHLN",
+     "what": "Section, period and bank; both deductions selected.",
+     "je": 2,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "KUNNR",
+        "RCNTR",
+        "PRCTR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Journal entry lines."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Invoice 1",
+     "lines": [
+      [
+       "Professional fees",
+       50000,
+       0
+      ],
+      [
+       "Supplier 1",
+       0,
+       45000
+      ],
+      [
+       "TDS payable",
+       0,
+       5000
+      ]
+     ]
+    },
+    {
+     "when": "Invoice 2",
+     "lines": [
+      [
+       "Professional fees",
+       30000,
+       0
+      ],
+      [
+       "Supplier 2",
+       0,
+       27000
+      ],
+      [
+       "TDS payable",
+       0,
+       3000
+      ]
+     ]
+    },
+    {
+     "when": "Challan",
+     "lines": [
+      [
+       "TDS payable",
+       8000,
+       0
+      ],
+      [
+       "Bank",
+       0,
+       8000
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "Tax",
+     "Both TDS payable items cleared by the challan."
+    ],
+    [
+     "GL",
+     "TDS payable back to zero."
+    ]
+   ],
+   "errors": [
+    [
+     "Deduction missing from the challan",
+     "It belongs to another section or period."
+    ]
+   ],
+   "interview": [
+    [
+     "Can one J1INCHLN challan cover TDS from several suppliers?",
+     "Yes: it selects the deducted items of a section and period and pays them together, debiting TDS payable and crediting the bank."
+    ]
+   ],
+   "s": [
+    "K_WHTIN",
+    "K_CHLN",
+    "UAP1",
+    "Q_ACDOCA",
+    "Q_BKPF"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "The challan pays the sum of the month's deductions.",
+    "inputs": [
+     {
+      "k": "a",
+      "l": "Invoice 1",
+      "v": 50000
+     },
+     {
+      "k": "b",
+      "l": "Invoice 2",
+      "v": 30000
+     },
+     {
+      "k": "r",
+      "l": "TDS rate %",
+      "v": 10
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Invoice 1",
+      "lines": [
+       [
+        "Professional fees",
+        "a",
+        ""
+       ],
+       [
+        "Supplier 1",
+        "",
+        "a*(100-r)/100"
+       ],
+       [
+        "TDS payable",
+        "",
+        "a*r/100"
+       ]
+      ]
+     },
+     {
+      "when": "Invoice 2",
+      "lines": [
+       [
+        "Professional fees",
+        "b",
+        ""
+       ],
+       [
+        "Supplier 2",
+        "",
+        "b*(100-r)/100"
+       ],
+       [
+        "TDS payable",
+        "",
+        "b*r/100"
+       ]
+      ]
+     },
+     {
+      "when": "Challan",
+      "lines": [
+       [
+        "TDS payable",
+        "(a+b)*r/100",
+        ""
+       ],
+       [
+        "Bank",
+        "",
+        "(a+b)*r/100"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "kb11nio",
+   "node": "cca",
+   "level": "Core",
+   "cur": "INR",
+   "title": "Cost moved from a cost center to an internal order",
+   "situation": "Consulting costs of 15,000 were posted to the IT cost center but belong to an internal order for a system upgrade. The controller reposts them with KB11N.",
+   "steps": [
+    {
+     "t": "Manual reposting",
+     "tc": "KB11N",
+     "what": "Sender IT cost center, receiver the order, same G/L account.",
+     "je": 0,
+     "tb": [
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "KOKRS",
+        "RACCT",
+        "KSL",
+        "RKCUR",
+        "RCNTR",
+        "AUFNR",
+        "PRCTR",
+        "PPRCTR"
+       ],
+       "Original G/L account kept; the wrong object is credited and the right one debited."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Reposting (CO only, same G/L account)",
+     "lines": [
+      [
+       "Consulting expense (internal order)",
+       15000,
+       0
+      ],
+      [
+       "Consulting expense (IT cost center, credit)",
+       0,
+       15000
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "CO",
+     "Order debited, cost center credited under the original G/L account."
+    ]
+   ],
+   "errors": [
+    [
+     "Cost center goes negative",
+     "KB11N does not check the sender's balance: check KSB1 before reposting."
+    ]
+   ],
+   "interview": [
+    [
+     "Which G/L account does a KB11N reposting use?",
+     "The original one: the sender is credited and the receiver debited under the same primary account."
+    ]
+   ],
+   "s": [
+    "X_REPOST",
+    "H_FAL",
+    "Q_ACDOCA"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "Only the cost object changes.",
+    "inputs": [
+     {
+      "k": "a",
+      "l": "Amount",
+      "v": 15000
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Reposting",
+      "lines": [
+       [
+        "Consulting expense (order)",
+        "a",
+        ""
+       ],
+       [
+        "Consulting expense (IT cost center)",
+        "",
+        "a"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "co11npart",
+   "node": "pp",
+   "level": "Core",
+   "cur": "INR",
+   "title": "Partial and final confirmation of one operation",
+   "situation": "An operation needs 10 hours at 1,000 per hour. The shift confirms 6 hours as a partial confirmation; the next shift confirms the last 4 hours as final.",
+   "steps": [
+    {
+     "t": "Partial confirmation",
+     "tc": "CO11N",
+     "what": "Yield so far and 6 hours.",
+     "je": 0,
+     "tb": [
+      [
+       "AFRU",
+       [
+        "RUECK",
+        "RMZHL",
+        "AUFNR",
+        "VORNR",
+        "ARBPL",
+        "BUDAT",
+        "ISM01",
+        "ISE01"
+       ],
+       "The confirmation."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "KOKRS",
+        "RACCT",
+        "KSL",
+        "RCNTR",
+        "AUFNR",
+        "MSL",
+        "RUNIT"
+       ],
+       "Activity costs: order debited, work center cost center credited."
+      ]
+     ]
+    },
+    {
+     "t": "Final confirmation",
+     "tc": "CO11N",
+     "what": "Remaining yield and 4 hours; final confirmation flag.",
+     "je": 1,
+     "tb": [
+      [
+       "AFRU",
+       [
+        "RUECK",
+        "RMZHL",
+        "AUFNR",
+        "VORNR",
+        "ARBPL",
+        "BUDAT",
+        "ISM01",
+        "ISE01"
+       ],
+       "The confirmation."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "KOKRS",
+        "RACCT",
+        "KSL",
+        "RCNTR",
+        "AUFNR",
+        "MSL",
+        "RUNIT"
+       ],
+       "Activity costs: order debited, work center cost center credited."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Partial (CO only)",
+     "lines": [
+      [
+       "Production order (activity cost element)",
+       6000,
+       0
+      ],
+      [
+       "Work center cost center (credit)",
+       0,
+       6000
+      ]
+     ]
+    },
+    {
+     "when": "Final (CO only)",
+     "lines": [
+      [
+       "Production order (activity cost element)",
+       4000,
+       0
+      ],
+      [
+       "Work center cost center (credit)",
+       0,
+       4000
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "CO",
+     "Order debited with each confirmation."
+    ],
+    [
+     "Status",
+     "Operation partly confirmed, then finally confirmed."
+    ]
+   ],
+   "errors": [
+    [
+     "Stock not moved",
+     "Backflush or automatic goods receipt is not set up: post the movements in MIGO."
+    ]
+   ],
+   "interview": [
+    [
+     "What changes between a partial and a final confirmation in CO11N?",
+     "Both post activity costs for the time confirmed; the final one also sets the operation's status to finally confirmed."
+    ]
+   ],
+   "s": [
+    "BJ5",
+    "L_PORD",
+    "Q_ACDOCA",
+    "Q_AFRU"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "Each confirmation is valued at hours × rate.",
+    "inputs": [
+     {
+      "k": "r",
+      "l": "Rate per hour",
+      "v": 1000
+     },
+     {
+      "k": "p",
+      "l": "Partial hours",
+      "v": 6
+     },
+     {
+      "k": "f",
+      "l": "Final hours",
+      "v": 4
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Partial",
+      "lines": [
+       [
+        "Production order",
+        "p*r",
+        ""
+       ],
+       [
+        "Work center cost center",
+        "",
+        "p*r"
+       ]
+      ]
+     },
+     {
+      "when": "Final",
+      "lines": [
+       [
+        "Production order",
+        "f*r",
+        ""
+       ],
+       [
+        "Work center cost center",
+        "",
+        "f*r"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "regrpar",
+   "node": "close",
+   "nodes": [
+    "ar"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "Customer with a credit balance at year-end: regrouping",
+   "situation": "A customer overpaid and has a credit balance of 6,000 at year-end. Regrouping shows it as a payable at the key date and reverses next period.",
+   "steps": [
+    {
+     "t": "Regroup at the key date",
+     "tc": "FAGLF101",
+     "what": "Customers selected; credit balances to the target account.",
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "KUNNR",
+        "RCNTR",
+        "PRCTR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Journal entry lines."
+      ]
+     ]
+    },
+    {
+     "t": "Reversal",
+     "tc": "FAGLF101",
+     "what": "Reversed in the next period.",
+     "je": 1,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "KUNNR",
+        "RCNTR",
+        "PRCTR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Journal entry lines."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Regrouping at the key date",
+     "lines": [
+      [
+       "Receivables adjustment account",
+       6000,
+       0
+      ],
+      [
+       "Payables to customers (target account)",
+       0,
+       6000
+      ]
+     ]
+    },
+    {
+     "when": "Reversal next period",
+     "lines": [
+      [
+       "Payables to customers (target account)",
+       6000,
+       0
+      ],
+      [
+       "Receivables adjustment account",
+       0,
+       6000
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "GL",
+     "Adjustment against target accounts; the reconciliation account is not posted."
+    ],
+    [
+     "Document",
+     "Reversed next period."
+    ]
+   ],
+   "errors": [
+    [
+     "Balance not regrouped",
+     "The customer's reconciliation account has no adjustment and target accounts assigned."
+    ]
+   ],
+   "interview": [
+    [
+     "Why does regrouping post to an adjustment account instead of the customer's reconciliation account?",
+     "Reconciliation accounts cannot be posted directly, so FAGLF101 uses an adjustment account against the target account."
+    ]
+   ],
+   "s": [
+    "J58",
+    "L_REGRP",
+    "Q_ACDOCA",
+    "Q_BKPF"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "The mirror case of a supplier with a debit balance.",
+    "inputs": [
+     {
+      "k": "a",
+      "l": "Credit balance",
+      "v": 6000
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Regrouping",
+      "lines": [
+       [
+        "Receivables adjustment account",
+        "a",
+        ""
+       ],
+       [
+        "Payables to customers",
+        "",
+        "a"
+       ]
+      ]
+     },
+     {
+      "when": "Reversal",
+      "lines": [
+       [
+        "Payables to customers",
+        "a",
+        ""
+       ],
+       [
+        "Receivables adjustment account",
+        "",
+        "a"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "f52inc",
+   "node": "gl",
+   "level": "Core",
+   "cur": "INR",
+   "title": "Interest earned on a deposit account balance",
+   "situation": "A bank deposit G/L account earns interest of 4,000 for the quarter, calculated with balance interest calculation and posted.",
+   "steps": [
+    {
+     "t": "Run balance interest calculation",
+     "tc": "F.52",
+     "what": "Interest indicator on the account; posting option on.",
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "KUNNR",
+        "RCNTR",
+        "PRCTR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Journal entry lines."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Interest",
+     "lines": [
+      [
+       "Bank deposit",
+       4000,
+       0
+      ],
+      [
+       "Interest income",
+       0,
+       4000
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "GL",
+     "Interest income against the account."
+    ]
+   ],
+   "errors": [
+    [
+     "No interest",
+     "The account has no interest indicator."
+    ]
+   ],
+   "interview": [
+    [
+     "Can F.52 post interest income as well as expense?",
+     "Yes: it posts interest income or expense against the account whose balance the interest was calculated on."
+    ]
+   ],
+   "s": [
+    "NINT",
+    "Q_ACDOCA",
+    "Q_BKPF"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "A credit balance would give interest expense instead.",
+    "inputs": [
+     {
+      "k": "a",
+      "l": "Interest",
+      "v": 4000
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Interest",
+      "lines": [
+       [
+        "Bank deposit",
+        "a",
+        ""
+       ],
+       [
+        "Interest income",
+        "",
+        "a"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "tmdepo",
+   "node": "trm",
+   "level": "Core",
+   "cur": "INR",
+   "title": "Fixed-term deposit in Treasury: placement, interest, maturity",
+   "situation": "The company places 5,000,000 with a bank for 6 months and earns 150,000 interest. Treasury posts the due flows to Finance.",
+   "steps": [
+    {
+     "t": "Create the deal",
+     "tc": "FTR_CREATE",
+     "what": "Fixed-term deposit with amount, dates and rate.",
+     "nje": "Creating the deal records the contract; the flows post later."
+    },
+    {
+     "t": "Post the placement",
+     "tc": "TBB1",
+     "what": "Due flow on the start date.",
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "KUNNR",
+        "RCNTR",
+        "PRCTR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Journal entry lines."
+      ]
+     ]
+    },
+    {
+     "t": "Post interest and maturity",
+     "tc": "TBB1",
+     "what": "Due flows on the end date.",
+     "je": 1,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "KUNNR",
+        "RCNTR",
+        "PRCTR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Journal entry lines."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Placement",
+     "lines": [
+      [
+       "Fixed-term deposit",
+       5000000,
+       0
+      ],
+      [
+       "Bank",
+       0,
+       5000000
+      ]
+     ]
+    },
+    {
+     "when": "Interest and maturity",
+     "lines": [
+      [
+       "Bank",
+       5150000,
+       0
+      ],
+      [
+       "Fixed-term deposit",
+       0,
+       5000000
+      ],
+      [
+       "Interest income",
+       0,
+       150000
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "GL",
+     "Bank, deposit and interest accounts per account determination."
+    ]
+   ],
+   "errors": [
+    [
+     "Flow not posted",
+     "Its due date is after the TBB1 date."
+    ]
+   ],
+   "interview": [
+    [
+     "Which Treasury transaction posts a deal's flows to Finance?",
+     "TBB1: it posts the due flows, such as a placement, interest and repayment, with accounts from account determination."
+    ]
+   ],
+   "s": [
+    "K_3388878",
+    "K_3694927",
+    "H_TMLINK",
+    "FAL",
+    "X_VTB",
+    "Q_ACDOCA",
+    "Q_BKPF"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "The mirror of a loan taken.",
+    "inputs": [
+     {
+      "k": "a",
+      "l": "Deposit",
+      "v": 5000000
+     },
+     {
+      "k": "i",
+      "l": "Interest",
+      "v": 150000
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Placement",
+      "lines": [
+       [
+        "Fixed-term deposit",
+        "a",
+        ""
+       ],
+       [
+        "Bank",
+        "",
+        "a"
+       ]
+      ]
+     },
+     {
+      "when": "Maturity",
+      "lines": [
+       [
+        "Bank",
+        "a+i",
+        ""
+       ],
+       [
+        "Fixed-term deposit",
+        "",
+        "a"
+       ],
+       [
+        "Interest income",
+        "",
+        "i"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "vl06ogi",
+   "node": "sd",
+   "level": "Core",
+   "cur": "INR",
+   "title": "Goods issue for several deliveries from the monitor",
+   "situation": "Two outbound deliveries are picked and ready: goods cost 12,000 and 8,000. The shipping clerk posts goods issue for both from the delivery monitor.",
+   "steps": [
+    {
+     "t": "Find the deliveries",
+     "tc": "VL06O",
+     "what": "Deliveries ready for goods issue.",
+     "nje": "Monitoring posts nothing.",
+     "tb": [
+      [
+       "LIKP",
+       [
+        "VBELN"
+       ],
+       "Read: deliveries by status."
+      ]
+     ]
+    },
+    {
+     "t": "Post goods issue for both",
+     "tc": "VL06O",
+     "what": "Both selected; goods issue posted.",
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "KUNNR",
+        "RCNTR",
+        "PRCTR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Journal entry lines."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Goods issue",
+     "lines": [
+      [
+       "Cost of goods sold",
+       20000,
+       0
+      ],
+      [
+       "Finished goods stock",
+       0,
+       20000
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "Stock",
+     "Quantity and value reduced."
+    ],
+    [
+     "Status",
+     "Both deliveries goods-issued."
+    ]
+   ],
+   "errors": [
+    [
+     "Delivery not offered",
+     "Picking is not complete."
+    ]
+   ],
+   "interview": [
+    [
+     "Can goods issue be posted for several deliveries at once?",
+     "Yes: from the outbound delivery monitor (VL06O), select the deliveries and post goods issue; each reduces stock and posts cost of goods sold."
+    ]
+   ],
+   "s": [
+    "BD9",
+    "L_SHIP",
+    "Q_ACDOCA",
+    "Q_BKPF",
+    "Q_LIKP"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "Each delivery posts its own document; shown together here.",
+    "inputs": [
+     {
+      "k": "a",
+      "l": "Delivery 1 cost",
+      "v": 12000
+     },
+     {
+      "k": "b",
+      "l": "Delivery 2 cost",
+      "v": 8000
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Goods issue",
+      "lines": [
+       [
+        "Cost of goods sold",
+        "a+b",
+        ""
+       ],
+       [
+        "Finished goods stock",
+        "",
+        "a+b"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "kb31nhc",
+   "node": "cca",
+   "nodes": [
+    "ac-costalloc"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "Headcount posted, then IT costs shared by headcount",
+   "situation": "IT costs of 90,000 are shared by headcount: sales 20, production 40. The headcounts are posted as statistical key figures, then the assessment runs.",
+   "steps": [
+    {
+     "t": "Post headcount",
+     "tc": "KB31N",
+     "what": "Statistical key figure headcount per cost center.",
+     "nje": "A statistical quantity; no money and no G/L posting."
+    },
+    {
+     "t": "Run the assessment",
+     "tc": "KSU5",
+     "what": "Cycle with headcount as the receiver rule.",
+     "je": 0,
+     "tb": [
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "KOKRS",
+        "RACCT",
+        "KSL",
+        "RKCUR",
+        "RCNTR",
+        "AUFNR",
+        "PRCTR",
+        "PPRCTR"
+       ],
+       "Assessment lines: sender cost center credited, receivers debited on the assessment cost element."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Assessment (CO only)",
+     "lines": [
+      [
+       "Sales cost center (assessment element)",
+       30000,
+       0
+      ],
+      [
+       "Production cost center (assessment element)",
+       60000,
+       0
+      ],
+      [
+       "IT cost center (credit)",
+       0,
+       90000
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "CO",
+     "Headcount stored as a quantity; then IT credited and receivers debited."
+    ]
+   ],
+   "errors": [
+    [
+     "Receiver gets nothing",
+     "No headcount posted for it in the period."
+    ]
+   ],
+   "interview": [
+    [
+     "Does posting a statistical key figure with KB31N change any balance?",
+     "No: it stores a quantity such as headcount; an allocation cycle then uses it to split costs."
+    ]
+   ],
+   "s": [
+    "LCCMD",
+    "H_FAL",
+    "LCCPEC",
+    "LALLOC",
+    "UFIO",
+    "Q_ACDOCA"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "Each receiver's share = its headcount ÷ total headcount.",
+    "inputs": [
+     {
+      "k": "a",
+      "l": "IT costs",
+      "v": 90000
+     },
+     {
+      "k": "s",
+      "l": "Sales headcount",
+      "v": 20
+     },
+     {
+      "k": "p",
+      "l": "Production headcount",
+      "v": 40
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Assessment",
+      "lines": [
+       [
+        "Sales cost center",
+        "a*s/(s+p)",
+        ""
+       ],
+       [
+        "Production cost center",
+        "a*p/(s+p)",
+        ""
+       ],
+       [
+        "IT cost center",
+        "",
+        "a"
        ]
       ]
      }
