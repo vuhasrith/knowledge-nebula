@@ -2,6 +2,11 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 10.9.0 (2026-12-18)
+
+- 10 new scenarios: F-02 accrual, F-04 and FB05 post with clearing, F-32 on-account clearing, KSPI and KP26 plan prices used in actual allocations, F110S scheduled payment run, AS11 sub-number with F-90 and AS02, MI07 shortage, FAGL_FCV supplier valuation.
+- Each step shows its entry or why there is none, plus tables; each scenario has a simulator.
+
 ## 10.8.0 (2026-12-18)
 
 - 8 second scenarios for T-codes that had only one: KSU5 (fixed percentages), KSV5 (electricity), CO88 (variance), CK24 (price down), MR21 (moving average), MRKO (monthly settlement), KB21N (to an order), QA11 (lot accepted).

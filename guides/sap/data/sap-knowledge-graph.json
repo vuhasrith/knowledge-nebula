@@ -1,8 +1,16 @@
 {
  "meta": {
-  "guideVersion": "10.8.0",
+  "guideVersion": "10.9.0",
   "lastUpdated": "2026-12-18",
   "changelog": [
+   {
+    "version": "10.9.0",
+    "date": "2026-12-18",
+    "changes": [
+     "10 new scenarios: F-02 accrual, F-04 and FB05 post with clearing, F-32 on-account clearing, KSPI and KP26 plan prices used in actual allocations, F110S scheduled payment run, AS11 sub-number with F-90 and AS02, MI07 shortage, FAGL_FCV supplier valuation.",
+     "Each step shows its entry or why there is none, plus tables; each scenario has a simulator."
+    ]
+   },
    {
     "version": "10.8.0",
     "date": "2026-12-18",
@@ -961,7 +969,7 @@
    "SAP changes quickly. Always check against SAP Help and the SAP Notes for your release before configuring a real system. Tax rates and legal rules (for example India GST) change by notification, so check the official government source too.",
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
-  "contentVersion": "8.8.0",
+  "contentVersion": "8.9.0",
   "appVersion": "10.0.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
@@ -90158,6 +90166,1722 @@
         "GR/IR clearing",
         "",
         "a"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "f02acc",
+   "node": "gl",
+   "level": "Core",
+   "cur": "INR",
+   "title": "Month-end salary accrual entered line by line",
+   "situation": "Salaries of 80,000 for December are paid in January. At month end the accountant enters the accrual with F-02, line by line with posting keys.",
+   "steps": [
+    {
+     "t": "Enter the accrual",
+     "tc": "F-02",
+     "what": "Header data, then a debit line on salary expense and a credit line on accrued salaries; simulate and post.",
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "RCNTR",
+        "PRCTR",
+        "SEGMENT",
+        "SGTXT"
+       ],
+       "One row per entry line, in every ledger the posting reaches."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Accrual",
+     "lines": [
+      [
+       "Salary expense",
+       80000,
+       0
+      ],
+      [
+       "Accrued salaries",
+       0,
+       80000
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "GL",
+     "One ACDOCA line per item; header in BKPF."
+    ]
+   ],
+   "errors": [
+    [
+     "Cannot post",
+     "Debits and credits are not equal: the simulation shows the difference."
+    ]
+   ],
+   "interview": [
+    [
+     "How does F-02 differ from an Enter Journal Entries screen with debit and credit columns?",
+     "F-02 enters each line with a posting key that sets debit or credit and the account type, so any account type can be posted line by line."
+    ]
+   ],
+   "s": [
+    "LUJ",
+    "H_FAL",
+    "Q_ACDOCA",
+    "Q_BKPF"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "One debit, one credit.",
+    "inputs": [
+     {
+      "k": "a",
+      "l": "December salaries",
+      "v": 80000
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Accrual",
+      "lines": [
+       [
+        "Salary expense",
+        "a",
+        ""
+       ],
+       [
+        "Accrued salaries",
+        "",
+        "a"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "f04clr",
+   "node": "gl",
+   "level": "Core",
+   "cur": "INR",
+   "title": "Cash in transit cleared when the bank confirms",
+   "situation": "Cash of 5,000 is sent to the bank and posted to an open-item-managed cash in transit account. When the bank statement confirms it, F-04 posts to the bank and clears the open item in one step.",
+   "steps": [
+    {
+     "t": "Cash sent to the bank",
+     "tc": "F-02",
+     "what": "Cash in transit debited, cash credited.",
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "RCNTR",
+        "PRCTR",
+        "SEGMENT",
+        "SGTXT"
+       ],
+       "One row per entry line, in every ledger the posting reaches."
+      ]
+     ]
+    },
+    {
+     "t": "Post with clearing",
+     "tc": "F-04",
+     "what": "Bank debited; the cash in transit item selected and cleared.",
+     "je": 1,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "RCNTR",
+        "PRCTR",
+        "SEGMENT",
+        "SGTXT"
+       ],
+       "One row per entry line, in every ledger the posting reaches."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RBUKRS",
+        "BELNR",
+        "GJAHR",
+        "DOCLN",
+        "RACCT",
+        "KUNNR",
+        "LIFNR",
+        "AUGBL",
+        "AUGDT"
+       ],
+       "The cleared items get the clearing document and date."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Cash sent",
+     "lines": [
+      [
+       "Cash in transit",
+       5000,
+       0
+      ],
+      [
+       "Cash",
+       0,
+       5000
+      ]
+     ]
+    },
+    {
+     "when": "Post with clearing",
+     "lines": [
+      [
+       "Bank",
+       5000,
+       0
+      ],
+      [
+       "Cash in transit",
+       0,
+       5000
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "GL",
+     "Cash in transit back to zero."
+    ],
+    [
+     "Status",
+     "Open item cleared with the clearing document and date."
+    ]
+   ],
+   "errors": [
+    [
+     "Cannot post",
+     "The difference is not zero and is above tolerance."
+    ]
+   ],
+   "interview": [
+    [
+     "What does F-04 do that a normal journal entry does not?",
+     "It posts the new lines and clears the selected open items in the same step."
+    ]
+   ],
+   "s": [
+    "LUJ",
+    "H_FAL",
+    "Q_ACDOCA",
+    "Q_BKPF"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "The clearing posting empties the cash in transit account.",
+    "inputs": [
+     {
+      "k": "a",
+      "l": "Cash sent",
+      "v": 5000
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Cash sent",
+      "lines": [
+       [
+        "Cash in transit",
+        "a",
+        ""
+       ],
+       [
+        "Cash",
+        "",
+        "a"
+       ]
+      ]
+     },
+     {
+      "when": "Clearing",
+      "lines": [
+       [
+        "Bank",
+        "a",
+        ""
+       ],
+       [
+        "Cash in transit",
+        "",
+        "a"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "fb05xfer",
+   "node": "ar",
+   "level": "Core",
+   "cur": "INR",
+   "title": "Payment posted to the wrong customer moved with clearing",
+   "situation": "Customer A paid an invoice of 10,000, but the payment was posted on account to customer B. A transfer posting with clearing moves it and clears both items.",
+   "steps": [
+    {
+     "t": "Transfer posting with clearing",
+     "tc": "FB05",
+     "what": "Clearing transaction transfer posting; customer B's on-account item and customer A's invoice selected.",
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "RCNTR",
+        "PRCTR",
+        "SEGMENT",
+        "SGTXT"
+       ],
+       "One row per entry line, in every ledger the posting reaches."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RBUKRS",
+        "BELNR",
+        "GJAHR",
+        "DOCLN",
+        "RACCT",
+        "KUNNR",
+        "LIFNR",
+        "AUGBL",
+        "AUGDT"
+       ],
+       "The cleared items get the clearing document and date."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Transfer with clearing",
+     "lines": [
+      [
+       "Customer B",
+       10000,
+       0
+      ],
+      [
+       "Customer A",
+       0,
+       10000
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "Subledger",
+     "Customer B's on-account item and customer A's invoice cleared."
+    ],
+    [
+     "Document",
+     "The posting is also the clearing document."
+    ]
+   ],
+   "errors": [
+    [
+     "Difference left",
+     "Post it as a residual item or write it off within tolerance."
+    ]
+   ],
+   "interview": [
+    [
+     "How do you move a payment that was posted to the wrong customer?",
+     "With FB05 transfer posting with clearing: the wrong customer is debited, the right one credited, and both items are cleared."
+    ]
+   ],
+   "s": [
+    "L_GLCLR",
+    "BBP",
+    "Q_ACDOCA",
+    "Q_BKPF"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "Customer B back to zero; customer A's invoice paid.",
+    "inputs": [
+     {
+      "k": "a",
+      "l": "Payment",
+      "v": 10000
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Transfer",
+      "lines": [
+       [
+        "Customer B",
+        "a",
+        ""
+       ],
+       [
+        "Customer A",
+        "",
+        "a"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "f32onacc",
+   "node": "ar",
+   "level": "Core",
+   "cur": "INR",
+   "title": "Advance payment on account cleared against the invoice",
+   "situation": "A customer pays 20,000 before the invoice exists; it is posted on account. When the 20,000 invoice is posted, the two items are cleared with F-32.",
+   "steps": [
+    {
+     "t": "Payment on account",
+     "tc": "F-28",
+     "what": "No invoice to select yet; posted on account.",
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "KOART",
+        "KUNNR",
+        "AUGBL",
+        "AUGDT"
+       ],
+       "One row per entry line, in every ledger the posting reaches."
+      ]
+     ]
+    },
+    {
+     "t": "Customer invoice",
+     "tc": "FB70",
+     "what": "Revenue 20,000 (no tax in this example).",
+     "je": 1,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "KOART",
+        "KUNNR",
+        "PRCTR",
+        "ZUONR"
+       ],
+       "One row per entry line, in every ledger the posting reaches."
+      ]
+     ]
+    },
+    {
+     "t": "Clear the items",
+     "tc": "F-32",
+     "what": "Invoice and payment selected.",
+     "nje": "The two items net to zero, so the clearing document moves no balance.",
+     "tb": [
+      [
+       "ACDOCA",
+       [
+        "RBUKRS",
+        "BELNR",
+        "GJAHR",
+        "DOCLN",
+        "RACCT",
+        "KUNNR",
+        "LIFNR",
+        "AUGBL",
+        "AUGDT"
+       ],
+       "The cleared items get the clearing document and date."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Payment on account",
+     "lines": [
+      [
+       "Bank",
+       20000,
+       0
+      ],
+      [
+       "Customer",
+       0,
+       20000
+      ]
+     ]
+    },
+    {
+     "when": "Invoice",
+     "lines": [
+      [
+       "Customer",
+       20000,
+       0
+      ],
+      [
+       "Revenue",
+       0,
+       20000
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "Subledger",
+     "Both items cleared; customer balance zero."
+    ]
+   ],
+   "errors": [
+    [
+     "Cannot clear",
+     "The difference is above tolerance."
+    ]
+   ],
+   "interview": [
+    [
+     "Which transaction clears a customer invoice against a payment that was posted on account?",
+     "F-32: select both items; when they net to zero or within tolerance, a clearing document marks them cleared."
+    ]
+   ],
+   "s": [
+    "U_CLS",
+    "LOIC",
+    "UAR1",
+    "Q_ACDOCA",
+    "Q_BKPF"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "The customer account nets to zero.",
+    "inputs": [
+     {
+      "k": "a",
+      "l": "Amount",
+      "v": 20000
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Payment",
+      "lines": [
+       [
+        "Bank",
+        "a",
+        ""
+       ],
+       [
+        "Customer",
+        "",
+        "a"
+       ]
+      ]
+     },
+     {
+      "when": "Invoice",
+      "lines": [
+       [
+        "Customer",
+        "a",
+        ""
+       ],
+       [
+        "Revenue",
+        "",
+        "a"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "kspicalc",
+   "node": "cca",
+   "nodes": [
+    "ac-costalloc"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "Calculated plan price used for actual hours",
+   "situation": "The quality lab plans costs of 900,000 and 1,000 hours for the year. Plan price calculation gives 900 per hour; in January 40 lab hours are charged to production.",
+   "steps": [
+    {
+     "t": "Calculate the plan price",
+     "tc": "KSPI",
+     "what": "Version, periods, fiscal year and the lab cost center; test, then real run.",
+     "nje": "Plan prices are stored for the plan version; nothing posts.",
+     "tb": [
+      [
+       "CSLA",
+       [
+        "LSTAR",
+        "TARKZ"
+       ],
+       "Read: activity types whose price is calculated."
+      ]
+     ]
+    },
+    {
+     "t": "Charge actual hours",
+     "tc": "KB21N",
+     "what": "40 hours from the lab to production at the plan price.",
+     "je": 0,
+     "tb": [
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "KOKRS",
+        "RACCT",
+        "KSL",
+        "RKCUR",
+        "RCNTR",
+        "AUFNR",
+        "PRCTR",
+        "PPRCTR",
+        "MSL",
+        "RUNIT"
+       ],
+       "Sender cost center credited, receiver debited on the activity's cost element (category 43), with the quantity."
+      ],
+      [
+       "CSLA",
+       [
+        "LSTAR",
+        "LEINH",
+        "KSTAR"
+       ],
+       "Read: activity type, its unit and allocation cost element."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Activity allocation (CO only)",
+     "lines": [
+      [
+       "Production cost center (activity cost element)",
+       36000,
+       0
+      ],
+      [
+       "Quality lab cost center (credit)",
+       0,
+       36000
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "CO",
+     "Plan price stored, then actual allocation valued with it."
+    ]
+   ],
+   "errors": [
+    [
+     "Price is zero",
+     "Planned activity quantity missing: the price cannot be calculated."
+    ]
+   ],
+   "interview": [
+    [
+     "How does KSPI arrive at a plan activity price?",
+     "Planned costs of the cost center divided by its planned activity quantity, stored for the plan version."
+    ]
+   ],
+   "s": [
+    "X_CCPLN",
+    "LOKKP",
+    "H_FAL",
+    "Q_ACDOCA",
+    "Q_CSLA"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "Value = actual hours × (planned costs ÷ planned hours).",
+    "inputs": [
+     {
+      "k": "c",
+      "l": "Planned costs",
+      "v": 900000
+     },
+     {
+      "k": "q",
+      "l": "Planned hours",
+      "v": 1000
+     },
+     {
+      "k": "h",
+      "l": "Actual hours charged",
+      "v": 40
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Allocation",
+      "lines": [
+       [
+        "Production cost center",
+        "h*c/q",
+        ""
+       ],
+       [
+        "Quality lab cost center",
+        "",
+        "h*c/q"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "kp26pm",
+   "node": "pm",
+   "nodes": [
+    "ac-costalloc"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "Planned labour rate used in a maintenance confirmation",
+   "situation": "The controller enters a planned rate of 800 per hour for maintenance labour with KP26. A technician confirms 5 hours on a maintenance order.",
+   "steps": [
+    {
+     "t": "Enter the plan price",
+     "tc": "KP26",
+     "what": "Version, periods, cost center and price per activity type.",
+     "nje": "Plan prices are stored for the version; nothing posts.",
+     "tb": [
+      [
+       "CSLA",
+       [
+        "LSTAR",
+        "LEINH",
+        "TARKZ"
+       ],
+       "Read: activity type and price indicator."
+      ]
+     ]
+    },
+    {
+     "t": "Confirm the time",
+     "tc": "IW41",
+     "what": "5 hours on the order operation.",
+     "je": 0,
+     "tb": [
+      [
+       "AFRU",
+       [
+        "RUECK",
+        "RMZHL",
+        "AUFNR",
+        "VORNR",
+        "ARBPL",
+        "BUDAT",
+        "ISM01",
+        "ISE01"
+       ],
+       "The confirmation."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "KOKRS",
+        "RACCT",
+        "KSL",
+        "RCNTR",
+        "AUFNR",
+        "MSL",
+        "RUNIT"
+       ],
+       "Activity costs: order debited, work center cost center credited."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Time confirmed (CO only)",
+     "lines": [
+      [
+       "Maintenance order (activity)",
+       4000,
+       0
+      ],
+      [
+       "Maintenance cost center (credit)",
+       0,
+       4000
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "CO",
+     "Order debited at the planned rate; cost center credited."
+    ]
+   ],
+   "errors": [
+    [
+     "Confirmation without value",
+     "No plan price for the activity type in that period."
+    ]
+   ],
+   "interview": [
+    [
+     "Where does the value of a maintenance time confirmation come from?",
+     "From the activity type's price on the work center's cost center, for example a plan price entered with KP26, times the hours confirmed."
+    ]
+   ],
+   "s": [
+    "X_CCPLN",
+    "X_PMCNF",
+    "H_FAL",
+    "Q_ACDOCA",
+    "Q_AFRU",
+    "Q_CSLA"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "Value = hours × planned rate.",
+    "inputs": [
+     {
+      "k": "r",
+      "l": "Rate per hour",
+      "v": 800
+     },
+     {
+      "k": "h",
+      "l": "Hours",
+      "v": 5
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Confirmation",
+      "lines": [
+       [
+        "Maintenance order",
+        "h*r",
+        ""
+       ],
+       [
+        "Maintenance cost center",
+        "",
+        "h*r"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "f110sched",
+   "node": "ap",
+   "level": "Core",
+   "cur": "INR",
+   "title": "Weekly payment run scheduled in the background",
+   "situation": "Instead of running F110 by hand, the payment run is scheduled with a saved variant every Friday. This week it pays two supplier invoices of 30,000 and 12,000.",
+   "steps": [
+    {
+     "t": "Schedule the run",
+     "tc": "F110S",
+     "what": "Variant with the parameters, run dates, job scheduled.",
+     "nje": "Scheduling posts nothing; the job posts when it runs."
+    },
+    {
+     "t": "The job runs",
+     "tc": "F110S",
+     "what": "Payment documents as in F110; supplier items cleared.",
+     "je": 0,
+     "tb": [
+      [
+       "REGUH",
+       [
+        "LAUFD",
+        "LAUFI",
+        "ZBUKR",
+        "LIFNR",
+        "RZAWE",
+        "RWBTR",
+        "VBLNR"
+       ],
+       "Payment data of the run."
+      ],
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "KUNNR",
+        "RCNTR",
+        "PRCTR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Journal entry lines."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RBUKRS",
+        "BELNR",
+        "GJAHR",
+        "DOCLN",
+        "RACCT",
+        "KUNNR",
+        "LIFNR",
+        "AUGBL",
+        "AUGDT"
+       ],
+       "The cleared items get the clearing document and date."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Payment run",
+     "lines": [
+      [
+       "Supplier 1",
+       30000,
+       0
+      ],
+      [
+       "Supplier 2",
+       12000,
+       0
+      ],
+      [
+       "Bank",
+       0,
+       42000
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "Subledger",
+     "Both supplier items cleared."
+    ],
+    [
+     "Document",
+     "Payment documents as in F110."
+    ]
+   ],
+   "errors": [
+    [
+     "Nothing paid",
+     "The variant's due-date or supplier selection excluded the items."
+    ]
+   ],
+   "interview": [
+    [
+     "What is F110S used for?",
+     "To schedule the automatic payment program to run in the background with a saved variant, so it posts the same payments F110 would without being started by hand."
+    ]
+   ],
+   "s": [
+    "U_CLS",
+    "LPRUN",
+    "Q_ACDOCA",
+    "Q_BKPF",
+    "Q_REGUH"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "One bank credit for the run.",
+    "inputs": [
+     {
+      "k": "a",
+      "l": "Invoice 1",
+      "v": 30000
+     },
+     {
+      "k": "b",
+      "l": "Invoice 2",
+      "v": 12000
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Payment run",
+      "lines": [
+       [
+        "Supplier 1",
+        "a",
+        ""
+       ],
+       [
+        "Supplier 2",
+        "b",
+        ""
+       ],
+       [
+        "Bank",
+        "",
+        "a+b"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "as11sub",
+   "node": "aa",
+   "level": "Core",
+   "cur": "INR",
+   "title": "Upgrade bought as a sub-number of an existing asset",
+   "situation": "A machine gets a 40,000 upgrade from a supplier. It is created as a sub-number under the main asset, bought with F-90, and its cost center is corrected later.",
+   "steps": [
+    {
+     "t": "Create the sub-number",
+     "tc": "AS11",
+     "what": "Main asset entered; sub-asset data.",
+     "nje": "Creating an asset master posts nothing."
+    },
+    {
+     "t": "Acquisition with the supplier invoice",
+     "tc": "F-90",
+     "what": "Asset and supplier in one document, without a purchase order.",
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "KOART",
+        "ANLN1",
+        "ANLN2",
+        "RCNTR"
+       ],
+       "One row per entry line, in every ledger the posting reaches."
+      ]
+     ]
+    },
+    {
+     "t": "Correct the cost center",
+     "tc": "AS02",
+     "what": "Cost center changed in the master record.",
+     "nje": "Changing master data posts no journal entry."
+    }
+   ],
+   "je": [
+    {
+     "when": "Acquisition",
+     "lines": [
+      [
+       "Machinery (sub-number)",
+       40000,
+       0
+      ],
+      [
+       "Supplier",
+       0,
+       40000
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "Asset",
+     "Sub-asset master, then its acquisition value."
+    ],
+    [
+     "Subledger",
+     "Supplier invoice open."
+    ]
+   ],
+   "errors": [
+    [
+     "Acquisition rejected",
+     "The sub-number's asset class or posting data is incomplete."
+    ]
+   ],
+   "interview": [
+    [
+     "When would you create an asset sub-number with AS11 instead of a new main asset?",
+     "For an addition such as an upgrade that belongs to an existing main asset: it gets its own values but stays under that asset."
+    ]
+   ],
+   "s": [
+    "BBP",
+    "NPA",
+    "L_AAACQ",
+    "Q_ACDOCA",
+    "Q_BKPF"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "Asset and supplier in one document.",
+    "inputs": [
+     {
+      "k": "a",
+      "l": "Upgrade cost",
+      "v": 40000
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Acquisition",
+      "lines": [
+       [
+        "Machinery (sub-number)",
+        "a",
+        ""
+       ],
+       [
+        "Supplier",
+        "",
+        "a"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mi07short",
+   "node": "mm",
+   "level": "Core",
+   "cur": "INR",
+   "title": "Count finds less stock than the books",
+   "situation": "A count finds 95 units where the books show 100. At a price of 120 the shortage of 5 units is posted.",
+   "steps": [
+    {
+     "t": "Create the inventory document",
+     "tc": "MI01",
+     "what": "Material and storage location.",
+     "nje": "An inventory document posts nothing."
+    },
+    {
+     "t": "Enter the count",
+     "tc": "MI04",
+     "what": "95 units counted.",
+     "nje": "Entering the count posts nothing."
+    },
+    {
+     "t": "Post the difference",
+     "tc": "MI07",
+     "what": "Within user tolerances.",
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Journal entry header for the differences."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KTOSL",
+        "MATNR",
+        "WERKS",
+        "MSL",
+        "RUNIT",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Stock against the inventory difference account."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Shortage posted",
+     "lines": [
+      [
+       "Expense from physical inventory",
+       600,
+       0
+      ],
+      [
+       "Stock",
+       0,
+       600
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "Stock",
+     "Book quantity set to 95; the price does not change."
+    ],
+    [
+     "GL",
+     "Stock credited against expense from physical inventory."
+    ]
+   ],
+   "errors": [
+    [
+     "Cannot post",
+     "The difference is above the user's tolerance."
+    ]
+   ],
+   "interview": [
+    [
+     "What does MI07 post for a shortage?",
+     "Stock is credited against expense from physical inventory at the valuation price; the price itself does not change."
+    ]
+   ],
+   "s": [
+    "L_PI",
+    "L_PIDIFF",
+    "H_FAL",
+    "Q_ACDOCA",
+    "Q_BKPF"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "A surplus would swap the sides.",
+    "inputs": [
+     {
+      "k": "b",
+      "l": "Book quantity",
+      "v": 100
+     },
+     {
+      "k": "c",
+      "l": "Counted",
+      "v": 95
+     },
+     {
+      "k": "p",
+      "l": "Price",
+      "v": 120
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Shortage",
+      "lines": [
+       [
+        "Expense from physical inventory",
+        "(b-c)*p",
+        ""
+       ],
+       [
+        "Stock",
+        "",
+        "(b-c)*p"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "fcvap",
+   "node": "close",
+   "nodes": [
+    "ap"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "Foreign currency supplier invoice valued at month end",
+   "situation": "A supplier invoice of USD 1,000 was posted at 83 rupees per dollar. At month end the rate is 85, so the payable is worth 2,000 more. The valuation reverses on the first day of the next month.",
+   "steps": [
+    {
+     "t": "Valuation run",
+     "tc": "FAGL_FCV",
+     "what": "Company code, key date, valuation area; open items, test, then post.",
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "KOART",
+        "OSL"
+       ],
+       "Valuation lines per open item or balance; reversed on the next day when the method says so."
+      ]
+     ]
+    },
+    {
+     "t": "Automatic reversal",
+     "tc": "FAGL_FCV",
+     "what": "Reversed on the first day of the next month.",
+     "je": 1,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "KOART",
+        "OSL"
+       ],
+       "Valuation lines per open item or balance; reversed on the next day when the method says so."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Valuation",
+     "lines": [
+      [
+       "Exchange rate loss",
+       2000,
+       0
+      ],
+      [
+       "Foreign currency adjustment (payables)",
+       0,
+       2000
+      ]
+     ]
+    },
+    {
+     "when": "Reversal next month",
+     "lines": [
+      [
+       "Foreign currency adjustment (payables)",
+       2000,
+       0
+      ],
+      [
+       "Exchange rate loss",
+       0,
+       2000
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "GL",
+     "Difference on the adjustment account, not on the reconciliation account."
+    ],
+    [
+     "Status",
+     "Valuation difference stored on the open item."
+    ]
+   ],
+   "errors": [
+    [
+     "No valuation",
+     "No key-date rate maintained for USD."
+    ]
+   ],
+   "interview": [
+    [
+     "Where does foreign currency valuation post the difference for an open supplier item?",
+     "To a foreign currency adjustment account and an exchange gain or loss account, not to the reconciliation account; it reverses on the first day of the next month."
+    ]
+   ],
+   "s": [
+    "LFCV",
+    "IFRS_IAS21",
+    "Q_ACDOCA",
+    "Q_BKPF"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "A falling rate would give a gain instead.",
+    "inputs": [
+     {
+      "k": "u",
+      "l": "Invoice in USD",
+      "v": 1000
+     },
+     {
+      "k": "o",
+      "l": "Rate at posting",
+      "v": 83
+     },
+     {
+      "k": "n",
+      "l": "Rate at key date",
+      "v": 85
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Valuation",
+      "lines": [
+       [
+        "Exchange rate loss",
+        "u*(n-o)",
+        ""
+       ],
+       [
+        "Foreign currency adjustment",
+        "",
+        "u*(n-o)"
+       ]
+      ]
+     },
+     {
+      "when": "Reversal",
+      "lines": [
+       [
+        "Foreign currency adjustment",
+        "u*(n-o)",
+        ""
+       ],
+       [
+        "Exchange rate loss",
+        "",
+        "u*(n-o)"
        ]
       ]
      }
