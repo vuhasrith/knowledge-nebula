@@ -1,8 +1,20 @@
 {
  "meta": {
-  "guideVersion": "10.0.0",
+  "guideVersion": "10.1.0",
   "lastUpdated": "2026-12-18",
   "changelog": [
+   {
+    "version": "10.1.0",
+    "date": "2026-12-18",
+    "changes": [
+     "Plan 10, Controlling: new tables with field names (CSKS, CEPC, AUFK, CSLA, KEKO, KEPH, MBEW) and Controlling fields on ACDOCA (KOKRS, RKCUR, PPRCTR, PSEGMENT, RASSC).",
+     "37 Controlling T-code cards show where the data goes.",
+     "Every Controlling scenario step shows its entry or why there is none, plus tables (35 of 44 steps with tables).",
+     "4 new scenarios: distribution of rent, manual cost reposting, overhead on a production order, work in process at month-end.",
+     "11 new cards: KB11N, KO03, KOB1, KO23, KE5Z, CK13N, CKM3N, KSBT, KSV3, KSU3, KAH1.",
+     "Build & extend tab on Controlling: RICEFW, ABAP (I_CostCenter, I_ProfitCenter) and SAP BTP."
+    ]
+   },
    {
     "version": "10.0.0",
     "date": "2026-12-18",
@@ -877,7 +889,7 @@
    "SAP changes quickly. Always check against SAP Help and the SAP Notes for your release before configuring a real system. Tax rates and legal rules (for example India GST) change by notification, so check the official government source too.",
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
-  "contentVersion": "8.0.0",
+  "contentVersion": "8.1.0",
   "appVersion": "10.0.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
@@ -4285,6 +4297,66 @@
   "X_PAYCFG": {
    "label": "SAP Learning: Configuring the payment program",
    "url": "https://learning.sap.com/courses/configuring-additional-settings-in-financial-accounting-in-sap-s-4hana/configuring-the-payment-program",
+   "tier": 2,
+   "checked": "2026-12-18"
+  },
+  "Q_CSKS": {
+   "label": "QueryViz table reference: CSKS (cost center master)",
+   "url": "https://queryviz.io/tables/CSKS",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "Q_CEPC": {
+   "label": "QueryViz table reference: CEPC (profit center master)",
+   "url": "https://queryviz.io/tables/CEPC",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "Q_AUFK": {
+   "label": "QueryViz table reference: AUFK (order master)",
+   "url": "https://queryviz.io/tables/AUFK",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "Q_CSLA": {
+   "label": "QueryViz table reference: CSLA (activity type master)",
+   "url": "https://queryviz.io/tables/CSLA",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "Q_KEKO": {
+   "label": "QueryViz table reference: KEKO (product cost estimate header)",
+   "url": "https://queryviz.io/tables/KEKO",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "Q_KEPH": {
+   "label": "QueryViz table reference: KEPH (cost component split of cost estimates)",
+   "url": "https://queryviz.io/tables/KEPH",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "Q_MBEW": {
+   "label": "QueryViz table reference: MBEW (material valuation)",
+   "url": "https://queryviz.io/tables/MBEW",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "Q_ICC": {
+   "label": "QueryViz CDS reference: I_CostCenter (released CDS view)",
+   "url": "https://queryviz.io/cds-views/I_CostCenter",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "Q_IPC": {
+   "label": "QueryViz CDS reference: I_ProfitCenter (released CDS view)",
+   "url": "https://queryviz.io/cds-views/I_ProfitCenter",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "X_REPOST": {
+   "label": "SAP Learning: Manage postings (reposting costs and line items)",
+   "url": "https://learning.sap.com/courses/cost-center-and-internal-order-accounting-in-sap-s-4hana/manage-postings",
    "tier": 2,
    "checked": "2026-12-18"
   }
@@ -14222,6 +14294,17 @@
       [
        "HCE"
       ]
+     ],
+     [
+      "Create cost element group",
+      "KAH1",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "H_FAL"
+      ]
      ]
     ],
     "work": [
@@ -14467,7 +14550,90 @@
     ],
     "cat": [
      "CO"
-    ]
+    ],
+    "build": {
+     "r": [
+      [
+       "R",
+       "Cost center and order reports (CDS)",
+       "Cost center, order and profit center reports read the universal journal (ACDOCA lines with RCNTR, AUFNR, PRCTR) through the released CDS view I_JournalEntryItem; master data comes from I_CostCenter (on CSKS) and I_ProfitCenter (on CEPC).",
+       [
+        "Q_JEI",
+        "Q_ICC",
+        "Q_IPC",
+        "Q_AUFK"
+       ]
+      ],
+      [
+       "I",
+       "Plan data upload",
+       "Cost center plan data is loaded from a CSV file with Import Financial Plan Data (F1711); statistical key figure plans with F3779.",
+       [
+        "X_CCPLN",
+        "H_FAL"
+       ]
+      ],
+      [
+       "C",
+       "Migration of Controlling master data",
+       "New implementations load master data with the Migration Cockpit, from staging tables or by direct transfer.",
+       [
+        "M_DMC"
+       ]
+      ],
+      [
+       "E",
+       "Characteristic derivation instead of code",
+       "Margin analysis fills market segment characteristics with a derivation strategy (KEDR): rules and table lookups rather than custom code.",
+       [
+        "X_DERIV",
+        "H_FAL"
+       ]
+      ]
+     ],
+     "abap": [
+      [
+       "Released master data views",
+       "I_CostCenter and I_ProfitCenter are released for ABAP Cloud; read them instead of CSKS or CEPC directly.",
+       [
+        "Q_ICC",
+        "Q_IPC"
+       ]
+      ],
+      [
+       "Actuals come from the universal journal",
+       "CO actuals are lines in ACDOCA; COBK and the old CO line-item tables are not where new custom code should read.",
+       [
+        "LUJ",
+        "Q_JEI"
+       ]
+      ],
+      [
+       "Clean core",
+       "Stay on released APIs and extension points; modifications and direct table writes carry the highest upgrade risk.",
+       [
+        "NCC"
+       ]
+      ]
+     ],
+     "btp": [
+      [
+       "SAP Analytics Cloud",
+       "Planning and reporting models on S/4HANA data, either live or as import models.",
+       [
+        "L_SACMOD"
+       ]
+      ],
+      [
+       "Integration Suite",
+       "Connects Controlling data to non-SAP planning or reporting systems with integration flows.",
+       [
+        "LIS",
+        "LBTP"
+       ]
+      ]
+     ]
+    }
    },
    "facts": [
     {
@@ -14793,6 +14959,51 @@
        "S/4HANA Private / on-premise (SAP GUI)"
       ],
       [
+       "H_FAL"
+      ]
+     ],
+     [
+      "Analyze prices for activity types",
+      "KSBT",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "Display distribution cycle",
+      "KSV3",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "Display assessment cycle",
+      "KSU3",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "Enter manual cost repostings",
+      "KB11N",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "X_REPOST",
        "H_FAL"
       ]
      ]
@@ -15273,6 +15484,17 @@
       [
        "BBP"
       ]
+     ],
+     [
+      "Profit center actual line items",
+      "KE5Z",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "H_FAL"
+      ]
      ]
     ],
     "work": [
@@ -15671,6 +15893,28 @@
       ],
       [
        "LCV",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Display material cost estimate",
+      "CK13N",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "Material price analysis",
+      "CKM3N",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
        "H_FAL"
       ]
      ]
@@ -36814,6 +37058,39 @@
        "LIO2",
        "H_FAL"
       ]
+     ],
+     [
+      "Display internal order",
+      "KO03",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "Order cost line items (actual)",
+      "KOB1",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "Display original budget: internal orders",
+      "KO23",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "H_FAL"
+      ]
      ]
     ],
     "quiz": [
@@ -45798,7 +46075,9 @@
    "s": [
     "LMMCL",
     "LPCP",
-    "LCV"
+    "LCV",
+    "Q_KEKO",
+    "Q_KEPH"
    ],
    "v": [
     "S/4HANA (all)"
@@ -45812,7 +46091,33 @@
      "H_FAL"
     ],
     "by": []
-   }
+   },
+   "tb": [
+    [
+     "KEKO",
+     "The cost estimate header.",
+     [
+      "KALNR",
+      "MATNR",
+      "WERKS",
+      "KLVAR",
+      "LOSGR",
+      "GESAMT",
+      "KADKY"
+     ]
+    ],
+    [
+     "KEPH",
+     "Its cost component split.",
+     [
+      "KALNR",
+      "ELEHK",
+      "KST001",
+      "KST002",
+      "KST003"
+     ]
+    ]
+   ]
   },
   "KS01": {
    "t": "Create cost center",
@@ -45835,10 +46140,29 @@
    "s": [
     "LCCMD",
     "LCCC",
-    "BBP"
+    "BBP",
+    "Q_CSKS"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "CSKS",
+     "The new cost center with its validity and assignments.",
+     [
+      "KOKRS",
+      "KOSTL",
+      "DATAB",
+      "DATBI",
+      "BUKRS",
+      "PRCTR",
+      "KOSAR",
+      "KHINR",
+      "VERAK",
+      "FUNC_AREA"
+     ]
+    ]
    ]
   },
   "KS02": {
@@ -45859,10 +46183,27 @@
    "s": [
     "LCCMD",
     "LCCC",
-    "BBP"
+    "BBP",
+    "Q_CSKS"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "CSKS",
+     "Changed fields for a validity period.",
+     [
+      "KOKRS",
+      "KOSTL",
+      "DATAB",
+      "DATBI",
+      "PRCTR",
+      "VERAK",
+      "BKZKP",
+      "BKZKS"
+     ]
+    ]
    ]
   },
   "KS03": {
@@ -45881,10 +46222,25 @@
    ],
    "s": [
     "LCCMD",
-    "BBP"
+    "BBP",
+    "Q_CSKS"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "CSKS",
+     "Read: cost center master.",
+     [
+      "KOKRS",
+      "KOSTL",
+      "DATAB",
+      "DATBI",
+      "PRCTR",
+      "KOSAR"
+     ]
+    ]
    ]
   },
   "KSU1": {
@@ -45979,7 +46335,8 @@
    "s": [
     "LCCPEC",
     "LALLOC",
-    "UFIO"
+    "UFIO",
+    "Q_ACDOCA"
    ],
    "v": [
     "S/4HANA (all)"
@@ -45992,7 +46349,28 @@
      "H_FAL"
     ],
     "by": []
-   }
+   },
+   "tb": [
+    [
+     "ACDOCA",
+     "Assessment lines: sender cost center credited, receivers debited on the assessment cost element.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "KOKRS",
+      "RACCT",
+      "KSL",
+      "RKCUR",
+      "RCNTR",
+      "AUFNR",
+      "PRCTR",
+      "PPRCTR"
+     ]
+    ]
+   ]
   },
   "KSV1": {
    "t": "Create distribution cycle",
@@ -46084,7 +46462,8 @@
    "s": [
     "LCCPEC",
     "LALLOC",
-    "UFIO"
+    "UFIO",
+    "Q_ACDOCA"
    ],
    "v": [
     "S/4HANA (all)"
@@ -46097,7 +46476,28 @@
      "H_FAL"
     ],
     "by": []
-   }
+   },
+   "tb": [
+    [
+     "ACDOCA",
+     "Distribution lines on the original primary cost elements: sender credited, receivers debited.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "KOKRS",
+      "RACCT",
+      "KSL",
+      "RKCUR",
+      "RCNTR",
+      "AUFNR",
+      "PRCTR",
+      "PPRCTR"
+     ]
+    ]
+   ]
   },
   "KB21N": {
    "t": "Enter direct activity allocation",
@@ -46120,7 +46520,10 @@
    "s": [
     "LOKKP",
     "CTC",
-    "UAPL"
+    "UAPL",
+    "Q_ACDOCA",
+    "Q_CSLA",
+    "X_REPOST"
    ],
    "v": [
     "S/4HANA (all)"
@@ -46132,7 +46535,39 @@
     "s": [
      "LUJ"
     ]
-   }
+   },
+   "tb": [
+    [
+     "ACDOCA",
+     "Sender cost center credited, receiver debited on the activity's cost element (category 43), with the quantity.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "KOKRS",
+      "RACCT",
+      "KSL",
+      "RKCUR",
+      "RCNTR",
+      "AUFNR",
+      "PRCTR",
+      "PPRCTR",
+      "MSL",
+      "RUNIT"
+     ]
+    ],
+    [
+     "CSLA",
+     "Read: activity type, its unit and allocation cost element.",
+     [
+      "LSTAR",
+      "LEINH",
+      "KSTAR"
+     ]
+    ]
+   ]
   },
   "KE51": {
    "t": "Create profit center",
@@ -46153,7 +46588,8 @@
    "undo": "Change with KE52 or lock it.",
    "s": [
     "LPCA1",
-    "BBP"
+    "BBP",
+    "Q_CEPC"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
@@ -46166,7 +46602,23 @@
      "LR2R"
     ],
     "by": []
-   }
+   },
+   "tb": [
+    [
+     "CEPC",
+     "The new profit center with its validity and hierarchy node.",
+     [
+      "KOKRS",
+      "PRCTR",
+      "DATAB",
+      "DATBI",
+      "BUKRS",
+      "KHINR",
+      "SEGMENT",
+      "VERAK"
+     ]
+    ]
+   ]
   },
   "KE52": {
    "t": "Change profit center",
@@ -46185,7 +46637,8 @@
    ],
    "s": [
     "LPCA1",
-    "BBP"
+    "BBP",
+    "Q_CEPC"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
@@ -46198,7 +46651,21 @@
      "LR2R"
     ],
     "by": []
-   }
+   },
+   "tb": [
+    [
+     "CEPC",
+     "Changed fields for a validity period.",
+     [
+      "KOKRS",
+      "PRCTR",
+      "DATAB",
+      "DATBI",
+      "SEGMENT",
+      "LOCK_IND"
+     ]
+    ]
+   ]
   },
   "KE53": {
    "t": "Display profit center",
@@ -46216,7 +46683,8 @@
    ],
    "s": [
     "LPCA1",
-    "BBP"
+    "BBP",
+    "Q_CEPC"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
@@ -46230,7 +46698,20 @@
      "H_FAL"
     ],
     "by": []
-   }
+   },
+   "tb": [
+    [
+     "CEPC",
+     "Read: profit center master.",
+     [
+      "KOKRS",
+      "PRCTR",
+      "DATAB",
+      "DATBI",
+      "SEGMENT"
+     ]
+    ]
+   ]
   },
   "FAGLSKF": {
    "t": "Enter statistical key figures (profit center)",
@@ -46276,7 +46757,9 @@
    "pre": "Costing variant, BOMs, routings and activity rates exist.",
    "s": [
     "L_CRUN",
-    "LCV"
+    "LCV",
+    "Q_KEKO",
+    "Q_KEPH"
    ],
    "v": [
     "S/4HANA (all)"
@@ -46290,7 +46773,31 @@
      "H_FAL"
     ],
     "by": []
-   }
+   },
+   "tb": [
+    [
+     "KEKO",
+     "One cost estimate per material in the run.",
+     [
+      "KALNR",
+      "MATNR",
+      "WERKS",
+      "KLVAR",
+      "GESAMT",
+      "MKFLAG",
+      "FRGKZ"
+     ]
+    ],
+    [
+     "KEPH",
+     "Cost component splits.",
+     [
+      "KALNR",
+      "ELEHK",
+      "KST001"
+     ]
+    ]
+   ]
   },
   "CK24": {
    "t": "Price update: mark and release",
@@ -46320,7 +46827,10 @@
    "s": [
     "L_MARK",
     "LMMCL",
-    "LCV"
+    "LCV",
+    "Q_KEKO",
+    "Q_MBEW",
+    "Q_ACDOCA"
    ],
    "v": [
     "S/4HANA (all)"
@@ -46332,7 +46842,45 @@
     "s": [
      "LUJ"
     ]
-   }
+   },
+   "tb": [
+    [
+     "KEKO",
+     "Mark and release flags on the estimate.",
+     [
+      "KALNR",
+      "MATNR",
+      "MKFLAG",
+      "FRGKZ"
+     ]
+    ],
+    [
+     "MBEW",
+     "Mark: future price; release: standard price.",
+     [
+      "MATNR",
+      "BWKEY",
+      "VPRSV",
+      "STPRS",
+      "ZPLPR",
+      "ZPLD1",
+      "LAEPR"
+     ]
+    ],
+    [
+     "ACDOCA",
+     "Release with stock on hand: revaluation lines.",
+     [
+      "RBUKRS",
+      "BELNR",
+      "RACCT",
+      "HSL",
+      "MATNR",
+      "WERKS",
+      "KTOSL"
+     ]
+    ]
+   ]
   },
   "KKS1H": {
    "t": "Variance calculation (collective, product cost by order)",
@@ -46352,10 +46900,23 @@
    "pre": "Orders delivered (status DLV) or technically complete; WIP calculated first.",
    "s": [
     "HKKS",
-    "LVAR"
+    "LVAR",
+    "Q_AUFK"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "AUFK",
+     "Read: orders selected (delivered or technically completed).",
+     [
+      "AUFNR",
+      "AUTYP",
+      "WERKS",
+      "PHAS2"
+     ]
+    ]
    ]
   },
   "VFX3": {
@@ -46384,7 +46945,9 @@
    "pre": "The posting error (for example missing revenue account) is fixed.",
    "s": [
     "LSDPA",
-    "X_BIL2"
+    "X_BIL2",
+    "Q_BKPF",
+    "Q_ACDOCA"
    ],
    "v": [
     "S/4HANA (all)"
@@ -46396,7 +46959,37 @@
     "s": [
      "LUJ"
     ]
-   }
+   },
+   "tb": [
+    [
+     "BKPF",
+     "Released billing: journal entry header.",
+     [
+      "BUKRS",
+      "BELNR",
+      "GJAHR",
+      "BLART",
+      "BUDAT",
+      "TCODE",
+      "AWTYP",
+      "AWKEY"
+     ]
+    ],
+    [
+     "ACDOCA",
+     "Revenue and receivable lines with customer, material and profit center.",
+     [
+      "RBUKRS",
+      "BELNR",
+      "RACCT",
+      "HSL",
+      "KUNNR",
+      "MATNR",
+      "PRCTR",
+      "SEGMENT"
+     ]
+    ]
+   ]
   },
   "KO01": {
    "t": "Create internal order",
@@ -46418,10 +47011,29 @@
    "s": [
     "LIO1",
     "L_IOMD",
-    "NPA"
+    "NPA",
+    "Q_AUFK"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "AUFK",
+     "The new order header.",
+     [
+      "AUFNR",
+      "AUART",
+      "AUTYP",
+      "KTEXT",
+      "BUKRS",
+      "KOKRS",
+      "KOSTL",
+      "PRCTR",
+      "PHAS0",
+      "PHAS1"
+     ]
+    ]
    ]
   },
   "KO02": {
@@ -46443,10 +47055,24 @@
    "s": [
     "L_IOMD",
     "LIO2",
-    "NPA"
+    "NPA",
+    "Q_AUFK"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "AUFK",
+     "Changed order header (for example release or status).",
+     [
+      "AUFNR",
+      "KTEXT",
+      "PHAS1",
+      "PHAS2",
+      "PHAS3"
+     ]
+    ]
    ]
   },
   "KO22": {
@@ -46487,10 +47113,25 @@
     ]
    ],
    "s": [
-    "NPA"
+    "NPA",
+    "Q_ACDOCA"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "ACDOCA",
+     "Read: lines on the order.",
+     [
+      "RBUKRS",
+      "BELNR",
+      "BUDAT",
+      "RACCT",
+      "KSL",
+      "AUFNR"
+     ]
+    ]
    ]
   },
   "KO88": {
@@ -46521,7 +47162,9 @@
    "s": [
     "H_KO88",
     "LIO2",
-    "NPA"
+    "NPA",
+    "Q_ACDOCA",
+    "Q_AUFK"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
@@ -46533,7 +47176,39 @@
     "s": [
      "LUJ"
     ]
-   }
+   },
+   "tb": [
+    [
+     "ACDOCA",
+     "Order credited, receiver debited on the settlement cost element; external receivers (asset, G/L account) also get a journal entry header in BKPF.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "KOKRS",
+      "RACCT",
+      "KSL",
+      "RKCUR",
+      "RCNTR",
+      "AUFNR",
+      "PRCTR",
+      "PPRCTR",
+      "ANLN1",
+      "HSL"
+     ]
+    ],
+    [
+     "AUFK",
+     "Read: the order being settled.",
+     [
+      "AUFNR",
+      "AUART",
+      "KOKRS"
+     ]
+    ]
+   ]
   },
   "AW01N": {
    "t": "Asset Explorer",
@@ -51943,12 +52618,25 @@
    ],
    "s": [
     "X_CCPLN",
-    "H_FAL"
+    "H_FAL",
+    "Q_CSLA",
+    "X_REPOST"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
    ],
-   "ed": "SAP recommends the Manage Cost Rates – Plan app or SAP Analytics Cloud instead; KP26 is a legacy transaction."
+   "ed": "SAP recommends the Manage Cost Rates – Plan app or SAP Analytics Cloud instead; KP26 is a legacy transaction.",
+   "tb": [
+    [
+     "CSLA",
+     "Read: activity type and price indicator.",
+     [
+      "LSTAR",
+      "LEINH",
+      "TARKZ"
+     ]
+    ]
+   ]
   },
   "KSPI": {
    "t": "Plan price calculation (classic)",
@@ -51967,12 +52655,24 @@
    ],
    "s": [
     "X_CCPLN",
-    "H_FAL"
+    "H_FAL",
+    "Q_CSLA",
+    "X_REPOST"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
    ],
-   "ed": "Legacy: not recommended, and not supported with universal parallel accounting."
+   "ed": "Legacy: not recommended, and not supported with universal parallel accounting.",
+   "tb": [
+    [
+     "CSLA",
+     "Read: activity types whose price is calculated.",
+     [
+      "LSTAR",
+      "TARKZ"
+     ]
+    ]
+   ]
   },
   "KSB1": {
    "t": "Cost center actual line items",
@@ -51990,10 +52690,26 @@
     ]
    ],
    "s": [
-    "H_FAL"
+    "H_FAL",
+    "Q_ACDOCA"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "ACDOCA",
+     "Read: lines by cost center.",
+     [
+      "RBUKRS",
+      "BELNR",
+      "BUDAT",
+      "RACCT",
+      "KSL",
+      "RCNTR",
+      "KOKRS"
+     ]
+    ]
    ]
   },
   "KO8G": {
@@ -52017,13 +52733,37 @@
    ],
    "s": [
     "LIO2",
-    "H_FAL"
+    "H_FAL",
+    "Q_ACDOCA"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
    ],
    "pre": "Settlement rules on the orders; period open.",
-   "undo": "Reverse the settlement run, then settle again."
+   "undo": "Reverse the settlement run, then settle again.",
+   "tb": [
+    [
+     "ACDOCA",
+     "Same lines as single settlement, for each order selected.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "KOKRS",
+      "RACCT",
+      "KSL",
+      "RKCUR",
+      "RCNTR",
+      "AUFNR",
+      "PRCTR",
+      "PPRCTR",
+      "ANLN1",
+      "HSL"
+     ]
+    ]
+   ]
   },
   "KGI2": {
    "t": "Overhead calculation: orders (actual)",
@@ -52043,13 +52783,35 @@
    "s": [
     "X_PERCO",
     "LCCPEC",
-    "H_FAL"
+    "H_FAL",
+    "Q_ACDOCA"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
    ],
    "pre": "Costing sheet on the order (via the costing variant or order type); period open.",
-   "undo": "Run the calculation again after correcting; it adjusts earlier results."
+   "undo": "Run the calculation again after correcting; it adjusts earlier results.",
+   "tb": [
+    [
+     "ACDOCA",
+     "Orders debited, credit object (usually a cost center) credited on an overhead cost element.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "KOKRS",
+      "RACCT",
+      "KSL",
+      "RKCUR",
+      "RCNTR",
+      "AUFNR",
+      "PRCTR",
+      "PPRCTR"
+     ]
+    ]
+   ]
   },
   "KKAO": {
    "t": "Work in process (collective)",
@@ -52069,12 +52831,24 @@
    "s": [
     "LWIP",
     "X_PERCO",
-    "H_FAL"
+    "H_FAL",
+    "Q_AUFK"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
    ],
-   "pre": "Overhead and periodic costs posted first; results analysis key on the orders."
+   "pre": "Overhead and periodic costs posted first; results analysis key on the orders.",
+   "tb": [
+    [
+     "AUFK",
+     "Read: orders not yet fully delivered.",
+     [
+      "AUFNR",
+      "AUTYP",
+      "WERKS"
+     ]
+    ]
+   ]
   },
   "KKS2": {
    "t": "Variance calculation (single order)",
@@ -52093,12 +52867,24 @@
    ],
    "s": [
     "LVAR",
-    "H_FAL"
+    "H_FAL",
+    "Q_AUFK"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
    ],
-   "pre": "Order delivered or technically complete; WIP calculated first."
+   "pre": "Order delivered or technically complete; WIP calculated first.",
+   "tb": [
+    [
+     "AUFK",
+     "Read: the order.",
+     [
+      "AUFNR",
+      "AUTYP",
+      "WERKS"
+     ]
+    ]
+   ]
   },
   "CO88": {
    "t": "Settle orders (collective)",
@@ -52126,13 +52912,50 @@
    "s": [
     "LSETL",
     "X_PERCO",
-    "H_FAL"
+    "H_FAL",
+    "Q_BKPF",
+    "Q_ACDOCA"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
    ],
    "pre": "Overhead, WIP and variances calculated; settlement rule on the orders.",
-   "undo": "Reverse the settlement, correct, then settle again."
+   "undo": "Reverse the settlement, correct, then settle again.",
+   "tb": [
+    [
+     "BKPF",
+     "Journal entry header for WIP and variances.",
+     [
+      "BUKRS",
+      "BELNR",
+      "GJAHR",
+      "BLART",
+      "BUDAT",
+      "TCODE",
+      "AWTYP",
+      "AWKEY"
+     ]
+    ],
+    [
+     "ACDOCA",
+     "WIP or variance lines; the order is credited.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "RACCT",
+      "HSL",
+      "KSL",
+      "RCNTR",
+      "AUFNR",
+      "PRCTR",
+      "SEGMENT",
+      "KTOSL"
+     ]
+    ]
+   ]
   },
   "KK87": {
    "t": "Settle product cost collectors",
@@ -52156,12 +52979,49 @@
    "s": [
     "LSETL",
     "LCOC",
-    "H_FAL"
+    "H_FAL",
+    "Q_BKPF",
+    "Q_ACDOCA"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
    ],
-   "pre": "WIP and variances calculated for the period."
+   "pre": "WIP and variances calculated for the period.",
+   "tb": [
+    [
+     "BKPF",
+     "Journal entry header for WIP and variances.",
+     [
+      "BUKRS",
+      "BELNR",
+      "GJAHR",
+      "BLART",
+      "BUDAT",
+      "TCODE",
+      "AWTYP",
+      "AWKEY"
+     ]
+    ],
+    [
+     "ACDOCA",
+     "WIP or variance lines; the product cost collector is credited.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "RACCT",
+      "HSL",
+      "KSL",
+      "RCNTR",
+      "AUFNR",
+      "PRCTR",
+      "SEGMENT",
+      "KTOSL"
+     ]
+    ]
+   ]
   },
   "CK74N": {
    "t": "Create additive costs",
@@ -52180,10 +53040,23 @@
    ],
    "s": [
     "LCV",
-    "H_FAL"
+    "H_FAL",
+    "Q_KEKO"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "KEKO",
+     "Header of the additive cost estimate.",
+     [
+      "KALNR",
+      "MATNR",
+      "WERKS",
+      "GESAMT"
+     ]
+    ]
    ]
   },
   "KKPAN": {
@@ -52203,10 +53076,23 @@
    ],
    "s": [
     "LCV",
-    "H_FAL"
+    "H_FAL",
+    "Q_KEKO"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "KEKO",
+     "Header of the unit cost estimate.",
+     [
+      "KALNR",
+      "MATNR",
+      "WERKS",
+      "GESAMT"
+     ]
+    ]
    ]
   },
   "CKR1": {
@@ -52272,12 +53158,28 @@
     ]
    ],
    "s": [
-    "H_FAL"
+    "H_FAL",
+    "Q_ACDOCA"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
    ],
-   "ed": "Fiori: Market Segments – Actuals (F0943) and related reports."
+   "ed": "Fiori: Market Segments – Actuals (F0943) and related reports.",
+   "tb": [
+    [
+     "ACDOCA",
+     "Read: revenue and cost of sales by market segment characteristics.",
+     [
+      "RBUKRS",
+      "RACCT",
+      "HSL",
+      "KUNNR",
+      "MATNR",
+      "PRCTR",
+      "SEGMENT"
+     ]
+    ]
+   ]
   },
   "CO01": {
    "t": "Create production order",
@@ -54340,6 +55242,373 @@
       "DOCLN",
       "ZUONR",
       "SGTXT"
+     ]
+    ]
+   ]
+  },
+  "KO03": {
+   "t": "Display internal order",
+   "what": "Shows an internal order's master data and status.",
+   "how": [
+    "Enter the order number.",
+    "Read type, assignments and status.",
+    "Jump to the settlement rule."
+   ],
+   "why": "Check an order before posting to it.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "H_FAL",
+    "Q_AUFK"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "AUFK",
+     "Read: order header.",
+     [
+      "AUFNR",
+      "AUART",
+      "KTEXT",
+      "PHAS0",
+      "PHAS1",
+      "PHAS2",
+      "PHAS3"
+     ]
+    ]
+   ]
+  },
+  "KOB1": {
+   "t": "Order cost line items (actual)",
+   "what": "Lists actual cost line items posted to orders.",
+   "how": [
+    "Enter orders and period.",
+    "Run the list.",
+    "Drill down to the source document."
+   ],
+   "why": "Shows what makes up an order's costs.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "H_FAL",
+    "Q_ACDOCA"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "ACDOCA",
+     "Read: lines on the order.",
+     [
+      "RBUKRS",
+      "BELNR",
+      "BUDAT",
+      "RACCT",
+      "KSL",
+      "AUFNR"
+     ]
+    ]
+   ]
+  },
+  "KO23": {
+   "t": "Display original budget: internal orders",
+   "what": "Shows the budget entered for an internal order.",
+   "how": [
+    "Enter the order.",
+    "Read the overall and annual budget.",
+    "Compare with actual costs in the order report."
+   ],
+   "why": "Check how much budget is left.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "KE5Z": {
+   "t": "Profit center actual line items",
+   "what": "Lists journal entry lines by profit center.",
+   "how": [
+    "Enter profit centers, company code and period.",
+    "Run the list.",
+    "Drill down to the document."
+   ],
+   "why": "Explains a profit center's result line by line.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "H_FAL",
+    "Q_ACDOCA"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "ACDOCA",
+     "Read: lines by profit center.",
+     [
+      "RBUKRS",
+      "BELNR",
+      "BUDAT",
+      "RACCT",
+      "HSL",
+      "PRCTR",
+      "SEGMENT",
+      "PPRCTR"
+     ]
+    ]
+   ]
+  },
+  "CK13N": {
+   "t": "Display material cost estimate",
+   "what": "Shows a saved material cost estimate with its items and cost component split.",
+   "how": [
+    "Enter material, plant and costing variant.",
+    "Read the itemization.",
+    "Switch to the cost component view."
+   ],
+   "why": "Explains how a standard price was built.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "H_FAL",
+    "Q_KEKO",
+    "Q_KEPH"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "KEKO",
+     "Read: cost estimate header.",
+     [
+      "KALNR",
+      "MATNR",
+      "WERKS",
+      "GESAMT",
+      "MKFLAG",
+      "FRGKZ"
+     ]
+    ],
+    [
+     "KEPH",
+     "Read: cost component split.",
+     [
+      "KALNR",
+      "ELEHK",
+      "KST001",
+      "KST002",
+      "KST003"
+     ]
+    ]
+   ]
+  },
+  "CKM3N": {
+   "t": "Material price analysis",
+   "what": "Shows a material's prices and price changes per period in the Material Ledger.",
+   "how": [
+    "Enter material, plant and period.",
+    "Read receipts, consumption and price differences.",
+    "Compare standard and actual."
+   ],
+   "why": "Explains price differences on a material.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "H_FAL",
+    "Q_MBEW"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "MBEW",
+     "Read: price control and prices.",
+     [
+      "MATNR",
+      "BWKEY",
+      "VPRSV",
+      "STPRS",
+      "VERPR"
+     ]
+    ]
+   ]
+  },
+  "KSBT": {
+   "t": "Analyze prices for activity types",
+   "what": "Lists the prices of activity types per cost center and period.",
+   "how": [
+    "Enter cost centers, activity types and period.",
+    "Read plan and actual prices.",
+    "Compare versions."
+   ],
+   "why": "Checks the rates used to charge activities.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "H_FAL",
+    "Q_CSLA",
+    "X_REPOST"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "CSLA",
+     "Read: activity types.",
+     [
+      "LSTAR",
+      "LEINH",
+      "TARKZ"
+     ]
+    ]
+   ]
+  },
+  "KSV3": {
+   "t": "Display distribution cycle",
+   "what": "Shows a distribution cycle: segments, senders, receivers and rules.",
+   "how": [
+    "Enter cycle and start date.",
+    "Open each segment.",
+    "Read sender and receiver rules."
+   ],
+   "why": "Review a cycle before running it.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "KSU3": {
+   "t": "Display assessment cycle",
+   "what": "Shows an assessment cycle: segments, senders, receivers and the assessment cost element.",
+   "how": [
+    "Enter cycle and start date.",
+    "Open each segment.",
+    "Read sender and receiver rules."
+   ],
+   "why": "Review a cycle before running it.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "KAH1": {
+   "t": "Create cost element group",
+   "what": "Groups cost elements (G/L accounts of the cost type) for planning, allocation cycles and reports.",
+   "how": [
+    "Enter a group name and text.",
+    "Insert cost elements or intervals.",
+    "Save."
+   ],
+   "why": "Cycles and reports select costs by group instead of listing accounts.",
+   "changes": [
+    [
+     "Status",
+     "Master data only; no posting."
+    ]
+   ],
+   "s": [
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "KB11N": {
+   "t": "Enter manual cost repostings",
+   "what": "Moves primary costs from one cost object to another, for example to correct a wrong cost center.",
+   "how": [
+    "Enter the sender object, receiver object and G/L account.",
+    "Enter the amount.",
+    "Post."
+   ],
+   "why": "Fixes Controlling assignments without touching the original invoice.",
+   "changes": [
+    [
+     "CO",
+     "CO lines in the universal journal under the original G/L account: sender credited, receiver debited. No sender check, so a sender can go negative."
+    ]
+   ],
+   "s": [
+    "X_REPOST",
+    "H_FAL",
+    "Q_ACDOCA"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "ACDOCA",
+     "Original G/L account kept; the wrong object is credited and the right one debited.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "KOKRS",
+      "RACCT",
+      "KSL",
+      "RKCUR",
+      "RCNTR",
+      "AUFNR",
+      "PRCTR",
+      "PPRCTR"
      ]
     ]
    ]
@@ -58950,33 +60219,124 @@
      "t": "Create and release the order",
      "tc": "KO01",
      "node": "io",
-     "what": "Order type brings the settlement and budget profiles."
+     "what": "Order type brings the settlement and budget profiles.",
+     "nje": "Creating and releasing the order is master data; nothing posts.",
+     "tb": [
+      [
+       "AUFK",
+       [
+        "AUFNR",
+        "AUART",
+        "AUTYP",
+        "KTEXT",
+        "BUKRS",
+        "KOKRS",
+        "KOSTL",
+        "PRCTR",
+        "PHAS0",
+        "PHAS1"
+       ],
+       "The new order header."
+      ]
+     ]
     },
     {
      "t": "Enter the budget",
      "tc": "KO22",
      "node": "io",
-     "what": "100,000; availability control now checks every posting."
+     "what": "100,000; availability control now checks every posting.",
+     "nje": "The budget is a control figure on the order; it posts nothing to the ledger."
     },
     {
      "t": "Post supplier invoices to the order",
      "tc": "FB60",
      "node": "ap",
      "what": "Stand rental and printing, 90,000, account assignment = the order.",
-     "je": 0
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KSL",
+        "RCNTR",
+        "AUFNR",
+        "PRCTR",
+        "SEGMENT",
+        "KTOSL"
+       ],
+       "Journal entry lines with their Controlling objects."
+      ]
+     ]
     },
     {
      "t": "Check the order",
      "tc": "KOB1N",
      "node": "io",
-     "what": "Line items and budget consumption."
+     "what": "Line items and budget consumption.",
+     "nje": "A report; nothing posts.",
+     "tb": [
+      [
+       "ACDOCA",
+       [
+        "RBUKRS",
+        "BELNR",
+        "BUDAT",
+        "RACCT",
+        "KSL",
+        "AUFNR"
+       ],
+       "Read: lines on the order."
+      ]
+     ]
     },
     {
      "t": "Settlement rule and settlement",
      "tc": "KO88",
      "node": "io",
      "what": "100% to the marketing cost center.",
-     "je": 1
+     "je": 1,
+     "tb": [
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "KOKRS",
+        "RACCT",
+        "KSL",
+        "RKCUR",
+        "RCNTR",
+        "AUFNR",
+        "PRCTR",
+        "PPRCTR"
+       ],
+       "CO lines in the universal journal: sender credited, receiver debited on a secondary cost element (a G/L account of type secondary costs)."
+      ]
+     ]
     }
    ],
    "je": [
@@ -59123,7 +60483,10 @@
     "L_IOBUD",
     "L_IOMD",
     "H_KO88",
-    "LUJ"
+    "LUJ",
+    "Q_ACDOCA",
+    "Q_AUFK",
+    "Q_BKPF"
    ],
    "v": [
     "S/4HANA (all)",
@@ -59146,52 +60509,223 @@
      "t": "Create the investment order",
      "tc": "KO01",
      "node": "io",
-     "what": "Investment order type; an AuC is created for it."
+     "what": "Investment order type; an AuC is created for it.",
+     "nje": "Creating the investment order posts nothing.",
+     "tb": [
+      [
+       "AUFK",
+       [
+        "AUFNR",
+        "AUART",
+        "AUTYP",
+        "KTEXT",
+        "BUKRS",
+        "KOKRS",
+        "KOSTL",
+        "PRCTR",
+        "PHAS0",
+        "PHAS1"
+       ],
+       "The new order header."
+      ]
+     ]
     },
     {
      "t": "Post the costs to the order",
      "tc": "FB60",
      "node": "ap",
      "what": "Materials and labour, 40,000.",
-     "je": 0
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KSL",
+        "RCNTR",
+        "AUFNR",
+        "PRCTR",
+        "SEGMENT",
+        "KTOSL"
+       ],
+       "Journal entry lines with their Controlling objects."
+      ]
+     ]
     },
     {
      "t": "Check the order and the AuC",
      "tc": "KOB1N",
      "node": "io",
-     "what": "Order shows 40,000; AuC still empty (AW01N)."
+     "what": "Order shows 40,000; AuC still empty (AW01N).",
+     "nje": "A check; nothing posts.",
+     "tb": [
+      [
+       "ACDOCA",
+       [
+        "RBUKRS",
+        "BELNR",
+        "BUDAT",
+        "RACCT",
+        "KSL",
+        "AUFNR"
+       ],
+       "Read: lines on the order."
+      ]
+     ]
     },
     {
      "t": "Month-end settlement",
      "tc": "KO88",
      "node": "io",
      "what": "Order settles to the AuC.",
-     "je": 1
+     "je": 1,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KSL",
+        "RCNTR",
+        "AUFNR",
+        "PRCTR",
+        "SEGMENT",
+        "KTOSL",
+        "ANLN1"
+       ],
+       "Journal entry lines with their Controlling objects."
+      ]
+     ]
     },
     {
      "t": "Create the final asset",
      "tc": "AS01",
      "node": "aa",
-     "what": "Asset class Buildings."
+     "what": "Asset class Buildings.",
+     "nje": "Creating the asset master posts nothing; the value arrives with settlement.",
+     "tb": [
+      [
+       "ANLA",
+       [
+        "BUKRS",
+        "ANLN1",
+        "ANLN2",
+        "ANLKL",
+        "TXT50",
+        "KOSTL",
+        "WERKS"
+       ],
+       "The new asset master record."
+      ]
+     ]
     },
     {
      "t": "Change the settlement rule",
      "tc": "KO02",
      "node": "io",
-     "what": "Receiver = the final asset."
+     "what": "Receiver = the final asset.",
+     "nje": "Changing the settlement rule posts nothing.",
+     "tb": [
+      [
+       "AUFK",
+       [
+        "AUFNR",
+        "KTEXT",
+        "PHAS1",
+        "PHAS2",
+        "PHAS3"
+       ],
+       "Changed order header (for example release or status)."
+      ]
+     ]
     },
     {
      "t": "Final settlement",
      "tc": "KO88",
      "node": "io",
      "what": "The AuC value moves to the building.",
-     "je": 2
+     "je": 2,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KSL",
+        "RCNTR",
+        "AUFNR",
+        "PRCTR",
+        "SEGMENT",
+        "KTOSL"
+       ],
+       "Journal entry lines with their Controlling objects."
+      ]
+     ]
     },
     {
      "t": "Check",
      "tc": "AW01N",
      "node": "aa",
-     "what": "Building capitalised; depreciation planned from now."
+     "what": "Building capitalised; depreciation planned from now.",
+     "nje": "Asset display only; nothing posts."
     }
    ],
    "je": [
@@ -59348,7 +60882,11 @@
     "L_AUC",
     "LIO2",
     "H_KO88",
-    "IFRS_IAS16"
+    "IFRS_IAS16",
+    "Q_ACDOCA",
+    "Q_ANLA",
+    "Q_AUFK",
+    "Q_BKPF"
    ],
    "v": [
     "S/4HANA (all)",
@@ -59370,20 +60908,43 @@
     {
      "t": "Enter headcount as a statistical key figure",
      "node": "cca",
-     "what": "Receiver rule for the cycle."
+     "what": "Receiver rule for the cycle.",
+     "nje": "Statistical key figures are quantities, not money; nothing posts."
     },
     {
      "t": "Define the cycle",
      "tc": "KSU1",
      "node": "cca",
-     "what": "Sender IT, receivers Sales, Production, Admin."
+     "what": "Sender IT, receivers Sales, Production, Admin.",
+     "nje": "A cycle is a set of rules; nothing posts until it runs."
     },
     {
      "t": "Run the assessment",
      "tc": "KSU5",
      "node": "cca",
      "what": "Test run first, then live.",
-     "je": 0
+     "je": 0,
+     "tb": [
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "KOKRS",
+        "RACCT",
+        "KSL",
+        "RKCUR",
+        "RCNTR",
+        "AUFNR",
+        "PRCTR",
+        "PPRCTR"
+       ],
+       "CO lines in the universal journal: sender credited, receiver debited on a secondary cost element (a G/L account of type secondary costs)."
+      ]
+     ]
     }
    ],
    "je": [
@@ -59505,7 +61066,8 @@
    "s": [
     "LALLOC",
     "LCCPEC",
-    "CTC"
+    "CTC",
+    "Q_ACDOCA"
    ],
    "v": [
     "S/4HANA (all)",
@@ -59526,14 +61088,38 @@
     {
      "t": "Plan the activity rate",
      "node": "cca",
-     "what": "Manage Cost Rates – Plan: 750 per hour."
+     "what": "Manage Cost Rates – Plan: 750 per hour.",
+     "nje": "Plan rates are stored for the plan version; no actual posting."
     },
     {
      "t": "Charge the hours",
      "tc": "KB21N",
      "node": "cca",
      "what": "40 h from maintenance to production.",
-     "je": 0
+     "je": 0,
+     "tb": [
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "KOKRS",
+        "RACCT",
+        "KSL",
+        "RKCUR",
+        "RCNTR",
+        "AUFNR",
+        "PRCTR",
+        "PPRCTR",
+        "MSL",
+        "RUNIT"
+       ],
+       "CO lines in the universal journal: sender credited, receiver debited on a secondary cost element (a G/L account of type secondary costs)."
+      ]
+     ]
     }
    ],
    "je": [
@@ -59609,7 +61195,8 @@
    ],
    "s": [
     "LOKKP",
-    "CTC"
+    "CTC",
+    "Q_ACDOCA"
    ],
    "v": [
     "S/4HANA (all)",
@@ -59632,20 +61219,124 @@
      "t": "Cost the product",
      "tc": "CK11N",
      "node": "pc",
-     "what": "BOM and routing give 520."
+     "what": "BOM and routing give 520.",
+     "nje": "Costing saves a cost estimate; the price does not change yet.",
+     "tb": [
+      [
+       "KEKO",
+       [
+        "KALNR",
+        "MATNR",
+        "WERKS",
+        "KLVAR",
+        "LOSGR",
+        "GESAMT",
+        "KADKY"
+       ],
+       "The cost estimate header."
+      ],
+      [
+       "KEPH",
+       [
+        "KALNR",
+        "ELEHK",
+        "KST001",
+        "KST002",
+        "KST003"
+       ],
+       "Its cost component split."
+      ]
+     ]
     },
     {
      "t": "Mark",
      "tc": "CK24",
      "node": "pc",
-     "what": "520 becomes the future price."
+     "what": "520 becomes the future price.",
+     "nje": "Marking sets the future price only; stock is not revalued.",
+     "tb": [
+      [
+       "KEKO",
+       [
+        "KALNR",
+        "MATNR",
+        "MKFLAG",
+        "FRGKZ"
+       ],
+       "Mark and release flags on the estimate."
+      ],
+      [
+       "MBEW",
+       [
+        "MATNR",
+        "BWKEY",
+        "VPRSV",
+        "STPRS",
+        "ZPLPR",
+        "ZPLD1",
+        "LAEPR"
+       ],
+       "Mark: future price; release: standard price."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RBUKRS",
+        "BELNR",
+        "RACCT",
+        "HSL",
+        "MATNR",
+        "WERKS",
+        "KTOSL"
+       ],
+       "Release with stock on hand: revaluation lines."
+      ]
+     ]
     },
     {
      "t": "Release",
      "tc": "CK24",
      "node": "pc",
      "what": "520 becomes the standard price; stock revalued.",
-     "je": 0
+     "je": 0,
+     "tb": [
+      [
+       "KEKO",
+       [
+        "KALNR",
+        "MATNR",
+        "MKFLAG",
+        "FRGKZ"
+       ],
+       "Mark and release flags on the estimate."
+      ],
+      [
+       "MBEW",
+       [
+        "MATNR",
+        "BWKEY",
+        "VPRSV",
+        "STPRS",
+        "ZPLPR",
+        "ZPLD1",
+        "LAEPR"
+       ],
+       "Mark: future price; release: standard price."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RBUKRS",
+        "BELNR",
+        "RACCT",
+        "HSL",
+        "MATNR",
+        "WERKS",
+        "KTOSL"
+       ],
+       "Release with stock on hand: revaluation lines."
+      ]
+     ]
     }
    ],
    "je": [
@@ -59735,7 +61426,11 @@
    "s": [
     "L_MARK",
     "LPCP",
-    "LMMCL"
+    "LMMCL",
+    "Q_ACDOCA",
+    "Q_KEKO",
+    "Q_KEPH",
+    "Q_MBEW"
    ],
    "v": [
     "S/4HANA (all)",
@@ -59758,31 +61453,170 @@
      "t": "Issue raw material to the order",
      "node": "pp",
      "what": "Goods issue: 70,000.",
-     "je": 0
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KSL",
+        "RCNTR",
+        "AUFNR",
+        "PRCTR",
+        "SEGMENT",
+        "KTOSL"
+       ],
+       "Journal entry lines with their Controlling objects."
+      ]
+     ]
     },
     {
      "t": "Confirm operations",
      "node": "pp",
      "what": "Activities charged from the work centre cost center: 35,000.",
-     "je": 1
+     "je": 1,
+     "tb": [
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "KOKRS",
+        "RACCT",
+        "KSL",
+        "RKCUR",
+        "RCNTR",
+        "AUFNR",
+        "PRCTR",
+        "PPRCTR"
+       ],
+       "CO lines in the universal journal: sender credited, receiver debited on a secondary cost element (a G/L account of type secondary costs)."
+      ]
+     ]
     },
     {
      "t": "Goods receipt of the product",
      "node": "pp",
      "what": "1,000 × 100 credited to the order.",
-     "je": 2
+     "je": 2,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KSL",
+        "RCNTR",
+        "AUFNR",
+        "PRCTR",
+        "SEGMENT",
+        "KTOSL"
+       ],
+       "Journal entry lines with their Controlling objects."
+      ]
+     ]
     },
     {
      "t": "Calculate variances",
      "tc": "KKS1H",
      "node": "pc",
-     "what": "Order delivered: variance 5,000."
+     "what": "Order delivered: variance 5,000.",
+     "nje": "Variance calculation stores results on the order; settlement posts them.",
+     "tb": [
+      [
+       "AUFK",
+       [
+        "AUFNR",
+        "AUTYP",
+        "WERKS",
+        "PHAS2"
+       ],
+       "Read: orders selected (delivered or technically completed)."
+      ]
+     ]
     },
     {
      "t": "Settle the order",
      "node": "pc",
      "what": "Variance to the P&L.",
-     "je": 3
+     "je": 3,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KSL",
+        "RCNTR",
+        "AUFNR",
+        "PRCTR",
+        "SEGMENT",
+        "KTOSL"
+       ],
+       "Journal entry lines with their Controlling objects."
+      ]
+     ]
     }
    ],
    "je": [
@@ -59969,7 +61803,10 @@
    "s": [
     "LVAR",
     "LSETL",
-    "HKKS"
+    "HKKS",
+    "Q_ACDOCA",
+    "Q_AUFK",
+    "Q_BKPF"
    ],
    "v": [
     "S/4HANA (all)",
@@ -59992,19 +61829,111 @@
      "t": "Goods issue",
      "node": "sd",
      "what": "COGS at goods issue, with its market segment.",
-     "je": 0
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Journal entry header of the goods issue."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RBUKRS",
+        "BELNR",
+        "RACCT",
+        "HSL",
+        "KUNNR",
+        "MATNR",
+        "PRCTR",
+        "SEGMENT",
+        "KTOSL"
+       ],
+       "COGS line with the market segment (customer, material, profit center)."
+      ]
+     ]
     },
     {
      "t": "Billing",
      "node": "sd",
      "what": "Revenue and receivable.",
-     "je": 1
+     "je": 1,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Released billing: journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RBUKRS",
+        "BELNR",
+        "RACCT",
+        "HSL",
+        "KUNNR",
+        "MATNR",
+        "PRCTR",
+        "SEGMENT"
+       ],
+       "Revenue and receivable lines with customer, material and profit center."
+      ]
+     ]
     },
     {
      "t": "If billing did not post",
      "tc": "VFX3",
      "node": "pa",
-     "what": "Fix the error and release to accounting."
+     "what": "Fix the error and release to accounting.",
+     "nje": "Releasing creates the billing journal entry shown in the step before; no extra entry.",
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Released billing: journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RBUKRS",
+        "BELNR",
+        "RACCT",
+        "HSL",
+        "KUNNR",
+        "MATNR",
+        "PRCTR",
+        "SEGMENT"
+       ],
+       "Revenue and receivable lines with customer, material and profit center."
+      ]
+     ]
     }
    ],
    "je": [
@@ -60110,7 +62039,9 @@
    ],
    "s": [
     "LSDPA",
-    "LMGA"
+    "LMGA",
+    "Q_ACDOCA",
+    "Q_BKPF"
    ],
    "v": [
     "S/4HANA (all)",
@@ -65321,25 +67252,79 @@
      "t": "Profit center exists in the standard hierarchy",
      "tc": "KE51",
      "node": "pca",
-     "what": "Every profit center belongs to the standard hierarchy; the cost center master names its profit center."
+     "what": "Every profit center belongs to the standard hierarchy; the cost center master names its profit center.",
+     "nje": "Profit center master data; nothing posts.",
+     "tb": [
+      [
+       "CEPC",
+       [
+        "KOKRS",
+        "PRCTR",
+        "DATAB",
+        "DATBI",
+        "BUKRS",
+        "KHINR",
+        "SEGMENT",
+        "VERAK"
+       ],
+       "The new profit center with its validity and hierarchy node."
+      ]
+     ]
     },
     {
      "t": "Enter the supplier invoice",
      "tc": "FB60",
      "node": "ap",
      "what": "The expense line takes the profit center from the cost center; document splitting copies it to the supplier line.",
-     "je": 0
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KSL",
+        "RCNTR",
+        "AUFNR",
+        "PRCTR",
+        "SEGMENT",
+        "KTOSL"
+       ],
+       "Journal entry lines with their Controlling objects."
+      ]
+     ]
     },
     {
      "t": "Check the profit center on each line",
      "tc": "FAGLL03",
      "node": "gl",
-     "what": "Both lines show the same profit center, so the profit center balances on its own."
+     "what": "Both lines show the same profit center, so the profit center balances on its own.",
+     "nje": "A report; nothing posts."
     },
     {
      "t": "Watch the dummy profit center at month-end",
      "node": "pca",
-     "what": "Lines with no assigned object land on the dummy profit center; clear them before reporting."
+     "what": "Lines with no assigned object land on the dummy profit center; clear them before reporting.",
+     "nje": "A month-end check; any correction is a separate posting."
     }
    ],
    "je": [
@@ -65453,7 +67438,10 @@
     "LPCA2",
     "LDSP",
     "LMGA",
-    "LR2R"
+    "LR2R",
+    "Q_ACDOCA",
+    "Q_BKPF",
+    "Q_CEPC"
    ],
    "v": [
     "S/4HANA (all)",
@@ -69016,6 +71004,709 @@
         "Input tax",
         "",
         "n*t/100"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "distrib",
+   "node": "cca",
+   "level": "Core",
+   "cur": "INR",
+   "title": "Sharing building rent by floor space: distribution",
+   "situation": "Rent of 60,000 sits on the building cost center. It is shared by floor space (Sales 300, Production 600, Admin 100 square metres), keeping the rent account visible on each receiver.",
+   "steps": [
+    {
+     "t": "Enter floor space as statistical key figures",
+     "tc": "KB31N",
+     "what": "300, 600 and 100 on the three receiver cost centers.",
+     "nje": "Statistical key figures are quantities on the cost center, not money; nothing posts."
+    },
+    {
+     "t": "Define the distribution cycle",
+     "tc": "KSV1",
+     "what": "Sender: building cost center, rent account; receivers: Sales, Production, Admin by floor space.",
+     "nje": "A cycle is a set of rules; nothing posts until it runs."
+    },
+    {
+     "t": "Run the distribution",
+     "tc": "KSV5",
+     "what": "Test run first, then live.",
+     "je": 0,
+     "tb": [
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "KOKRS",
+        "RACCT",
+        "KSL",
+        "RKCUR",
+        "RCNTR",
+        "AUFNR",
+        "PRCTR",
+        "PPRCTR"
+       ],
+       "CO lines in the universal journal: sender credited, receiver debited on a secondary cost element (a G/L account of type secondary costs)."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Distribution (CO only, original rent account kept)",
+     "lines": [
+      [
+       "Sales cost center (rent account)",
+       18000,
+       0
+      ],
+      [
+       "Production cost center (rent account)",
+       36000,
+       0
+      ],
+      [
+       "Admin cost center (rent account)",
+       6000,
+       0
+      ],
+      [
+       "Building cost center (rent account, credit)",
+       0,
+       60000
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "CO",
+     "Universal journal CO lines on the original rent account; the G/L balance of the account does not change."
+    ],
+    [
+     "Status",
+     "Cycle run logged for the period."
+    ]
+   ],
+   "errors": [
+    [
+     "Receivers get nothing",
+     "No floor space entered for the period, or the receiver rule points to another key figure."
+    ]
+   ],
+   "interview": [
+    [
+     "Why would you choose distribution instead of assessment for rent?",
+     "Distribution keeps the original primary cost element (the rent account) on every receiver, so receivers see rent as rent; assessment would summarise it on one assessment cost element."
+    ]
+   ],
+   "s": [
+    "LALLOC",
+    "LCCPEC",
+    "LCCMD",
+    "Q_ACDOCA"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "Each receiver gets rent × its share of the floor space.",
+    "inputs": [
+     {
+      "k": "r",
+      "l": "Rent on the building cost center",
+      "v": 60000
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Distribution",
+      "lines": [
+       [
+        "Sales cost center (rent)",
+        "r*0.3",
+        ""
+       ],
+       [
+        "Production cost center (rent)",
+        "r*0.6",
+        ""
+       ],
+       [
+        "Admin cost center (rent)",
+        "r*0.1",
+        ""
+       ],
+       [
+        "Building cost center (rent)",
+        "",
+        "r"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "repost",
+   "node": "cca",
+   "level": "Core",
+   "cur": "INR",
+   "title": "Invoice charged to the wrong cost center: manual reposting",
+   "situation": "A supplier invoice for 8,000 of training was posted to the Sales cost center instead of HR. The invoice itself is right, so only the Controlling assignment is moved.",
+   "steps": [
+    {
+     "t": "Invoice posted to the wrong cost center",
+     "tc": "FB60",
+     "node": "ap",
+     "what": "Expense line with cost center Sales.",
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KSL",
+        "RCNTR",
+        "AUFNR",
+        "PRCTR",
+        "SEGMENT",
+        "KTOSL"
+       ],
+       "Journal entry lines with their Controlling objects."
+      ]
+     ]
+    },
+    {
+     "t": "Spot it in the cost center line items",
+     "tc": "KSB1",
+     "what": "The training cost shows on Sales.",
+     "nje": "A report; nothing posts.",
+     "tb": [
+      [
+       "ACDOCA",
+       [
+        "RBUKRS",
+        "BELNR",
+        "BUDAT",
+        "RACCT",
+        "KSL",
+        "RCNTR",
+        "KOKRS"
+       ],
+       "Read: lines by cost center."
+      ]
+     ]
+    },
+    {
+     "t": "Repost the cost",
+     "tc": "KB11N",
+     "what": "Sender Sales, receiver HR, same G/L account, 8,000.",
+     "je": 1,
+     "tb": [
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "KOKRS",
+        "RACCT",
+        "KSL",
+        "RKCUR",
+        "RCNTR",
+        "AUFNR",
+        "PRCTR",
+        "PPRCTR"
+       ],
+       "CO lines in the universal journal: sender credited, receiver debited on a secondary cost element (a G/L account of type secondary costs)."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Supplier invoice",
+     "lines": [
+      [
+       "Training expense (cost center Sales)",
+       8000,
+       0
+      ],
+      [
+       "Supplier",
+       0,
+       8000
+      ]
+     ]
+    },
+    {
+     "when": "Manual reposting (CO only, same G/L account)",
+     "lines": [
+      [
+       "Training expense (cost center HR)",
+       8000,
+       0
+      ],
+      [
+       "Training expense (cost center Sales, credit)",
+       0,
+       8000
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "CO",
+     "Sales credited and HR debited under the original account; the G/L account balance and the supplier item are unchanged."
+    ]
+   ],
+   "errors": [
+    [
+     "Sales cost center goes negative",
+     "Reposting makes no sender check; repost only what was really posted there."
+    ]
+   ],
+   "interview": [
+    [
+     "How do you move a cost to the right cost center without reversing the supplier invoice?",
+     "Repost it in Controlling (manual reposting): the original G/L account is kept, the wrong cost center is credited and the right one debited; the invoice stays as it is."
+    ]
+   ],
+   "s": [
+    "X_REPOST",
+    "LUJ",
+    "Q_ACDOCA",
+    "Q_BKPF"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "The reposting moves the same amount under the same account.",
+    "inputs": [
+     {
+      "k": "a",
+      "l": "Invoice amount",
+      "v": 8000
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Supplier invoice",
+      "lines": [
+       [
+        "Training expense (Sales)",
+        "a",
+        ""
+       ],
+       [
+        "Supplier",
+        "",
+        "a"
+       ]
+      ]
+     },
+     {
+      "when": "Manual reposting",
+      "lines": [
+       [
+        "Training expense (HR)",
+        "a",
+        ""
+       ],
+       [
+        "Training expense (Sales)",
+        "",
+        "a"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "ovhord",
+   "node": "pc",
+   "nodes": [
+    "cca"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "Overhead on a production order",
+   "situation": "A production order has 70,000 of raw material. The costing sheet adds material overhead at 10% (an example rate), credited to the production overhead cost center.",
+   "steps": [
+    {
+     "t": "Issue raw material to the order",
+     "tc": "MIGO",
+     "node": "mm",
+     "what": "Goods issue to the order: 70,000.",
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KSL",
+        "RCNTR",
+        "AUFNR",
+        "PRCTR",
+        "SEGMENT",
+        "KTOSL"
+       ],
+       "Journal entry lines with their Controlling objects."
+      ]
+     ]
+    },
+    {
+     "t": "Calculate overhead",
+     "tc": "KGI2",
+     "what": "Base: material cost 70,000; rate 10%; credit: overhead cost center.",
+     "je": 1,
+     "tb": [
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "KOKRS",
+        "RACCT",
+        "KSL",
+        "RKCUR",
+        "RCNTR",
+        "AUFNR",
+        "PRCTR",
+        "PPRCTR"
+       ],
+       "CO lines in the universal journal: sender credited, receiver debited on a secondary cost element (a G/L account of type secondary costs)."
+      ]
+     ]
+    },
+    {
+     "t": "Calculate variances after delivery",
+     "tc": "KKS2",
+     "what": "Overhead is now part of the order's actual cost.",
+     "nje": "Variance calculation stores results on the order; settlement posts them.",
+     "tb": [
+      [
+       "AUFK",
+       [
+        "AUFNR",
+        "AUTYP",
+        "WERKS"
+       ],
+       "Read: the order."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Goods issue",
+     "lines": [
+      [
+       "Raw material consumption (on the order)",
+       70000,
+       0
+      ],
+      [
+       "Raw material stock",
+       0,
+       70000
+      ]
+     ]
+    },
+    {
+     "when": "Overhead (CO only)",
+     "lines": [
+      [
+       "Production order (overhead cost element)",
+       7000,
+       0
+      ],
+      [
+       "Overhead cost center (credit)",
+       0,
+       7000
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "CO",
+     "Order debited and cost center credited on an overhead cost element in the universal journal."
+    ],
+    [
+     "GL",
+     "No balance sheet effect from the overhead itself."
+    ]
+   ],
+   "errors": [
+    [
+     "No overhead calculated",
+     "The order has no costing sheet, or the costing sheet has no base or rate for these cost elements."
+    ]
+   ],
+   "interview": [
+    [
+     "What three things does a costing sheet define for overhead calculation?",
+     "A base (which costs the rate applies to), an overhead rate, and the credit object that receives the credit, usually a cost center."
+    ]
+   ],
+   "s": [
+    "X_PERCO",
+    "LCCPEC",
+    "Q_ACDOCA",
+    "Q_AUFK",
+    "Q_BKPF"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "Overhead = base × rate.",
+    "inputs": [
+     {
+      "k": "b",
+      "l": "Material cost on the order",
+      "v": 70000
+     },
+     {
+      "k": "r",
+      "l": "Overhead rate %",
+      "v": 10
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Goods issue",
+      "lines": [
+       [
+        "Raw material consumption (order)",
+        "b",
+        ""
+       ],
+       [
+        "Raw material stock",
+        "",
+        "b"
+       ]
+      ]
+     },
+     {
+      "when": "Overhead",
+      "lines": [
+       [
+        "Production order (overhead)",
+        "b*r/100",
+        ""
+       ],
+       [
+        "Overhead cost center",
+        "",
+        "b*r/100"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "wipme",
+   "node": "pc",
+   "level": "Core",
+   "cur": "INR",
+   "title": "Half-finished production order at month-end: work in process",
+   "situation": "At month-end a production order has 45,000 of costs but nothing delivered yet. Work in process puts that value on the balance sheet until the order is delivered.",
+   "steps": [
+    {
+     "t": "Calculate work in process",
+     "tc": "KKAO",
+     "what": "Results analysis values WIP at 45,000 for the open order.",
+     "nje": "WIP calculation only values WIP in Controlling; settlement posts it.",
+     "tb": [
+      [
+       "AUFK",
+       [
+        "AUFNR",
+        "AUTYP",
+        "WERKS"
+       ],
+       "Read: orders not yet fully delivered."
+      ]
+     ]
+    },
+    {
+     "t": "Settle the orders",
+     "tc": "CO88",
+     "what": "Settlement passes WIP to Financial Accounting.",
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KSL",
+        "RCNTR",
+        "AUFNR",
+        "PRCTR",
+        "SEGMENT",
+        "KTOSL"
+       ],
+       "Journal entry lines with their Controlling objects."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Settlement of WIP (FI document)",
+     "lines": [
+      [
+       "Work in process (balance sheet)",
+       45000,
+       0
+      ],
+      [
+       "Change in work in process (P&L)",
+       0,
+       45000
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "GL",
+     "WIP on a balance sheet account against a P&L account, mapped from the results analysis categories."
+    ],
+    [
+     "Status",
+     "WIP is calculated until the order is delivered or technically completed."
+    ]
+   ],
+   "errors": [
+    [
+     "Settlement posts no WIP",
+     "WIP was not calculated first, or no G/L accounts are assigned to the results analysis categories."
+    ]
+   ],
+   "interview": [
+    [
+     "When does work in process reach the general ledger?",
+     "At settlement. WIP calculation only values it in Controlling; settlement creates the financial accounting document on a balance sheet and a P&L account."
+    ]
+   ],
+   "s": [
+    "LWIP",
+    "X_PERCO",
+    "Q_ACDOCA",
+    "Q_AUFK",
+    "Q_BKPF"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "WIP equals the costs on the open order.",
+    "inputs": [
+     {
+      "k": "w",
+      "l": "Costs on the open order",
+      "v": 45000
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Settlement of WIP",
+      "lines": [
+       [
+        "Work in process (balance sheet)",
+        "w",
+        ""
+       ],
+       [
+        "Change in WIP (P&L)",
+        "",
+        "w"
        ]
       ]
      }
@@ -148817,6 +151508,26 @@
     [
      "USNAM",
      "User"
+    ],
+    [
+     "KOKRS",
+     "Controlling area"
+    ],
+    [
+     "RKCUR",
+     "Controlling area currency"
+    ],
+    [
+     "PPRCTR",
+     "Partner profit center"
+    ],
+    [
+     "PSEGMENT",
+     "Partner segment"
+    ],
+    [
+     "RASSC",
+     "Trading partner (company ID)"
     ]
    ],
    "s": [
@@ -149326,6 +152037,515 @@
    ],
    "s": [
     "Q_EKPO"
+   ]
+  },
+  "CSKS": {
+   "t": "Cost center master: one row per cost center and validity period, with its company code, profit center, category and person responsible.",
+   "key": [
+    "MANDT",
+    "KOKRS",
+    "KOSTL",
+    "DATBI"
+   ],
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "KOKRS",
+     "Controlling area"
+    ],
+    [
+     "KOSTL",
+     "Cost center"
+    ],
+    [
+     "DATBI",
+     "Valid to"
+    ],
+    [
+     "DATAB",
+     "Valid from"
+    ],
+    [
+     "BUKRS",
+     "Company code"
+    ],
+    [
+     "PRCTR",
+     "Profit center"
+    ],
+    [
+     "SEGMENT",
+     "Segment"
+    ],
+    [
+     "FUNC_AREA",
+     "Functional area"
+    ],
+    [
+     "KOSAR",
+     "Cost center category"
+    ],
+    [
+     "KHINR",
+     "Cost center group in the standard hierarchy"
+    ],
+    [
+     "VERAK",
+     "Person responsible"
+    ],
+    [
+     "WAERS",
+     "Currency"
+    ],
+    [
+     "WERKS",
+     "Plant"
+    ],
+    [
+     "BKZKP",
+     "Lock: primary cost postings"
+    ],
+    [
+     "BKZKS",
+     "Lock: secondary cost postings"
+    ],
+    [
+     "BKZER",
+     "Lock: revenue postings"
+    ],
+    [
+     "KALSM",
+     "Costing sheet"
+    ],
+    [
+     "OBJNR",
+     "Object number"
+    ]
+   ],
+   "s": [
+    "Q_CSKS"
+   ]
+  },
+  "CEPC": {
+   "t": "Profit center master: one row per profit center and validity period.",
+   "key": [
+    "MANDT",
+    "KOKRS",
+    "PRCTR",
+    "DATBI"
+   ],
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "KOKRS",
+     "Controlling area"
+    ],
+    [
+     "PRCTR",
+     "Profit center"
+    ],
+    [
+     "DATBI",
+     "Valid to"
+    ],
+    [
+     "DATAB",
+     "Valid from"
+    ],
+    [
+     "BUKRS",
+     "Company code"
+    ],
+    [
+     "KHINR",
+     "Profit center group in the standard hierarchy"
+    ],
+    [
+     "SEGMENT",
+     "Segment"
+    ],
+    [
+     "VERAK",
+     "Person responsible"
+    ],
+    [
+     "WAERS",
+     "Currency"
+    ],
+    [
+     "LOCK_IND",
+     "Lock indicator"
+    ]
+   ],
+   "s": [
+    "Q_CEPC"
+   ],
+   "note": "Profit center is filled on journal entry lines in ACDOCA (PRCTR); the segment comes from the profit center."
+  },
+  "AUFK": {
+   "t": "Order master: one header per order, shared by internal orders, production, maintenance and other order types.",
+   "key": [
+    "MANDT",
+    "AUFNR"
+   ],
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "AUFNR",
+     "Order number"
+    ],
+    [
+     "AUART",
+     "Order type"
+    ],
+    [
+     "AUTYP",
+     "Order category (for example internal order, production order)"
+    ],
+    [
+     "KTEXT",
+     "Description"
+    ],
+    [
+     "BUKRS",
+     "Company code"
+    ],
+    [
+     "KOKRS",
+     "Controlling area"
+    ],
+    [
+     "KOSTL",
+     "Responsible cost center"
+    ],
+    [
+     "PRCTR",
+     "Profit center"
+    ],
+    [
+     "WERKS",
+     "Plant"
+    ],
+    [
+     "WAERS",
+     "Order currency"
+    ],
+    [
+     "PHAS0",
+     "Phase: created"
+    ],
+    [
+     "PHAS1",
+     "Phase: released"
+    ],
+    [
+     "PHAS2",
+     "Phase: technically completed"
+    ],
+    [
+     "PHAS3",
+     "Phase: closed"
+    ],
+    [
+     "OBJNR",
+     "Object number (status)"
+    ],
+    [
+     "ERNAM",
+     "Created by"
+    ],
+    [
+     "ERDAT",
+     "Created on"
+    ],
+    [
+     "LOEKZ",
+     "Deletion flag"
+    ]
+   ],
+   "s": [
+    "Q_AUFK"
+   ],
+   "note": "Order costs are reported from ACDOCA lines carrying the order number (AUFNR)."
+  },
+  "CSLA": {
+   "t": "Activity type master: one row per activity type and validity period, such as machine or labour hours.",
+   "key": [
+    "MANDT",
+    "KOKRS",
+    "LSTAR",
+    "DATBI"
+   ],
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "KOKRS",
+     "Controlling area"
+    ],
+    [
+     "LSTAR",
+     "Activity type"
+    ],
+    [
+     "DATBI",
+     "Valid to"
+    ],
+    [
+     "DATAB",
+     "Valid from"
+    ],
+    [
+     "LEINH",
+     "Activity unit (for example hours)"
+    ],
+    [
+     "KSTAR",
+     "Allocation cost element"
+    ],
+    [
+     "LATYP",
+     "Activity type category"
+    ],
+    [
+     "TARKZ",
+     "Price indicator (how the plan price is set)"
+    ],
+    [
+     "LOEKZ",
+     "Deletion flag"
+    ]
+   ],
+   "s": [
+    "Q_CSLA",
+    "X_REPOST"
+   ],
+   "note": "Direct activity allocation posts on a secondary cost element of category 43, taken from the activity type."
+  },
+  "KEKO": {
+   "t": "Product cost estimate header: material, plant, costing variant, lot size, total and the mark/release flags.",
+   "key": [
+    "MANDT",
+    "KALNR",
+    "KADKY",
+    "TVERS",
+    "STLAN"
+   ],
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "KALNR",
+     "Cost estimate number"
+    ],
+    [
+     "KADKY",
+     "Costing date"
+    ],
+    [
+     "TVERS",
+     "Costing version"
+    ],
+    [
+     "STLAN",
+     "BOM usage"
+    ],
+    [
+     "MATNR",
+     "Material"
+    ],
+    [
+     "WERKS",
+     "Plant"
+    ],
+    [
+     "KLVAR",
+     "Costing variant"
+    ],
+    [
+     "KALKA",
+     "Costing type"
+    ],
+    [
+     "LOSGR",
+     "Costing lot size"
+    ],
+    [
+     "MEINS",
+     "Unit"
+    ],
+    [
+     "GESAMT",
+     "Total cost"
+    ],
+    [
+     "WAERS",
+     "Currency"
+    ],
+    [
+     "MKFLAG",
+     "Marked as future standard price"
+    ],
+    [
+     "FRGKZ",
+     "Released as current standard price"
+    ],
+    [
+     "KOKRS",
+     "Controlling area"
+    ],
+    [
+     "ERNAM",
+     "Created by"
+    ],
+    [
+     "ERDAT",
+     "Created on"
+    ]
+   ],
+   "s": [
+    "Q_KEKO"
+   ]
+  },
+  "KEPH": {
+   "t": "Cost component split of a cost estimate: the total broken into cost components such as material, labour and overhead.",
+   "key": [
+    "MANDT",
+    "KALNR",
+    "KADKY",
+    "TVERS",
+    "STLAN",
+    "KALKA"
+   ],
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "KALNR",
+     "Cost estimate number"
+    ],
+    [
+     "KADKY",
+     "Costing date"
+    ],
+    [
+     "TVERS",
+     "Costing version"
+    ],
+    [
+     "STLAN",
+     "BOM usage"
+    ],
+    [
+     "KALKA",
+     "Costing type"
+    ],
+    [
+     "ELEHK",
+     "Cost component structure"
+    ],
+    [
+     "KST001",
+     "Cost component 1"
+    ],
+    [
+     "KST002",
+     "Cost component 2"
+    ],
+    [
+     "KST003",
+     "Cost component 3"
+    ],
+    [
+     "WAERS",
+     "Currency"
+    ]
+   ],
+   "s": [
+    "Q_KEPH",
+    "X_CCS"
+   ],
+   "note": "Which cost component sits in which column depends on the cost component structure."
+  },
+  "MBEW": {
+   "t": "Material valuation: price control, standard and moving average price, future price and valuation class per material and valuation area.",
+   "key": [
+    "MANDT",
+    "MATNR",
+    "BWKEY",
+    "BWTAR"
+   ],
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "MATNR",
+     "Material"
+    ],
+    [
+     "BWKEY",
+     "Valuation area (usually the plant)"
+    ],
+    [
+     "BWTAR",
+     "Valuation type"
+    ],
+    [
+     "VPRSV",
+     "Price control (S standard, V moving average)"
+    ],
+    [
+     "STPRS",
+     "Standard price"
+    ],
+    [
+     "VERPR",
+     "Moving average price"
+    ],
+    [
+     "PEINH",
+     "Price unit"
+    ],
+    [
+     "BKLAS",
+     "Valuation class"
+    ],
+    [
+     "ZPLPR",
+     "Future planned price"
+    ],
+    [
+     "ZPLD1",
+     "Future price valid from"
+    ],
+    [
+     "LAEPR",
+     "Date of last price change"
+    ],
+    [
+     "VJSTP",
+     "Standard price of previous year"
+    ]
+   ],
+   "s": [
+    "Q_MBEW"
    ]
   }
  }

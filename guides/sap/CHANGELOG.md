@@ -2,6 +2,15 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 10.1.0 (2026-12-18)
+
+- Plan 10, Controlling: new tables with field names (CSKS, CEPC, AUFK, CSLA, KEKO, KEPH, MBEW) and Controlling fields on ACDOCA (KOKRS, RKCUR, PPRCTR, PSEGMENT, RASSC).
+- 37 Controlling T-code cards show where the data goes.
+- Every Controlling scenario step shows its entry or why there is none, plus tables (35 of 44 steps with tables).
+- 4 new scenarios: distribution of rent, manual cost reposting, overhead on a production order, work in process at month-end.
+- 11 new cards: KB11N, KO03, KOB1, KO23, KE5Z, CK13N, CKM3N, KSBT, KSV3, KSU3, KAH1.
+- Build & extend tab on Controlling: RICEFW, ABAP (I_CostCenter, I_ProfitCenter) and SAP BTP.
+
 ## 10.0.0 (2026-12-18)
 
 - Plan 10, Finance pilot: a table dictionary with technical field names (ACDOCA, BKPF, REGUH, ANLA, LFB1, KNB1, SKB1, EKKO, EKPO).
