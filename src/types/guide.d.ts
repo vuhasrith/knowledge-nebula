@@ -102,6 +102,11 @@ export interface KnowledgeNebulaGuideData {
         na?: {
           [k: string]: unknown;
         };
+        build?: {
+          r?: [unknown, unknown, unknown, unknown][];
+          abap?: [unknown, unknown, unknown] | [unknown, unknown, unknown, unknown][];
+          btp?: [unknown, unknown, unknown] | [unknown, unknown, unknown, unknown][];
+        };
         [k: string]: unknown;
       };
       [k: string]: unknown;
@@ -130,6 +135,11 @@ export interface KnowledgeNebulaGuideData {
         sap?: [unknown, unknown, unknown, ...unknown[]][];
         na?: {
           [k: string]: unknown;
+        };
+        build?: {
+          r?: [unknown, unknown, unknown, unknown][];
+          abap?: [unknown, unknown, unknown] | [unknown, unknown, unknown, unknown][];
+          btp?: [unknown, unknown, unknown] | [unknown, unknown, unknown, unknown][];
         };
         [k: string]: unknown;
       };
@@ -208,6 +218,7 @@ export interface KnowledgeNebulaGuideData {
         by?: string[];
         s: Srcs;
       };
+      tb?: [unknown, unknown, unknown][];
     };
   };
   scenarios?: {
@@ -221,9 +232,15 @@ export interface KnowledgeNebulaGuideData {
      */
     steps: [
       {
+        nje?: string;
+        je?: number;
+        tb?: [unknown, unknown] | [unknown, unknown, unknown][];
         [k: string]: unknown;
       },
       ...{
+        nje?: string;
+        je?: number;
+        tb?: [unknown, unknown] | [unknown, unknown, unknown][];
         [k: string]: unknown;
       }[]
     ];
@@ -270,6 +287,21 @@ export interface KnowledgeNebulaGuideData {
            */
           s: [string, ...string[]];
         };
+  };
+  /**
+   * Table dictionary: what each SAP table holds and its key technical fields.
+   */
+  tables?: {
+    [k: string]: {
+      t: Text;
+      key?: string[];
+      /**
+       * @minItems 1
+       */
+      f: [[unknown, unknown], ...[unknown, unknown][]];
+      note?: string;
+      s: Srcs;
+    };
   };
   [k: string]: unknown;
 }

@@ -1,8 +1,20 @@
 {
  "meta": {
-  "guideVersion": "9.22.0",
-  "lastUpdated": "2026-12-17",
+  "guideVersion": "10.0.0",
+  "lastUpdated": "2026-12-18",
   "changelog": [
+   {
+    "version": "10.0.0",
+    "date": "2026-12-18",
+    "changes": [
+     "Plan 10, Finance pilot: a table dictionary with technical field names (ACDOCA, BKPF, REGUH, ANLA, LFB1, KNB1, SKB1, EKKO, EKPO).",
+     "Finance T-code cards show where the data goes: tables and fields written or read.",
+     "Every Finance scenario step now shows its accounting entry or why there is none, and the tables and fields it writes (58 of 69 steps with tables).",
+     "New Build & extend tab on Financial Accounting: RICEFW examples, ABAP (released CDS view I_JournalEntryItem, clean core) and SAP BTP.",
+     "3 new Finance scenarios (journal entry verification, evaluated receipt settlement, invoice cancellation) and 8 new cards (FB03, FBL3N, F-02, F-04, FV50, FBV2, FBV3, FB09).",
+     "Field names come from a third-party table reference (tier 4) because SAP's own pages rarely list them; each shows its source."
+    ]
+   },
    {
     "version": "9.22.0",
     "date": "2026-12-17",
@@ -865,8 +877,8 @@
    "SAP changes quickly. Always check against SAP Help and the SAP Notes for your release before configuring a real system. Tax rates and legal rules (for example India GST) change by notification, so check the official government source too.",
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
-  "contentVersion": "7.13.0",
-  "appVersion": "9.17.1",
+  "contentVersion": "8.0.0",
+  "appVersion": "10.0.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
    "config": "One needs settings or master data from the other",
@@ -4197,6 +4209,84 @@
    "url": "https://learning.sap.com/courses/configuring-sap-business-network-inbound-idoc-transaction-data-integration/understanding-idoc-1",
    "tier": 2,
    "checked": "2026-12-17"
+  },
+  "Q_ACDOCA": {
+   "label": "QueryViz table reference: ACDOCA (Universal Journal line items)",
+   "url": "https://queryviz.io/tables/ACDOCA",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "Q_BKPF": {
+   "label": "QueryViz table reference: BKPF (accounting document header)",
+   "url": "https://queryviz.io/tables/BKPF",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "Q_REGUH": {
+   "label": "QueryViz table reference: REGUH (payment run settlement data)",
+   "url": "https://queryviz.io/tables/REGUH",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "Q_ANLA": {
+   "label": "QueryViz table reference: ANLA (asset master)",
+   "url": "https://queryviz.io/tables/ANLA",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "Q_LFB1": {
+   "label": "QueryViz table reference: LFB1 (supplier company code data)",
+   "url": "https://queryviz.io/tables/LFB1",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "Q_KNB1": {
+   "label": "QueryViz table reference: KNB1 (customer company code data)",
+   "url": "https://queryviz.io/tables/KNB1",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "Q_SKB1": {
+   "label": "QueryViz table reference: SKB1 (G/L account company code data)",
+   "url": "https://queryviz.io/tables/SKB1",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "Q_EKKO": {
+   "label": "QueryViz table reference: EKKO (purchasing document header)",
+   "url": "https://queryviz.io/tables/EKKO",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "Q_EKPO": {
+   "label": "QueryViz table reference: EKPO (purchasing document item)",
+   "url": "https://queryviz.io/tables/EKPO",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "Q_JEI": {
+   "label": "QueryViz CDS reference: I_JournalEntryItem (released CDS view)",
+   "url": "https://queryviz.io/cds-views/I_JournalEntryItem",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "X_VALSUB": {
+   "label": "SAP Learning: Understanding the basics of validation and substitution",
+   "url": "https://learning.sap.com/courses/configuring-additional-settings-in-financial-accounting-in-sap-s-4hana/understanding-the-basics-of-validation-and-substitution",
+   "tier": 2,
+   "checked": "2026-12-18"
+  },
+  "X_JEV": {
+   "label": "SAP Learning: Managing document parking and workflow",
+   "url": "https://learning.sap.com/courses/configuring-additional-settings-in-financial-accounting-in-sap-s-4hana/managing-document-parking-and-workflow",
+   "tier": 2,
+   "checked": "2026-12-18"
+  },
+  "X_PAYCFG": {
+   "label": "SAP Learning: Configuring the payment program",
+   "url": "https://learning.sap.com/courses/configuring-additional-settings-in-financial-accounting-in-sap-s-4hana/configuring-the-payment-program",
+   "tier": 2,
+   "checked": "2026-12-18"
   }
  },
  "nodes": [
@@ -7348,7 +7438,104 @@
     "cat": [
      "FI",
      "FIN"
-    ]
+    ],
+    "build": {
+     "r": [
+      [
+       "R",
+       "Journal entry line items (CDS)",
+       "Reports and analytics read posted lines through the released CDS view I_JournalEntryItem (ledger, company code, G/L account, amounts, cost center, profit center), which sits on ACDOCA.",
+       [
+        "Q_JEI",
+        "LUJ"
+       ]
+      ],
+      [
+       "I",
+       "Payment files",
+       "Payment methods carry format settings for the Payment Medium Workbench, which builds the bank payment file from the payment run.",
+       [
+        "X_PAYCFG"
+       ]
+      ],
+      [
+       "C",
+       "Migration of open items and balances",
+       "New implementations load master data and open items with the Migration Cockpit, from staging tables or by direct transfer from an SAP ERP.",
+       [
+        "M_DMC",
+        "M_PATHS"
+       ]
+      ],
+      [
+       "E",
+       "Validations and substitutions",
+       "Rules check or replace values at call-up points: document header, line item and complete document; one validation and one substitution per company code and call-up point.",
+       [
+        "X_VALSUB"
+       ]
+      ],
+      [
+       "F",
+       "Payment advice and payment forms",
+       "Paying company codes and payment methods name a SAPscript or PDF form for payment advice and the payment medium.",
+       [
+        "X_PAYCFG"
+       ]
+      ],
+      [
+       "W",
+       "Journal entry verification",
+       "Flexible workflow: start conditions (account group, amount, cost center, company code, journal entry type), Verify and Post steps; set up in Manage Workflows for Journal Entry Verification (F2720). Classic document parking uses release subworkflows WS10000052-54.",
+       [
+        "X_JEV"
+       ]
+      ]
+     ],
+     "abap": [
+      [
+       "Read through released views",
+       "I_JournalEntryItem is released for ABAP Cloud; it replaces direct reads of BSEG and the old index tables (BSIK, BSID, BSIS).",
+       [
+        "Q_JEI"
+       ]
+      ],
+      [
+       "Clean core levels",
+       "Level A uses released, stable APIs only; level D (modifications, direct table writes) carries the highest upgrade risk.",
+       [
+        "NCC"
+       ]
+      ],
+      [
+       "Where postings land",
+       "Every posting writes BKPF (header) and ACDOCA (lines); custom code should read ACDOCA through released CDS views, not write to it.",
+       [
+        "LUJ",
+        "Q_BKPF",
+        "NCC"
+       ]
+      ]
+     ],
+     "btp": [
+      [
+       "Integration Suite",
+       "Connects S/4HANA Finance to banks and non-SAP systems with integration flows and prebuilt content.",
+       [
+        "LIS",
+        "LBTP"
+       ]
+      ],
+      [
+       "SAP Build",
+       "Low-code and pro-code apps and automation on top of released Finance APIs, outside the core.",
+       [
+        "LBTP",
+        "NCC"
+       ]
+      ]
+     ]
+    }
    },
    "facts": [
     {
@@ -7744,6 +7931,113 @@
       ],
       [
        "L_XCC"
+      ]
+     ],
+     [
+      "Display journal entry",
+      "FB03",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "LUJ",
+       "H_FAL",
+       "Q_BKPF",
+       "Q_ACDOCA"
+      ]
+     ],
+     [
+      "G/L account line items",
+      "FBL3N",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "LUJ",
+       "H_FAL",
+       "Q_ACDOCA"
+      ]
+     ],
+     [
+      "Enter G/L account posting (general)",
+      "F-02",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "LUJ",
+       "H_FAL",
+       "Q_BKPF",
+       "Q_ACDOCA"
+      ]
+     ],
+     [
+      "Post with clearing",
+      "F-04",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "LUJ",
+       "H_FAL",
+       "Q_BKPF",
+       "Q_ACDOCA"
+      ]
+     ],
+     [
+      "Park general journal entry",
+      "FV50",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "X_JEV",
+       "H_FAL",
+       "Q_BKPF"
+      ]
+     ],
+     [
+      "Change line items",
+      "FB09",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "LUJ",
+       "H_FAL",
+       "Q_ACDOCA"
+      ]
+     ],
+     [
+      "Change parked journal entry",
+      "FBV2",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "X_JEV",
+       "H_FAL",
+       "Q_BKPF"
+      ]
+     ],
+     [
+      "Display parked journal entry",
+      "FBV3",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "X_JEV",
+       "H_FAL",
+       "Q_BKPF"
       ]
      ]
     ],
@@ -41563,7 +41857,35 @@
    ],
    "s": [
     "LPOC",
-    "L_P2PPOST"
+    "L_P2PPOST",
+    "Q_EKKO",
+    "Q_EKPO"
+   ],
+   "tb": [
+    [
+     "EKKO",
+     "PO header.",
+     [
+      "EBELN",
+      "BUKRS",
+      "BSART",
+      "BEDAT",
+      "EKORG",
+      "EKGRP"
+     ]
+    ],
+    [
+     "EKPO",
+     "PO items.",
+     [
+      "EBELN",
+      "EBELP",
+      "MATNR",
+      "KNTTP",
+      "KOSTL",
+      "EINDT"
+     ]
+    ]
    ]
   },
   "MIGO": {
@@ -41604,7 +41926,9 @@
     "L_P2PPOST",
     "LAAD",
     "K_MATDOC",
-    "L_IVVAR"
+    "L_IVVAR",
+    "Q_BKPF",
+    "Q_ACDOCA"
    ],
    "ecc": {
     "k": "changed",
@@ -41616,7 +41940,50 @@
      "H_FAL"
     ],
     "by": []
-   }
+   },
+   "tb": [
+    [
+     "BKPF",
+     "Header of the journal entry.",
+     [
+      "BUKRS",
+      "BELNR",
+      "GJAHR",
+      "BLART",
+      "BLDAT",
+      "BUDAT",
+      "MONAT",
+      "WAERS",
+      "XBLNR",
+      "TCODE",
+      "AWTYP",
+      "AWKEY"
+     ]
+    ],
+    [
+     "ACDOCA",
+     "Journal entry of the goods movement; the material document itself is stored in MATDOC.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "RACCT",
+      "DRCRK",
+      "TSL",
+      "RTCUR",
+      "HSL",
+      "KTOSL",
+      "MATNR",
+      "WERKS",
+      "MSL",
+      "RUNIT",
+      "AWTYP",
+      "AWREF"
+     ]
+    ]
+   ]
   },
   "MIRO": {
    "t": "Enter supplier invoice (logistics invoice verification)",
@@ -41654,7 +42021,9 @@
     "LMIRO",
     "L_P2PPOST",
     "L_IVVAR",
-    "BBP"
+    "BBP",
+    "Q_BKPF",
+    "Q_ACDOCA"
    ],
    "ecc": {
     "k": "changed",
@@ -41663,7 +42032,49 @@
     "s": [
      "LUJ"
     ]
-   }
+   },
+   "tb": [
+    [
+     "BKPF",
+     "Header of the journal entry.",
+     [
+      "BUKRS",
+      "BELNR",
+      "GJAHR",
+      "BLART",
+      "BLDAT",
+      "BUDAT",
+      "MONAT",
+      "WAERS",
+      "XBLNR",
+      "TCODE",
+      "AWTYP",
+      "AWKEY"
+     ]
+    ],
+    [
+     "ACDOCA",
+     "Invoice lines; the invoice document itself is the logistics invoice.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "RACCT",
+      "DRCRK",
+      "TSL",
+      "RTCUR",
+      "HSL",
+      "KOART",
+      "LIFNR",
+      "KTOSL",
+      "MATNR",
+      "AWTYP",
+      "AWREF"
+     ]
+    ]
+   ]
   },
   "F110": {
    "t": "Automatic payment run",
@@ -41705,7 +42116,10 @@
     "LPT",
     "LAPP2",
     "LAPP3",
-    "UREV"
+    "UREV",
+    "Q_REGUH",
+    "Q_BKPF",
+    "Q_ACDOCA"
    ],
    "ecc": {
     "k": "changed",
@@ -41714,7 +42128,64 @@
     "s": [
      "LUJ"
     ]
-   }
+   },
+   "tb": [
+    [
+     "REGUH",
+     "One row per payment created by the run (proposal rows have the proposal flag).",
+     [
+      "LAUFD",
+      "LAUFI",
+      "XVORL",
+      "ZBUKR",
+      "LIFNR",
+      "RZAWE",
+      "HBKID",
+      "RWBTR",
+      "WAERS",
+      "VBLNR",
+      "ZALDT"
+     ]
+    ],
+    [
+     "BKPF",
+     "Header of the journal entry.",
+     [
+      "BUKRS",
+      "BELNR",
+      "GJAHR",
+      "BLART",
+      "BLDAT",
+      "BUDAT",
+      "MONAT",
+      "WAERS",
+      "XBLNR",
+      "TCODE",
+      "AWTYP",
+      "AWKEY"
+     ]
+    ],
+    [
+     "ACDOCA",
+     "One row per entry line, in every ledger the posting reaches.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "RACCT",
+      "DRCRK",
+      "TSL",
+      "RTCUR",
+      "HSL",
+      "KOART",
+      "LIFNR",
+      "AUGBL",
+      "AUGDT"
+     ]
+    ]
+   ]
   },
   "FB60": {
    "t": "Enter supplier invoice (no purchase order)",
@@ -41758,7 +42229,9 @@
     "LDOC",
     "LUJ",
     "UREV",
-    "LTAX"
+    "LTAX",
+    "Q_BKPF",
+    "Q_ACDOCA"
    ],
    "ecc": {
     "k": "changed",
@@ -41770,7 +42243,47 @@
      "LUJ",
      "H_FAL"
     ]
-   }
+   },
+   "tb": [
+    [
+     "BKPF",
+     "Header of the journal entry.",
+     [
+      "BUKRS",
+      "BELNR",
+      "GJAHR",
+      "BLART",
+      "BLDAT",
+      "BUDAT",
+      "MONAT",
+      "WAERS",
+      "XBLNR",
+      "TCODE",
+      "AWTYP",
+      "AWKEY"
+     ]
+    ],
+    [
+     "ACDOCA",
+     "One row per entry line, in every ledger the posting reaches.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "RACCT",
+      "DRCRK",
+      "TSL",
+      "RTCUR",
+      "HSL",
+      "KOART",
+      "LIFNR",
+      "PRCTR",
+      "ZUONR"
+     ]
+    ]
+   ]
   },
   "FB70": {
    "t": "Enter customer invoice (no sales order)",
@@ -41810,7 +42323,9 @@
     "LDOC",
     "UREV",
     "LTAX",
-    "NFX"
+    "NFX",
+    "Q_BKPF",
+    "Q_ACDOCA"
    ],
    "ecc": {
     "k": "changed",
@@ -41822,7 +42337,47 @@
      "LUJ",
      "H_FAL"
     ]
-   }
+   },
+   "tb": [
+    [
+     "BKPF",
+     "Header of the journal entry.",
+     [
+      "BUKRS",
+      "BELNR",
+      "GJAHR",
+      "BLART",
+      "BLDAT",
+      "BUDAT",
+      "MONAT",
+      "WAERS",
+      "XBLNR",
+      "TCODE",
+      "AWTYP",
+      "AWKEY"
+     ]
+    ],
+    [
+     "ACDOCA",
+     "One row per entry line, in every ledger the posting reaches.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "RACCT",
+      "DRCRK",
+      "TSL",
+      "RTCUR",
+      "HSL",
+      "KOART",
+      "KUNNR",
+      "PRCTR",
+      "ZUONR"
+     ]
+    ]
+   ]
   },
   "F-28": {
    "t": "Post incoming payment",
@@ -41859,7 +42414,9 @@
     "L_FXDIF",
     "LPDIF",
     "UREV",
-    "L_P2PPOST"
+    "L_P2PPOST",
+    "Q_BKPF",
+    "Q_ACDOCA"
    ],
    "ecc": {
     "k": "changed",
@@ -41870,7 +42427,47 @@
      "LOIC",
      "LUJ"
     ]
-   }
+   },
+   "tb": [
+    [
+     "BKPF",
+     "Header of the journal entry.",
+     [
+      "BUKRS",
+      "BELNR",
+      "GJAHR",
+      "BLART",
+      "BLDAT",
+      "BUDAT",
+      "MONAT",
+      "WAERS",
+      "XBLNR",
+      "TCODE",
+      "AWTYP",
+      "AWKEY"
+     ]
+    ],
+    [
+     "ACDOCA",
+     "One row per entry line, in every ledger the posting reaches.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "RACCT",
+      "DRCRK",
+      "TSL",
+      "RTCUR",
+      "HSL",
+      "KOART",
+      "KUNNR",
+      "AUGBL",
+      "AUGDT"
+     ]
+    ]
+   ]
   },
   "FAGL_FCV": {
    "t": "Foreign currency valuation",
@@ -41902,7 +42499,9 @@
    ],
    "s": [
     "LFCV",
-    "IFRS_IAS21"
+    "IFRS_IAS21",
+    "Q_BKPF",
+    "Q_ACDOCA"
    ],
    "ecc": {
     "k": "changed",
@@ -41911,7 +42510,45 @@
     "s": [
      "LUJ"
     ]
-   }
+   },
+   "tb": [
+    [
+     "BKPF",
+     "Header of the journal entry.",
+     [
+      "BUKRS",
+      "BELNR",
+      "GJAHR",
+      "BLART",
+      "BLDAT",
+      "BUDAT",
+      "MONAT",
+      "WAERS",
+      "XBLNR",
+      "TCODE",
+      "AWTYP",
+      "AWKEY"
+     ]
+    ],
+    [
+     "ACDOCA",
+     "Valuation lines per open item or balance; reversed on the next day when the method says so.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "RACCT",
+      "DRCRK",
+      "TSL",
+      "RTCUR",
+      "HSL",
+      "KOART",
+      "OSL"
+     ]
+    ]
+   ]
   },
   "OB08": {
    "t": "Enter exchange rates",
@@ -41967,7 +42604,9 @@
     "LDOC",
     "LUJ",
     "UREV",
-    "LPP"
+    "LPP",
+    "Q_BKPF",
+    "Q_ACDOCA"
    ],
    "v": [
     "S/4HANA (all)",
@@ -41982,7 +42621,47 @@
      "LUJ",
      "H_FAL"
     ]
-   }
+   },
+   "tb": [
+    [
+     "BKPF",
+     "Header of the journal entry.",
+     [
+      "BUKRS",
+      "BELNR",
+      "GJAHR",
+      "BLART",
+      "BLDAT",
+      "BUDAT",
+      "MONAT",
+      "WAERS",
+      "XBLNR",
+      "TCODE",
+      "AWTYP",
+      "AWKEY"
+     ]
+    ],
+    [
+     "ACDOCA",
+     "One row per entry line, in every ledger the posting reaches.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "RACCT",
+      "DRCRK",
+      "TSL",
+      "RTCUR",
+      "HSL",
+      "RCNTR",
+      "PRCTR",
+      "SEGMENT",
+      "SGTXT"
+     ]
+    ]
+   ]
   },
   "FAGLB03": {
    "t": "Display G/L account balances",
@@ -42052,7 +42731,8 @@
     "LGLA",
     "LUJ",
     "UGL2",
-    "HCE"
+    "HCE",
+    "Q_SKB1"
    ],
    "v": [
     "S/4HANA (all)",
@@ -42067,7 +42747,24 @@
      "H_CE200",
      "H_FAL"
     ]
-   }
+   },
+   "tb": [
+    [
+     "SKB1",
+     "Company code data of the account.",
+     [
+      "BUKRS",
+      "SAKNR",
+      "WAERS",
+      "XOPVW",
+      "XKRES",
+      "FSTAG",
+      "MWSKZ",
+      "MITKZ",
+      "XINTB"
+     ]
+    ]
+   ]
   },
   "FBN1": {
    "t": "Document number ranges",
@@ -42124,7 +42821,9 @@
    "ed": "Documents from MM or SD are reversed in their own transaction (for example MR8M for invoices, MIGO for goods movements).",
    "s": [
     "L_REV",
-    "UREV"
+    "UREV",
+    "Q_BKPF",
+    "Q_ACDOCA"
    ],
    "v": [
     "S/4HANA (all)",
@@ -42140,7 +42839,49 @@
      "LUJ",
      "H_FAL"
     ]
-   }
+   },
+   "tb": [
+    [
+     "BKPF",
+     "The reversal document gets its own header; the original header points to it.",
+     [
+      "BUKRS",
+      "BELNR",
+      "GJAHR",
+      "BLART",
+      "BLDAT",
+      "BUDAT",
+      "MONAT",
+      "WAERS",
+      "XBLNR",
+      "TCODE",
+      "AWTYP",
+      "AWKEY",
+      "STBLG",
+      "STJAH"
+     ]
+    ],
+    [
+     "ACDOCA",
+     "Lines with the signs swapped.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "RACCT",
+      "DRCRK",
+      "TSL",
+      "RTCUR",
+      "HSL",
+      "RCNTR",
+      "PRCTR",
+      "SEGMENT",
+      "SGTXT"
+     ]
+    ]
+   ]
   },
   "FBRA": {
    "t": "Reset cleared items",
@@ -42366,7 +43107,9 @@
    "undo": "Reset with FBRA, then reverse.",
    "s": [
     "L_GLCLR",
-    "BBP"
+    "BBP",
+    "Q_BKPF",
+    "Q_ACDOCA"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
@@ -42378,7 +43121,47 @@
     "s": [
      "LUJ"
     ]
-   }
+   },
+   "tb": [
+    [
+     "BKPF",
+     "Header of the journal entry.",
+     [
+      "BUKRS",
+      "BELNR",
+      "GJAHR",
+      "BLART",
+      "BLDAT",
+      "BUDAT",
+      "MONAT",
+      "WAERS",
+      "XBLNR",
+      "TCODE",
+      "AWTYP",
+      "AWKEY"
+     ]
+    ],
+    [
+     "ACDOCA",
+     "One row per entry line, in every ledger the posting reaches.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "RACCT",
+      "DRCRK",
+      "TSL",
+      "RTCUR",
+      "HSL",
+      "RCNTR",
+      "PRCTR",
+      "SEGMENT",
+      "SGTXT"
+     ]
+    ]
+   ]
   },
   "FB02": {
    "t": "Change document",
@@ -42500,7 +43283,9 @@
    "undo": "Reset with FBRA and reverse.",
    "s": [
     "UAP1",
-    "LOIC"
+    "LOIC",
+    "Q_BKPF",
+    "Q_ACDOCA"
    ],
    "v": [
     "S/4HANA (all)",
@@ -42516,7 +43301,47 @@
      "LUJ",
      "H_FAL"
     ]
-   }
+   },
+   "tb": [
+    [
+     "BKPF",
+     "Header of the journal entry.",
+     [
+      "BUKRS",
+      "BELNR",
+      "GJAHR",
+      "BLART",
+      "BLDAT",
+      "BUDAT",
+      "MONAT",
+      "WAERS",
+      "XBLNR",
+      "TCODE",
+      "AWTYP",
+      "AWKEY"
+     ]
+    ],
+    [
+     "ACDOCA",
+     "One row per entry line, in every ledger the posting reaches.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "RACCT",
+      "DRCRK",
+      "TSL",
+      "RTCUR",
+      "HSL",
+      "KOART",
+      "LIFNR",
+      "AUGBL",
+      "AUGDT"
+     ]
+    ]
+   ]
   },
   "FBZP": {
    "t": "Set up the payment program",
@@ -42561,7 +43386,9 @@
     ]
    ],
    "s": [
-    "UAP1"
+    "UAP1",
+    "Q_ACDOCA",
+    "Q_LFB1"
    ],
    "v": [
     "S/4HANA (all)",
@@ -42576,7 +43403,39 @@
      "H_FAL"
     ],
     "by": []
-   }
+   },
+   "tb": [
+    [
+     "ACDOCA",
+     "Read: supplier line items (open items have no clearing document yet).",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "RACCT",
+      "DRCRK",
+      "TSL",
+      "RTCUR",
+      "HSL",
+      "KOART",
+      "LIFNR",
+      "AUGBL",
+      "AUGDT"
+     ]
+    ],
+    [
+     "LFB1",
+     "Read: supplier company code data.",
+     [
+      "LIFNR",
+      "BUKRS",
+      "AKONT",
+      "ZTERM"
+     ]
+    ]
+   ]
   },
   "F-47": {
    "t": "Supplier down payment request",
@@ -42630,7 +43489,9 @@
    "s": [
     "NAP2",
     "LDPA",
-    "LSGL"
+    "LSGL",
+    "Q_BKPF",
+    "Q_ACDOCA"
    ],
    "v": [
     "S/4HANA (all)",
@@ -42646,7 +43507,47 @@
      "LUJ",
      "H_FAL"
     ]
-   }
+   },
+   "tb": [
+    [
+     "BKPF",
+     "Header of the journal entry.",
+     [
+      "BUKRS",
+      "BELNR",
+      "GJAHR",
+      "BLART",
+      "BLDAT",
+      "BUDAT",
+      "MONAT",
+      "WAERS",
+      "XBLNR",
+      "TCODE",
+      "AWTYP",
+      "AWKEY"
+     ]
+    ],
+    [
+     "ACDOCA",
+     "One row per entry line, in every ledger the posting reaches.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "RACCT",
+      "DRCRK",
+      "TSL",
+      "RTCUR",
+      "HSL",
+      "KOART",
+      "LIFNR",
+      "PRCTR",
+      "ZUONR"
+     ]
+    ]
+   ]
   },
   "FV60": {
    "t": "Park supplier invoice",
@@ -42742,7 +43643,9 @@
    "undo": "Reverse with FB08.",
    "s": [
     "BBP",
-    "UAP1"
+    "UAP1",
+    "Q_BKPF",
+    "Q_ACDOCA"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
@@ -42754,7 +43657,47 @@
     "s": [
      "LUJ"
     ]
-   }
+   },
+   "tb": [
+    [
+     "BKPF",
+     "Header of the journal entry.",
+     [
+      "BUKRS",
+      "BELNR",
+      "GJAHR",
+      "BLART",
+      "BLDAT",
+      "BUDAT",
+      "MONAT",
+      "WAERS",
+      "XBLNR",
+      "TCODE",
+      "AWTYP",
+      "AWKEY"
+     ]
+    ],
+    [
+     "ACDOCA",
+     "One row per entry line, in every ledger the posting reaches.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "RACCT",
+      "DRCRK",
+      "TSL",
+      "RTCUR",
+      "HSL",
+      "KOART",
+      "LIFNR",
+      "PRCTR",
+      "ZUONR"
+     ]
+    ]
+   ]
   },
   "MIR7": {
    "t": "Park supplier invoice (with PO)",
@@ -42826,7 +43769,9 @@
    "pre": "The invoice is not cleared; reset a payment first.",
    "s": [
     "BBP",
-    "LMIRO"
+    "LMIRO",
+    "Q_BKPF",
+    "Q_ACDOCA"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
@@ -42838,7 +43783,49 @@
     "s": [
      "LUJ"
     ]
-   }
+   },
+   "tb": [
+    [
+     "BKPF",
+     "Header of the journal entry.",
+     [
+      "BUKRS",
+      "BELNR",
+      "GJAHR",
+      "BLART",
+      "BLDAT",
+      "BUDAT",
+      "MONAT",
+      "WAERS",
+      "XBLNR",
+      "TCODE",
+      "AWTYP",
+      "AWKEY"
+     ]
+    ],
+    [
+     "ACDOCA",
+     "Reversal lines mirror the cancelled invoice.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "RACCT",
+      "DRCRK",
+      "TSL",
+      "RTCUR",
+      "HSL",
+      "KOART",
+      "LIFNR",
+      "KTOSL",
+      "MATNR",
+      "AWTYP",
+      "AWREF"
+     ]
+    ]
+   ]
   },
   "FV65": {
    "t": "Park supplier credit memo",
@@ -42978,7 +43965,9 @@
     ]
    ],
    "s": [
-    "UAR1"
+    "UAR1",
+    "Q_ACDOCA",
+    "Q_KNB1"
    ],
    "v": [
     "S/4HANA (all)",
@@ -42993,7 +43982,39 @@
      "H_FAL"
     ],
     "by": []
-   }
+   },
+   "tb": [
+    [
+     "ACDOCA",
+     "Read: customer line items.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "RACCT",
+      "DRCRK",
+      "TSL",
+      "RTCUR",
+      "HSL",
+      "KOART",
+      "KUNNR",
+      "AUGBL",
+      "AUGDT"
+     ]
+    ],
+    [
+     "KNB1",
+     "Read: customer company code data.",
+     [
+      "KUNNR",
+      "BUKRS",
+      "AKONT",
+      "ZTERM"
+     ]
+    ]
+   ]
   },
   "FD10N": {
    "t": "Customer balance",
@@ -43221,7 +44242,8 @@
    ],
    "undo": "Delete the master while it has no postings.",
    "s": [
-    "NPA"
+    "NPA",
+    "Q_ANLA"
    ],
    "v": [
     "S/4HANA (all)",
@@ -43235,7 +44257,22 @@
      "H_FAL"
     ],
     "by": []
-   }
+   },
+   "tb": [
+    [
+     "ANLA",
+     "The new asset master record.",
+     [
+      "BUKRS",
+      "ANLN1",
+      "ANLN2",
+      "ANLKL",
+      "TXT50",
+      "KOSTL",
+      "WERKS"
+     ]
+    ]
+   ]
   },
   "F-90": {
    "t": "Asset acquisition with supplier (integrated)",
@@ -43267,7 +44304,9 @@
    "undo": "Reverse the document.",
    "s": [
     "NPA",
-    "L_AAACQ"
+    "L_AAACQ",
+    "Q_BKPF",
+    "Q_ACDOCA"
    ],
    "v": [
     "S/4HANA (all)",
@@ -43283,7 +44322,47 @@
      "LUJ",
      "H_FAL"
     ]
-   }
+   },
+   "tb": [
+    [
+     "BKPF",
+     "Header of the journal entry.",
+     [
+      "BUKRS",
+      "BELNR",
+      "GJAHR",
+      "BLART",
+      "BLDAT",
+      "BUDAT",
+      "MONAT",
+      "WAERS",
+      "XBLNR",
+      "TCODE",
+      "AWTYP",
+      "AWKEY"
+     ]
+    ],
+    [
+     "ACDOCA",
+     "One row per entry line, in every ledger the posting reaches.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "RACCT",
+      "DRCRK",
+      "TSL",
+      "RTCUR",
+      "HSL",
+      "KOART",
+      "ANLN1",
+      "ANLN2",
+      "RCNTR"
+     ]
+    ]
+   ]
   },
   "F-92": {
    "t": "Asset retirement with revenue (to a customer)",
@@ -43559,7 +44638,9 @@
    ],
    "s": [
     "BBP",
-    "L_AARET"
+    "L_AARET",
+    "Q_BKPF",
+    "Q_ACDOCA"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
@@ -43571,7 +44652,47 @@
     "s": [
      "LUJ"
     ]
-   }
+   },
+   "tb": [
+    [
+     "BKPF",
+     "Header of the journal entry.",
+     [
+      "BUKRS",
+      "BELNR",
+      "GJAHR",
+      "BLART",
+      "BLDAT",
+      "BUDAT",
+      "MONAT",
+      "WAERS",
+      "XBLNR",
+      "TCODE",
+      "AWTYP",
+      "AWKEY"
+     ]
+    ],
+    [
+     "ACDOCA",
+     "One row per entry line, in every ledger the posting reaches.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "RACCT",
+      "DRCRK",
+      "TSL",
+      "RTCUR",
+      "HSL",
+      "KOART",
+      "ANLN1",
+      "ANLN2",
+      "RCNTR"
+     ]
+    ]
+   ]
   },
   "ABUMN": {
    "t": "Transfer within company code",
@@ -44001,7 +45122,9 @@
    ],
    "s": [
     "U_CLS",
-    "K_FBCJ"
+    "K_FBCJ",
+    "Q_BKPF",
+    "Q_ACDOCA"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
@@ -44013,7 +45136,47 @@
     "s": [
      "LUJ"
     ]
-   }
+   },
+   "tb": [
+    [
+     "BKPF",
+     "Header of the journal entry.",
+     [
+      "BUKRS",
+      "BELNR",
+      "GJAHR",
+      "BLART",
+      "BLDAT",
+      "BUDAT",
+      "MONAT",
+      "WAERS",
+      "XBLNR",
+      "TCODE",
+      "AWTYP",
+      "AWKEY"
+     ]
+    ],
+    [
+     "ACDOCA",
+     "Each cash journal entry posts as a journal entry.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "RACCT",
+      "DRCRK",
+      "TSL",
+      "RTCUR",
+      "HSL",
+      "RCNTR",
+      "PRCTR",
+      "SEGMENT",
+      "SGTXT"
+     ]
+    ]
+   ]
   },
   "FF.5": {
    "t": "Import electronic bank statement",
@@ -44384,7 +45547,9 @@
    ],
    "s": [
     "J58",
-    "LMMCL"
+    "LMMCL",
+    "Q_BKPF",
+    "Q_ACDOCA"
    ],
    "v": [
     "S/4HANA Cloud Public (2608)"
@@ -44396,7 +45561,47 @@
     "s": [
      "LUJ"
     ]
-   }
+   },
+   "tb": [
+    [
+     "BKPF",
+     "Header of the journal entry.",
+     [
+      "BUKRS",
+      "BELNR",
+      "GJAHR",
+      "BLART",
+      "BLDAT",
+      "BUDAT",
+      "MONAT",
+      "WAERS",
+      "XBLNR",
+      "TCODE",
+      "AWTYP",
+      "AWKEY"
+     ]
+    ],
+    [
+     "ACDOCA",
+     "One row per entry line, in every ledger the posting reaches.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "RACCT",
+      "DRCRK",
+      "TSL",
+      "RTCUR",
+      "HSL",
+      "RCNTR",
+      "PRCTR",
+      "SEGMENT",
+      "SGTXT"
+     ]
+    ]
+   ]
   },
   "FAGLF101": {
    "t": "Regroup receivables and payables",
@@ -44460,7 +45665,9 @@
    ],
    "s": [
     "LAAD2",
-    "LMMCL"
+    "LMMCL",
+    "Q_BKPF",
+    "Q_ACDOCA"
    ],
    "v": [
     "S/4HANA (all)"
@@ -44472,7 +45679,50 @@
     "s": [
      "LUJ"
     ]
-   }
+   },
+   "tb": [
+    [
+     "BKPF",
+     "Header of the journal entry.",
+     [
+      "BUKRS",
+      "BELNR",
+      "GJAHR",
+      "BLART",
+      "BLDAT",
+      "BUDAT",
+      "MONAT",
+      "WAERS",
+      "XBLNR",
+      "TCODE",
+      "AWTYP",
+      "AWKEY"
+     ]
+    ],
+    [
+     "ACDOCA",
+     "Revaluation lines for the stock and the price difference.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "RACCT",
+      "DRCRK",
+      "TSL",
+      "RTCUR",
+      "HSL",
+      "KTOSL",
+      "MATNR",
+      "WERKS",
+      "MSL",
+      "RUNIT",
+      "AWTYP",
+      "AWREF"
+     ]
+    ]
+   ]
   },
   "MRN9": {
    "t": "Balance sheet values by account",
@@ -52693,6 +53943,406 @@
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
    ]
+  },
+  "FB03": {
+   "t": "Display journal entry",
+   "what": "Displays a posted journal entry: header, lines, and the source document it came from.",
+   "how": [
+    "Enter document number, company code and fiscal year.",
+    "Read the lines; switch between entry view and ledger view.",
+    "Jump to the source document (invoice, goods movement)."
+   ],
+   "why": "Every audit question starts with the document.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "LUJ",
+    "H_FAL",
+    "Q_BKPF",
+    "Q_ACDOCA"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "BKPF",
+     "Read: header.",
+     [
+      "BUKRS",
+      "BELNR",
+      "GJAHR",
+      "BLART",
+      "BLDAT",
+      "BUDAT",
+      "MONAT",
+      "WAERS",
+      "XBLNR",
+      "TCODE",
+      "AWTYP",
+      "AWKEY"
+     ]
+    ],
+    [
+     "ACDOCA",
+     "Read: lines.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "RACCT",
+      "DRCRK",
+      "TSL",
+      "RTCUR",
+      "HSL",
+      "RCNTR",
+      "PRCTR",
+      "SEGMENT",
+      "SGTXT"
+     ]
+    ]
+   ]
+  },
+  "FBL3N": {
+   "t": "G/L account line items",
+   "what": "Lists line items of G/L accounts: open, cleared or all, at a key date.",
+   "how": [
+    "Enter G/L accounts and company code.",
+    "Choose open, cleared or all items.",
+    "Total, sort and drill down to the document."
+   ],
+   "why": "Shows what makes up an account balance.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "LUJ",
+    "H_FAL",
+    "Q_ACDOCA"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "ACDOCA",
+     "Read: G/L account line items.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "RACCT",
+      "DRCRK",
+      "TSL",
+      "RTCUR",
+      "HSL",
+      "AUGBL",
+      "AUGDT",
+      "ZUONR",
+      "SGTXT"
+     ]
+    ]
+   ]
+  },
+  "F-02": {
+   "t": "Enter G/L account posting (general)",
+   "what": "Enters a journal entry line by line with posting keys; any account type can be posted.",
+   "how": [
+    "Enter header data: document date, type, company code, posting date.",
+    "Enter each line with posting key, account and amount.",
+    "Simulate, then post."
+   ],
+   "why": "Covers entries the simpler screens cannot, such as mixed account types.",
+   "changes": [
+    [
+     "GL",
+     "A journal entry in ACDOCA, one line per item."
+    ],
+    [
+     "Document",
+     "Accounting document with header in BKPF."
+    ]
+   ],
+   "s": [
+    "LUJ",
+    "H_FAL",
+    "Q_BKPF",
+    "Q_ACDOCA"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "BKPF",
+     "Header of the journal entry.",
+     [
+      "BUKRS",
+      "BELNR",
+      "GJAHR",
+      "BLART",
+      "BLDAT",
+      "BUDAT",
+      "MONAT",
+      "WAERS",
+      "XBLNR",
+      "TCODE",
+      "AWTYP",
+      "AWKEY"
+     ]
+    ],
+    [
+     "ACDOCA",
+     "One row per entry line, in every ledger the posting reaches.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "RACCT",
+      "DRCRK",
+      "TSL",
+      "RTCUR",
+      "HSL",
+      "RCNTR",
+      "PRCTR",
+      "SEGMENT",
+      "SGTXT"
+     ]
+    ]
+   ]
+  },
+  "F-04": {
+   "t": "Post with clearing",
+   "what": "Posts a journal entry and clears open items in the same step.",
+   "how": [
+    "Enter header data and the clearing transaction.",
+    "Select the open items to clear.",
+    "Post when the difference is zero or within tolerance."
+   ],
+   "why": "Clears open items that offset each other, for example a payment and its invoice.",
+   "changes": [
+    [
+     "GL",
+     "Journal entry for the clearing lines."
+    ],
+    [
+     "Subledger",
+     "Open items get a clearing document and date."
+    ]
+   ],
+   "s": [
+    "LUJ",
+    "H_FAL",
+    "Q_BKPF",
+    "Q_ACDOCA"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "BKPF",
+     "Header of the journal entry.",
+     [
+      "BUKRS",
+      "BELNR",
+      "GJAHR",
+      "BLART",
+      "BLDAT",
+      "BUDAT",
+      "MONAT",
+      "WAERS",
+      "XBLNR",
+      "TCODE",
+      "AWTYP",
+      "AWKEY"
+     ]
+    ],
+    [
+     "ACDOCA",
+     "One row per entry line, in every ledger the posting reaches.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "RACCT",
+      "DRCRK",
+      "TSL",
+      "RTCUR",
+      "HSL",
+      "RCNTR",
+      "PRCTR",
+      "SEGMENT",
+      "SGTXT"
+     ]
+    ]
+   ]
+  },
+  "FV50": {
+   "t": "Park general journal entry",
+   "what": "Saves a journal entry as parked: complete enough to check, but not posted.",
+   "how": [
+    "Enter the journal entry.",
+    "Save as parked.",
+    "A second person checks and posts it (or a workflow does)."
+   ],
+   "why": "Supports the four-eyes principle: one person enters, another posts.",
+   "changes": [
+    [
+     "Status",
+     "Parked document; nothing reaches the ledger until it is posted."
+    ]
+   ],
+   "s": [
+    "X_JEV",
+    "H_FAL",
+    "Q_BKPF"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "BKPF",
+     "Parked: header with status and the user who parked it; no ledger lines until it is posted.",
+     [
+      "BUKRS",
+      "BELNR",
+      "GJAHR",
+      "BLART",
+      "BUDAT",
+      "BSTAT",
+      "PPNAM"
+     ]
+    ]
+   ]
+  },
+  "FBV2": {
+   "t": "Change parked journal entry",
+   "what": "Changes a parked journal entry and can post it.",
+   "how": [
+    "Enter the parked document.",
+    "Correct lines or header.",
+    "Save or post."
+   ],
+   "why": "Fix a parked entry before it posts.",
+   "changes": [
+    [
+     "Status",
+     "Parked data changed; posting creates the journal entry."
+    ]
+   ],
+   "s": [
+    "X_JEV",
+    "H_FAL",
+    "Q_BKPF"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "BKPF",
+     "Parked document header.",
+     [
+      "BUKRS",
+      "BELNR",
+      "GJAHR",
+      "BSTAT",
+      "PPNAM"
+     ]
+    ]
+   ]
+  },
+  "FBV3": {
+   "t": "Display parked journal entry",
+   "what": "Displays a parked journal entry.",
+   "how": [
+    "Enter the parked document.",
+    "Read header and lines.",
+    "Check who parked it."
+   ],
+   "why": "Review before approval.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "X_JEV",
+    "H_FAL",
+    "Q_BKPF"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "BKPF",
+     "Read: parked document header.",
+     [
+      "BUKRS",
+      "BELNR",
+      "GJAHR",
+      "BSTAT",
+      "PPNAM"
+     ]
+    ]
+   ]
+  },
+  "FB09": {
+   "t": "Change line items",
+   "what": "Changes descriptive fields of a posted line, such as assignment or text.",
+   "how": [
+    "Enter document and line.",
+    "Change allowed fields.",
+    "Save."
+   ],
+   "why": "Corrections that do not touch amounts or accounts need no reversal.",
+   "changes": [
+    [
+     "Document",
+     "Line text or assignment updated; amounts unchanged."
+    ]
+   ],
+   "s": [
+    "LUJ",
+    "H_FAL",
+    "Q_ACDOCA"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "ACDOCA",
+     "Only descriptive fields such as assignment and text can change; amounts and accounts cannot.",
+     [
+      "RBUKRS",
+      "BELNR",
+      "GJAHR",
+      "DOCLN",
+      "ZUONR",
+      "SGTXT"
+     ]
+    ]
+   ]
   }
  },
  "scenarios": [
@@ -52713,28 +54363,197 @@
      "t": "Create the purchase order",
      "tc": "ME21N",
      "node": "mm",
-     "what": "10 units at 100. Nothing posts to the ledger yet."
+     "what": "10 units at 100. Nothing posts to the ledger yet.",
+     "nje": "A purchase order commits the spend but posts nothing to the ledger.",
+     "tb": [
+      [
+       "EKKO",
+       [
+        "EBELN",
+        "BUKRS",
+        "BSART",
+        "BEDAT",
+        "EKORG",
+        "EKGRP"
+       ],
+       "PO header."
+      ],
+      [
+       "EKPO",
+       [
+        "EBELN",
+        "EBELP",
+        "MATNR",
+        "KNTTP",
+        "KOSTL",
+        "EINDT"
+       ],
+       "PO items."
+      ]
+     ]
     },
     {
      "t": "Post the goods receipt",
      "tc": "MIGO",
      "node": "mm",
      "what": "Stock in, GR/IR credited at the PO price.",
-     "je": 0
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "KTOSL",
+        "MATNR",
+        "WERKS",
+        "MSL",
+        "RUNIT",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Journal entry of the goods movement; the material document itself is stored in MATDOC."
+      ]
+     ]
     },
     {
      "t": "Enter the supplier invoice",
      "tc": "MIRO",
      "node": "ap",
      "what": "GR/IR cleared at PO value; the 4-per-unit variance is posted.",
-     "je": 1
+     "je": 1,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "KTOSL",
+        "MATNR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Invoice lines; the invoice document itself is the logistics invoice."
+      ]
+     ]
     },
     {
      "t": "Pay the supplier",
      "tc": "F110",
      "node": "bank",
      "what": "Payment run clears the supplier item.",
-     "je": 2
+     "je": 2,
+     "tb": [
+      [
+       "REGUH",
+       [
+        "LAUFD",
+        "LAUFI",
+        "XVORL",
+        "ZBUKR",
+        "LIFNR",
+        "RZAWE",
+        "HBKID",
+        "RWBTR",
+        "WAERS",
+        "VBLNR",
+        "ZALDT"
+       ],
+       "One row per payment created by the run (proposal rows have the proposal flag)."
+      ],
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "AUGBL",
+        "AUGDT"
+       ],
+       "One row per entry line, in every ledger the posting reaches."
+      ]
+     ]
     }
    ],
    "je": [
@@ -52956,7 +54775,11 @@
    "s": [
     "L_P2PPOST",
     "L_IVVAR",
-    "LAAD"
+    "LAAD",
+    "Q_ACDOCA",
+    "Q_BKPF",
+    "Q_REGUH",
+    "Q_EKKO"
    ],
    "v": [
     "S/4HANA (all)",
@@ -52980,14 +54803,111 @@
      "tc": "FB60",
      "node": "ap",
      "what": "Expense and supplier open item, due by the payment terms.",
-     "je": 0
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "PRCTR",
+        "ZUONR"
+       ],
+       "One row per entry line, in every ledger the posting reaches."
+      ]
+     ]
     },
     {
      "t": "Run the payment program",
      "tc": "F110",
      "node": "bank",
      "what": "Proposal picks the item inside the discount period; payment run posts and clears it.",
-     "je": 1
+     "je": 1,
+     "tb": [
+      [
+       "REGUH",
+       [
+        "LAUFD",
+        "LAUFI",
+        "XVORL",
+        "ZBUKR",
+        "LIFNR",
+        "RZAWE",
+        "HBKID",
+        "RWBTR",
+        "WAERS",
+        "VBLNR",
+        "ZALDT"
+       ],
+       "One row per payment created by the run (proposal rows have the proposal flag)."
+      ],
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "AUGBL",
+        "AUGDT"
+       ],
+       "One row per entry line, in every ledger the posting reaches."
+      ]
+     ]
     }
    ],
    "je": [
@@ -53138,7 +55058,10 @@
     "UAP1",
     "LPRUN",
     "LPT",
-    "NAP1"
+    "NAP1",
+    "Q_ACDOCA",
+    "Q_BKPF",
+    "Q_REGUH"
    ],
    "v": [
     "S/4HANA (all)",
@@ -53163,34 +55086,193 @@
      "t": "Maintain exchange rates",
      "tc": "OB08",
      "node": "close",
-     "what": "Rates for the invoice date and the month-end key date."
+     "what": "Rates for the invoice date and the month-end key date.",
+     "nje": "Exchange rates are master data; nothing posts."
     },
     {
      "t": "Post the invoice",
      "tc": "FB70",
      "node": "ar",
      "what": "Revenue and receivable at the invoice-date rate.",
-     "je": 0
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "KOART",
+        "KUNNR",
+        "PRCTR",
+        "ZUONR"
+       ],
+       "One row per entry line, in every ledger the posting reaches."
+      ]
+     ]
     },
     {
      "t": "Month-end valuation",
      "tc": "FAGL_FCV",
      "node": "close",
      "what": "Open item revalued at the closing rate; posted to an adjustment account.",
-     "je": 1
+     "je": 1,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "KOART",
+        "OSL"
+       ],
+       "Valuation lines per open item or balance; reversed on the next day when the method says so."
+      ]
+     ]
     },
     {
      "t": "Automatic reversal",
      "node": "close",
      "what": "The valuation is reversed on the first day of the next month.",
-     "je": 2
+     "je": 2,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "RCNTR",
+        "PRCTR",
+        "SEGMENT",
+        "SGTXT"
+       ],
+       "One row per entry line, in every ledger the posting reaches."
+      ]
+     ]
     },
     {
      "t": "Customer pays",
      "tc": "F-28",
      "node": "ar",
      "what": "Payment clears the item; the rate difference is a realised gain.",
-     "je": 3
+     "je": 3,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "KOART",
+        "KUNNR",
+        "AUGBL",
+        "AUGDT"
+       ],
+       "One row per entry line, in every ledger the posting reaches."
+      ]
+     ]
     }
    ],
    "je": [
@@ -53391,7 +55473,9 @@
     "NFX",
     "LFCV",
     "L_FXDIF",
-    "IFRS_IAS21"
+    "IFRS_IAS21",
+    "Q_ACDOCA",
+    "Q_BKPF"
    ],
    "v": [
     "S/4HANA (all)",
@@ -53416,21 +55500,143 @@
      "tc": "FB50",
      "node": "gl",
      "what": "Office supplies debited instead of travel.",
-     "je": 0
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "RCNTR",
+        "PRCTR",
+        "SEGMENT",
+        "SGTXT"
+       ],
+       "One row per entry line, in every ledger the posting reaches."
+      ]
+     ]
     },
     {
      "t": "Reverse it",
      "tc": "FB08",
      "node": "gl",
      "what": "Reversal reason entered; a mirror document cancels the original.",
-     "je": 1
+     "je": 1,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY",
+        "STBLG",
+        "STJAH"
+       ],
+       "The reversal document gets its own header; the original header points to it."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "RCNTR",
+        "PRCTR",
+        "SEGMENT",
+        "SGTXT"
+       ],
+       "Lines with the signs swapped."
+      ]
+     ]
     },
     {
      "t": "Post it correctly",
      "tc": "FB50",
      "node": "gl",
      "what": "Travel expenses debited.",
-     "je": 2
+     "je": 2,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "RCNTR",
+        "PRCTR",
+        "SEGMENT",
+        "SGTXT"
+       ],
+       "One row per entry line, in every ledger the posting reaches."
+      ]
+     ]
     }
    ],
    "je": [
@@ -53578,7 +55784,9 @@
    "s": [
     "L_REV",
     "UREV",
-    "LDOC"
+    "LDOC",
+    "Q_ACDOCA",
+    "Q_BKPF"
    ],
    "v": [
     "S/4HANA (all)",
@@ -53600,34 +55808,195 @@
      "t": "Down payment request",
      "tc": "F-47",
      "node": "ap",
-     "what": "A noted item; no balances change."
+     "what": "A noted item; no balances change.",
+     "nje": "A down payment request is a noted item; no balances change."
     },
     {
      "t": "Pay the advance",
      "tc": "F-48",
      "node": "bank",
      "what": "Posted with the down payment special G/L indicator.",
-     "je": 0
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "PRCTR",
+        "ZUONR"
+       ],
+       "One row per entry line, in every ledger the posting reaches."
+      ]
+     ]
     },
     {
      "t": "Final invoice",
      "tc": "FB60",
      "node": "ap",
      "what": "Full 100,000 owed.",
-     "je": 1
+     "je": 1,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "PRCTR",
+        "ZUONR"
+       ],
+       "One row per entry line, in every ledger the posting reaches."
+      ]
+     ]
     },
     {
      "t": "Clear the advance against the invoice",
      "node": "ap",
      "what": "The special G/L item is transferred to the normal supplier account.",
-     "je": 2
+     "je": 2,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "RCNTR",
+        "PRCTR",
+        "SEGMENT",
+        "SGTXT"
+       ],
+       "One row per entry line, in every ledger the posting reaches."
+      ]
+     ]
     },
     {
      "t": "Pay the balance",
      "tc": "F-53",
      "node": "bank",
      "what": "70,000 paid; the supplier account is clear.",
-     "je": 3
+     "je": 3,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "AUGBL",
+        "AUGDT"
+       ],
+       "One row per entry line, in every ledger the posting reaches."
+      ]
+     ]
     }
    ],
    "je": [
@@ -53813,7 +56182,9 @@
     "NAP2",
     "LDPA",
     "LSGL",
-    "UAP1"
+    "UAP1",
+    "Q_ACDOCA",
+    "Q_BKPF"
    ],
    "v": [
     "S/4HANA (all)",
@@ -53836,14 +56207,94 @@
      "tc": "FB70",
      "node": "ar",
      "what": "Open item of 10,000.",
-     "je": 0
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "KOART",
+        "KUNNR",
+        "PRCTR",
+        "ZUONR"
+       ],
+       "One row per entry line, in every ledger the posting reaches."
+      ]
+     ]
     },
     {
      "t": "Incoming payment",
      "tc": "F-28",
      "node": "bank",
      "what": "The 50 difference is inside tolerance and is written off.",
-     "je": 1
+     "je": 1,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "KOART",
+        "KUNNR",
+        "AUGBL",
+        "AUGDT"
+       ],
+       "One row per entry line, in every ledger the posting reaches."
+      ]
+     ]
     }
    ],
    "je": [
@@ -54005,7 +56456,9 @@
    "s": [
     "LPDIF",
     "LOIC",
-    "UAR1"
+    "UAR1",
+    "Q_ACDOCA",
+    "Q_BKPF"
    ],
    "v": [
     "S/4HANA (all)",
@@ -54028,27 +56481,163 @@
      "t": "Create the asset",
      "tc": "AS01",
      "node": "aa",
-     "what": "Master record only."
+     "what": "Master record only.",
+     "nje": "Creating the asset master record posts nothing.",
+     "tb": [
+      [
+       "ANLA",
+       [
+        "BUKRS",
+        "ANLN1",
+        "ANLN2",
+        "ANLKL",
+        "TXT50",
+        "KOSTL",
+        "WERKS"
+       ],
+       "The new asset master record."
+      ]
+     ]
     },
     {
      "t": "Acquisition with supplier invoice",
      "tc": "F-90",
      "node": "aa",
      "what": "The asset value date starts depreciation.",
-     "je": 0
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "KOART",
+        "ANLN1",
+        "ANLN2",
+        "RCNTR"
+       ],
+       "One row per entry line, in every ledger the posting reaches."
+      ]
+     ]
     },
     {
      "t": "Depreciation runs (18 months)",
      "node": "aa",
      "what": "Run monthly with the Schedule Asset Accounting Jobs app; one test run first.",
-     "je": 1
+     "je": 1,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "RCNTR",
+        "PRCTR",
+        "SEGMENT",
+        "SGTXT"
+       ],
+       "One row per entry line, in every ledger the posting reaches."
+      ]
+     ]
     },
     {
      "t": "Scrap the asset",
      "tc": "ABAVN",
      "node": "aa",
      "what": "Book value becomes a loss. To sell instead, use F-92.",
-     "je": 2
+     "je": 2,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "KOART",
+        "ANLN1",
+        "ANLN2",
+        "RCNTR"
+       ],
+       "One row per entry line, in every ledger the posting reaches."
+      ]
+     ]
     }
    ],
    "je": [
@@ -54254,7 +56843,10 @@
     "L_AARET",
     "LAACL",
     "IFRS_IAS16",
-    "NPA"
+    "NPA",
+    "Q_ACDOCA",
+    "Q_BKPF",
+    "Q_ANLA"
    ],
    "v": [
     "S/4HANA (all)",
@@ -54279,27 +56871,192 @@
      "tc": "MIGO",
      "node": "mm",
      "what": "Stock in, GR/IR credited.",
-     "je": 0
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "KTOSL",
+        "MATNR",
+        "WERKS",
+        "MSL",
+        "RUNIT",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Journal entry of the goods movement; the material document itself is stored in MATDOC."
+      ]
+     ]
     },
     {
      "t": "Year-end GR/IR reposting",
      "tc": "F.19",
      "node": "close",
      "what": "Open GR/IR balance shown as delivered, not invoiced.",
-     "je": 1
+     "je": 1,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "RCNTR",
+        "PRCTR",
+        "SEGMENT",
+        "SGTXT"
+       ],
+       "One row per entry line, in every ledger the posting reaches."
+      ]
+     ]
     },
     {
      "t": "Automatic reversal on 1 April",
      "node": "close",
      "what": "The reposting reverses on the first day of the next period.",
-     "je": 2
+     "je": 2,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "RCNTR",
+        "PRCTR",
+        "SEGMENT",
+        "SGTXT"
+       ],
+       "One row per entry line, in every ledger the posting reaches."
+      ]
+     ]
     },
     {
      "t": "Invoice arrives",
      "tc": "MIRO",
      "node": "ap",
      "what": "GR/IR cleared, supplier credited.",
-     "je": 3
+     "je": 3,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "KTOSL",
+        "MATNR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Invoice lines; the invoice document itself is the logistics invoice."
+      ]
+     ]
     }
    ],
    "je": [
@@ -54474,7 +57231,9 @@
     "LMMCL",
     "J58",
     "L_P2PPOST",
-    "LAAD2"
+    "LAAD2",
+    "Q_ACDOCA",
+    "Q_BKPF"
    ],
    "v": [
     "S/4HANA (all)",
@@ -54497,21 +57256,141 @@
      "tc": "FBCJ",
      "node": "bank",
      "what": "Receipt from the bank into the cash journal.",
-     "je": 0
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "RCNTR",
+        "PRCTR",
+        "SEGMENT",
+        "SGTXT"
+       ],
+       "Each cash journal entry posts as a journal entry."
+      ]
+     ]
     },
     {
      "t": "Pay the courier",
      "tc": "FBCJ",
      "node": "bank",
      "what": "Cash payment with an expense business transaction.",
-     "je": 1
+     "je": 1,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "RCNTR",
+        "PRCTR",
+        "SEGMENT",
+        "SGTXT"
+       ],
+       "Each cash journal entry posts as a journal entry."
+      ]
+     ]
     },
     {
      "t": "Pay for stationery",
      "tc": "FBCJ",
      "node": "bank",
      "what": "Another payment; the cash journal shows the running balance.",
-     "je": 2
+     "je": 2,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "RCNTR",
+        "PRCTR",
+        "SEGMENT",
+        "SGTXT"
+       ],
+       "Each cash journal entry posts as a journal entry."
+      ]
+     ]
     }
    ],
    "je": [
@@ -54660,7 +57539,9 @@
    ],
    "s": [
     "K_FBCJ",
-    "U_CLS"
+    "U_CLS",
+    "Q_ACDOCA",
+    "Q_BKPF"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)",
@@ -54684,27 +57565,148 @@
      "tc": "FB60",
      "node": "ap",
      "what": "Withholding tax code deducts TDS.",
-     "je": 0
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "PRCTR",
+        "ZUONR"
+       ],
+       "One row per entry line, in every ledger the posting reaches."
+      ]
+     ]
     },
     {
      "t": "Pay the consultant",
      "tc": "F-53",
      "node": "bank",
      "what": "Net amount paid.",
-     "je": 1
+     "je": 1,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "AUGBL",
+        "AUGDT"
+       ],
+       "One row per entry line, in every ledger the posting reaches."
+      ]
+     ]
     },
     {
      "t": "Remittance challan",
      "tc": "J1INCHLN",
      "node": "tax",
      "what": "TDS for the period paid to the government.",
-     "je": 2
+     "je": 2,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "RCNTR",
+        "PRCTR",
+        "SEGMENT",
+        "SGTXT"
+       ],
+       "One row per entry line, in every ledger the posting reaches."
+      ]
+     ]
     },
     {
      "t": "Update the bank challan number",
      "tc": "J1INBANK",
      "node": "tax",
-     "what": "Bank challan details stored for certificates and returns."
+     "what": "Bank challan details stored for certificates and returns.",
+     "nje": "Stores the bank challan details for certificates and returns; nothing posts."
     }
    ],
    "je": [
@@ -54869,7 +57871,9 @@
    "s": [
     "K_WHTIN",
     "K_CHLN",
-    "UAP1"
+    "UAP1",
+    "Q_ACDOCA",
+    "Q_BKPF"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)",
@@ -54893,14 +57897,94 @@
      "tc": "FB70",
      "node": "ar",
      "what": "Tax lines are calculated from the tax code.",
-     "je": 0
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "KOART",
+        "KUNNR",
+        "PRCTR",
+        "ZUONR"
+       ],
+       "One row per entry line, in every ledger the posting reaches."
+      ]
+     ]
     },
     {
      "t": "Customer pays",
      "tc": "F-28",
      "node": "bank",
      "what": "Gross amount received.",
-     "je": 1
+     "je": 1,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "KOART",
+        "KUNNR",
+        "AUGBL",
+        "AUGDT"
+       ],
+       "One row per entry line, in every ledger the posting reaches."
+      ]
+     ]
     }
    ],
    "je": [
@@ -55062,7 +58146,9 @@
     "H_TRMIN",
     "G_FAQ",
     "K_TAXINN",
-    "UAR1"
+    "UAR1",
+    "Q_ACDOCA",
+    "Q_BKPF"
    ],
    "v": [
     "S/4HANA (all)",
@@ -55085,21 +58171,158 @@
      "tc": "FB60",
      "node": "ap",
      "what": "Open item of 10,000.",
-     "je": 0
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "PRCTR",
+        "ZUONR"
+       ],
+       "One row per entry line, in every ledger the posting reaches."
+      ]
+     ]
     },
     {
      "t": "Supplier credit memo",
      "tc": "FB65",
      "node": "ap",
      "what": "Debit item of 2,000, with the invoice as reference.",
-     "je": 1
+     "je": 1,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "PRCTR",
+        "ZUONR"
+       ],
+       "One row per entry line, in every ledger the posting reaches."
+      ]
+     ]
     },
     {
      "t": "Payment run",
      "tc": "F110",
      "node": "bank",
      "what": "Pays 8,000 and clears both items.",
-     "je": 2
+     "je": 2,
+     "tb": [
+      [
+       "REGUH",
+       [
+        "LAUFD",
+        "LAUFI",
+        "XVORL",
+        "ZBUKR",
+        "LIFNR",
+        "RZAWE",
+        "HBKID",
+        "RWBTR",
+        "WAERS",
+        "VBLNR",
+        "ZALDT"
+       ],
+       "One row per payment created by the run (proposal rows have the proposal flag)."
+      ],
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "AUGBL",
+        "AUGDT"
+       ],
+       "One row per entry line, in every ledger the posting reaches."
+      ]
+     ]
     }
    ],
    "je": [
@@ -55237,7 +58460,10 @@
     "UAP1",
     "BBP",
     "LPRUN",
-    "U_CLS"
+    "U_CLS",
+    "Q_ACDOCA",
+    "Q_BKPF",
+    "Q_REGUH"
    ],
    "v": [
     "S/4HANA (all)",
@@ -55261,21 +58487,143 @@
      "tc": "FB50",
      "node": "gl",
      "what": "Expense and accrued liability.",
-     "je": 0
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "RCNTR",
+        "PRCTR",
+        "SEGMENT",
+        "SGTXT"
+       ],
+       "One row per entry line, in every ledger the posting reaches."
+      ]
+     ]
     },
     {
      "t": "Reverse it on 1 April",
      "tc": "FB08",
      "node": "gl",
      "what": "Reversal reason that allows a different posting date.",
-     "je": 1
+     "je": 1,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY",
+        "STBLG",
+        "STJAH"
+       ],
+       "The reversal document gets its own header; the original header points to it."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "RCNTR",
+        "PRCTR",
+        "SEGMENT",
+        "SGTXT"
+       ],
+       "Lines with the signs swapped."
+      ]
+     ]
     },
     {
      "t": "Post the invoice in April",
      "tc": "FB60",
      "node": "ap",
      "what": "April's expense nets to zero after the reversal.",
-     "je": 2
+     "je": 2,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "PRCTR",
+        "ZUONR"
+       ],
+       "One row per entry line, in every ledger the posting reaches."
+      ]
+     ]
     }
    ],
    "je": [
@@ -55421,7 +58769,9 @@
     "IFRS_CF",
     "L_REV",
     "LACR",
-    "UREV"
+    "UREV",
+    "Q_ACDOCA",
+    "Q_BKPF"
    ],
    "v": [
     "S/4HANA (all)",
@@ -55446,7 +58796,50 @@
      "tc": "MR21",
      "node": "inv",
      "what": "New standard price; the stock is revalued.",
-     "je": 0
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "KTOSL",
+        "MATNR",
+        "WERKS",
+        "MSL",
+        "RUNIT",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Revaluation lines for the stock and the price difference."
+      ]
+     ]
     }
    ],
    "je": [
@@ -55532,7 +58925,9 @@
    "s": [
     "LAAD2",
     "LMMCL",
-    "L_IVVAR"
+    "L_IVVAR",
+    "Q_ACDOCA",
+    "Q_BKPF"
    ],
    "v": [
     "S/4HANA (all)",
@@ -56892,23 +60287,66 @@
     {
      "t": "Create the physical inventory document",
      "node": "mm",
-     "what": "Per plant and storage location; optional posting block."
+     "what": "Per plant and storage location; optional posting block.",
+     "nje": "Creating the count document posts nothing."
     },
     {
      "t": "Enter the count",
      "node": "mm",
-     "what": "Count date sets book quantity and period. Zero is entered with the Zero Count flag."
+     "what": "Count date sets book quantity and period. Zero is entered with the Zero Count flag.",
+     "nje": "Entering the count posts nothing until the difference is posted."
     },
     {
      "t": "Check the difference list",
      "node": "mm",
-     "what": "Counted vs book quantity and value; recount if needed."
+     "what": "Counted vs book quantity and value; recount if needed.",
+     "nje": "The difference list is a check; nothing posts."
     },
     {
      "t": "Post the difference",
      "node": "inv",
      "what": "Material and accounting document; tolerances per user group apply.",
-     "je": 0
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "RCNTR",
+        "PRCTR",
+        "SEGMENT",
+        "SGTXT"
+       ],
+       "One row per entry line, in every ledger the posting reaches."
+      ]
+     ]
     }
    ],
    "je": [
@@ -57020,7 +60458,9 @@
    ],
    "s": [
     "L_PI",
-    "L_PIDIFF"
+    "L_PIDIFF",
+    "Q_ACDOCA",
+    "Q_BKPF"
    ],
    "v": [
     "S/4HANA (all)",
@@ -59185,19 +62625,100 @@
     {
      "t": "Check the cash position",
      "node": "trm",
-     "what": "Cash Flow Analyzer, liquidity forecast."
+     "what": "Cash Flow Analyzer, liquidity forecast.",
+     "nje": "Checking the cash position is analysis only."
     },
     {
      "t": "Create the deposit",
      "node": "trm",
      "what": "Create Fixed Term Deposit.",
-     "je": 0
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "RCNTR",
+        "PRCTR",
+        "SEGMENT",
+        "SGTXT"
+       ],
+       "One row per entry line, in every ledger the posting reaches."
+      ]
+     ]
     },
     {
      "t": "Maturity",
      "node": "trm",
      "what": "Principal and interest come back.",
-     "je": 1
+     "je": 1,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "RCNTR",
+        "PRCTR",
+        "SEGMENT",
+        "SGTXT"
+       ],
+       "One row per entry line, in every ledger the posting reaches."
+      ]
+     ]
     }
    ],
    "je": [
@@ -59324,7 +62845,9 @@
    ],
    "s": [
     "L_MMKT",
-    "L_CFA"
+    "L_CFA",
+    "Q_ACDOCA",
+    "Q_BKPF"
    ],
    "v": [
     "S/4HANA (all)",
@@ -59345,18 +62868,60 @@
     {
      "t": "Release company data",
      "node": "grp",
-     "what": "Data Monitor."
+     "what": "Data Monitor.",
+     "nje": "Releasing company data for consolidation posts nothing in the companies."
     },
     {
      "t": "Match intercompany",
      "node": "grp",
-     "what": "A's receivable vs B's payable; A's revenue vs B's expense."
+     "what": "A's receivable vs B's payable; A's revenue vs B's expense.",
+     "nje": "Matching shows differences; the elimination entry comes in the next step."
     },
     {
      "t": "Eliminate",
      "node": "grp",
      "what": "Consolidation Monitor.",
-     "je": 0
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "RCNTR",
+        "PRCTR",
+        "SEGMENT",
+        "SGTXT"
+       ],
+       "One row per entry line, in every ledger the posting reaches."
+      ]
+     ]
     }
    ],
    "je": [
@@ -59444,7 +63009,9 @@
    "s": [
     "L_GRPROC",
     "L_GRELIM",
-    "IFRS_10"
+    "IFRS_10",
+    "Q_ACDOCA",
+    "Q_BKPF"
    ],
    "v": [
     "S/4HANA (all)",
@@ -59952,14 +63519,111 @@
      "tc": "FB60",
      "node": "ap",
      "what": "Input tax lines come from the tax code; the G/L accounts come from business-place-wise account determination.",
-     "je": 0
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "PRCTR",
+        "ZUONR"
+       ],
+       "One row per entry line, in every ledger the posting reaches."
+      ]
+     ]
     },
     {
      "t": "Pay the supplier",
      "tc": "F110",
      "node": "bank",
      "what": "Payment run clears the open item.",
-     "je": 1
+     "je": 1,
+     "tb": [
+      [
+       "REGUH",
+       [
+        "LAUFD",
+        "LAUFI",
+        "XVORL",
+        "ZBUKR",
+        "LIFNR",
+        "RZAWE",
+        "HBKID",
+        "RWBTR",
+        "WAERS",
+        "VBLNR",
+        "ZALDT"
+       ],
+       "One row per payment created by the run (proposal rows have the proposal flag)."
+      ],
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "AUGBL",
+        "AUGDT"
+       ],
+       "One row per entry line, in every ledger the posting reaches."
+      ]
+     ]
     }
    ],
    "je": [
@@ -60121,7 +63785,10 @@
     "K_3653105",
     "K_2420891",
     "K_2877942",
-    "G_FAQ"
+    "G_FAQ",
+    "Q_ACDOCA",
+    "Q_BKPF",
+    "Q_REGUH"
    ],
    "v": [
     "S/4HANA (all)",
@@ -60144,28 +63811,149 @@
      "t": "Create the loan deal",
      "tc": "FTR_CREATE",
      "node": "trm",
-     "what": "Create Financial Transaction: product type, partner, amount, dates and interest condition."
+     "what": "Create Financial Transaction: product type, partner, amount, dates and interest condition.",
+     "nje": "Creating the deal records the contract; the drawdown posts later."
     },
     {
      "t": "Post the drawdown",
      "tc": "TBB1",
      "node": "trm",
      "what": "Post Flows posts the principal flow (SAP example flow type 1105 principal increase).",
-     "je": 0
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "RCNTR",
+        "PRCTR",
+        "SEGMENT",
+        "SGTXT"
+       ],
+       "One row per entry line, in every ledger the posting reaches."
+      ]
+     ]
     },
     {
      "t": "Interest at maturity",
      "tc": "TBB1",
      "node": "trm",
      "what": "Nominal interest flow (SAP example 1200).",
-     "je": 1
+     "je": 1,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "RCNTR",
+        "PRCTR",
+        "SEGMENT",
+        "SGTXT"
+       ],
+       "One row per entry line, in every ledger the posting reaches."
+      ]
+     ]
     },
     {
      "t": "Repay the loan",
      "tc": "TBB1",
      "node": "trm",
      "what": "Final repayment flow (SAP example 1120).",
-     "je": 2
+     "je": 2,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "RCNTR",
+        "PRCTR",
+        "SEGMENT",
+        "SGTXT"
+       ],
+       "One row per entry line, in every ledger the posting reaches."
+      ]
+     ]
     }
    ],
    "je": [
@@ -60323,7 +64111,9 @@
     "K_3694927",
     "H_TMLINK",
     "FAL",
-    "X_VTB"
+    "X_VTB",
+    "Q_ACDOCA",
+    "Q_BKPF"
    ],
    "v": [
     "S/4HANA (all)",
@@ -64515,6 +68305,722 @@
     "SAP BTP (cloud)",
     "S/4HANA Cloud"
    ]
+  },
+  {
+   "id": "jever",
+   "node": "gl",
+   "level": "Core",
+   "cur": "INR",
+   "title": "A journal entry that needs a second person's verification",
+   "situation": "A general ledger accountant enters a journal entry; company policy says another person must verify it before it posts.",
+   "steps": [
+    {
+     "t": "Submit the entry for verification",
+     "node": "gl",
+     "what": "Verify General Journal Entries for Requester (F2547): status Submitted.",
+     "nje": "Submitted entries wait for verification; nothing reaches the ledger yet."
+    },
+    {
+     "t": "Verifier approves and posts",
+     "node": "gl",
+     "what": "Verify Journal Entries in General Ledger for Processor (F2728). The requester cannot verify their own entry.",
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "RCNTR",
+        "PRCTR",
+        "SEGMENT",
+        "SGTXT"
+       ],
+       "One row per entry line, in every ledger the posting reaches."
+      ]
+     ]
+    },
+    {
+     "t": "Display the posted journal entry",
+     "tc": "FB03",
+     "node": "gl",
+     "what": "Status Posted.",
+     "nje": "Displaying posts nothing.",
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Read: header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "RCNTR",
+        "PRCTR",
+        "SEGMENT",
+        "SGTXT"
+       ],
+       "Read: lines."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Posted after verification (office rent paid from the bank)",
+     "lines": [
+      [
+       "Rent expense (cost center)",
+       50000,
+       0
+      ],
+      [
+       "Bank",
+       0,
+       50000
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "Status",
+     "Initial, Submitted, then Posted (or Rejected for rework)."
+    ],
+    [
+     "GL",
+     "Only the verified entry reaches ACDOCA."
+    ]
+   ],
+   "errors": [
+    [
+     "The requester cannot approve",
+     "By design: the four-eyes principle excludes the person who entered it."
+    ],
+    [
+     "Entry shows Failed",
+     "The requester edits and resubmits it."
+    ]
+   ],
+   "interview": [
+    [
+     "Why can't the person who entered a journal entry verify it?",
+     "Journal entry verification follows the four-eyes principle: the requester is excluded from the verify step."
+    ]
+   ],
+   "s": [
+    "X_JEV",
+    "LUJ",
+    "Q_ACDOCA",
+    "Q_BKPF"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "Verification changes nothing in the entry; it only holds the posting until it is approved.",
+    "inputs": [
+     {
+      "k": "a",
+      "l": "Rent amount",
+      "v": 50000
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Posted after verification",
+      "lines": [
+       [
+        "Rent expense (cost center)",
+        "a",
+        ""
+       ],
+       [
+        "Bank",
+        "",
+        "a"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "ersset",
+   "node": "ap",
+   "nodes": [
+    "mm"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "Supplier never sends an invoice: evaluated receipt settlement",
+   "situation": "The company and a supplier agree on ERS: no paper invoice; the system creates it from the goods receipt at the PO price and tax.",
+   "steps": [
+    {
+     "t": "Goods receipt for the PO",
+     "tc": "MIGO",
+     "node": "mm",
+     "what": "10 units at 1,000 received.",
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "KTOSL",
+        "MATNR",
+        "WERKS",
+        "MSL",
+        "RUNIT",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Journal entry of the goods movement; the material document itself is stored in MATDOC."
+      ]
+     ]
+    },
+    {
+     "t": "Run evaluated receipt settlement",
+     "tc": "MRRL",
+     "node": "ap",
+     "what": "Selects the unsettled goods receipt and creates the invoice (a credit memo from the supplier's view).",
+     "je": 1,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "RCNTR",
+        "PRCTR",
+        "SEGMENT",
+        "SGTXT"
+       ],
+       "One row per entry line, in every ledger the posting reaches."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Goods receipt",
+     "lines": [
+      [
+       "Stock (BSX)",
+       10000,
+       0
+      ],
+      [
+       "GR/IR clearing (WRX)",
+       0,
+       10000
+      ]
+     ]
+    },
+    {
+     "when": "ERS invoice (input tax 18% from the PO item)",
+     "lines": [
+      [
+       "GR/IR clearing",
+       10000,
+       0
+      ],
+      [
+       "Input tax",
+       1800,
+       0
+      ],
+      [
+       "Supplier",
+       0,
+       11800
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "Subledger",
+     "Open item on the supplier, due by the PO header's payment terms."
+    ],
+    [
+     "GL",
+     "GR/IR cleared."
+    ]
+   ],
+   "errors": [
+    [
+     "No invoice created",
+     "The PO item is not set up for ERS or the receipt was already settled."
+    ]
+   ],
+   "interview": [
+    [
+     "Where does ERS take the price, tax and payment terms from?",
+     "Price and tax data from the PO item, payment terms from the PO header, quantity from unsettled goods receipts."
+    ]
+   ],
+   "s": [
+    "X_ERS",
+    "L_P2PPOST",
+    "Q_ACDOCA",
+    "Q_BKPF"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "Tax comes from the tax code on the PO item.",
+    "inputs": [
+     {
+      "k": "q",
+      "l": "Quantity",
+      "v": 10
+     },
+     {
+      "k": "p",
+      "l": "PO price per unit",
+      "v": 1000
+     },
+     {
+      "k": "t",
+      "l": "Input tax rate %",
+      "v": 18
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Goods receipt",
+      "lines": [
+       [
+        "Stock (BSX)",
+        "q*p",
+        ""
+       ],
+       [
+        "GR/IR clearing (WRX)",
+        "",
+        "q*p"
+       ]
+      ]
+     },
+     {
+      "when": "ERS invoice (MRRL)",
+      "lines": [
+       [
+        "GR/IR clearing",
+        "q*p",
+        ""
+       ],
+       [
+        "Input tax",
+        "q*p*t/100",
+        ""
+       ],
+       [
+        "Supplier",
+        "",
+        "q*p*(1+t/100)"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mirocancel",
+   "node": "ap",
+   "nodes": [
+    "mm"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "Wrong supplier invoice cancelled and entered again",
+   "situation": "An invoice was posted with the wrong amount; it is cancelled with MR8M so the PO can be invoiced again.",
+   "steps": [
+    {
+     "t": "Invoice posted",
+     "tc": "MIRO",
+     "node": "ap",
+     "what": "Matched to the goods receipt.",
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "KTOSL",
+        "MATNR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Invoice lines; the invoice document itself is the logistics invoice."
+      ]
+     ]
+    },
+    {
+     "t": "Cancel the invoice",
+     "tc": "MR8M",
+     "node": "ap",
+     "what": "Reversal invoice document; the PO history shows the cancellation.",
+     "je": 1,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "KTOSL",
+        "MATNR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Reversal lines mirror the cancelled invoice."
+      ]
+     ]
+    },
+    {
+     "t": "Enter the correct invoice",
+     "tc": "MIRO",
+     "node": "ap",
+     "what": "The PO is open for invoicing again.",
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "KTOSL",
+        "MATNR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Invoice lines; the invoice document itself is the logistics invoice."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Invoice",
+     "lines": [
+      [
+       "GR/IR clearing",
+       1000,
+       0
+      ],
+      [
+       "Input tax",
+       180,
+       0
+      ],
+      [
+       "Supplier",
+       0,
+       1180
+      ]
+     ]
+    },
+    {
+     "when": "Cancellation (MR8M)",
+     "lines": [
+      [
+       "Supplier",
+       1180,
+       0
+      ],
+      [
+       "GR/IR clearing",
+       0,
+       1000
+      ],
+      [
+       "Input tax",
+       0,
+       180
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "Document",
+     "Reversal invoice and its accounting document."
+    ],
+    [
+     "Status",
+     "PO history: invoice, cancellation, new invoice."
+    ]
+   ],
+   "errors": [
+    [
+     "Cancellation blocked",
+     "The invoice was already paid: reset the clearing first."
+    ]
+   ],
+   "interview": [
+    [
+     "How do you correct a posted logistics invoice?",
+     "Cancel it with MR8M, which posts a reversal invoice and reopens the PO for invoicing, then enter it again."
+    ]
+   ],
+   "s": [
+    "L_P2PPOST",
+    "LMIRO",
+    "Q_ACDOCA",
+    "Q_BKPF"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "The cancellation document mirrors the invoice line by line.",
+    "inputs": [
+     {
+      "k": "n",
+      "l": "Invoice net amount",
+      "v": 1000
+     },
+     {
+      "k": "t",
+      "l": "Input tax rate %",
+      "v": 18
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Invoice (MIRO)",
+      "lines": [
+       [
+        "GR/IR clearing",
+        "n",
+        ""
+       ],
+       [
+        "Input tax",
+        "n*t/100",
+        ""
+       ],
+       [
+        "Supplier",
+        "",
+        "n*(1+t/100)"
+       ]
+      ]
+     },
+     {
+      "when": "Cancellation (MR8M)",
+      "lines": [
+       [
+        "Supplier",
+        "n*(1+t/100)",
+        ""
+       ],
+       [
+        "GR/IR clearing",
+        "",
+        "n"
+       ],
+       [
+        "Input tax",
+        "",
+        "n*t/100"
+       ]
+      ]
+     }
+    ]
+   }
   }
  ],
  "catalog": {
@@ -144133,6 +148639,693 @@
    "s": [
     "K_WHTIN",
     "BBP"
+   ]
+  }
+ },
+ "tables": {
+  "ACDOCA": {
+   "t": "Universal journal: one row per journal entry line, shared by the general ledger, Controlling, Asset Accounting and the Material Ledger.",
+   "key": [
+    "RCLNT",
+    "RLDNR",
+    "RBUKRS",
+    "GJAHR",
+    "BELNR",
+    "DOCLN"
+   ],
+   "f": [
+    [
+     "RCLNT",
+     "Client"
+    ],
+    [
+     "RLDNR",
+     "Ledger (for example 0L)"
+    ],
+    [
+     "RBUKRS",
+     "Company code"
+    ],
+    [
+     "GJAHR",
+     "Fiscal year"
+    ],
+    [
+     "BELNR",
+     "Accounting document number"
+    ],
+    [
+     "DOCLN",
+     "Line item number (6 digits)"
+    ],
+    [
+     "POPER",
+     "Posting period"
+    ],
+    [
+     "BUDAT",
+     "Posting date"
+    ],
+    [
+     "BLART",
+     "Document type"
+    ],
+    [
+     "RACCT",
+     "G/L account"
+    ],
+    [
+     "DRCRK",
+     "Debit/credit indicator"
+    ],
+    [
+     "TSL",
+     "Amount in transaction currency"
+    ],
+    [
+     "RTCUR",
+     "Transaction currency"
+    ],
+    [
+     "HSL",
+     "Amount in company code (local) currency"
+    ],
+    [
+     "RHCUR",
+     "Local currency"
+    ],
+    [
+     "KSL",
+     "Amount in controlling area currency"
+    ],
+    [
+     "OSL",
+     "Amount in second local currency"
+    ],
+    [
+     "KOART",
+     "Account type (S G/L, K supplier, D customer, A asset, M material)"
+    ],
+    [
+     "LIFNR",
+     "Supplier"
+    ],
+    [
+     "KUNNR",
+     "Customer"
+    ],
+    [
+     "MATNR",
+     "Material"
+    ],
+    [
+     "WERKS",
+     "Plant"
+    ],
+    [
+     "MSL",
+     "Quantity"
+    ],
+    [
+     "RUNIT",
+     "Base unit of measure"
+    ],
+    [
+     "RCNTR",
+     "Cost center"
+    ],
+    [
+     "PRCTR",
+     "Profit center"
+    ],
+    [
+     "SEGMENT",
+     "Segment"
+    ],
+    [
+     "RFAREA",
+     "Functional area"
+    ],
+    [
+     "AUFNR",
+     "Order"
+    ],
+    [
+     "PS_PSP_PNR",
+     "WBS element"
+    ],
+    [
+     "KSTAR",
+     "Cost element"
+    ],
+    [
+     "KTOSL",
+     "Transaction key (automatic account determination, for example BSX, WRX)"
+    ],
+    [
+     "ANLN1",
+     "Main asset number"
+    ],
+    [
+     "ANLN2",
+     "Asset sub-number"
+    ],
+    [
+     "AUGBL",
+     "Clearing document"
+    ],
+    [
+     "AUGDT",
+     "Clearing date"
+    ],
+    [
+     "AWTYP",
+     "Reference transaction (source document type)"
+    ],
+    [
+     "AWREF",
+     "Reference document number"
+    ],
+    [
+     "ZUONR",
+     "Assignment"
+    ],
+    [
+     "SGTXT",
+     "Item text"
+    ],
+    [
+     "USNAM",
+     "User"
+    ]
+   ],
+   "s": [
+    "Q_ACDOCA",
+    "LUJ"
+   ],
+   "note": "Replaces the separate line-item tables of ECC (for example FAGLFLEXA, COEP, ANEP)."
+  },
+  "BKPF": {
+   "t": "Accounting document header: one row per journal entry, with dates, type, currency and the link to the source document.",
+   "key": [
+    "MANDT",
+    "BUKRS",
+    "BELNR",
+    "GJAHR"
+   ],
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "BUKRS",
+     "Company code"
+    ],
+    [
+     "BELNR",
+     "Accounting document number"
+    ],
+    [
+     "GJAHR",
+     "Fiscal year"
+    ],
+    [
+     "BLART",
+     "Document type"
+    ],
+    [
+     "BLDAT",
+     "Document date"
+    ],
+    [
+     "BUDAT",
+     "Posting date"
+    ],
+    [
+     "MONAT",
+     "Fiscal period"
+    ],
+    [
+     "WAERS",
+     "Currency"
+    ],
+    [
+     "KURSF",
+     "Exchange rate"
+    ],
+    [
+     "XBLNR",
+     "Reference (for example the supplier invoice number)"
+    ],
+    [
+     "TCODE",
+     "Transaction code used"
+    ],
+    [
+     "USNAM",
+     "User"
+    ],
+    [
+     "CPUDT",
+     "Entry date"
+    ],
+    [
+     "AWTYP",
+     "Reference transaction"
+    ],
+    [
+     "AWKEY",
+     "Reference key (source document)"
+    ],
+    [
+     "STBLG",
+     "Reversal document number"
+    ],
+    [
+     "STJAH",
+     "Reversal fiscal year"
+    ],
+    [
+     "BSTAT",
+     "Document status (for example parked)"
+    ],
+    [
+     "PPNAM",
+     "User who parked the document"
+    ],
+    [
+     "LDGRP",
+     "Ledger group"
+    ]
+   ],
+   "s": [
+    "Q_BKPF"
+   ]
+  },
+  "REGUH": {
+   "t": "Payment run settlement data: one row per payment the payment program (F110) creates.",
+   "key": [
+    "MANDT",
+    "LAUFD",
+    "LAUFI",
+    "XVORL",
+    "ZBUKR",
+    "LIFNR",
+    "KUNNR",
+    "EMPFG"
+   ],
+   "f": [
+    [
+     "LAUFD",
+     "Run date"
+    ],
+    [
+     "LAUFI",
+     "Run identification"
+    ],
+    [
+     "XVORL",
+     "Proposal run only"
+    ],
+    [
+     "ZBUKR",
+     "Paying company code"
+    ],
+    [
+     "LIFNR",
+     "Supplier"
+    ],
+    [
+     "KUNNR",
+     "Customer"
+    ],
+    [
+     "EMPFG",
+     "Payee code"
+    ],
+    [
+     "RZAWE",
+     "Payment method"
+    ],
+    [
+     "HBKID",
+     "House bank"
+    ],
+    [
+     "HKTID",
+     "House bank account"
+    ],
+    [
+     "RWBTR",
+     "Payment amount"
+    ],
+    [
+     "WAERS",
+     "Payment currency"
+    ],
+    [
+     "VBLNR",
+     "Payment document number"
+    ],
+    [
+     "ZALDT",
+     "Payment date"
+    ],
+    [
+     "UIBAN",
+     "Payee IBAN"
+    ],
+    [
+     "ZNME1",
+     "Payee name"
+    ]
+   ],
+   "s": [
+    "Q_REGUH"
+   ]
+  },
+  "ANLA": {
+   "t": "Asset master: one row per asset and sub-number per company code. Asset postings themselves go to ACDOCA.",
+   "key": [
+    "MANDT",
+    "BUKRS",
+    "ANLN1",
+    "ANLN2"
+   ],
+   "f": [
+    [
+     "BUKRS",
+     "Company code"
+    ],
+    [
+     "ANLN1",
+     "Main asset number"
+    ],
+    [
+     "ANLN2",
+     "Asset sub-number"
+    ],
+    [
+     "ANLKL",
+     "Asset class"
+    ],
+    [
+     "TXT50",
+     "Description"
+    ],
+    [
+     "AKTIV",
+     "Capitalization date"
+    ],
+    [
+     "ZUGDT",
+     "First acquisition date"
+    ],
+    [
+     "DEAKT",
+     "Deactivation date"
+    ],
+    [
+     "ABGDT",
+     "Last retirement date"
+    ],
+    [
+     "KOSTL",
+     "Cost center"
+    ],
+    [
+     "WERKS",
+     "Plant"
+    ],
+    [
+     "INVNR",
+     "Inventory number"
+    ],
+    [
+     "LIFNR",
+     "Supplier of the asset"
+    ]
+   ],
+   "s": [
+    "Q_ANLA",
+    "BNAA"
+   ]
+  },
+  "LFB1": {
+   "t": "Supplier data per company code (maintained through the business partner): reconciliation account, payment terms and methods.",
+   "key": [
+    "MANDT",
+    "LIFNR",
+    "BUKRS"
+   ],
+   "f": [
+    [
+     "LIFNR",
+     "Supplier"
+    ],
+    [
+     "BUKRS",
+     "Company code"
+    ],
+    [
+     "AKONT",
+     "Reconciliation account"
+    ],
+    [
+     "ZTERM",
+     "Payment terms"
+    ],
+    [
+     "ZWELS",
+     "Allowed payment methods"
+    ],
+    [
+     "HBKID",
+     "House bank"
+    ],
+    [
+     "REPRF",
+     "Check double invoices"
+    ],
+    [
+     "SPERR",
+     "Posting block"
+    ],
+    [
+     "XVERR",
+     "Clearing with customer"
+    ],
+    [
+     "TOGRU",
+     "Tolerance group"
+    ]
+   ],
+   "s": [
+    "Q_LFB1",
+    "LBPM"
+   ]
+  },
+  "KNB1": {
+   "t": "Customer data per company code (maintained through the business partner): reconciliation account, payment terms.",
+   "key": [
+    "MANDT",
+    "KUNNR",
+    "BUKRS"
+   ],
+   "f": [
+    [
+     "KUNNR",
+     "Customer"
+    ],
+    [
+     "BUKRS",
+     "Company code"
+    ],
+    [
+     "AKONT",
+     "Reconciliation account"
+    ],
+    [
+     "ZTERM",
+     "Payment terms"
+    ],
+    [
+     "ZWELS",
+     "Allowed payment methods"
+    ],
+    [
+     "BUSAB",
+     "Accounting clerk"
+    ],
+    [
+     "SPERR",
+     "Posting block"
+    ],
+    [
+     "XVERR",
+     "Clearing with supplier"
+    ],
+    [
+     "TOGRU",
+     "Tolerance group"
+    ]
+   ],
+   "s": [
+    "Q_KNB1",
+    "LBPM"
+   ]
+  },
+  "SKB1": {
+   "t": "G/L account data per company code: currency, open item management, field status group, tax category, reconciliation type.",
+   "key": [
+    "MANDT",
+    "BUKRS",
+    "SAKNR"
+   ],
+   "f": [
+    [
+     "BUKRS",
+     "Company code"
+    ],
+    [
+     "SAKNR",
+     "G/L account"
+    ],
+    [
+     "WAERS",
+     "Account currency"
+    ],
+    [
+     "XOPVW",
+     "Open item management"
+    ],
+    [
+     "XKRES",
+     "Line item display"
+    ],
+    [
+     "FSTAG",
+     "Field status group"
+    ],
+    [
+     "MWSKZ",
+     "Tax category"
+    ],
+    [
+     "MITKZ",
+     "Reconciliation account for account type"
+    ],
+    [
+     "XINTB",
+     "Post automatically only"
+    ],
+    [
+     "XSPEB",
+     "Blocked for posting"
+    ],
+    [
+     "ZUAWA",
+     "Sort key"
+    ]
+   ],
+   "s": [
+    "Q_SKB1"
+   ]
+  },
+  "EKKO": {
+   "t": "Purchasing document header: one row per purchase order or contract.",
+   "key": [
+    "EBELN"
+   ],
+   "f": [
+    [
+     "EBELN",
+     "Purchasing document number"
+    ],
+    [
+     "BUKRS",
+     "Company code"
+    ],
+    [
+     "BSART",
+     "Document type"
+    ],
+    [
+     "BEDAT",
+     "Document date"
+    ],
+    [
+     "EKORG",
+     "Purchasing organization"
+    ],
+    [
+     "EKGRP",
+     "Purchasing group"
+    ],
+    [
+     "FRGZU",
+     "Release state"
+    ],
+    [
+     "FRGSX",
+     "Release strategy"
+    ]
+   ],
+   "s": [
+    "Q_EKKO"
+   ]
+  },
+  "EKPO": {
+   "t": "Purchasing document item: one row per PO item.",
+   "key": [
+    "EBELN",
+    "EBELP"
+   ],
+   "f": [
+    [
+     "EBELN",
+     "Purchasing document number"
+    ],
+    [
+     "EBELP",
+     "Item"
+    ],
+    [
+     "MATNR",
+     "Material"
+    ],
+    [
+     "MATKL",
+     "Material group"
+    ],
+    [
+     "MEINS",
+     "Order unit"
+    ],
+    [
+     "KNTTP",
+     "Account assignment category"
+    ],
+    [
+     "KOSTL",
+     "Cost center"
+    ],
+    [
+     "LGORT",
+     "Storage location"
+    ],
+    [
+     "EINDT",
+     "Delivery date"
+    ],
+    [
+     "ELIKZ",
+     "Delivery completed"
+    ]
+   ],
+   "s": [
+    "Q_EKPO"
    ]
   }
  }

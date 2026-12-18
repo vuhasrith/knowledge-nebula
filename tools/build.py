@@ -215,6 +215,28 @@ def content_checks(data):
         need(f"old code {old_code}", m.get("s"))
     for q, w in (data.get("ivwhy") or {}).items():
         need(f"interview 'Why' for '{q[:40]}'", ["RVW"] if isinstance(w, str) else w.get("s"))
+    tables = data.get("tables") or {}
+    for tn, tb in tables.items():
+        need(f"table {tn}", tb.get("s"))
+    def tbl_ok(name, rows, fi):
+        for r in rows or []:
+            if r[0] not in tables:
+                errors.append(f"{name}: table {r[0]} is not in the table dictionary")
+                continue
+            known = {f[0] for f in tables[r[0]]["f"]}
+            for f in r[fi]:
+                if f not in known:
+                    errors.append(f"{name}: field {r[0]}-{f} is not listed for that table")
+    for n in data["nodes"]:
+        b = (n.get("topic") or {}).get("build") or {}
+        for part in ("r", "abap", "btp"):
+            for row in b.get(part, []):
+                need(f"{n['id']} build '{row[1][:40] if part == 'r' else row[0][:40]}'", row[3] if part == "r" else row[2])
+    for code, c in cards.items():
+        tbl_ok(f"card {code}", c.get("tb"), 2)
+    for sc in data.get("scenarios", []):
+        for st in sc.get("steps", []):
+            tbl_ok(f"scenario {sc.get('id')} step '{st.get('t')}'", st.get("tb"), 1)
     for code, c in cards.items():
         for part in CARD_PARTS:
             if not c.get(part):

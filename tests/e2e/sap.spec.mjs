@@ -106,3 +106,24 @@ test('page data is packed (gzip + base64) and unpacks', async ({ page }) => {
   await open(page);
   await expect(page.locator('#ver')).toContainText(KG.meta.guideVersion);
 });
+
+test('10.0: card tables with field names, step trail and Build & extend tab', async ({ page }) => {
+  await open(page);
+  await page.click('#tixbtn'); await page.fill('#tixq', 'FB50');
+  await page.locator('#tixl button.tc[data-tc="FB50"]').click();
+  const card = page.locator('#tcdbody');
+  await expect(card).toContainText('Where the data goes');
+  await expect(card).toContainText('ACDOCA'); await expect(card).toContainText('RBUKRS');
+  await page.keyboard.press('Escape');
+  await page.goto('about:blank'); await open(page, '#topic-fi'); await page.waitForSelector('[data-tab=b]');
+  await page.click('[data-tab=b]');
+  const body = page.locator('.rcf');
+  await expect(body).toBeVisible();
+  for (const l of ['R', 'I', 'C', 'E', 'F', 'W']) await expect(body.locator('.rl', { hasText: new RegExp('^' + l + '$') }).first()).toBeVisible();
+  await page.goto('about:blank'); await open(page, '#topic-ap'); await page.waitForSelector('[data-tab=s]');
+  await page.click('[data-tab=s]');
+  const el = page.locator('#scn-mirocancel');
+  if (!(await el.evaluate((e) => e.open))) await el.locator('summary').first().click();
+  await expect(el.locator('.trail').first()).toContainText('Accounting entry');
+  await expect(el).toContainText('Where the data is stored');
+});

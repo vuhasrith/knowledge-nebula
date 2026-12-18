@@ -2,6 +2,15 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 10.0.0 (2026-12-18)
+
+- Plan 10, Finance pilot: a table dictionary with technical field names (ACDOCA, BKPF, REGUH, ANLA, LFB1, KNB1, SKB1, EKKO, EKPO).
+- Finance T-code cards show where the data goes: tables and fields written or read.
+- Every Finance scenario step now shows its accounting entry or why there is none, and the tables and fields it writes (58 of 69 steps with tables).
+- New Build & extend tab on Financial Accounting: RICEFW examples, ABAP (released CDS view I_JournalEntryItem, clean core) and SAP BTP.
+- 3 new Finance scenarios (journal entry verification, evaluated receipt settlement, invoice cancellation) and 8 new cards (FB03, FBL3N, F-02, F-04, FV50, FBV2, FBV3, FB09).
+- Field names come from a third-party table reference (tier 4) because SAP's own pages rarely list them; each shows its source.
+
 ## 9.22.0 (2026-12-17)
 
 - People: performance form route maps, step types and rating scales; recruiting applicant status sets and rules.

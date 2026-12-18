@@ -371,3 +371,12 @@ body.v3 #stage{background:#0b1424}
 .ivtype{width:100%;box-sizing:border-box;font:inherit;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);margin:6px 0 4px;resize:vertical}
 .ivyou{background:var(--soft);border-radius:10px;padding:8px 12px;margin:8px 0;white-space:pre-wrap}.ivyou b{display:block;font-size:12px;color:var(--mute)}
 .ivpts{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:10px 0}.ivpts legend{font-size:13px;font-weight:700;padding:0 4px}.ivpts label{display:flex;gap:8px;align-items:flex-start;padding:3px 0}
+/* 10.0: tables, step trail, build tab */
+.tbl{border:1px solid var(--line,#2a3446);border-radius:8px;padding:6px 8px;margin:6px 0;background:rgba(127,127,127,.05)}
+.tbh{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.tbh code{font-weight:700}
+.tbn{margin:2px 0 4px;font-size:.92em;opacity:.85}
+ul.fld{list-style:none;margin:4px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:2px 12px}
+ul.fld li{font-size:.9em;overflow-wrap:anywhere}ul.fld code{margin-right:6px}ul.fld i{font-size:.8em;opacity:.7}
+.trail{margin:6px 0 2px;padding-left:8px;border-left:3px solid var(--cc,#6aa1ff)}.trail>b{display:block;font-size:.85em;text-transform:uppercase;letter-spacing:.03em;opacity:.8}
+.trail.nje{opacity:.9}.trail.nje>b{display:inline}
+.rcf .rl{display:inline-block;width:1.6em;height:1.6em;line-height:1.6em;text-align:center;border-radius:50%;background:var(--cc,#6aa1ff);color:#fff;margin-right:6px;font-weight:700}
