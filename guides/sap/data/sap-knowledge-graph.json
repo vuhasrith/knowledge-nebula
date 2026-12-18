@@ -1,8 +1,16 @@
 {
  "meta": {
-  "guideVersion": "10.15.0",
+  "guideVersion": "10.16.0",
   "lastUpdated": "2026-12-18",
   "changelog": [
+   {
+    "version": "10.16.0",
+    "date": "2026-12-18",
+    "changes": [
+     "51 new Materials Management and Sales T-code cards: ME14, ME15, ME1W, ME04, ME06, ME3N, ME35K, ME32L, ME33L, MI02, MI03, MI05, MI06, MI11, MI31, MI32, MI33, MI34, MI37, MICN, MIBC, MMPV, MMRV, MB21, MB22, MB23, MB24, MB53, MB59, MB5L, MBLB, MM04, MM19, MIR5, VA11, VA13, VA15, VA22, VA45, V.01, V.14, V.15, VL06F, VL31N, VL33N, VK31, VK32, VK33, VF21, VF23, VF26.",
+     "Covers physical inventory (batch creation, blocking, freezing, recounts, cycle counting), info records, source lists, outline agreements, MM period control, reservations, stock displays, inquiries, sales lists, condition maintenance and invoice lists."
+    ]
+   },
    {
     "version": "10.15.0",
     "date": "2026-12-18",
@@ -1019,7 +1027,7 @@
    "SAP changes quickly. Always check against SAP Help and the SAP Notes for your release before configuring a real system. Tax rates and legal rules (for example India GST) change by notification, so check the official government source too.",
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
-  "contentVersion": "8.15.0",
+  "contentVersion": "8.16.0",
   "appVersion": "10.0.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
@@ -18335,6 +18343,294 @@
        "X_IVBLK",
        "H_FAL"
       ]
+     ],
+     [
+      "Changes to purchasing info records",
+      "ME14",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "L_INFO",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Flag purchasing info record for deletion",
+      "ME15",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "L_INFO",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Info records by material group",
+      "ME1W",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "L_INFO",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Changes to source list",
+      "ME04",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "L_SL",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Analyze source list",
+      "ME06",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "L_SL",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Outline agreements by document number",
+      "ME3N",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "L_CONTR",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Release purchase contract",
+      "ME35K",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "L_CONTR",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Change scheduling agreement",
+      "ME32L",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "L_CONTR",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Display scheduling agreement",
+      "ME33L",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "L_CONTR",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Change physical inventory document",
+      "MI02",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "L_PI",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Display physical inventory document",
+      "MI03",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "L_PI",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Change physical inventory count",
+      "MI05",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "L_PI",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Display physical inventory count",
+      "MI06",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "L_PI",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Request physical inventory recount",
+      "MI11",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "L_PI",
+       "L_PIDIFF",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Create PI documents in batch (regular stock)",
+      "MI31",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "L_PI",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Block material for physical inventory",
+      "MI32",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "L_PI",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Freeze book inventory balance",
+      "MI33",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "L_PI",
+       "H_FRZ",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Enter physical inventory count (batch)",
+      "MI34",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "L_PI",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Post inventory differences (batch)",
+      "MI37",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "L_PI",
+       "L_PIDIFF",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Create PI documents for cycle counting",
+      "MICN",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "L_PI",
+       "H_FAL"
+      ]
+     ],
+     [
+      "ABC analysis for cycle counting",
+      "MIBC",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "L_PI",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Display material change documents",
+      "MM04",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "Display material at key date",
+      "MM19",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "Display supplier invoice documents (list)",
+      "MIR5",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "H_FAL"
+      ]
      ]
     ],
     "work": [
@@ -21355,6 +21651,200 @@
       ],
       [
        "L_SHIP",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Create sales inquiry",
+      "VA11",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "Display sales inquiry",
+      "VA13",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "List sales inquiries",
+      "VA15",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "Change sales quotation",
+      "VA22",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "List contracts",
+      "VA45",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "Incomplete sales documents",
+      "V.01",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "Sales orders blocked for delivery",
+      "V.14",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "Display backorders",
+      "V.15",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "General outbound delivery list",
+      "VL06F",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "L_DLVC",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Create inbound delivery",
+      "VL31N",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "Display inbound delivery",
+      "VL33N",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "Condition maintenance: create",
+      "VK31",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "L_COND",
+       "X_CRPT",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Condition maintenance: change",
+      "VK32",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "L_COND",
+       "X_CRPT",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Condition maintenance: display",
+      "VK33",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "L_COND",
+       "X_CRPT",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Create invoice list",
+      "VF21",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "Display invoice list",
+      "VF23",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "Cancel invoice list",
+      "VF26",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
        "H_FAL"
       ]
      ]
@@ -38923,6 +39413,119 @@
       [
        "LMMCL",
        "LPCP"
+      ]
+     ],
+     [
+      "Close materials management periods",
+      "MMPV",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "LMMCL",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Allow posting to previous period",
+      "MMRV",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "LMMCL",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Create reservation",
+      "MB21",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "Change reservation",
+      "MB22",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "Display reservation",
+      "MB23",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "Reservation list",
+      "MB24",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "Plant stock availability",
+      "MB53",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "Material documents list",
+      "MB59",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "List of stock values",
+      "MB5L",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "Stocks at subcontractor",
+      "MBLB",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "L_SUBC",
+       "H_FAL"
       ]
      ]
     ],
@@ -63851,6 +64454,1202 @@
    ],
    "s": [
     "LMGA",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "ME14": {
+   "t": "Changes to purchasing info records",
+   "what": "Shows the change history of a purchasing info record.",
+   "how": [
+    "Enter supplier, material and purchasing organisation.",
+    "Run.",
+    "Read old and new values."
+   ],
+   "why": "Explains why a PO got a certain price.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "L_INFO",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "ME15": {
+   "t": "Flag purchasing info record for deletion",
+   "what": "Sets the deletion flag on a purchasing info record.",
+   "how": [
+    "Enter the info record.",
+    "Set the deletion flag.",
+    "Save."
+   ],
+   "why": "Stops the record from being proposed in new POs.",
+   "changes": [
+    [
+     "Status",
+     "Info record flagged for deletion; nothing posts."
+    ]
+   ],
+   "s": [
+    "L_INFO",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "ME1W": {
+   "t": "Info records by material group",
+   "what": "Lists purchasing info records for a material group.",
+   "how": [
+    "Enter material group and purchasing organisation.",
+    "Run.",
+    "Open a record."
+   ],
+   "why": "Compare suppliers and prices for a group of materials.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "L_INFO",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "ME04": {
+   "t": "Changes to source list",
+   "what": "Shows the change history of a material's source list.",
+   "how": [
+    "Enter material and plant.",
+    "Run.",
+    "Read the changes."
+   ],
+   "why": "Explains why a source was or was not proposed.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "L_SL",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "ME06": {
+   "t": "Analyze source list",
+   "what": "Lists source list records for analysis, for example by supplier.",
+   "how": [
+    "Enter selection.",
+    "Run.",
+    "Read the sources."
+   ],
+   "why": "Check which suppliers are allowed or fixed.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "L_SL",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "ME3N": {
+   "t": "Outline agreements by document number",
+   "what": "Lists contracts and scheduling agreements by number.",
+   "how": [
+    "Enter the number range or selection.",
+    "Run.",
+    "Open an agreement."
+   ],
+   "why": "Find agreements and their release status.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "L_CONTR",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "ME35K": {
+   "t": "Release purchase contract",
+   "what": "Approves a contract that is subject to a release strategy.",
+   "how": [
+    "Enter the release code and selection.",
+    "Choose the contracts.",
+    "Release and save."
+   ],
+   "why": "Blocked contracts cannot be used until released.",
+   "changes": [
+    [
+     "Status",
+     "Contract released; nothing posts."
+    ]
+   ],
+   "s": [
+    "L_CONTR",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "ME32L": {
+   "t": "Change scheduling agreement",
+   "what": "Changes a scheduling agreement, such as items, quantities or prices.",
+   "how": [
+    "Enter the agreement.",
+    "Change items or conditions.",
+    "Save."
+   ],
+   "why": "Long-term supply terms change over time.",
+   "changes": [
+    [
+     "Status",
+     "Document saved; nothing posts."
+    ]
+   ],
+   "s": [
+    "L_CONTR",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "ME33L": {
+   "t": "Display scheduling agreement",
+   "what": "Shows a scheduling agreement.",
+   "how": [
+    "Enter the agreement.",
+    "Read items and conditions.",
+    "Open the delivery schedule."
+   ],
+   "why": "Check the agreed terms.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "L_CONTR",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "MI02": {
+   "t": "Change physical inventory document",
+   "what": "Changes a physical inventory document before counting.",
+   "how": [
+    "Enter the document.",
+    "Change items or header data.",
+    "Save."
+   ],
+   "why": "Correct the scope before the count.",
+   "changes": [
+    [
+     "Status",
+     "Document saved; nothing posts."
+    ]
+   ],
+   "s": [
+    "L_PI",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "MI03": {
+   "t": "Display physical inventory document",
+   "what": "Shows a physical inventory document and its status.",
+   "how": [
+    "Enter the document.",
+    "Read items, counts and status.",
+    "Open an item."
+   ],
+   "why": "Check progress of a count.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "L_PI",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "MI05": {
+   "t": "Change physical inventory count",
+   "what": "Corrects a count already entered, before differences are posted.",
+   "how": [
+    "Enter the document.",
+    "Correct the counted quantities.",
+    "Save."
+   ],
+   "why": "Fixes typing errors in counts.",
+   "changes": [
+    [
+     "Status",
+     "Count changed; nothing posts until MI07."
+    ]
+   ],
+   "s": [
+    "L_PI",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "MI06": {
+   "t": "Display physical inventory count",
+   "what": "Shows the counted quantities of a document.",
+   "how": [
+    "Enter the document.",
+    "Read the counts.",
+    "Compare with book quantities."
+   ],
+   "why": "Check counts before posting.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "L_PI",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "MI11": {
+   "t": "Request physical inventory recount",
+   "what": "Creates a recount for items whose count looks wrong.",
+   "how": [
+    "Enter the document.",
+    "Select the items.",
+    "Save the recount document."
+   ],
+   "why": "Large differences are counted again before posting.",
+   "changes": [
+    [
+     "Status",
+     "New PI document for the recount; nothing posts."
+    ]
+   ],
+   "s": [
+    "L_PI",
+    "L_PIDIFF",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "MI31": {
+   "t": "Create PI documents in batch (regular stock)",
+   "what": "Creates physical inventory documents for many materials at once.",
+   "how": [
+    "Select plant, storage locations and materials.",
+    "Run as a test.",
+    "Create the documents."
+   ],
+   "why": "Saves creating documents one by one.",
+   "changes": [
+    [
+     "Status",
+     "PI documents created; nothing posts."
+    ]
+   ],
+   "s": [
+    "L_PI",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "MI32": {
+   "t": "Block material for physical inventory",
+   "what": "Blocks the materials of PI documents against goods movements.",
+   "how": [
+    "Select the PI documents.",
+    "Run.",
+    "Check the log."
+   ],
+   "why": "Stops movements that would distort the count.",
+   "changes": [
+    [
+     "Status",
+     "Posting block set on the PI items."
+    ]
+   ],
+   "s": [
+    "L_PI",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "MI33": {
+   "t": "Freeze book inventory balance",
+   "what": "Freezes the book quantity of PI document items at the moment of freezing.",
+   "how": [
+    "Select the PI documents.",
+    "Run.",
+    "Check the log."
+   ],
+   "why": "Counting can then compare against a fixed book quantity.",
+   "changes": [
+    [
+     "Status",
+     "Book quantity frozen on the PI items."
+    ]
+   ],
+   "s": [
+    "L_PI",
+    "H_FRZ",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "MI34": {
+   "t": "Enter physical inventory count (batch)",
+   "what": "Enters counts for physical inventory documents in a batch run.",
+   "how": [
+    "Select the documents.",
+    "Enter or load the counts.",
+    "Run."
+   ],
+   "why": "For many documents at once.",
+   "changes": [
+    [
+     "Status",
+     "Counts entered; nothing posts until differences are posted."
+    ]
+   ],
+   "s": [
+    "L_PI",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "MI37": {
+   "t": "Post inventory differences (batch)",
+   "what": "Posts the differences of counted PI documents in a batch run.",
+   "how": [
+    "Select the counted documents.",
+    "Run as a test.",
+    "Run for real."
+   ],
+   "why": "Posts many documents at once, within tolerances.",
+   "changes": [
+    [
+     "Stock",
+     "Book quantity set to the count."
+    ],
+    [
+     "GL",
+     "Shortage: stock credited against expense from physical inventory. Surplus: the reverse."
+    ]
+   ],
+   "s": [
+    "L_PI",
+    "L_PIDIFF",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "BKPF",
+     "Journal entry header.",
+     [
+      "BUKRS",
+      "BELNR",
+      "GJAHR",
+      "BLART",
+      "BUDAT",
+      "TCODE",
+      "AWTYP",
+      "AWKEY"
+     ]
+    ],
+    [
+     "ACDOCA",
+     "Journal entry lines.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "RACCT",
+      "HSL",
+      "KOART",
+      "LIFNR",
+      "KUNNR",
+      "RCNTR",
+      "PRCTR",
+      "AWTYP",
+      "AWREF"
+     ]
+    ]
+   ]
+  },
+  "MICN": {
+   "t": "Create PI documents for cycle counting",
+   "what": "Creates physical inventory documents for materials due for cycle counting.",
+   "how": [
+    "Enter plant and selection.",
+    "Run as a test.",
+    "Create the documents."
+   ],
+   "why": "Fast-moving materials are counted more often.",
+   "changes": [
+    [
+     "Status",
+     "PI documents created; nothing posts."
+    ]
+   ],
+   "s": [
+    "L_PI",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "MIBC": {
+   "t": "ABC analysis for cycle counting",
+   "what": "Classifies materials into cycle counting categories by consumption or requirements.",
+   "how": [
+    "Enter plant and analysis period.",
+    "Run.",
+    "Save the indicators."
+   ],
+   "why": "Sets how often each material is counted.",
+   "changes": [
+    [
+     "Status",
+     "Cycle counting indicators updated in the material master."
+    ]
+   ],
+   "s": [
+    "L_PI",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "MMPV": {
+   "t": "Close materials management periods",
+   "what": "Moves the materials management posting period forward, for example to the next month.",
+   "how": [
+    "Enter company codes, new period and fiscal year.",
+    "Run.",
+    "Check the log."
+   ],
+   "why": "Goods movements post into the current period only.",
+   "changes": [
+    [
+     "Status",
+     "Current MM period moved forward."
+    ]
+   ],
+   "s": [
+    "LMMCL",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "MMRV": {
+   "t": "Allow posting to previous period",
+   "what": "Shows the current and previous MM periods and whether posting to the previous period is allowed.",
+   "how": [
+    "Enter the company code.",
+    "Check or set the indicator.",
+    "Save."
+   ],
+   "why": "Late postings to last month need permission.",
+   "changes": [
+    [
+     "Status",
+     "Permission for previous-period postings set."
+    ]
+   ],
+   "s": [
+    "LMMCL",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "MB21": {
+   "t": "Create reservation",
+   "what": "Reserves stock for a future goods issue, for example to a cost center.",
+   "how": [
+    "Enter movement type and plant.",
+    "Enter material, quantity, date and account assignment.",
+    "Save."
+   ],
+   "why": "The stock is kept for the requirement.",
+   "changes": [
+    [
+     "Status",
+     "Reservation saved; nothing posts until the goods issue."
+    ]
+   ],
+   "s": [
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "MB22": {
+   "t": "Change reservation",
+   "what": "Changes a reservation.",
+   "how": [
+    "Enter the reservation.",
+    "Change quantities or dates.",
+    "Save."
+   ],
+   "why": "Requirements change.",
+   "changes": [
+    [
+     "Status",
+     "Document saved; nothing posts."
+    ]
+   ],
+   "s": [
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "MB23": {
+   "t": "Display reservation",
+   "what": "Shows a reservation.",
+   "how": [
+    "Enter the reservation.",
+    "Read items.",
+    "Check withdrawals."
+   ],
+   "why": "Check what is reserved.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "MB24": {
+   "t": "Reservation list",
+   "what": "Lists reservations by material, plant or account assignment.",
+   "how": [
+    "Enter selection.",
+    "Run.",
+    "Open a reservation."
+   ],
+   "why": "Overview of open reservations.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "MB53": {
+   "t": "Plant stock availability",
+   "what": "Shows a material's stock across plants and storage locations.",
+   "how": [
+    "Enter material.",
+    "Run.",
+    "Read stock by plant."
+   ],
+   "why": "Find stock in other plants.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "MB59": {
+   "t": "Material documents list",
+   "what": "Lists material documents by selection.",
+   "how": [
+    "Enter material, plant, dates or movement types.",
+    "Run.",
+    "Open a document."
+   ],
+   "why": "Find movements behind a stock figure.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "MB5L": {
+   "t": "List of stock values",
+   "what": "Lists stock values by G/L account and compares them with the balances.",
+   "how": [
+    "Enter company code and selection.",
+    "Run.",
+    "Compare with the G/L."
+   ],
+   "why": "Reconciles inventory with accounting.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "MBLB": {
+   "t": "Stocks at subcontractor",
+   "what": "Shows stock provided to subcontractors.",
+   "how": [
+    "Enter supplier and plant.",
+    "Run.",
+    "Read stock per material."
+   ],
+   "why": "Track components at subcontractors.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "L_SUBC",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "MM04": {
+   "t": "Display material change documents",
+   "what": "Shows changes made to a material master record.",
+   "how": [
+    "Enter the material.",
+    "Run.",
+    "Read old and new values."
+   ],
+   "why": "Audit trail of master data changes.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "MM19": {
+   "t": "Display material at key date",
+   "what": "Shows a material master record as it was on a chosen date.",
+   "how": [
+    "Enter material and key date.",
+    "Choose views.",
+    "Read the data."
+   ],
+   "why": "Explains how a past document was created.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "MIR5": {
+   "t": "Display supplier invoice documents (list)",
+   "what": "Lists supplier invoice documents from invoice verification.",
+   "how": [
+    "Enter selection.",
+    "Run.",
+    "Open a document."
+   ],
+   "why": "Find invoices by supplier, PO or date.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "VA11": {
+   "t": "Create sales inquiry",
+   "what": "Records a customer's request for information about products or prices.",
+   "how": [
+    "Enter inquiry type and organisation.",
+    "Enter customer and items.",
+    "Save."
+   ],
+   "why": "The first, non-binding step that can lead to a quotation.",
+   "changes": [
+    [
+     "Status",
+     "Document saved; nothing posts."
+    ]
+   ],
+   "s": [
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "VA13": {
+   "t": "Display sales inquiry",
+   "what": "Shows a sales inquiry.",
+   "how": [
+    "Enter the inquiry.",
+    "Read items and status.",
+    "Check follow-up documents."
+   ],
+   "why": "Check an inquiry.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "VA15": {
+   "t": "List sales inquiries",
+   "what": "Lists sales inquiries by customer or material.",
+   "how": [
+    "Enter selection.",
+    "Run.",
+    "Open an inquiry."
+   ],
+   "why": "Follow up open inquiries.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "VA22": {
+   "t": "Change sales quotation",
+   "what": "Changes a sales quotation, for example items, prices or validity.",
+   "how": [
+    "Enter the quotation.",
+    "Change items or conditions.",
+    "Save."
+   ],
+   "why": "Terms are negotiated.",
+   "changes": [
+    [
+     "Status",
+     "Document saved; nothing posts."
+    ]
+   ],
+   "s": [
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "VA45": {
+   "t": "List contracts",
+   "what": "Lists sales contracts.",
+   "how": [
+    "Enter selection.",
+    "Run.",
+    "Open a contract."
+   ],
+   "why": "Follow up contracts and their validity.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "V.01": {
+   "t": "Incomplete sales documents",
+   "what": "Lists sales documents with missing data.",
+   "how": [
+    "Enter selection.",
+    "Run.",
+    "Open a document to complete it."
+   ],
+   "why": "Incomplete documents block follow-up steps.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "V.14": {
+   "t": "Sales orders blocked for delivery",
+   "what": "Lists sales orders with a delivery block.",
+   "how": [
+    "Enter selection.",
+    "Run.",
+    "Open an order to remove the block."
+   ],
+   "why": "Blocked orders are not delivered.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "V.15": {
+   "t": "Display backorders",
+   "what": "Lists sales order items that could not be confirmed in full.",
+   "how": [
+    "Enter selection.",
+    "Run.",
+    "Open an item."
+   ],
+   "why": "Follow up customers still waiting for goods.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "VL06F": {
+   "t": "General outbound delivery list",
+   "what": "Lists outbound deliveries by selection.",
+   "how": [
+    "Enter selection.",
+    "Run.",
+    "Open a delivery."
+   ],
+   "why": "General search for deliveries.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "L_DLVC",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "VL31N": {
+   "t": "Create inbound delivery",
+   "what": "Creates an inbound delivery for a purchase order, for example from a shipping notification.",
+   "how": [
+    "Enter supplier and the purchase order.",
+    "Check quantities and dates.",
+    "Save."
+   ],
+   "why": "Plans the goods receipt before the goods arrive.",
+   "changes": [
+    [
+     "Status",
+     "Inbound delivery saved; nothing posts until goods receipt."
+    ]
+   ],
+   "s": [
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "VL33N": {
+   "t": "Display inbound delivery",
+   "what": "Shows an inbound delivery.",
+   "how": [
+    "Enter the delivery.",
+    "Read items and status.",
+    "Check the goods receipt status."
+   ],
+   "why": "Check what is expected.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "VK31": {
+   "t": "Condition maintenance: create",
+   "what": "Creates condition records, such as prices or discounts, through the condition maintenance screen.",
+   "how": [
+    "Choose the condition area and type.",
+    "Enter key fields, amounts and validity.",
+    "Save."
+   ],
+   "why": "Prices and discounts come from condition records.",
+   "changes": [
+    [
+     "Status",
+     "Condition records saved; nothing posts."
+    ]
+   ],
+   "s": [
+    "L_COND",
+    "X_CRPT",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "VK32": {
+   "t": "Condition maintenance: change",
+   "what": "Changes condition records.",
+   "how": [
+    "Select the records.",
+    "Change amounts or validity.",
+    "Save."
+   ],
+   "why": "Price changes.",
+   "changes": [
+    [
+     "Status",
+     "Condition records changed; nothing posts."
+    ]
+   ],
+   "s": [
+    "L_COND",
+    "X_CRPT",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "VK33": {
+   "t": "Condition maintenance: display",
+   "what": "Shows condition records.",
+   "how": [
+    "Select the records.",
+    "Read amounts and validity.",
+    "Check the key fields."
+   ],
+   "why": "Check which price applies.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "L_COND",
+    "X_CRPT",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "VF21": {
+   "t": "Create invoice list",
+   "what": "Groups billing documents of a period into an invoice list for a payer.",
+   "how": [
+    "Enter selection, such as payer and billing date.",
+    "Run.",
+    "Save the invoice list."
+   ],
+   "why": "Some customers want one list of invoices for a period.",
+   "changes": [
+    [
+     "Status",
+     "Invoice list created."
+    ]
+   ],
+   "s": [
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "VF23": {
+   "t": "Display invoice list",
+   "what": "Shows an invoice list.",
+   "how": [
+    "Enter the invoice list.",
+    "Read its billing documents.",
+    "Check output."
+   ],
+   "why": "Check what a list contains.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "VF26": {
+   "t": "Cancel invoice list",
+   "what": "Cancels an invoice list.",
+   "how": [
+    "Enter the invoice list.",
+    "Check it.",
+    "Save the cancellation."
+   ],
+   "why": "Corrects a wrong list.",
+   "changes": [
+    [
+     "Status",
+     "Invoice list cancelled."
+    ]
+   ],
+   "s": [
     "H_FAL"
    ],
    "v": [

@@ -2,6 +2,11 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 10.16.0 (2026-12-18)
+
+- 51 new Materials Management and Sales T-code cards: ME14, ME15, ME1W, ME04, ME06, ME3N, ME35K, ME32L, ME33L, MI02, MI03, MI05, MI06, MI11, MI31, MI32, MI33, MI34, MI37, MICN, MIBC, MMPV, MMRV, MB21, MB22, MB23, MB24, MB53, MB59, MB5L, MBLB, MM04, MM19, MIR5, VA11, VA13, VA15, VA22, VA45, V.01, V.14, V.15, VL06F, VL31N, VL33N, VK31, VK32, VK33, VF21, VF23, VF26.
+- Covers physical inventory (batch creation, blocking, freezing, recounts, cycle counting), info records, source lists, outline agreements, MM period control, reservations, stock displays, inquiries, sales lists, condition maintenance and invoice lists.
+
 ## 10.15.0 (2026-12-18)
 
 - 34 new Controlling T-code cards: KO24, KO26, KO25, KO27, KOB4, KO30, KO32, KB61, KB63, KB64, KB41N, KB13N, KB14N, KB33N, KB34N, CO43, MFN2, CPTD, CO8A, KKAS, KKAT, KKAQ, KKS6, KKS1, KOB3, KSB5N, KSB2, KOB2N, KP27, KAH2, KAH3, KSU6, KSV6, KE24.
