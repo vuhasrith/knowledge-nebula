@@ -1,8 +1,16 @@
 {
  "meta": {
-  "guideVersion": "10.14.0",
+  "guideVersion": "10.15.0",
   "lastUpdated": "2026-12-18",
   "changelog": [
+   {
+    "version": "10.15.0",
+    "date": "2026-12-18",
+    "changes": [
+     "34 new Controlling T-code cards: KO24, KO26, KO25, KO27, KOB4, KO30, KO32, KB61, KB63, KB64, KB41N, KB13N, KB14N, KB33N, KB34N, CO43, MFN2, CPTD, CO8A, KKAS, KKAT, KKAQ, KKS6, KKS1, KOB3, KSB5N, KSB2, KOB2N, KP27, KAH2, KAH3, KSU6, KSV6, KE24.",
+     "Covers internal order budget updates and availability control, line item and revenue repostings, period-end steps for manufacturing orders (template allocation, revaluation, overhead, co-product presettlement, WIP, variances) and the main displays."
+    ]
+   },
    {
     "version": "10.14.0",
     "date": "2026-12-18",
@@ -1011,7 +1019,7 @@
    "SAP changes quickly. Always check against SAP Help and the SAP Notes for your release before configuring a real system. Tax rates and legal rules (for example India GST) change by notification, so check the official government source too.",
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
-  "contentVersion": "8.14.0",
+  "contentVersion": "8.15.0",
   "appVersion": "10.0.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
@@ -15609,6 +15617,181 @@
        "X_REPOST",
        "H_FAL"
       ]
+     ],
+     [
+      "Line item reposting",
+      "KB61",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "X_REPOST",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Display line item repostings",
+      "KB63",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "X_REPOST",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Reverse line item reposting",
+      "KB64",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "Manual revenue reposting",
+      "KB41N",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "X_REPOST",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Display manual cost repostings",
+      "KB13N",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "Reverse manual cost reposting",
+      "KB14N",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "Display statistical key figures",
+      "KB33N",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "LCCMD",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Reverse statistical key figures",
+      "KB34N",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "LCCMD",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Display actual cost documents",
+      "KSB5N",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "Commitment line items (cost centers)",
+      "KSB2",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "Display plan data for activity types",
+      "KP27",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "X_CCPLN",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Edit cost element groups",
+      "KAH2",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "LCCMD",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Display cost element groups",
+      "KAH3",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "LCCMD",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Assessment overview",
+      "KSU6",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "LALLOC",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Distribution overview",
+      "KSV6",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "LALLOC",
+       "H_FAL"
+      ]
      ]
     ],
     "work": [
@@ -16520,6 +16703,128 @@
       [
        "H_FAL"
       ]
+     ],
+     [
+      "Actual overhead calculation (orders)",
+      "CO43",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "X_PERCO",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Price revaluation (orders)",
+      "MFN2",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "X_PERCO",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Template allocation (production orders)",
+      "CPTD",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "X_PERCO",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Presettle co-products (collective)",
+      "CO8A",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "X_PERCO",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Calculate WIP (product cost collectors)",
+      "KKAS",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "LWIP",
+       "LCOC",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Display WIP (product cost collectors)",
+      "KKAT",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "LWIP",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Display WIP (orders, collective)",
+      "KKAQ",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "LWIP",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Variance calculation (product cost collectors)",
+      "KKS6",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "LCOC",
+       "LVAR",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Variance calculation (orders, collective)",
+      "KKS1",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "LVAR",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Display variance line items",
+      "KOB3",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "LVAR",
+       "H_FAL"
+      ]
      ]
     ],
     "work": [
@@ -17050,6 +17355,18 @@
        "S/4HANA (all)"
       ],
       [
+       "H_FAL"
+      ]
+     ],
+     [
+      "Display actual line items (Margin Analysis)",
+      "KE24",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "LMGA",
        "H_FAL"
       ]
      ]
@@ -38937,6 +39254,101 @@
       "",
       [
        "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "Budget supplement for an internal order",
+      "KO24",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "L_IOBUD",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Budget return for an internal order",
+      "KO26",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "L_IOBUD",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Display budget supplements (internal orders)",
+      "KO25",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "L_IOBUD",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Display budget returns (internal orders)",
+      "KO27",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "L_IOBUD",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Budget line items for orders",
+      "KOB4",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "L_IOBUD",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Activate availability control (internal orders)",
+      "KO30",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "L_IOBUD",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Deactivate availability control (internal orders)",
+      "KO32",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "L_IOBUD",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Commitment line items (orders)",
+      "KOB2N",
+      "",
+      [
+       "S/4HANA (all)"
       ],
       [
        "H_FAL"
@@ -62570,6 +62982,879 @@
       "AWREF"
      ]
     ]
+   ]
+  },
+  "KO24": {
+   "t": "Budget supplement for an internal order",
+   "what": "Adds a supplement to an order's budget when unforeseen events need more money.",
+   "how": [
+    "Enter the order.",
+    "Enter the supplement amount.",
+    "Save; the change is recorded as a budget line item."
+   ],
+   "why": "The original budget stays as allocated; updates are recorded separately.",
+   "changes": [
+    [
+     "Status",
+     "Budget raised; a budget line item documents it. No actual posting."
+    ]
+   ],
+   "s": [
+    "L_IOBUD",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "KO26": {
+   "t": "Budget return for an internal order",
+   "what": "Returns part of an order's budget that is no longer needed.",
+   "how": [
+    "Enter the order.",
+    "Enter the return amount.",
+    "Save; a budget line item records it."
+   ],
+   "why": "Frees budget that will not be used.",
+   "changes": [
+    [
+     "Status",
+     "Budget lowered; a budget line item documents it. No actual posting."
+    ]
+   ],
+   "s": [
+    "L_IOBUD",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "KO25": {
+   "t": "Display budget supplements (internal orders)",
+   "what": "Shows the budget supplements of an order.",
+   "how": [
+    "Enter the order.",
+    "Read the supplements.",
+    "Open the line items."
+   ],
+   "why": "Check how the budget grew.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "L_IOBUD",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "KO27": {
+   "t": "Display budget returns (internal orders)",
+   "what": "Shows the budget returns of an order.",
+   "how": [
+    "Enter the order.",
+    "Read the returns.",
+    "Open the line items."
+   ],
+   "why": "Check how the budget shrank.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "L_IOBUD",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "KOB4": {
+   "t": "Budget line items for orders",
+   "what": "Lists the line items that document budget entries, supplements and returns.",
+   "how": [
+    "Select orders and dates.",
+    "Run.",
+    "Read or annotate the line items."
+   ],
+   "why": "Each budget change is documented in a line item.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "L_IOBUD",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "KO30": {
+   "t": "Activate availability control (internal orders)",
+   "what": "Turns on availability control for orders when the budget profile does not do it automatically.",
+   "how": [
+    "Select the orders.",
+    "Run as a test.",
+    "Run for real."
+   ],
+   "why": "Availability control can be off, manual or automatic in the budget profile.",
+   "changes": [
+    [
+     "Status",
+     "Availability control active: postings are checked against the budget (warning or error by tolerance)."
+    ]
+   ],
+   "s": [
+    "L_IOBUD",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "KO32": {
+   "t": "Deactivate availability control (internal orders)",
+   "what": "Turns off availability control for selected orders.",
+   "how": [
+    "Select the orders.",
+    "Run as a test.",
+    "Run for real."
+   ],
+   "why": "For example when budget checks are no longer needed on closed work.",
+   "changes": [
+    [
+     "Status",
+     "Postings are no longer checked against the budget."
+    ]
+   ],
+   "s": [
+    "L_IOBUD",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "KB61": {
+   "t": "Line item reposting",
+   "what": "Corrects primary postings that went to the wrong cost object, line by line, keeping the link to the FI document.",
+   "how": [
+    "Enter the FI document or select line items.",
+    "Enter the correct receiver.",
+    "Post."
+   ],
+   "why": "Corrects wrong account assignments with an audit trail to the original.",
+   "changes": [
+    [
+     "CO",
+     "Sender credited and receiver debited for the selected line items, with a reference to the FI document."
+    ]
+   ],
+   "s": [
+    "X_REPOST",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "ACDOCA",
+     "Reposted line items with the original account.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "KOKRS",
+      "RACCT",
+      "KSL",
+      "RCNTR",
+      "AUFNR",
+      "PRCTR"
+     ]
+    ]
+   ]
+  },
+  "KB63": {
+   "t": "Display line item repostings",
+   "what": "Shows line item repostings.",
+   "how": [
+    "Enter the reposting document.",
+    "Read the lines.",
+    "Follow the FI reference."
+   ],
+   "why": "Check a correction.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "X_REPOST",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "KB64": {
+   "t": "Reverse line item reposting",
+   "what": "Reverses a line item reposting.",
+   "how": [
+    "Enter the reposting document.",
+    "Check it.",
+    "Reverse."
+   ],
+   "why": "Undoes a wrong correction.",
+   "changes": [
+    [
+     "CO",
+     "The reposting is reversed: original assignment restored."
+    ]
+   ],
+   "s": [
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "KB41N": {
+   "t": "Manual revenue reposting",
+   "what": "Reposts revenues from one CO object to another manually.",
+   "how": [
+    "Enter sender and receiver objects.",
+    "Enter the revenue account and amount.",
+    "Post."
+   ],
+   "why": "Revenues posted to the wrong object are corrected in Controlling.",
+   "changes": [
+    [
+     "CO",
+     "Revenue moves between objects under the original account."
+    ]
+   ],
+   "s": [
+    "X_REPOST",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "ACDOCA",
+     "Revenue lines: sender and receiver.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "KOKRS",
+      "RACCT",
+      "KSL",
+      "RCNTR",
+      "AUFNR",
+      "PRCTR"
+     ]
+    ]
+   ]
+  },
+  "KB13N": {
+   "t": "Display manual cost repostings",
+   "what": "Shows a manual cost reposting document (from KB11N).",
+   "how": [
+    "Enter the document number.",
+    "Read sender and receiver lines.",
+    "Check the account."
+   ],
+   "why": "Check a reposting.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "KB14N": {
+   "t": "Reverse manual cost reposting",
+   "what": "Reverses a manual cost reposting document.",
+   "how": [
+    "Enter the document number.",
+    "Check it.",
+    "Reverse."
+   ],
+   "why": "Undoes a wrong reposting.",
+   "changes": [
+    [
+     "CO",
+     "Sender and receiver lines of the reposting reversed."
+    ]
+   ],
+   "s": [
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "KB33N": {
+   "t": "Display statistical key figures",
+   "what": "Shows posted statistical key figure documents (from KB31N).",
+   "how": [
+    "Enter the document.",
+    "Read the quantities.",
+    "Check the receivers."
+   ],
+   "why": "Check the quantities an allocation will use.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "LCCMD",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "KB34N": {
+   "t": "Reverse statistical key figures",
+   "what": "Reverses a statistical key figure document.",
+   "how": [
+    "Enter the document.",
+    "Check it.",
+    "Reverse."
+   ],
+   "why": "Wrong quantities would distort allocations.",
+   "changes": [
+    [
+     "CO",
+     "The statistical quantities are reversed; no money amounts."
+    ]
+   ],
+   "s": [
+    "LCCMD",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "CO43": {
+   "t": "Actual overhead calculation (orders)",
+   "what": "Applies overhead to orders for a period, as one of the period-end steps for manufacturing orders.",
+   "how": [
+    "Enter plant, period and fiscal year.",
+    "Run as a test, read the log.",
+    "Run for real."
+   ],
+   "why": "Overhead is one of the periodic costs before WIP, variances and settlement.",
+   "changes": [
+    [
+     "CO",
+     "Orders debited and the credit object credited on overhead cost elements."
+    ]
+   ],
+   "s": [
+    "X_PERCO",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "ACDOCA",
+     "Overhead lines.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "KOKRS",
+      "RACCT",
+      "KSL",
+      "RCNTR",
+      "AUFNR",
+      "PRCTR"
+     ]
+    ]
+   ]
+  },
+  "MFN2": {
+   "t": "Price revaluation (orders)",
+   "what": "Revalues activities on orders at actual prices for a period.",
+   "how": [
+    "Enter plant, period and fiscal year.",
+    "Run as a test.",
+    "Run for real."
+   ],
+   "why": "Revaluation at actual prices is a period-end step for manufacturing orders.",
+   "changes": [
+    [
+     "CO",
+     "Order activity costs adjusted to actual prices."
+    ]
+   ],
+   "s": [
+    "X_PERCO",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "ACDOCA",
+     "Revaluation lines.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "KOKRS",
+      "RACCT",
+      "KSL",
+      "RCNTR",
+      "AUFNR",
+      "PRCTR"
+     ]
+    ]
+   ]
+  },
+  "CPTD": {
+   "t": "Template allocation (production orders)",
+   "what": "Allocates process costs to production orders with a template for a period.",
+   "how": [
+    "Enter plant, period and fiscal year.",
+    "Run as a test.",
+    "Run for real."
+   ],
+   "why": "Template allocation is the first period-end step for manufacturing orders.",
+   "changes": [
+    [
+     "CO",
+     "Orders debited with process costs; senders credited."
+    ]
+   ],
+   "s": [
+    "X_PERCO",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "ACDOCA",
+     "Template allocation lines.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "KOKRS",
+      "RACCT",
+      "KSL",
+      "RCNTR",
+      "AUFNR",
+      "PRCTR"
+     ]
+    ]
+   ]
+  },
+  "CO8A": {
+   "t": "Presettle co-products (collective)",
+   "what": "Distributes costs from the order header to co-product items before WIP, variances and settlement.",
+   "how": [
+    "Enter plant, period and fiscal year.",
+    "Run as a test.",
+    "Run for real."
+   ],
+   "why": "With co-products, costs post to the header first and are then distributed to the items.",
+   "changes": [
+    [
+     "CO",
+     "Order header credited; order items debited."
+    ]
+   ],
+   "s": [
+    "X_PERCO",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "KKAS": {
+   "t": "Calculate WIP (product cost collectors)",
+   "what": "Calculates work in process on product cost collectors for a period.",
+   "how": [
+    "Enter plant, period and fiscal year.",
+    "Run as a test, read the log.",
+    "Run for real."
+   ],
+   "why": "Unfinished work at period end must be valued.",
+   "changes": [
+    [
+     "CO",
+     "WIP values stored on the collectors; settlement (KK87) posts them."
+    ]
+   ],
+   "s": [
+    "LWIP",
+    "LCOC",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "KKAT": {
+   "t": "Display WIP (product cost collectors)",
+   "what": "Shows calculated WIP of product cost collectors.",
+   "how": [
+    "Select plant and period.",
+    "Run.",
+    "Read WIP per collector."
+   ],
+   "why": "Check WIP before settlement.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "LWIP",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "KKAQ": {
+   "t": "Display WIP (orders, collective)",
+   "what": "Shows calculated WIP of many orders.",
+   "how": [
+    "Select plant and period.",
+    "Run.",
+    "Read WIP per order."
+   ],
+   "why": "Check WIP before settlement.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "LWIP",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "KKS6": {
+   "t": "Variance calculation (product cost collectors)",
+   "what": "Calculates target costs and variances on product cost collectors for a period.",
+   "how": [
+    "Enter plant, period and fiscal year.",
+    "Run as a test.",
+    "Run for real."
+   ],
+   "why": "Variances must be calculated before they can be settled.",
+   "changes": [
+    [
+     "CO",
+     "Variances stored on the collectors; settlement posts them."
+    ]
+   ],
+   "s": [
+    "LCOC",
+    "LVAR",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "KKS1": {
+   "t": "Variance calculation (orders, collective)",
+   "what": "Calculates variances for many manufacturing orders at once.",
+   "how": [
+    "Enter plant, period and fiscal year.",
+    "Run as a test.",
+    "Run for real."
+   ],
+   "why": "The collective version of KKS2.",
+   "changes": [
+    [
+     "CO",
+     "Variances stored on the orders; settlement posts them."
+    ]
+   ],
+   "s": [
+    "LVAR",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "KOB3": {
+   "t": "Display variance line items",
+   "what": "Lists variance line items of orders or product cost collectors.",
+   "how": [
+    "Select objects and period.",
+    "Run.",
+    "Read the variance categories."
+   ],
+   "why": "Explains why actual costs differ from target.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "LVAR",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "KSB5N": {
+   "t": "Display actual cost documents",
+   "what": "Shows CO documents (for example allocations, repostings) by document number.",
+   "how": [
+    "Enter controlling area and document number or selection.",
+    "Run.",
+    "Read the lines."
+   ],
+   "why": "Find the CO document behind a figure.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "KSB2": {
+   "t": "Commitment line items (cost centers)",
+   "what": "Lists open commitments, such as purchase orders, on cost centers.",
+   "how": [
+    "Select cost centers and dates.",
+    "Run.",
+    "Read the commitments."
+   ],
+   "why": "See money already promised but not yet posted.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "KOB2N": {
+   "t": "Commitment line items (orders)",
+   "what": "Lists open commitments on orders.",
+   "how": [
+    "Select orders and dates.",
+    "Run.",
+    "Read the commitments."
+   ],
+   "why": "Budget checks count commitments too.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "KP27": {
+   "t": "Display plan data for activity types",
+   "what": "Shows planned activity quantities and prices per cost center.",
+   "how": [
+    "Enter version, periods and cost center.",
+    "Run.",
+    "Read the plan values."
+   ],
+   "why": "Check plan prices used for allocations.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "X_CCPLN",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "KAH2": {
+   "t": "Edit cost element groups",
+   "what": "Maintains groups of cost elements used in reports, planning and allocation cycles.",
+   "how": [
+    "Enter the group.",
+    "Add or remove cost elements.",
+    "Save."
+   ],
+   "why": "Groups save typing in cycles and reports.",
+   "changes": [
+    [
+     "Status",
+     "Master data group changed; nothing posts."
+    ]
+   ],
+   "s": [
+    "LCCMD",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "KAH3": {
+   "t": "Display cost element groups",
+   "what": "Shows a cost element group and its members.",
+   "how": [
+    "Enter the group.",
+    "Read the hierarchy.",
+    "Check the members."
+   ],
+   "why": "Check what a cycle or report includes.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "LCCMD",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "KSU6": {
+   "t": "Assessment overview",
+   "what": "Lists actual assessment runs and their results.",
+   "how": [
+    "Select controlling area and periods.",
+    "Run.",
+    "Open a run."
+   ],
+   "why": "Check which cycles ran.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "LALLOC",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "KSV6": {
+   "t": "Distribution overview",
+   "what": "Lists actual distribution runs and their results.",
+   "how": [
+    "Select controlling area and periods.",
+    "Run.",
+    "Open a run."
+   ],
+   "why": "Check which cycles ran.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "LALLOC",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "KE24": {
+   "t": "Display actual line items (Margin Analysis)",
+   "what": "Shows profitability line items with their characteristics and value fields.",
+   "how": [
+    "Select operating concern, period and characteristics.",
+    "Run.",
+    "Open a line item."
+   ],
+   "why": "Find the line items behind a profitability figure.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "LMGA",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
    ]
   }
  },

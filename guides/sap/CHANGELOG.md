@@ -2,6 +2,11 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 10.15.0 (2026-12-18)
+
+- 34 new Controlling T-code cards: KO24, KO26, KO25, KO27, KOB4, KO30, KO32, KB61, KB63, KB64, KB41N, KB13N, KB14N, KB33N, KB34N, CO43, MFN2, CPTD, CO8A, KKAS, KKAT, KKAQ, KKS6, KKS1, KOB3, KSB5N, KSB2, KOB2N, KP27, KAH2, KAH3, KSU6, KSV6, KE24.
+- Covers internal order budget updates and availability control, line item and revenue repostings, period-end steps for manufacturing orders (template allocation, revaluation, overhead, co-product presettlement, WIP, variances) and the main displays.
+
 ## 10.14.0 (2026-12-18)
 
 - 17 new Finance T-code cards: FB03L, FB04, FBU3, FK10N, F.08, FBV5, FBZ8, FBD3, F.15, FF7AN, FF7BN, FF65, FB07, FBS1, F.81, FBD1, F.14.
