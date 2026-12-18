@@ -2,6 +2,12 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 10.11.0 (2026-12-18)
+
+- New scenario: customer pays a 20% advance (request F-37, receipt and clearing with the Fiori apps Post Customer Down Payment and Clear Customer Down Payment, final payment F-28).
+- New T-code cards F-37 (customer down payment request) and F-54 (clear supplier down payment); the supplier advance scenario now names F-54 for its clearing step.
+- F-29 and F-39 are not in SAP's 2025 Fiori apps library list of classic transactions, so the guide names the Fiori apps from SAP Learning instead.
+
 ## 10.10.0 (2026-12-18)
 
 - 7 second scenarios: ABAVN fully depreciated asset, AIAB and AIBU split to two assets, FBCJ customer cash and bank deposit, VL09 quantity correction, MR8M invoice with a price variance, MRRL two receipts in one run, KGI2 material overhead.

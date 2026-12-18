@@ -1,8 +1,17 @@
 {
  "meta": {
-  "guideVersion": "10.10.0",
+  "guideVersion": "10.11.0",
   "lastUpdated": "2026-12-18",
   "changelog": [
+   {
+    "version": "10.11.0",
+    "date": "2026-12-18",
+    "changes": [
+     "New scenario: customer pays a 20% advance (request F-37, receipt and clearing with the Fiori apps Post Customer Down Payment and Clear Customer Down Payment, final payment F-28).",
+     "New T-code cards F-37 (customer down payment request) and F-54 (clear supplier down payment); the supplier advance scenario now names F-54 for its clearing step.",
+     "F-29 and F-39 are not in SAP's 2025 Fiori apps library list of classic transactions, so the guide names the Fiori apps from SAP Learning instead."
+    ]
+   },
    {
     "version": "10.10.0",
     "date": "2026-12-18",
@@ -977,7 +986,7 @@
    "SAP changes quickly. Always check against SAP Help and the SAP Notes for your release before configuring a real system. Tax rates and legal rules (for example India GST) change by notification, so check the official government source too.",
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
-  "contentVersion": "8.10.0",
+  "contentVersion": "8.11.0",
   "appVersion": "10.0.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
@@ -10040,6 +10049,21 @@
       [
        "U_CLS"
       ]
+     ],
+     [
+      "Clear supplier down payment",
+      "F-54",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "LDPA",
+       "LSGL",
+       "Q_BKPF",
+       "Q_ACDOCA",
+       "H_FAL"
+      ]
      ]
     ],
     "work": [
@@ -10879,6 +10903,19 @@
       ],
       [
        "U_CLS"
+      ]
+     ],
+     [
+      "Customer down payment request",
+      "F-37",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "LDPA",
+       "LSGL",
+       "H_FAL"
       ]
      ]
     ],
@@ -61672,6 +61709,100 @@
      ]
     ]
    ]
+  },
+  "F-37": {
+   "t": "Customer down payment request",
+   "what": "Records a request for an advance from a customer. It is a noted item, not a posting.",
+   "how": [
+    "Enter customer, the special G/L indicator for the request and the amount.",
+    "Enter the due date.",
+    "Save."
+   ],
+   "why": "Gives the customer a request to pay and lets the receipt refer to it.",
+   "changes": [
+    [
+     "Subledger",
+     "A noted item on the customer account; no accounting document."
+    ]
+   ],
+   "s": [
+    "LDPA",
+    "LSGL",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "F-54": {
+   "t": "Clear supplier down payment",
+   "what": "Transfers a supplier down payment from the special G/L account to the supplier's normal account so it offsets the final invoice.",
+   "how": [
+    "Enter the supplier and the invoice it belongs to.",
+    "Select the down payment.",
+    "Post."
+   ],
+   "why": "The advance must be offset against the invoice before the balance is paid.",
+   "changes": [
+    [
+     "Document",
+     "A clearing posting."
+    ],
+    [
+     "GL",
+     "Down payments made credited; the supplier's normal account debited."
+    ],
+    [
+     "Subledger",
+     "The special G/L item is cleared; the invoice is reduced by the advance."
+    ]
+   ],
+   "s": [
+    "LDPA",
+    "LSGL",
+    "Q_BKPF",
+    "Q_ACDOCA",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "BKPF",
+     "Journal entry header.",
+     [
+      "BUKRS",
+      "BELNR",
+      "GJAHR",
+      "BLART",
+      "BUDAT",
+      "TCODE",
+      "AWTYP",
+      "AWKEY"
+     ]
+    ],
+    [
+     "ACDOCA",
+     "Journal entry lines.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "RACCT",
+      "HSL",
+      "KOART",
+      "LIFNR",
+      "KUNNR",
+      "RCNTR",
+      "PRCTR",
+      "AWTYP",
+      "AWREF"
+     ]
+    ]
+   ]
   }
  },
  "scenarios": [
@@ -63317,7 +63448,8 @@
        ],
        "One row per entry line, in every ledger the posting reaches."
       ]
-     ]
+     ],
+     "tc": "F-54"
     },
     {
      "t": "Pay the balance",
@@ -93608,6 +93740,387 @@
         "Materials management cost center",
         "",
         "(a+b)*r/100"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "ardp",
+   "node": "ar",
+   "nodes": [
+    "bank"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "Customer pays a 20% advance before the invoice",
+   "situation": "A customer orders a machine for 200,000 and is asked for a 20% advance. The request, the receipt, the invoice, the clearing of the advance and the final payment follow.",
+   "steps": [
+    {
+     "t": "Down payment request",
+     "tc": "F-37",
+     "what": "Noted item on the customer for 40,000.",
+     "nje": "A down payment request is a noted item; it creates no accounting document."
+    },
+    {
+     "t": "Receive the advance",
+     "what": "Fiori app Post Customer Down Payment, referring to the request; special G/L indicator for down payments.",
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "KUNNR",
+        "RCNTR",
+        "PRCTR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Journal entry lines."
+      ]
+     ]
+    },
+    {
+     "t": "Final invoice",
+     "tc": "FB70",
+     "what": "Full 200,000 (no tax in this example).",
+     "je": 1,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "KOART",
+        "KUNNR",
+        "PRCTR",
+        "ZUONR"
+       ],
+       "One row per entry line, in every ledger the posting reaches."
+      ]
+     ]
+    },
+    {
+     "t": "Clear the advance against the invoice",
+     "what": "Fiori app Clear Customer Down Payment: the invoice offsets the down payment.",
+     "je": 2,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "KUNNR",
+        "RCNTR",
+        "PRCTR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Journal entry lines."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RBUKRS",
+        "BELNR",
+        "GJAHR",
+        "DOCLN",
+        "RACCT",
+        "KUNNR",
+        "LIFNR",
+        "AUGBL",
+        "AUGDT"
+       ],
+       "The cleared items get the clearing document and date."
+      ]
+     ]
+    },
+    {
+     "t": "Receive the balance",
+     "tc": "F-28",
+     "what": "160,000 clears the rest of the invoice.",
+     "je": 3,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "KOART",
+        "KUNNR",
+        "AUGBL",
+        "AUGDT"
+       ],
+       "One row per entry line, in every ledger the posting reaches."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Advance received",
+     "lines": [
+      [
+       "Bank",
+       40000,
+       0
+      ],
+      [
+       "Down payments received (special G/L)",
+       0,
+       40000
+      ]
+     ]
+    },
+    {
+     "when": "Final invoice",
+     "lines": [
+      [
+       "Customer",
+       200000,
+       0
+      ],
+      [
+       "Revenue",
+       0,
+       200000
+      ]
+     ]
+    },
+    {
+     "when": "Clear the advance",
+     "lines": [
+      [
+       "Down payments received (special G/L)",
+       40000,
+       0
+      ],
+      [
+       "Customer",
+       0,
+       40000
+      ]
+     ]
+    },
+    {
+     "when": "Balance received",
+     "lines": [
+      [
+       "Bank",
+       160000,
+       0
+      ],
+      [
+       "Customer",
+       0,
+       160000
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "Subledger",
+     "Request noted, advance as a special G/L item, then cleared against the invoice."
+    ],
+    [
+     "GL",
+     "Advance shown on a separate down payment account, not the receivables account, until it is cleared."
+    ]
+   ],
+   "errors": [
+    [
+     "Advance still open after the invoice",
+     "It must be cleared against the invoice before the balance is cleared."
+    ]
+   ],
+   "interview": [
+    [
+     "Why does a customer down payment post to a separate account instead of the normal receivables account?",
+     "With the down payment special G/L indicator it goes to a designated down payment account, so advances are shown apart from receivables until the invoice offsets them."
+    ]
+   ],
+   "s": [
+    "LDPA",
+    "LSGL",
+    "UAR1",
+    "H_FAL",
+    "Q_ACDOCA",
+    "Q_BKPF"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "Advance plus balance equals the invoice.",
+    "inputs": [
+     {
+      "k": "n",
+      "l": "Order value",
+      "v": 200000
+     },
+     {
+      "k": "p",
+      "l": "Advance %",
+      "v": 20
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Advance",
+      "lines": [
+       [
+        "Bank",
+        "n*p/100",
+        ""
+       ],
+       [
+        "Down payments received",
+        "",
+        "n*p/100"
+       ]
+      ]
+     },
+     {
+      "when": "Invoice",
+      "lines": [
+       [
+        "Customer",
+        "n",
+        ""
+       ],
+       [
+        "Revenue",
+        "",
+        "n"
+       ]
+      ]
+     },
+     {
+      "when": "Clear advance",
+      "lines": [
+       [
+        "Down payments received",
+        "n*p/100",
+        ""
+       ],
+       [
+        "Customer",
+        "",
+        "n*p/100"
+       ]
+      ]
+     },
+     {
+      "when": "Balance",
+      "lines": [
+       [
+        "Bank",
+        "n*(100-p)/100",
+        ""
+       ],
+       [
+        "Customer",
+        "",
+        "n*(100-p)/100"
        ]
       ]
      }
