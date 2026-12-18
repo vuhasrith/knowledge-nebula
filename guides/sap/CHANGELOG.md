@@ -2,6 +2,11 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 10.22.0 (2026-12-18)
+
+- Table dictionary +18: IKPF, ISEG (physical inventory), MHND (dunning), PAYR (cheques), WITH_ITEM (withholding tax items, India challan fields), AGR_USERS, USR02 (roles and users), VBKPF (parked documents), IMPTT, IMRG (measuring points and readings), KONH, KONP (condition records), CDHDR, CDPOS (change documents), MARV (MM periods), T001B (posting periods), TCURR (exchange rates), QAMR (inspection results), QMFE (notification items). Field names from se80.co.uk (tier 4), checked against each table's full field list.
+- 97 card table rows and 16 scenario step rows added, so physical inventory, dunning, cheque, TDS challan, parking, condition, change log, period and QM steps now show where data is stored.
+
 ## 10.21.0 (2026-12-18)
 
 - Table dictionary: MATDOC, PRCD_ELEMENTS, COBRB (settlement rules), BPGE and BPEJ (budgets), /SCWM/ORDIM_O and /SCWM/AQUA (EWM) with field names (third-party dictionary se80.co.uk, tier 4; MATDOC and PRCD_ELEMENTS also backed by SAP KBAs).

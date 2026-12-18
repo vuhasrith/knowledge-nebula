@@ -1,8 +1,16 @@
 {
  "meta": {
-  "guideVersion": "10.21.0",
+  "guideVersion": "10.22.0",
   "lastUpdated": "2026-12-18",
   "changelog": [
+   {
+    "version": "10.22.0",
+    "date": "2026-12-18",
+    "changes": [
+     "Table dictionary +18: IKPF, ISEG (physical inventory), MHND (dunning), PAYR (cheques), WITH_ITEM (withholding tax items, India challan fields), AGR_USERS, USR02 (roles and users), VBKPF (parked documents), IMPTT, IMRG (measuring points and readings), KONH, KONP (condition records), CDHDR, CDPOS (change documents), MARV (MM periods), T001B (posting periods), TCURR (exchange rates), QAMR (inspection results), QMFE (notification items). Field names from se80.co.uk (tier 4), checked against each table's full field list.",
+     "97 card table rows and 16 scenario step rows added, so physical inventory, dunning, cheque, TDS challan, parking, condition, change log, period and QM steps now show where data is stored."
+    ]
+   },
    {
     "version": "10.21.0",
     "date": "2026-12-18",
@@ -1068,7 +1076,7 @@
    "SAP changes quickly. Always check against SAP Help and the SAP Notes for your release before configuring a real system. Tax rates and legal rules (for example India GST) change by notification, so check the official government source too.",
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
-  "contentVersion": "8.21.0",
+  "contentVersion": "8.22.0",
   "appVersion": "10.0.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
@@ -4879,6 +4887,120 @@
    "label": "SAP on GitHub: released and classic API list for SAP Cloud ERP (Cloudification Repository, objectReleaseInfoLatest.json)",
    "url": "https://github.com/SAP/abap-atc-cr-cv-s4hc",
    "tier": 1,
+   "checked": "2026-12-18"
+  },
+  "S_IKPF": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table IKPF (physical inventory document header)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=ikpf",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "S_ISEG": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table ISEG (physical inventory document items)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=iseg",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "S_MHND": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table MHND (dunning data per item)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=mhnd",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "S_PAYR": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table PAYR (payment medium file / cheques)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=payr",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "S_WITHITEM": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table WITH_ITEM (withholding tax per line item)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=with_item",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "S_AGRUSERS": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table AGR_USERS (role assignments to users)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=agr_users",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "S_USR02": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table USR02 (user logon data)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=usr02",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "S_VBKPF": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table VBKPF (parked document header)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=vbkpf",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "S_IMPTT": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table IMPTT (measuring points)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=imptt",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "S_IMRG": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table IMRG (measurement documents)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=imrg",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "S_KONH": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table KONH (condition record header)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=konh",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "S_KONP": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table KONP (condition record items)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=konp",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "S_CDHDR": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table CDHDR (change document header)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=cdhdr",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "S_CDPOS": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table CDPOS (change document items)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=cdpos",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "S_MARV": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table MARV (material control record)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=marv",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "S_T001B": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table T001B (permitted posting periods)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=t001b",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "S_TCURR": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table TCURR (exchange rates)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=tcurr",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "S_QAMR": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table QAMR (characteristic results)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=qamr",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "S_QMFE": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table QMFE (notification items)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=qmfe",
+   "tier": 4,
    "checked": "2026-12-18"
   }
  },
@@ -46682,7 +46804,23 @@
    ],
    "s": [
     "NFX",
-    "J58"
+    "J58",
+    "S_TCURR"
+   ],
+   "tb": [
+    [
+     "TCURR",
+     "Exchange rates by type, currency pair and date.",
+     [
+      "KURST",
+      "FCURR",
+      "TCURR",
+      "GDATU",
+      "UKURS",
+      "FFACT",
+      "TFACT"
+     ]
+    ]
    ]
   },
   "FB50": {
@@ -47092,11 +47230,30 @@
     "LPP",
     "LTECH",
     "UGL1",
-    "UAPL"
+    "UAPL",
+    "S_T001B"
    ],
    "v": [
     "On-premise & private (IMG)",
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "T001B",
+     "Open period intervals per variant and account type.",
+     [
+      "BUKRS",
+      "MKOAR",
+      "FRYE1",
+      "FRPE1",
+      "TOYE1",
+      "TOPE1",
+      "FRYE2",
+      "FRPE2",
+      "TOYE2",
+      "TOPE2"
+     ]
+    ]
    ]
   },
   "FINSC_LEDGER": {
@@ -47291,10 +47448,37 @@
    "ed": "Amounts and accounts cannot be changed: correct those by reversing and posting again.",
    "s": [
     "BBP",
-    "LDOC"
+    "LDOC",
+    "S_CDHDR",
+    "S_CDPOS"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "CDHDR",
+     "Change document header (who, when, transaction).",
+     [
+      "OBJECTCLAS",
+      "OBJECTID",
+      "CHANGENR",
+      "USERNAME",
+      "UDATE",
+      "TCODE"
+     ]
+    ],
+    [
+     "CDPOS",
+     "Changed field with old and new value.",
+     [
+      "CHANGENR",
+      "TABNAME",
+      "FNAME",
+      "VALUE_OLD",
+      "VALUE_NEW"
+     ]
+    ]
    ]
   },
   "F.52": {
@@ -47681,10 +47865,26 @@
    "undo": "Delete the parked document (exceptional cases only).",
    "s": [
     "L_PARK",
-    "BBP"
+    "BBP",
+    "S_VBKPF"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "VBKPF",
+     "Parked document header.",
+     [
+      "BUKRS",
+      "BELNR",
+      "GJAHR",
+      "BSTAT",
+      "BLART",
+      "BUDAT",
+      "USNAM"
+     ]
+    ]
    ]
   },
   "FBV0": {
@@ -47713,7 +47913,10 @@
    "undo": "Reverse with FB08.",
    "s": [
     "L_PARK",
-    "BBP"
+    "BBP",
+    "S_VBKPF",
+    "Q_BKPF",
+    "Q_ACDOCA"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
@@ -47725,7 +47928,48 @@
     "s": [
      "LUJ"
     ]
-   }
+   },
+   "tb": [
+    [
+     "VBKPF",
+     "Read: the parked document to complete and post.",
+     [
+      "BUKRS",
+      "BELNR",
+      "GJAHR",
+      "BSTAT"
+     ]
+    ],
+    [
+     "BKPF",
+     "Header of the posted journal entry.",
+     [
+      "BUKRS",
+      "BELNR",
+      "GJAHR",
+      "BLART",
+      "BUDAT",
+      "TCODE",
+      "AWTYP",
+      "AWKEY"
+     ]
+    ],
+    [
+     "ACDOCA",
+     "Lines of the posted journal entry.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "RACCT",
+      "HSL",
+      "LIFNR",
+      "KUNNR"
+     ]
+    ]
+   ]
   },
   "FB65": {
    "t": "Enter supplier credit memo",
@@ -47826,10 +48070,26 @@
    ],
    "s": [
     "BBP",
-    "L_PARK"
+    "L_PARK",
+    "Q_RBKP"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "RBKP",
+     "Parked invoice document header.",
+     [
+      "BELNR",
+      "GJAHR",
+      "BUKRS",
+      "LIFNR",
+      "BUDAT",
+      "XBLNR",
+      "RMWWR"
+     ]
+    ]
    ]
   },
   "MIR4": {
@@ -47985,10 +48245,26 @@
    ],
    "s": [
     "BBP",
-    "L_PARK"
+    "L_PARK",
+    "S_VBKPF"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "VBKPF",
+     "Parked document header.",
+     [
+      "BUKRS",
+      "BELNR",
+      "GJAHR",
+      "BSTAT",
+      "BLART",
+      "BUDAT",
+      "USNAM"
+     ]
+    ]
    ]
   },
   "FBL1H": {
@@ -48029,10 +48305,22 @@
    ],
    "undo": "Cancel the release in ME29N.",
    "s": [
-    "BBP"
+    "BBP",
+    "Q_EKKO"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "EKKO",
+     "Release status of the PO.",
+     [
+      "EBELN",
+      "FRGZU",
+      "FRGSX"
+     ]
+    ]
    ]
   },
   "F-44": {
@@ -48084,10 +48372,26 @@
    ],
    "s": [
     "U_CLS",
-    "LPRUN"
+    "LPRUN",
+    "Q_REGUH"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "REGUH",
+     "Payment data of the scheduled run.",
+     [
+      "LAUFD",
+      "LAUFI",
+      "ZBUKR",
+      "LIFNR",
+      "RZAWE",
+      "RWBTR",
+      "VBLNR"
+     ]
+    ]
    ]
   },
   "FBL5N": {
@@ -48204,11 +48508,30 @@
    "s": [
     "NAR",
     "LDUN",
-    "L_DUNRUN"
+    "L_DUNRUN",
+    "S_MHND"
    ],
    "v": [
     "S/4HANA (all)",
     "ECC 6.0"
+   ],
+   "tb": [
+    [
+     "MHND",
+     "Dunned items with level and block.",
+     [
+      "LAUFD",
+      "LAUFI",
+      "BUKRS",
+      "KUNNR",
+      "BELNR",
+      "GJAHR",
+      "BUZEI",
+      "FAEDT",
+      "SMAHSK",
+      "MANSP"
+     ]
+    ]
    ]
   },
   "FB75": {
@@ -48682,7 +49005,8 @@
     ]
    ],
    "s": [
-    "BBP"
+    "BBP",
+    "Q_ANLA"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
@@ -48695,7 +49019,20 @@
      "H_FAL"
     ],
     "by": []
-   }
+   },
+   "tb": [
+    [
+     "ANLA",
+     "Asset master changed.",
+     [
+      "BUKRS",
+      "ANLN1",
+      "ANLN2",
+      "TXT50",
+      "KOSTL"
+     ]
+    ]
+   ]
   },
   "AS03": {
    "t": "Display asset master",
@@ -48743,7 +49080,8 @@
     ]
    ],
    "s": [
-    "BBP"
+    "BBP",
+    "Q_ANLA"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
@@ -48756,7 +49094,20 @@
      "H_FAL"
     ],
     "by": []
-   }
+   },
+   "tb": [
+    [
+     "ANLA",
+     "New asset sub-number.",
+     [
+      "BUKRS",
+      "ANLN1",
+      "ANLN2",
+      "ANLKL",
+      "TXT50"
+     ]
+    ]
+   ]
   },
   "ABAVN": {
    "t": "Asset retirement by scrapping",
@@ -49069,10 +49420,27 @@
    ],
    "s": [
     "BBP",
-    "H_CHK"
+    "H_CHK",
+    "S_PAYR"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "PAYR",
+     "Read: issued cheques.",
+     [
+      "ZBUKR",
+      "HBKID",
+      "CHECT",
+      "VBLNR",
+      "RWBTR",
+      "PRIDT",
+      "XBANC",
+      "BANCD"
+     ]
+    ]
    ]
   },
   "FCH1": {
@@ -49090,10 +49458,26 @@
    ],
    "s": [
     "BBP",
-    "H_CHK"
+    "H_CHK",
+    "S_PAYR"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "PAYR",
+     "Read: the cheque.",
+     [
+      "ZBUKR",
+      "HBKID",
+      "HKTID",
+      "CHECT",
+      "VBLNR",
+      "RWBTR",
+      "ZNME1"
+     ]
+    ]
    ]
   },
   "FCH2": {
@@ -49111,10 +49495,22 @@
    ],
    "s": [
     "BBP",
-    "H_CHK"
+    "H_CHK",
+    "S_PAYR"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "PAYR",
+     "Read: cheque to payment document.",
+     [
+      "CHECT",
+      "VBLNR",
+      "GJAHR"
+     ]
+    ]
    ]
   },
   "FCH5": {
@@ -49134,10 +49530,27 @@
    ],
    "s": [
     "BBP",
-    "H_CHK"
+    "H_CHK",
+    "S_PAYR"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "PAYR",
+     "Cheque record linked to the payment document.",
+     [
+      "ZBUKR",
+      "HBKID",
+      "HKTID",
+      "CHECT",
+      "VBLNR",
+      "GJAHR",
+      "RWBTR",
+      "XMANU"
+     ]
+    ]
    ]
   },
   "FCH9": {
@@ -49158,10 +49571,24 @@
    "ed": "Reversing the payment itself is a separate step.",
    "s": [
     "BBP",
-    "H_CHK"
+    "H_CHK",
+    "S_PAYR"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "PAYR",
+     "Cheque marked void.",
+     [
+      "ZBUKR",
+      "HBKID",
+      "HKTID",
+      "CHECT",
+      "VBLNR"
+     ]
+    ]
    ]
   },
   "FTR_CREATE": {
@@ -49397,7 +49824,10 @@
    "s": [
     "BBP",
     "K_CHLN",
-    "K_WHTIN"
+    "K_WHTIN",
+    "S_WITHITEM",
+    "Q_BKPF",
+    "Q_ACDOCA"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
@@ -49409,7 +49839,51 @@
     "s": [
      "LUJ"
     ]
-   }
+   },
+   "tb": [
+    [
+     "WITH_ITEM",
+     "TDS items get the challan number and date; the challan clears them.",
+     [
+      "BUKRS",
+      "BELNR",
+      "GJAHR",
+      "BUZEI",
+      "WITHT",
+      "WT_QBSHH",
+      "J_1IINTCHLN",
+      "J_1IINTCHDT",
+      "AUGBL"
+     ]
+    ],
+    [
+     "BKPF",
+     "Challan journal entry header.",
+     [
+      "BUKRS",
+      "BELNR",
+      "GJAHR",
+      "BLART",
+      "BUDAT",
+      "TCODE",
+      "AWTYP",
+      "AWKEY"
+     ]
+    ],
+    [
+     "ACDOCA",
+     "TDS payable and bank lines.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "RACCT",
+      "HSL"
+     ]
+    ]
+   ]
   },
   "J1INCHLC": {
    "t": "India TCS challan",
@@ -49454,10 +49928,24 @@
    ],
    "s": [
     "BBP",
-    "K_WHTIN"
+    "K_WHTIN",
+    "S_WITHITEM"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "WITH_ITEM",
+     "Read: TDS items of the challan.",
+     [
+      "BUKRS",
+      "BELNR",
+      "GJAHR",
+      "J_1IINTCHLN",
+      "J_1IINTCHDT"
+     ]
+    ]
    ]
   },
   "J1INREV": {
@@ -49480,10 +49968,24 @@
     ]
    ],
    "s": [
-    "BBP"
+    "BBP",
+    "S_WITHITEM"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "WITH_ITEM",
+     "Challan data removed from the TDS items.",
+     [
+      "BUKRS",
+      "BELNR",
+      "GJAHR",
+      "J_1IINTCHLN",
+      "AUGBL"
+     ]
+    ]
    ]
   },
   "J1INJV": {
@@ -49506,10 +50008,58 @@
    ],
    "s": [
     "BBP",
-    "K_WHTIN"
+    "K_WHTIN",
+    "S_WITHITEM",
+    "Q_BKPF",
+    "Q_ACDOCA"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "WITH_ITEM",
+     "New TDS item for the correction.",
+     [
+      "BUKRS",
+      "BELNR",
+      "GJAHR",
+      "BUZEI",
+      "WITHT",
+      "WT_WITHCD",
+      "WT_QSSHH",
+      "WT_QBSHH",
+      "WT_ACCO"
+     ]
+    ],
+    [
+     "BKPF",
+     "Correction journal entry header.",
+     [
+      "BUKRS",
+      "BELNR",
+      "GJAHR",
+      "BLART",
+      "BUDAT",
+      "TCODE",
+      "AWTYP",
+      "AWKEY"
+     ]
+    ],
+    [
+     "ACDOCA",
+     "Supplier and TDS payable lines.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "RACCT",
+      "HSL",
+      "LIFNR"
+     ]
+    ]
    ]
   },
   "J1INEMIS": {
@@ -49528,10 +50078,27 @@
    ],
    "s": [
     "BBP",
-    "K_WHTIN"
+    "K_WHTIN",
+    "S_WITHITEM"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "WITH_ITEM",
+     "Read: TDS items.",
+     [
+      "BUKRS",
+      "BELNR",
+      "GJAHR",
+      "WITHT",
+      "WT_WITHCD",
+      "WT_QSSHH",
+      "WT_QBSHH",
+      "J_1IINTCHLN"
+     ]
+    ]
    ]
   },
   "FAGLGVTR": {
@@ -49885,7 +50452,9 @@
     ]
    ],
    "s": [
-    "LMMCL"
+    "LMMCL",
+    "Q_BKPF",
+    "Q_ACDOCA"
    ],
    "v": [
     "S/4HANA (all)"
@@ -49897,7 +50466,40 @@
     "s": [
      "LUJ"
     ]
-   }
+   },
+   "tb": [
+    [
+     "BKPF",
+     "Journal entry header of the delta posting.",
+     [
+      "BUKRS",
+      "BELNR",
+      "GJAHR",
+      "BLART",
+      "BUDAT",
+      "TCODE",
+      "AWTYP",
+      "AWKEY"
+     ]
+    ],
+    [
+     "ACDOCA",
+     "Revaluation lines.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "RACCT",
+      "HSL",
+      "MATNR",
+      "WERKS",
+      "AWTYP",
+      "AWREF"
+     ]
+    ]
+   ]
   },
   "MRN9DELTA": {
    "t": "Check and reverse delta postings",
@@ -51148,7 +51750,9 @@
     ]
    ],
    "s": [
-    "NPA"
+    "NPA",
+    "Q_ANLA",
+    "Q_ACDOCA"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
@@ -51161,7 +51765,33 @@
      "H_FAL"
     ],
     "by": []
-   }
+   },
+   "tb": [
+    [
+     "ANLA",
+     "Read: asset master.",
+     [
+      "BUKRS",
+      "ANLN1",
+      "ANLN2",
+      "TXT50"
+     ]
+    ],
+    [
+     "ACDOCA",
+     "Read: asset postings.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "RACCT",
+      "HSL",
+      "ANLN1",
+      "ANLN2"
+     ]
+    ]
+   ]
   },
   "AIAB": {
    "t": "Distribute asset under construction (line items)",
@@ -54170,11 +54800,24 @@
    ],
    "s": [
     "LAUTH",
-    "L_AUTH"
+    "L_AUTH",
+    "S_AGRUSERS"
    ],
    "v": [
     "S/4HANA (all)",
     "ECC 6.0"
+   ],
+   "tb": [
+    [
+     "AGR_USERS",
+     "Users assigned to the role.",
+     [
+      "AGR_NAME",
+      "UNAME",
+      "FROM_DAT",
+      "TO_DAT"
+     ]
+    ]
    ]
   },
   "SU01": {
@@ -54193,11 +54836,37 @@
     ]
    ],
    "s": [
-    "LAUTH"
+    "LAUTH",
+    "S_USR02",
+    "S_AGRUSERS"
    ],
    "v": [
     "S/4HANA (all)",
     "ECC 6.0"
+   ],
+   "tb": [
+    [
+     "USR02",
+     "Logon data of the user.",
+     [
+      "BNAME",
+      "GLTGV",
+      "GLTGB",
+      "USTYP",
+      "CLASS",
+      "UFLAG"
+     ]
+    ],
+    [
+     "AGR_USERS",
+     "Roles assigned to the user.",
+     [
+      "AGR_NAME",
+      "UNAME",
+      "FROM_DAT",
+      "TO_DAT"
+     ]
+    ]
    ]
   },
   "SU10": {
@@ -54216,11 +54885,32 @@
     ]
    ],
    "s": [
-    "LAUTH"
+    "LAUTH",
+    "S_USR02",
+    "S_AGRUSERS"
    ],
    "v": [
     "S/4HANA (all)",
     "ECC 6.0"
+   ],
+   "tb": [
+    [
+     "USR02",
+     "Logon data changed for many users (for example lock status).",
+     [
+      "BNAME",
+      "UFLAG",
+      "GLTGB"
+     ]
+    ],
+    [
+     "AGR_USERS",
+     "Roles added or removed.",
+     [
+      "AGR_NAME",
+      "UNAME"
+     ]
+    ]
    ]
   },
   "PFUD": {
@@ -54238,11 +54928,24 @@
     ]
    ],
    "s": [
-    "L_AUTH"
+    "L_AUTH",
+    "S_AGRUSERS"
    ],
    "v": [
     "S/4HANA (all)",
     "ECC 6.0"
+   ],
+   "tb": [
+    [
+     "AGR_USERS",
+     "Read: role assignments compared with user master records.",
+     [
+      "AGR_NAME",
+      "UNAME",
+      "FROM_DAT",
+      "TO_DAT"
+     ]
+    ]
    ]
   },
   "SU53": {
@@ -57342,10 +58045,38 @@
    ],
    "ed": "Set up under: Tax on sales & purchases › India GST set-up (checked against SAP Knowledge Base Articles).",
    "s": [
-    "K_GSTRATE"
+    "K_GSTRATE",
+    "S_KONH",
+    "S_KONP"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "KONH",
+     "Condition record header with validity.",
+     [
+      "KNUMH",
+      "KAPPL",
+      "KSCHL",
+      "KOTABNR",
+      "DATAB",
+      "DATBI"
+     ]
+    ],
+    [
+     "KONP",
+     "Rate and unit.",
+     [
+      "KNUMH",
+      "KOPOS",
+      "KSCHL",
+      "KBETR",
+      "KONWA",
+      "KPEIN"
+     ]
+    ]
    ]
   },
   "VOFM": {
@@ -59250,7 +59981,8 @@
    "s": [
     "LQM",
     "H_FAL",
-    "S_QMEL"
+    "S_QMEL",
+    "S_QMFE"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
@@ -59266,6 +59998,18 @@
       "PRIOK",
       "QMDAT",
       "MATNR"
+     ]
+    ],
+    [
+     "QMFE",
+     "Notification items (defects).",
+     [
+      "QMNUM",
+      "FENUM",
+      "FEGRP",
+      "FECOD",
+      "OTEIL",
+      "FMGFRD"
      ]
     ]
    ]
@@ -60124,10 +60868,25 @@
    ],
    "s": [
     "L_EWMGR",
-    "H_FAL"
+    "H_FAL",
+    "S_ORDIMO"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "/SCWM/ORDIM_O",
+     "Putaway warehouse tasks created for the delivery.",
+     [
+      "LGNUM",
+      "TANUM",
+      "MATID",
+      "VSOLM",
+      "NLPLA",
+      "RDOCID"
+     ]
+    ]
    ]
   },
   "/SCWM/PRDO": {
@@ -60856,12 +61615,25 @@
    ],
    "s": [
     "X_CRPT",
-    "H_FAL"
+    "H_FAL",
+    "S_KONP"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
    ],
-   "ed": "Fiori: Manage Prices - Sales."
+   "ed": "Fiori: Manage Prices - Sales.",
+   "tb": [
+    [
+     "KONP",
+     "Rate changed.",
+     [
+      "KNUMH",
+      "KOPOS",
+      "KBETR",
+      "KONWA"
+     ]
+    ]
+   ]
   },
   "VK13": {
    "t": "Display condition records",
@@ -60880,10 +61652,33 @@
    ],
    "s": [
     "X_CRPT",
-    "H_FAL"
+    "H_FAL",
+    "S_KONH",
+    "S_KONP"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "KONH",
+     "Read: header.",
+     [
+      "KNUMH",
+      "KSCHL",
+      "DATAB",
+      "DATBI"
+     ]
+    ],
+    [
+     "KONP",
+     "Read: rate.",
+     [
+      "KNUMH",
+      "KBETR",
+      "KONWA"
+     ]
+    ]
    ]
   },
   "VL02N": {
@@ -61460,7 +62255,8 @@
    "s": [
     "X_JEV",
     "H_FAL",
-    "Q_BKPF"
+    "Q_BKPF",
+    "S_VBKPF"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
@@ -61477,6 +62273,17 @@
       "BUDAT",
       "BSTAT",
       "PPNAM"
+     ]
+    ],
+    [
+     "VBKPF",
+     "Parking header data.",
+     [
+      "BUKRS",
+      "BELNR",
+      "GJAHR",
+      "BSTAT",
+      "USNAM"
      ]
     ]
    ]
@@ -62679,10 +63486,37 @@
    ],
    "s": [
     "L_PI",
-    "H_FAL"
+    "H_FAL",
+    "S_IKPF",
+    "S_ISEG"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "IKPF",
+     "Header of the new physical inventory document.",
+     [
+      "IBLNR",
+      "GJAHR",
+      "WERKS",
+      "LGORT",
+      "GIDAT",
+      "SPERR"
+     ]
+    ],
+    [
+     "ISEG",
+     "Items to count.",
+     [
+      "IBLNR",
+      "GJAHR",
+      "ZEILI",
+      "MATNR",
+      "CHARG"
+     ]
+    ]
    ]
   },
   "MI04": {
@@ -62702,10 +63536,41 @@
    ],
    "s": [
     "L_PI",
-    "H_FAL"
+    "H_FAL",
+    "S_ISEG",
+    "S_IKPF"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "ISEG",
+     "Counted quantities.",
+     [
+      "IBLNR",
+      "GJAHR",
+      "ZEILI",
+      "MATNR",
+      "BUCHM",
+      "MENGE",
+      "XZAEL",
+      "XNULL",
+      "USNAZ"
+     ]
+    ],
+    [
+     "IKPF",
+     "Count status.",
+     [
+      "IBLNR",
+      "GJAHR",
+      "WERKS",
+      "LGORT",
+      "ZSTAT",
+      "ZLDAT"
+     ]
+    ]
    ]
   },
   "MI20": {
@@ -62725,10 +63590,27 @@
    ],
    "s": [
     "L_PIDIFF",
-    "H_FAL"
+    "H_FAL",
+    "S_ISEG"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "ISEG",
+     "Read: book versus counted quantity and difference.",
+     [
+      "IBLNR",
+      "GJAHR",
+      "ZEILI",
+      "MATNR",
+      "BUCHM",
+      "MENGE",
+      "DMBTR",
+      "XDIFF"
+     ]
+    ]
    ]
   },
   "MI07": {
@@ -62756,7 +63638,8 @@
     "H_FAL",
     "Q_BKPF",
     "Q_ACDOCA",
-    "S_MATDOC"
+    "S_MATDOC",
+    "S_ISEG"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
@@ -62811,6 +63694,20 @@
       "DMBTR",
       "SHKZG",
       "BUDAT"
+     ]
+    ],
+    [
+     "ISEG",
+     "Difference posted, with the material document.",
+     [
+      "IBLNR",
+      "GJAHR",
+      "ZEILI",
+      "XDIFF",
+      "DMBTR",
+      "MBLNR",
+      "MJAHR",
+      "ZEILE"
      ]
     ]
    ]
@@ -63866,7 +64763,8 @@
    ],
    "s": [
     "H_FAL",
-    "S_QMEL"
+    "S_QMEL",
+    "S_QMFE"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
@@ -63880,6 +64778,15 @@
       "QMART",
       "QMTXT",
       "PRIOK"
+     ]
+    ],
+    [
+     "QMFE",
+     "Read: items.",
+     [
+      "QMNUM",
+      "FENUM",
+      "FECOD"
      ]
     ]
    ]
@@ -64311,10 +65218,36 @@
     ]
    ],
    "s": [
-    "H_FAL"
+    "H_FAL",
+    "S_CDHDR",
+    "S_CDPOS"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "CDHDR",
+     "Read: change documents of the journal entry.",
+     [
+      "OBJECTCLAS",
+      "OBJECTID",
+      "CHANGENR",
+      "USERNAME",
+      "UDATE"
+     ]
+    ],
+    [
+     "CDPOS",
+     "Read: old and new values.",
+     [
+      "CHANGENR",
+      "TABNAME",
+      "FNAME",
+      "VALUE_OLD",
+      "VALUE_NEW"
+     ]
+    ]
    ]
   },
   "FBU3": {
@@ -64400,10 +65333,36 @@
    ],
    "s": [
     "L_PARK",
-    "H_FAL"
+    "H_FAL",
+    "S_CDHDR",
+    "S_CDPOS"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "CDHDR",
+     "Read: changes to the parked document.",
+     [
+      "OBJECTCLAS",
+      "OBJECTID",
+      "CHANGENR",
+      "USERNAME",
+      "UDATE"
+     ]
+    ],
+    [
+     "CDPOS",
+     "Read: old and new values.",
+     [
+      "CHANGENR",
+      "TABNAME",
+      "FNAME",
+      "VALUE_OLD",
+      "VALUE_NEW"
+     ]
+    ]
    ]
   },
   "FBZ8": {
@@ -64916,10 +65875,25 @@
    ],
    "s": [
     "L_IOBUD",
-    "H_FAL"
+    "H_FAL",
+    "S_BPEJ"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "BPEJ",
+     "Read: budget line items.",
+     [
+      "BELNR",
+      "BUZEI",
+      "OBJNR",
+      "GJAHR",
+      "VORGA",
+      "WTJHR"
+     ]
+    ]
    ]
   },
   "KO30": {
@@ -65858,10 +66832,35 @@
    ],
    "s": [
     "L_CONTR",
-    "H_FAL"
+    "H_FAL",
+    "Q_EKKO",
+    "Q_EKPO"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "EKKO",
+     "Scheduling agreement header.",
+     [
+      "EBELN",
+      "BSART",
+      "EKORG"
+     ]
+    ],
+    [
+     "EKPO",
+     "Agreement items.",
+     [
+      "EBELN",
+      "EBELP",
+      "MATNR",
+      "MATKL",
+      "MEINS",
+      "KNTTP"
+     ]
+    ]
    ]
   },
   "ME33L": {
@@ -65904,10 +66903,24 @@
    ],
    "s": [
     "L_PI",
-    "H_FAL"
+    "H_FAL",
+    "S_IKPF"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "IKPF",
+     "Header changed.",
+     [
+      "IBLNR",
+      "GJAHR",
+      "WERKS",
+      "LGORT",
+      "GIDAT"
+     ]
+    ]
    ]
   },
   "MI03": {
@@ -65927,10 +66940,38 @@
    ],
    "s": [
     "L_PI",
-    "H_FAL"
+    "H_FAL",
+    "S_IKPF",
+    "S_ISEG"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "IKPF",
+     "Read: header.",
+     [
+      "IBLNR",
+      "GJAHR",
+      "WERKS",
+      "LGORT",
+      "ZSTAT",
+      "DSTAT"
+     ]
+    ],
+    [
+     "ISEG",
+     "Read: items.",
+     [
+      "IBLNR",
+      "GJAHR",
+      "ZEILI",
+      "MATNR",
+      "BUCHM",
+      "MENGE"
+     ]
+    ]
    ]
   },
   "MI05": {
@@ -65950,10 +66991,25 @@
    ],
    "s": [
     "L_PI",
-    "H_FAL"
+    "H_FAL",
+    "S_ISEG"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "ISEG",
+     "Count changed.",
+     [
+      "IBLNR",
+      "GJAHR",
+      "ZEILI",
+      "MATNR",
+      "BUCHM",
+      "MENGE"
+     ]
+    ]
    ]
   },
   "MI06": {
@@ -65973,10 +67029,26 @@
    ],
    "s": [
     "L_PI",
-    "H_FAL"
+    "H_FAL",
+    "S_ISEG"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "ISEG",
+     "Read: counts.",
+     [
+      "IBLNR",
+      "GJAHR",
+      "ZEILI",
+      "MATNR",
+      "BUCHM",
+      "MENGE",
+      "USNAZ"
+     ]
+    ]
    ]
   },
   "MI11": {
@@ -65997,10 +67069,24 @@
    "s": [
     "L_PI",
     "L_PIDIFF",
-    "H_FAL"
+    "H_FAL",
+    "S_ISEG"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "ISEG",
+     "Item flagged for recount, with the recount document.",
+     [
+      "IBLNR",
+      "GJAHR",
+      "ZEILI",
+      "XNZAE",
+      "NBLNR"
+     ]
+    ]
    ]
   },
   "MI31": {
@@ -66020,10 +67106,35 @@
    ],
    "s": [
     "L_PI",
-    "H_FAL"
+    "H_FAL",
+    "S_IKPF",
+    "S_ISEG"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "IKPF",
+     "Headers created in batch.",
+     [
+      "IBLNR",
+      "GJAHR",
+      "WERKS",
+      "LGORT",
+      "GIDAT"
+     ]
+    ],
+    [
+     "ISEG",
+     "Items created in batch.",
+     [
+      "IBLNR",
+      "GJAHR",
+      "ZEILI",
+      "MATNR"
+     ]
+    ]
    ]
   },
   "MI32": {
@@ -66043,10 +67154,24 @@
    ],
    "s": [
     "L_PI",
-    "H_FAL"
+    "H_FAL",
+    "S_IKPF"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "IKPF",
+     "Posting block set.",
+     [
+      "IBLNR",
+      "GJAHR",
+      "WERKS",
+      "LGORT",
+      "SPERR"
+     ]
+    ]
    ]
   },
   "MI33": {
@@ -66067,10 +67192,35 @@
    "s": [
     "L_PI",
     "H_FRZ",
-    "H_FAL"
+    "H_FAL",
+    "S_IKPF",
+    "S_ISEG"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "IKPF",
+     "Book inventory frozen.",
+     [
+      "IBLNR",
+      "GJAHR",
+      "WERKS",
+      "LGORT",
+      "XBUFI"
+     ]
+    ],
+    [
+     "ISEG",
+     "Book quantity at freezing.",
+     [
+      "IBLNR",
+      "GJAHR",
+      "ZEILI",
+      "BUCHM"
+     ]
+    ]
    ]
   },
   "MI34": {
@@ -66090,10 +67240,38 @@
    ],
    "s": [
     "L_PI",
-    "H_FAL"
+    "H_FAL",
+    "S_ISEG",
+    "S_IKPF"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "ISEG",
+     "Counted quantities (batch input).",
+     [
+      "IBLNR",
+      "GJAHR",
+      "ZEILI",
+      "MATNR",
+      "BUCHM",
+      "MENGE",
+      "XZAEL"
+     ]
+    ],
+    [
+     "IKPF",
+     "Count status.",
+     [
+      "IBLNR",
+      "GJAHR",
+      "WERKS",
+      "LGORT",
+      "ZSTAT"
+     ]
+    ]
    ]
   },
   "MI37": {
@@ -66119,7 +67297,8 @@
     "L_PI",
     "L_PIDIFF",
     "H_FAL",
-    "S_MATDOC"
+    "S_MATDOC",
+    "S_ISEG"
    ],
    "v": [
     "S/4HANA (all)"
@@ -66174,6 +67353,18 @@
       "DMBTR",
       "SHKZG",
       "BUDAT"
+     ]
+    ],
+    [
+     "ISEG",
+     "Differences posted, with the material documents.",
+     [
+      "IBLNR",
+      "GJAHR",
+      "ZEILI",
+      "XDIFF",
+      "DMBTR",
+      "MBLNR"
      ]
     ]
    ]
@@ -66241,10 +67432,24 @@
    ],
    "s": [
     "LMMCL",
-    "H_FAL"
+    "H_FAL",
+    "S_MARV"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "MARV",
+     "Current and previous MM period moved forward.",
+     [
+      "BUKRS",
+      "LFGJA",
+      "LFMON",
+      "VMGJA",
+      "VMMON"
+     ]
+    ]
    ]
   },
   "MMRV": {
@@ -66264,10 +67469,25 @@
    ],
    "s": [
     "LMMCL",
-    "H_FAL"
+    "H_FAL",
+    "S_MARV"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "MARV",
+     "Read and set: backposting allowed.",
+     [
+      "BUKRS",
+      "LFGJA",
+      "LFMON",
+      "VMMON",
+      "XRUEM",
+      "XRUEV"
+     ]
+    ]
    ]
   },
   "MB21": {
@@ -66286,10 +67506,28 @@
     ]
    ],
    "s": [
-    "H_FAL"
+    "H_FAL",
+    "Q_RESB"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "RESB",
+     "The reservation items.",
+     [
+      "RSNUM",
+      "RSPOS",
+      "MATNR",
+      "WERKS",
+      "LGORT",
+      "BDMNG",
+      "BDTER",
+      "BWART",
+      "KOSTL"
+     ]
+    ]
    ]
   },
   "MB22": {
@@ -66774,10 +68012,40 @@
    "s": [
     "L_COND",
     "X_CRPT",
-    "H_FAL"
+    "H_FAL",
+    "S_KONH",
+    "S_KONP"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "KONH",
+     "Condition record header with validity.",
+     [
+      "KNUMH",
+      "KAPPL",
+      "KSCHL",
+      "KOTABNR",
+      "VAKEY",
+      "DATAB",
+      "DATBI"
+     ]
+    ],
+    [
+     "KONP",
+     "Rate and unit.",
+     [
+      "KNUMH",
+      "KOPOS",
+      "KSCHL",
+      "KBETR",
+      "KONWA",
+      "KPEIN",
+      "KMEIN"
+     ]
+    ]
    ]
   },
   "VK32": {
@@ -66798,10 +68066,23 @@
    "s": [
     "L_COND",
     "X_CRPT",
-    "H_FAL"
+    "H_FAL",
+    "S_KONP"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "KONP",
+     "Rate changed.",
+     [
+      "KNUMH",
+      "KOPOS",
+      "KBETR",
+      "KONWA"
+     ]
+    ]
    ]
   },
   "VK33": {
@@ -66822,10 +68103,33 @@
    "s": [
     "L_COND",
     "X_CRPT",
-    "H_FAL"
+    "H_FAL",
+    "S_KONH",
+    "S_KONP"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "KONH",
+     "Read: header.",
+     [
+      "KNUMH",
+      "KSCHL",
+      "DATAB",
+      "DATBI"
+     ]
+    ],
+    [
+     "KONP",
+     "Read: rate.",
+     [
+      "KNUMH",
+      "KBETR",
+      "KONWA"
+     ]
+    ]
    ]
   },
   "VF21": {
@@ -67310,10 +68614,37 @@
     ]
    ],
    "s": [
-    "H_FAL"
+    "H_FAL",
+    "S_PLAF",
+    "Q_EBAN"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "PLAF",
+     "Read: the planned order being converted.",
+     [
+      "PLNUM",
+      "MATNR",
+      "PLWRK",
+      "GSMNG",
+      "BESKZ"
+     ]
+    ],
+    [
+     "EBAN",
+     "The purchase requisition created.",
+     [
+      "BANFN",
+      "BNFPO",
+      "MATNR",
+      "MENGE",
+      "WERKS",
+      "EINDT"
+     ]
+    ]
    ]
   },
   "MD62": {
@@ -67423,10 +68754,25 @@
    ],
    "s": [
     "X_QM4",
-    "H_FAL"
+    "H_FAL",
+    "S_QALS"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "QALS",
+     "The inspection lot.",
+     [
+      "PRUEFLOS",
+      "WERK",
+      "ART",
+      "HERKUNFT",
+      "MATNR",
+      "CHARG"
+     ]
+    ]
    ]
   },
   "QA02": {
@@ -67446,10 +68792,23 @@
    ],
    "s": [
     "X_QM4",
-    "H_FAL"
+    "H_FAL",
+    "S_QALS"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "QALS",
+     "Lot changed.",
+     [
+      "PRUEFLOS",
+      "WERK",
+      "ART",
+      "MATNR"
+     ]
+    ]
    ]
   },
   "QA12": {
@@ -67542,10 +68901,26 @@
    ],
    "s": [
     "X_QM4",
-    "H_FAL"
+    "H_FAL",
+    "S_QAMR"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "QAMR",
+     "Results per characteristic.",
+     [
+      "PRUEFLOS",
+      "VORGLFNR",
+      "MERKNR",
+      "SATZSTATUS",
+      "MBEWERTG",
+      "PRUEFER",
+      "ANZFEHLER"
+     ]
+    ]
    ]
   },
   "QE03": {
@@ -67565,10 +68940,23 @@
    ],
    "s": [
     "X_QM4",
-    "H_FAL"
+    "H_FAL",
+    "S_QAMR"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "QAMR",
+     "Read: results.",
+     [
+      "PRUEFLOS",
+      "MERKNR",
+      "MBEWERTG",
+      "ANZFEHLER"
+     ]
+    ]
    ]
   },
   "QF01": {
@@ -67634,10 +69022,24 @@
    ],
    "s": [
     "LQM",
-    "H_FAL"
+    "H_FAL",
+    "S_QMFE"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "QMFE",
+     "Items changed or added.",
+     [
+      "QMNUM",
+      "FENUM",
+      "FEGRP",
+      "FECOD",
+      "FEQKLAS"
+     ]
+    ]
    ]
   },
   "QM10": {
@@ -67910,10 +69312,23 @@
    ],
    "s": [
     "X_PMTAS",
-    "H_FAL"
+    "H_FAL",
+    "S_IMPTT"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "IMPTT",
+     "The new measuring point or counter.",
+     [
+      "POINT",
+      "MPOBJ",
+      "PTTXT",
+      "MPTYP"
+     ]
+    ]
    ]
   },
   "IK03": {
@@ -67933,10 +69348,23 @@
    ],
    "s": [
     "X_PMTAS",
-    "H_FAL"
+    "H_FAL",
+    "S_IMPTT"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "IMPTT",
+     "Read: measuring point.",
+     [
+      "POINT",
+      "MPOBJ",
+      "PTTXT",
+      "MPTYP"
+     ]
+    ]
    ]
   },
   "IK11": {
@@ -67956,10 +69384,26 @@
    ],
    "s": [
     "X_PMCNF",
-    "H_FAL"
+    "H_FAL",
+    "S_IMRG"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "IMRG",
+     "The measurement document.",
+     [
+      "MDOCM",
+      "POINT",
+      "IDATE",
+      "ITIME",
+      "CNTRG",
+      "READG",
+      "READR"
+     ]
+    ]
    ]
   },
   "IK13": {
@@ -67979,10 +69423,23 @@
    ],
    "s": [
     "X_PMCNF",
-    "H_FAL"
+    "H_FAL",
+    "S_IMRG"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "IMRG",
+     "Read: measurement document.",
+     [
+      "MDOCM",
+      "POINT",
+      "IDATE",
+      "READG"
+     ]
+    ]
    ]
   },
   "IP02": {
@@ -68094,10 +69551,22 @@
    ],
    "s": [
     "X_PMPLN",
-    "H_FAL"
+    "H_FAL",
+    "S_MPLA"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "MPLA",
+     "The maintenance plan.",
+     [
+      "WARPL",
+      "MPTYP",
+      "WPTXT"
+     ]
+    ]
    ]
   },
   "IP42": {
@@ -68118,10 +69587,23 @@
    "s": [
     "X_PMPLN",
     "X_PMSTR",
-    "H_FAL"
+    "H_FAL",
+    "S_MPLA"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "MPLA",
+     "The strategy plan.",
+     [
+      "WARPL",
+      "MPTYP",
+      "STRAT",
+      "WPTXT"
+     ]
+    ]
    ]
   },
   "IP43": {
@@ -68141,10 +69623,22 @@
    ],
    "s": [
     "X_PMPLN",
-    "H_FAL"
+    "H_FAL",
+    "S_MPLA"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "MPLA",
+     "The counter-based plan.",
+     [
+      "WARPL",
+      "MPTYP",
+      "WPTXT"
+     ]
+    ]
    ]
   },
   "IW28": {
@@ -71736,6 +73230,21 @@
         "ZUONR"
        ],
        "One row per entry line, in every ledger the posting reaches."
+      ],
+      [
+       "WITH_ITEM",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BUZEI",
+        "WITHT",
+        "WT_WITHCD",
+        "WT_QSSHH",
+        "WT_QBSHH",
+        "QSATZ"
+       ],
+       "TDS item of the invoice line."
       ]
      ]
     },
@@ -71830,6 +73339,21 @@
         "SGTXT"
        ],
        "One row per entry line, in every ledger the posting reaches."
+      ],
+      [
+       "WITH_ITEM",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BUZEI",
+        "WITHT",
+        "WT_QBSHH",
+        "J_1IINTCHLN",
+        "J_1IINTCHDT",
+        "AUGBL"
+       ],
+       "TDS items get the challan number and date; the challan clears them."
       ]
      ]
     },
@@ -72005,7 +73529,8 @@
     "K_CHLN",
     "UAP1",
     "Q_ACDOCA",
-    "Q_BKPF"
+    "Q_BKPF",
+    "S_WITHITEM"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)",
@@ -88571,6 +90096,20 @@
         "BUDAT"
        ],
        "The material document posting the inventory difference."
+      ],
+      [
+       "ISEG",
+       [
+        "IBLNR",
+        "GJAHR",
+        "ZEILI",
+        "XDIFF",
+        "DMBTR",
+        "MBLNR",
+        "MJAHR",
+        "ZEILE"
+       ],
+       "Difference posted, with the material document."
       ]
      ]
     }
@@ -88620,7 +90159,8 @@
     "L_PITOL",
     "Q_ACDOCA",
     "Q_BKPF",
-    "S_MATDOC"
+    "S_MATDOC",
+    "S_ISEG"
    ],
    "v": [
     "S/4HANA (all)"
@@ -91835,6 +93375,17 @@
         "PPNAM"
        ],
        "Parked: header with status and the user who parked it; no ledger lines until it is posted."
+      ],
+      [
+       "VBKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BSTAT",
+        "USNAM"
+       ],
+       "Parking header data."
       ]
      ]
     },
@@ -91877,6 +93428,16 @@
         "AWREF"
        ],
        "Journal entry lines."
+      ],
+      [
+       "VBKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BSTAT"
+       ],
+       "Read: the parked document to complete and post."
       ]
      ]
     }
@@ -91924,7 +93485,8 @@
     "L_PARK",
     "X_JEV",
     "Q_ACDOCA",
-    "Q_BKPF"
+    "Q_BKPF",
+    "S_VBKPF"
    ],
    "v": [
     "S/4HANA (all)"
@@ -92526,6 +94088,20 @@
         "ANLN2"
        ],
        "Read: the retired asset."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "RACCT",
+        "HSL",
+        "ANLN1",
+        "ANLN2"
+       ],
+       "Read: asset postings."
       ]
      ]
     }
@@ -93104,6 +94680,20 @@
         "ANLN2"
        ],
        "Read: the asset."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "RACCT",
+        "HSL",
+        "ANLN1",
+        "ANLN2"
+       ],
+       "Read: asset postings."
       ]
      ]
     }
@@ -95664,6 +97254,18 @@
         "AWREF"
        ],
        "Journal entry lines."
+      ],
+      [
+       "/SCWM/ORDIM_O",
+       [
+        "LGNUM",
+        "TANUM",
+        "MATID",
+        "VSOLM",
+        "NLPLA",
+        "RDOCID"
+       ],
+       "Putaway warehouse tasks created for the delivery."
       ]
      ]
     },
@@ -95725,7 +97327,8 @@
     "L_P2PPOST",
     "H_FAL",
     "Q_ACDOCA",
-    "Q_BKPF"
+    "Q_BKPF",
+    "S_ORDIMO"
    ],
    "v": [
     "S/4HANA (all)"
@@ -99091,6 +100694,20 @@
         "BUDAT"
        ],
        "The material document posting the inventory difference."
+      ],
+      [
+       "ISEG",
+       [
+        "IBLNR",
+        "GJAHR",
+        "ZEILI",
+        "XDIFF",
+        "DMBTR",
+        "MBLNR",
+        "MJAHR",
+        "ZEILE"
+       ],
+       "Difference posted, with the material document."
       ]
      ]
     }
@@ -99140,7 +100757,8 @@
     "H_FAL",
     "Q_ACDOCA",
     "Q_BKPF",
-    "S_MATDOC"
+    "S_MATDOC",
+    "S_ISEG"
    ],
    "v": [
     "S/4HANA (all)"
@@ -102070,6 +103688,21 @@
         "ZUONR"
        ],
        "One row per entry line, in every ledger the posting reaches."
+      ],
+      [
+       "WITH_ITEM",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BUZEI",
+        "WITHT",
+        "WT_WITHCD",
+        "WT_QSSHH",
+        "WT_QBSHH",
+        "QSATZ"
+       ],
+       "TDS item of the invoice line."
       ]
      ]
     },
@@ -102116,6 +103749,21 @@
         "ZUONR"
        ],
        "One row per entry line, in every ledger the posting reaches."
+      ],
+      [
+       "WITH_ITEM",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BUZEI",
+        "WITHT",
+        "WT_WITHCD",
+        "WT_QSSHH",
+        "WT_QBSHH",
+        "QSATZ"
+       ],
+       "TDS item of the invoice line."
       ]
      ]
     },
@@ -102158,6 +103806,21 @@
         "AWREF"
        ],
        "Journal entry lines."
+      ],
+      [
+       "WITH_ITEM",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BUZEI",
+        "WITHT",
+        "WT_QBSHH",
+        "J_1IINTCHLN",
+        "J_1IINTCHDT",
+        "AUGBL"
+       ],
+       "TDS items get the challan number and date; the challan clears them."
       ]
      ]
     }
@@ -102246,7 +103909,8 @@
     "K_CHLN",
     "UAP1",
     "Q_ACDOCA",
-    "Q_BKPF"
+    "Q_BKPF",
+    "S_WITHITEM"
    ],
    "v": [
     "S/4HANA (all)"
@@ -104605,6 +106269,16 @@
         "AWREF"
        ],
        "Journal entry lines."
+      ],
+      [
+       "VBKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BSTAT"
+       ],
+       "Read: the parked document to complete and post."
       ]
      ]
     }
@@ -104654,7 +106328,8 @@
     "L_PARK",
     "BBP",
     "Q_ACDOCA",
-    "Q_BKPF"
+    "Q_BKPF",
+    "S_VBKPF"
    ],
    "v": [
     "S/4HANA (all)"
@@ -105746,6 +107421,18 @@
         "BUDAT"
        ],
        "The material documents posting the inventory differences."
+      ],
+      [
+       "ISEG",
+       [
+        "IBLNR",
+        "GJAHR",
+        "ZEILI",
+        "XDIFF",
+        "DMBTR",
+        "MBLNR"
+       ],
+       "Differences posted, with the material documents."
       ]
      ]
     }
@@ -105805,7 +107492,8 @@
     "H_FAL",
     "Q_ACDOCA",
     "Q_BKPF",
-    "S_MATDOC"
+    "S_MATDOC",
+    "S_ISEG"
    ],
    "v": [
     "S/4HANA (all)"
@@ -106257,6 +107945,16 @@
         "ZUONR"
        ],
        "One row per entry line, in every ledger the posting reaches."
+      ],
+      [
+       "VBKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BSTAT"
+       ],
+       "Read: the parked document to complete and post."
       ]
      ]
     }
@@ -106305,7 +108003,8 @@
     "L_PARK",
     "UAP1",
     "Q_ACDOCA",
-    "Q_BKPF"
+    "Q_BKPF",
+    "S_VBKPF"
    ],
    "v": [
     "S/4HANA (all)"
@@ -110092,6 +111791,20 @@
         "BUDAT"
        ],
        "The material document posting the inventory difference."
+      ],
+      [
+       "ISEG",
+       [
+        "IBLNR",
+        "GJAHR",
+        "ZEILI",
+        "XDIFF",
+        "DMBTR",
+        "MBLNR",
+        "MJAHR",
+        "ZEILE"
+       ],
+       "Difference posted, with the material document."
       ]
      ]
     }
@@ -110140,7 +111853,8 @@
     "H_FAL",
     "Q_ACDOCA",
     "Q_BKPF",
-    "S_MATDOC"
+    "S_MATDOC",
+    "S_ISEG"
    ],
    "v": [
     "S/4HANA (all)"
@@ -195691,6 +197405,1114 @@
    ],
    "s": [
     "S_AQUA"
+   ]
+  },
+  "IKPF": {
+   "t": "Physical inventory document header: plant, storage location, planned count date, posting block, freeze and count/adjustment status.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "IBLNR",
+     "Physical inventory document"
+    ],
+    [
+     "GJAHR",
+     "Fiscal year"
+    ],
+    [
+     "WERKS",
+     "Plant"
+    ],
+    [
+     "LGORT",
+     "Storage location"
+    ],
+    [
+     "GIDAT",
+     "Planned count date"
+    ],
+    [
+     "ZLDAT",
+     "Date of last count"
+    ],
+    [
+     "BUDAT",
+     "Posting date"
+    ],
+    [
+     "SPERR",
+     "Posting block for the count"
+    ],
+    [
+     "XBUFI",
+     "Freeze book inventory"
+    ],
+    [
+     "ZSTAT",
+     "Count status"
+    ],
+    [
+     "DSTAT",
+     "Adjustment (difference) posting status"
+    ],
+    [
+     "INVNU",
+     "Physical inventory number"
+    ],
+    [
+     "USNAM",
+     "User"
+    ]
+   ],
+   "s": [
+    "S_IKPF"
+   ]
+  },
+  "ISEG": {
+   "t": "Physical inventory items: book quantity before the count, counted quantity, difference amount, and the material document that posted it.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "IBLNR",
+     "Physical inventory document"
+    ],
+    [
+     "GJAHR",
+     "Fiscal year"
+    ],
+    [
+     "ZEILI",
+     "Item"
+    ],
+    [
+     "MATNR",
+     "Material"
+    ],
+    [
+     "WERKS",
+     "Plant"
+    ],
+    [
+     "LGORT",
+     "Storage location"
+    ],
+    [
+     "CHARG",
+     "Batch"
+    ],
+    [
+     "BUCHM",
+     "Book quantity just before the count"
+    ],
+    [
+     "MENGE",
+     "Counted quantity"
+    ],
+    [
+     "MEINS",
+     "Base unit"
+    ],
+    [
+     "XZAEL",
+     "Item counted"
+    ],
+    [
+     "XNULL",
+     "Zero count"
+    ],
+    [
+     "XNZAE",
+     "Item will be recounted"
+    ],
+    [
+     "NBLNR",
+     "Recount document"
+    ],
+    [
+     "XDIFF",
+     "Difference posted"
+    ],
+    [
+     "DMBTR",
+     "Difference amount in local currency"
+    ],
+    [
+     "WAERS",
+     "Currency"
+    ],
+    [
+     "MBLNR",
+     "Material document of the difference posting"
+    ],
+    [
+     "MJAHR",
+     "Material document year"
+    ],
+    [
+     "ZEILE",
+     "Material document item"
+    ],
+    [
+     "USNAZ",
+     "Counted by"
+    ]
+   ],
+   "s": [
+    "S_ISEG"
+   ]
+  },
+  "MHND": {
+   "t": "Dunning data: one row per dunned item of a dunning run, with the account, document, due date, dunning level and block.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "LAUFD",
+     "Run date"
+    ],
+    [
+     "LAUFI",
+     "Run identification"
+    ],
+    [
+     "KOART",
+     "Account type"
+    ],
+    [
+     "BUKRS",
+     "Company code"
+    ],
+    [
+     "KUNNR",
+     "Customer"
+    ],
+    [
+     "LIFNR",
+     "Supplier"
+    ],
+    [
+     "SMAHSK",
+     "Dunning level"
+    ],
+    [
+     "BELNR",
+     "Accounting document"
+    ],
+    [
+     "GJAHR",
+     "Fiscal year"
+    ],
+    [
+     "BUZEI",
+     "Line item"
+    ],
+    [
+     "FAEDT",
+     "Net due date"
+    ],
+    [
+     "MSCHL",
+     "Dunning key"
+    ],
+    [
+     "MANSP",
+     "Dunning block"
+    ],
+    [
+     "MADAT",
+     "Last dunned on"
+    ]
+   ],
+   "s": [
+    "S_MHND"
+   ]
+  },
+  "PAYR": {
+   "t": "Cheque register: one row per cheque with house bank, cheque number, payment document, amount, print data, void and encashment information.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "ZBUKR",
+     "Paying company code"
+    ],
+    [
+     "HBKID",
+     "House bank"
+    ],
+    [
+     "HKTID",
+     "Account ID"
+    ],
+    [
+     "RZAWE",
+     "Payment method"
+    ],
+    [
+     "CHECT",
+     "Cheque number"
+    ],
+    [
+     "LAUFD",
+     "Payment run date"
+    ],
+    [
+     "LAUFI",
+     "Payment run ID"
+    ],
+    [
+     "LIFNR",
+     "Supplier"
+    ],
+    [
+     "KUNNR",
+     "Customer"
+    ],
+    [
+     "VBLNR",
+     "Payment document"
+    ],
+    [
+     "GJAHR",
+     "Fiscal year"
+    ],
+    [
+     "ZALDT",
+     "Payment date"
+    ],
+    [
+     "WAERS",
+     "Currency"
+    ],
+    [
+     "RWBTR",
+     "Amount paid"
+    ],
+    [
+     "PRIDT",
+     "Print date"
+    ],
+    [
+     "XMANU",
+     "Manual cheque"
+    ],
+    [
+     "XBANC",
+     "Cheque cashed"
+    ],
+    [
+     "BANCD",
+     "Encashment date"
+    ],
+    [
+     "ZNME1",
+     "Payee name"
+    ]
+   ],
+   "s": [
+    "S_PAYR"
+   ]
+  },
+  "WITH_ITEM": {
+   "t": "Withholding tax items: one row per withholding tax type and FI line item, with base, tax amount, rate and (India) challan and certificate data.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "BUKRS",
+     "Company code"
+    ],
+    [
+     "BELNR",
+     "Accounting document"
+    ],
+    [
+     "GJAHR",
+     "Fiscal year"
+    ],
+    [
+     "BUZEI",
+     "Line item"
+    ],
+    [
+     "WITHT",
+     "Withholding tax type"
+    ],
+    [
+     "WT_WITHCD",
+     "Withholding tax code"
+    ],
+    [
+     "WT_QSSHH",
+     "Base amount (local currency)"
+    ],
+    [
+     "WT_QBSHH",
+     "Withholding tax amount (local currency)"
+    ],
+    [
+     "QSATZ",
+     "Withholding tax rate"
+    ],
+    [
+     "WT_ACCO",
+     "Supplier or customer account"
+    ],
+    [
+     "HKONT",
+     "G/L account"
+    ],
+    [
+     "AUGBL",
+     "Clearing document"
+    ],
+    [
+     "AUGDT",
+     "Clearing date"
+    ],
+    [
+     "J_1IINTCHLN",
+     "Challan number"
+    ],
+    [
+     "J_1IINTCHDT",
+     "Challan date"
+    ],
+    [
+     "CTNUMBER",
+     "Withholding tax certificate number"
+    ]
+   ],
+   "s": [
+    "S_WITHITEM"
+   ]
+  },
+  "AGR_USERS": {
+   "t": "Role-to-user assignments with validity dates.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "AGR_NAME",
+     "Role"
+    ],
+    [
+     "UNAME",
+     "User"
+    ],
+    [
+     "FROM_DAT",
+     "Valid from"
+    ],
+    [
+     "TO_DAT",
+     "Valid to"
+    ],
+    [
+     "ORG_FLAG",
+     "Assignment from HR organizational management"
+    ],
+    [
+     "COL_FLAG",
+     "Assignment from a composite role"
+    ]
+   ],
+   "s": [
+    "S_AGRUSERS"
+   ]
+  },
+  "USR02": {
+   "t": "User logon data: validity, user type, user group, lock status and last logon.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "BNAME",
+     "User"
+    ],
+    [
+     "GLTGV",
+     "Valid from"
+    ],
+    [
+     "GLTGB",
+     "Valid to"
+    ],
+    [
+     "USTYP",
+     "User type"
+    ],
+    [
+     "CLASS",
+     "User group"
+    ],
+    [
+     "LOCNT",
+     "Failed logon attempts"
+    ],
+    [
+     "UFLAG",
+     "Lock status"
+    ],
+    [
+     "ANAME",
+     "Created by"
+    ],
+    [
+     "ERDAT",
+     "Created on"
+    ],
+    [
+     "TRDAT",
+     "Last logon date"
+    ]
+   ],
+   "s": [
+    "S_USR02"
+   ]
+  },
+  "VBKPF": {
+   "t": "Header data of parked (preliminary) accounting documents.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "BUKRS",
+     "Company code"
+    ],
+    [
+     "BELNR",
+     "Document number"
+    ],
+    [
+     "GJAHR",
+     "Fiscal year"
+    ],
+    [
+     "BSTAT",
+     "Document status"
+    ],
+    [
+     "BLART",
+     "Document type"
+    ],
+    [
+     "BLDAT",
+     "Document date"
+    ],
+    [
+     "BUDAT",
+     "Posting date"
+    ],
+    [
+     "USNAM",
+     "User"
+    ],
+    [
+     "TCODE",
+     "Transaction code"
+    ],
+    [
+     "XBLNR",
+     "Reference"
+    ],
+    [
+     "BKTXT",
+     "Header text"
+    ],
+    [
+     "WAERS",
+     "Currency"
+    ]
+   ],
+   "s": [
+    "S_VBKPF"
+   ]
+  },
+  "IMPTT": {
+   "t": "Measuring points and counters: object, category, description and target value.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "POINT",
+     "Measuring point"
+    ],
+    [
+     "MPOBJ",
+     "Object number of the measured object"
+    ],
+    [
+     "PTTXT",
+     "Description"
+    ],
+    [
+     "MPTYP",
+     "Measuring point category"
+    ],
+    [
+     "INACT",
+     "Inactive"
+    ],
+    [
+     "DESIR",
+     "Target value"
+    ],
+    [
+     "ERDAT",
+     "Created on"
+    ],
+    [
+     "ERNAM",
+     "Created by"
+    ]
+   ],
+   "s": [
+    "S_IMPTT"
+   ]
+  },
+  "IMRG": {
+   "t": "Measurement documents: one row per reading on a measuring point or counter.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "MDOCM",
+     "Measurement document"
+    ],
+    [
+     "POINT",
+     "Measuring point"
+    ],
+    [
+     "IDATE",
+     "Measurement date"
+    ],
+    [
+     "ITIME",
+     "Measurement time"
+    ],
+    [
+     "CNTRG",
+     "Counter reading document"
+    ],
+    [
+     "READG",
+     "Reading (SI unit)"
+    ],
+    [
+     "RECDV",
+     "Reading in unit of entry"
+    ],
+    [
+     "READR",
+     "Read by"
+    ],
+    [
+     "WOOBJ",
+     "Order object number"
+    ],
+    [
+     "ERDAT",
+     "Created on"
+    ],
+    [
+     "ERNAM",
+     "Created by"
+    ]
+   ],
+   "s": [
+    "S_IMRG"
+   ]
+  },
+  "KONH": {
+   "t": "Condition record header: condition type, condition table, variable key and validity.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "KNUMH",
+     "Condition record number"
+    ],
+    [
+     "KAPPL",
+     "Application"
+    ],
+    [
+     "KSCHL",
+     "Condition type"
+    ],
+    [
+     "KOTABNR",
+     "Condition table"
+    ],
+    [
+     "VAKEY",
+     "Variable key"
+    ],
+    [
+     "DATAB",
+     "Valid from"
+    ],
+    [
+     "DATBI",
+     "Valid to"
+    ],
+    [
+     "ERNAM",
+     "Created by"
+    ],
+    [
+     "ERDAT",
+     "Created on"
+    ]
+   ],
+   "s": [
+    "S_KONH"
+   ]
+  },
+  "KONP": {
+   "t": "Condition record items: rate, unit, calculation type and scale settings.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "KNUMH",
+     "Condition record number"
+    ],
+    [
+     "KOPOS",
+     "Sequence of the condition"
+    ],
+    [
+     "KAPPL",
+     "Application"
+    ],
+    [
+     "KSCHL",
+     "Condition type"
+    ],
+    [
+     "KRECH",
+     "Calculation type"
+    ],
+    [
+     "KBETR",
+     "Rate (amount or percentage)"
+    ],
+    [
+     "KONWA",
+     "Rate unit (currency or %)"
+    ],
+    [
+     "KPEIN",
+     "Pricing unit"
+    ],
+    [
+     "KMEIN",
+     "Condition unit"
+    ],
+    [
+     "STFKZ",
+     "Scale type"
+    ],
+    [
+     "MXWRT",
+     "Lower limit of the rate"
+    ],
+    [
+     "GKWRT",
+     "Upper limit of the rate"
+    ]
+   ],
+   "s": [
+    "S_KONP"
+   ]
+  },
+  "CDHDR": {
+   "t": "Change document header: object, who changed it, when and with which transaction.",
+   "f": [
+    [
+     "MANDANT",
+     "Client"
+    ],
+    [
+     "OBJECTCLAS",
+     "Object class"
+    ],
+    [
+     "OBJECTID",
+     "Object value"
+    ],
+    [
+     "CHANGENR",
+     "Change number"
+    ],
+    [
+     "USERNAME",
+     "Changed by"
+    ],
+    [
+     "UDATE",
+     "Date"
+    ],
+    [
+     "UTIME",
+     "Time"
+    ],
+    [
+     "TCODE",
+     "Transaction"
+    ],
+    [
+     "CHANGE_IND",
+     "Change type"
+    ]
+   ],
+   "s": [
+    "S_CDHDR"
+   ]
+  },
+  "CDPOS": {
+   "t": "Change document items: table, key and field changed, with old and new values.",
+   "f": [
+    [
+     "MANDANT",
+     "Client"
+    ],
+    [
+     "OBJECTCLAS",
+     "Object class"
+    ],
+    [
+     "OBJECTID",
+     "Object value"
+    ],
+    [
+     "CHANGENR",
+     "Change number"
+    ],
+    [
+     "TABNAME",
+     "Table"
+    ],
+    [
+     "TABKEY",
+     "Changed record key"
+    ],
+    [
+     "FNAME",
+     "Field"
+    ],
+    [
+     "CHNGIND",
+     "Change type"
+    ],
+    [
+     "VALUE_OLD",
+     "Old value"
+    ],
+    [
+     "VALUE_NEW",
+     "New value"
+    ]
+   ],
+   "s": [
+    "S_CDPOS"
+   ]
+  },
+  "MARV": {
+   "t": "Material control record per company code: current and previous MM period and whether backposting is allowed.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "BUKRS",
+     "Company code"
+    ],
+    [
+     "LFGJA",
+     "Fiscal year of current period"
+    ],
+    [
+     "LFMON",
+     "Current period"
+    ],
+    [
+     "VMGJA",
+     "Fiscal year of previous period"
+    ],
+    [
+     "VMMON",
+     "Previous period"
+    ],
+    [
+     "XRUEM",
+     "Allow posting to previous period"
+    ],
+    [
+     "XRUEV",
+     "Disallow backposting after period change"
+    ],
+    [
+     "AENAM",
+     "Changed by"
+    ],
+    [
+     "LAEDA",
+     "Changed on"
+    ]
+   ],
+   "s": [
+    "S_MARV"
+   ]
+  },
+  "T001B": {
+   "t": "Open posting periods per posting period variant and account type or account range.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "BUKRS",
+     "Posting period variant"
+    ],
+    [
+     "MKOAR",
+     "Account type"
+    ],
+    [
+     "VKONT",
+     "From account"
+    ],
+    [
+     "BKONT",
+     "To account"
+    ],
+    [
+     "FRYE1",
+     "From year (interval 1)"
+    ],
+    [
+     "FRPE1",
+     "From period (interval 1)"
+    ],
+    [
+     "TOYE1",
+     "To year (interval 1)"
+    ],
+    [
+     "TOPE1",
+     "To period (interval 1)"
+    ],
+    [
+     "FRYE2",
+     "From year (interval 2)"
+    ],
+    [
+     "FRPE2",
+     "From period (interval 2)"
+    ],
+    [
+     "TOYE2",
+     "To year (interval 2)"
+    ],
+    [
+     "TOPE2",
+     "To period (interval 2)"
+    ],
+    [
+     "BRGRU",
+     "Authorization group"
+    ]
+   ],
+   "s": [
+    "S_T001B"
+   ]
+  },
+  "TCURR": {
+   "t": "Exchange rates per rate type, currency pair and valid-from date, with ratios.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "KURST",
+     "Exchange rate type"
+    ],
+    [
+     "FCURR",
+     "From currency"
+    ],
+    [
+     "TCURR",
+     "To currency"
+    ],
+    [
+     "GDATU",
+     "Date from which the rate applies"
+    ],
+    [
+     "UKURS",
+     "Exchange rate"
+    ],
+    [
+     "FFACT",
+     "From-currency ratio"
+    ],
+    [
+     "TFACT",
+     "To-currency ratio"
+    ]
+   ],
+   "s": [
+    "S_TCURR"
+   ]
+  },
+  "QAMR": {
+   "t": "Inspection results per characteristic of an inspection lot: status, valuation, inspector, counts of defects and nonconforming units.",
+   "f": [
+    [
+     "MANDANT",
+     "Client"
+    ],
+    [
+     "PRUEFLOS",
+     "Inspection lot"
+    ],
+    [
+     "VORGLFNR",
+     "Operation node"
+    ],
+    [
+     "MERKNR",
+     "Characteristic"
+    ],
+    [
+     "SATZSTATUS",
+     "Result record status"
+    ],
+    [
+     "MBEWERTG",
+     "Result valuation"
+    ],
+    [
+     "PRUEFER",
+     "Inspector"
+    ],
+    [
+     "PRUEFDATUV",
+     "Inspection start date"
+    ],
+    [
+     "ANZFEHLEH",
+     "Nonconforming units"
+    ],
+    [
+     "ANZFEHLER",
+     "Defects found"
+    ],
+    [
+     "ANZWERTG",
+     "Units inspected"
+    ]
+   ],
+   "s": [
+    "S_QAMR"
+   ]
+  },
+  "QMFE": {
+   "t": "Notification items (defects): problem codes, object part, defect class and defective quantity.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "QMNUM",
+     "Notification"
+    ],
+    [
+     "FENUM",
+     "Item"
+    ],
+    [
+     "FETXT",
+     "Item text"
+    ],
+    [
+     "FEKAT",
+     "Catalog type (defects)"
+    ],
+    [
+     "FEGRP",
+     "Code group (problem)"
+    ],
+    [
+     "FECOD",
+     "Problem/damage code"
+    ],
+    [
+     "OTGRP",
+     "Code group (object part)"
+    ],
+    [
+     "OTEIL",
+     "Object part"
+    ],
+    [
+     "FEQKLAS",
+     "Defect class"
+    ],
+    [
+     "FMGFRD",
+     "Defective quantity (external)"
+    ],
+    [
+     "ANZFEHLER",
+     "Defects found"
+    ],
+    [
+     "ERNAM",
+     "Created by"
+    ],
+    [
+     "ERDAT",
+     "Created on"
+    ]
+   ],
+   "s": [
+    "S_QMFE"
    ]
   }
  }
