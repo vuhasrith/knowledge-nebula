@@ -2,6 +2,12 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 10.7.0 (2026-12-18)
+
+- 10 new scenarios for posting T-codes that had none: KO8G, KK87, CK40N, IW31/IW32/IW42, IW44, VF02, MRN9, /SCWM/PRDI and /SCWM/TO_CONF, FLB2 and FLB1, MF60 and CO27.
+- Each step shows its entry or why there is none, plus tables; each scenario has a simulator.
+- Ask the guide: "run MRP" leads with MD01N again.
+
 ## 10.6.0 (2026-12-18)
 
 - 14 new Finance scenarios for T-codes that had none: FB75, F-44 and FBRA, FBV0, FB01, F-03, F-92, ABUMN, AIBU, ABZU, ACEPOSTINGRUN, FAGLF101, FBU8, FF.5 and FEBAN, F.52.

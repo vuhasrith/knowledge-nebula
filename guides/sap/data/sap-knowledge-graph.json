@@ -1,8 +1,17 @@
 {
  "meta": {
-  "guideVersion": "10.6.0",
+  "guideVersion": "10.7.0",
   "lastUpdated": "2026-12-18",
   "changelog": [
+   {
+    "version": "10.7.0",
+    "date": "2026-12-18",
+    "changes": [
+     "10 new scenarios for posting T-codes that had none: KO8G, KK87, CK40N, IW31/IW32/IW42, IW44, VF02, MRN9, /SCWM/PRDI and /SCWM/TO_CONF, FLB2 and FLB1, MF60 and CO27.",
+     "Each step shows its entry or why there is none, plus tables; each scenario has a simulator.",
+     "Ask the guide: \"run MRP\" leads with MD01N again."
+    ]
+   },
    {
     "version": "10.6.0",
     "date": "2026-12-18",
@@ -944,7 +953,7 @@
    "SAP changes quickly. Always check against SAP Help and the SAP Notes for your release before configuring a real system. Tax rates and legal rules (for example India GST) change by notification, so check the official government source too.",
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
-  "contentVersion": "8.6.0",
+  "contentVersion": "8.7.0",
   "appVersion": "10.0.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
@@ -86668,6 +86677,2011 @@
        ],
        [
         "Bank overdraft",
+        "",
+        "a"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "ko8gmon",
+   "node": "co",
+   "level": "Core",
+   "cur": "INR",
+   "title": "Month-end collective settlement of internal orders",
+   "situation": "Two internal orders collected costs this month: a training order with 40,000 settles to the HR cost center, and a repair order with 25,000 settles to a G/L account (an external receiver).",
+   "steps": [
+    {
+     "t": "Test run",
+     "tc": "KO8G",
+     "what": "Selection variant with both orders, period and fiscal year; test run and log.",
+     "nje": "A test run only shows the result and the log; nothing posts.",
+     "tb": [
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "KOKRS",
+        "RACCT",
+        "KSL",
+        "RKCUR",
+        "RCNTR",
+        "AUFNR",
+        "PRCTR",
+        "PPRCTR",
+        "ANLN1",
+        "HSL"
+       ],
+       "Same lines as single settlement, for each order selected."
+      ]
+     ]
+    },
+    {
+     "t": "Settle to the cost center",
+     "tc": "KO8G",
+     "what": "Real run: the training order goes to its cost center.",
+     "je": 0,
+     "tb": [
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "KOKRS",
+        "RACCT",
+        "KSL",
+        "RKCUR",
+        "RCNTR",
+        "AUFNR",
+        "PRCTR",
+        "PPRCTR",
+        "ANLN1",
+        "HSL"
+       ],
+       "Same lines as single settlement, for each order selected."
+      ]
+     ]
+    },
+    {
+     "t": "Settle to the G/L account",
+     "tc": "KO8G",
+     "what": "Same run: the repair order goes to its G/L account receiver.",
+     "je": 1,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "KUNNR",
+        "RCNTR",
+        "PRCTR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Journal entry lines."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Settlement to a cost center (CO only)",
+     "lines": [
+      [
+       "HR cost center (settlement cost element)",
+       40000,
+       0
+      ],
+      [
+       "Training order (credit)",
+       0,
+       40000
+      ]
+     ],
+     "note": "Internal receiver: no financial accounting document."
+    },
+    {
+     "when": "Settlement to a G/L account (FI document)",
+     "lines": [
+      [
+       "Repair expense G/L account",
+       25000,
+       0
+      ],
+      [
+       "Repair order (credit)",
+       0,
+       25000
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "CO",
+     "Both orders credited to zero; receivers debited."
+    ],
+    [
+     "GL",
+     "Only the G/L account receiver gets a financial accounting document."
+    ]
+   ],
+   "errors": [
+    [
+     "Order not settled",
+     "No settlement rule on the order, or it is not released: fix it and run again."
+    ]
+   ],
+   "interview": [
+    [
+     "Why use KO8G instead of KO88 at month-end?",
+     "KO8G settles many orders in one run by selection variant; KO88 settles one order at a time, which does not scale."
+    ]
+   ],
+   "s": [
+    "LIO2",
+    "H_FAL",
+    "Q_ACDOCA",
+    "Q_BKPF"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "Each order is credited with what it collected.",
+    "inputs": [
+     {
+      "k": "a",
+      "l": "Training order costs",
+      "v": 40000
+     },
+     {
+      "k": "b",
+      "l": "Repair order costs",
+      "v": 25000
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "To cost center",
+      "lines": [
+       [
+        "HR cost center",
+        "a",
+        ""
+       ],
+       [
+        "Training order",
+        "",
+        "a"
+       ]
+      ]
+     },
+     {
+      "when": "To G/L account",
+      "lines": [
+       [
+        "Repair expense",
+        "b",
+        ""
+       ],
+       [
+        "Repair order",
+        "",
+        "b"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "pccsettle",
+   "node": "co",
+   "level": "Core",
+   "cur": "INR",
+   "title": "Settling product cost collectors at period end",
+   "situation": "A plant makes two products in period-based production. Product A's collector still has unfinished work worth 30,000; product B's collector is finished with a variance of 2,000.",
+   "steps": [
+    {
+     "t": "Test run",
+     "tc": "KK87",
+     "what": "Plant, settlement period and fiscal year; test run and log.",
+     "nje": "A test run posts nothing.",
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Journal entry header for WIP and variances."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KSL",
+        "RCNTR",
+        "AUFNR",
+        "PRCTR",
+        "SEGMENT",
+        "KTOSL"
+       ],
+       "WIP or variance lines; the product cost collector is credited."
+      ]
+     ]
+    },
+    {
+     "t": "Settle WIP",
+     "tc": "KK87",
+     "what": "Collector A: work in process goes to Financial Accounting.",
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Journal entry header for WIP and variances."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KSL",
+        "RCNTR",
+        "AUFNR",
+        "PRCTR",
+        "SEGMENT",
+        "KTOSL"
+       ],
+       "WIP or variance lines; the product cost collector is credited."
+      ]
+     ]
+    },
+    {
+     "t": "Settle the variance",
+     "tc": "KK87",
+     "what": "Collector B: the variance goes to Financial Accounting; the collector is credited.",
+     "je": 1,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Journal entry header for WIP and variances."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KSL",
+        "RCNTR",
+        "AUFNR",
+        "PRCTR",
+        "SEGMENT",
+        "KTOSL"
+       ],
+       "WIP or variance lines; the product cost collector is credited."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "WIP settled (FI document)",
+     "lines": [
+      [
+       "Work in process (balance sheet)",
+       30000,
+       0
+      ],
+      [
+       "Change in work in process (P&L)",
+       0,
+       30000
+      ]
+     ]
+    },
+    {
+     "when": "Variance settled (FI document)",
+     "lines": [
+      [
+       "Production variance (P&L)",
+       2000,
+       0
+      ],
+      [
+       "Product cost collector (credit)",
+       0,
+       2000
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "GL",
+     "WIP on the balance sheet; variance in the P&L."
+    ],
+    [
+     "CO",
+     "Product cost collectors credited."
+    ]
+   ],
+   "errors": [
+    [
+     "Nothing settled",
+     "WIP or variances were not calculated for the period before settlement."
+    ]
+   ],
+   "interview": [
+    [
+     "What does settling a product cost collector (KK87) post?",
+     "Work in process and variances to Financial Accounting; the product cost collector is credited."
+    ]
+   ],
+   "s": [
+    "LSETL",
+    "LCOC",
+    "LWIP",
+    "H_FAL",
+    "Q_ACDOCA",
+    "Q_BKPF"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "WIP for unfinished work, variance for finished work.",
+    "inputs": [
+     {
+      "k": "w",
+      "l": "WIP on collector A",
+      "v": 30000
+     },
+     {
+      "k": "v",
+      "l": "Variance on collector B",
+      "v": 2000
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "WIP",
+      "lines": [
+       [
+        "Work in process",
+        "w",
+        ""
+       ],
+       [
+        "Change in WIP",
+        "",
+        "w"
+       ]
+      ]
+     },
+     {
+      "when": "Variance",
+      "lines": [
+       [
+        "Production variance",
+        "v",
+        ""
+       ],
+       [
+        "Product cost collector",
+        "",
+        "v"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "ck40nrun",
+   "node": "co",
+   "level": "Core",
+   "cur": "INR",
+   "title": "Yearly costing run for a whole plant",
+   "situation": "Each year the plant sets new standard costs with one costing run. One finished product goes from 100 to 110 per unit with 2,000 units in stock.",
+   "steps": [
+    {
+     "t": "Create the run and cost",
+     "tc": "CK40N",
+     "what": "Costing variant, date and plant; selection, structure explosion and costing.",
+     "nje": "Costing saves cost estimates only; no price changes yet.",
+     "tb": [
+      [
+       "KEKO",
+       [
+        "KALNR",
+        "MATNR",
+        "WERKS",
+        "KLVAR",
+        "GESAMT",
+        "MKFLAG",
+        "FRGKZ"
+       ],
+       "One cost estimate per material in the run."
+      ],
+      [
+       "KEPH",
+       [
+        "KALNR",
+        "ELEHK",
+        "KST001"
+       ],
+       "Cost component splits."
+      ]
+     ]
+    },
+    {
+     "t": "Analyse and mark",
+     "tc": "CK40N",
+     "what": "Results checked; marking sets the future price.",
+     "nje": "Marking does not revalue stock.",
+     "tb": [
+      [
+       "KEKO",
+       [
+        "KALNR",
+        "MATNR",
+        "WERKS",
+        "KLVAR",
+        "GESAMT",
+        "MKFLAG",
+        "FRGKZ"
+       ],
+       "One cost estimate per material in the run."
+      ],
+      [
+       "KEPH",
+       [
+        "KALNR",
+        "ELEHK",
+        "KST001"
+       ],
+       "Cost component splits."
+      ]
+     ]
+    },
+    {
+     "t": "Release",
+     "tc": "CK40N",
+     "what": "The new standard price becomes current; stock is revalued.",
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Revaluation journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "KUNNR",
+        "RCNTR",
+        "PRCTR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Stock and revaluation lines."
+      ],
+      [
+       "KEKO",
+       [
+        "KALNR",
+        "MATNR",
+        "WERKS",
+        "KLVAR",
+        "GESAMT",
+        "MKFLAG",
+        "FRGKZ"
+       ],
+       "One cost estimate per material in the run."
+      ],
+      [
+       "KEPH",
+       [
+        "KALNR",
+        "ELEHK",
+        "KST001"
+       ],
+       "Cost component splits."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Release revaluation",
+     "lines": [
+      [
+       "Finished goods stock",
+       20000,
+       0
+      ],
+      [
+       "Revaluation (price change)",
+       0,
+       20000
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "Stock",
+     "Revalued at the new standard price at release."
+    ],
+    [
+     "Status",
+     "Cost estimates saved, marked, released."
+    ]
+   ],
+   "errors": [
+    [
+     "Release refused",
+     "The estimate is not marked, or it has errors in the analysis step."
+    ]
+   ],
+   "interview": [
+    [
+     "When does a costing run (CK40N) change the value of stock?",
+     "Only at release: the new standard price becomes current and existing stock is revalued; costing and marking change no values."
+    ]
+   ],
+   "s": [
+    "L_CRUN",
+    "LCV",
+    "LMMCL",
+    "Q_ACDOCA",
+    "Q_BKPF",
+    "Q_KEKO",
+    "Q_KEPH"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "Revaluation = stock quantity × price change (a price drop reverses the sides).",
+    "inputs": [
+     {
+      "k": "q",
+      "l": "Units in stock",
+      "v": 2000
+     },
+     {
+      "k": "o",
+      "l": "Old standard price",
+      "v": 100
+     },
+     {
+      "k": "p",
+      "l": "New standard price",
+      "v": 110
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Release",
+      "lines": [
+       [
+        "Finished goods stock",
+        "q*(p-o)",
+        ""
+       ],
+       [
+        "Revaluation (price change)",
+        "",
+        "q*(p-o)"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "pmconf",
+   "node": "pm",
+   "level": "Core",
+   "cur": "INR",
+   "title": "Breakdown repair: order, confirmation and technical completion",
+   "situation": "A pump breaks down. A maintenance order is created and released; the technician confirms 4,000 of time and 6,000 of spare parts in one go, and the order is technically completed.",
+   "steps": [
+    {
+     "t": "Create the order",
+     "tc": "IW31",
+     "what": "Operations and spare parts planned.",
+     "nje": "Creating an order posts nothing.",
+     "tb": [
+      [
+       "AUFK",
+       [
+        "AUFNR",
+        "AUART",
+        "AUTYP",
+        "KOSTL",
+        "PHAS1"
+       ],
+       "Order master record."
+      ],
+      [
+       "AFIH",
+       [
+        "AUFNR",
+        "EQUNR",
+        "ILOAN",
+        "QMNUM",
+        "PRIOK",
+        "IWERK"
+       ],
+       "Maintenance data of the order."
+      ]
+     ]
+    },
+    {
+     "t": "Release",
+     "tc": "IW32",
+     "what": "Order released for execution.",
+     "nje": "Release changes the status only.",
+     "tb": [
+      [
+       "AUFK",
+       [
+        "AUFNR",
+        "PHAS1",
+        "PHAS2"
+       ],
+       "Changed order (for example released)."
+      ],
+      [
+       "AFIH",
+       [
+        "AUFNR",
+        "PRIOK",
+        "INGPR"
+       ],
+       "Changed maintenance data."
+      ]
+     ]
+    },
+    {
+     "t": "Overall completion confirmation: time",
+     "tc": "IW42",
+     "what": "Hours, damage and cause entered.",
+     "je": 0,
+     "tb": [
+      [
+       "AFRU",
+       [
+        "RUECK",
+        "RMZHL",
+        "AUFNR",
+        "VORNR",
+        "ARBPL",
+        "BUDAT",
+        "ISM01",
+        "ISE01"
+       ],
+       "The confirmation."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "KOKRS",
+        "RACCT",
+        "KSL",
+        "RCNTR",
+        "AUFNR",
+        "MSL",
+        "RUNIT"
+       ],
+       "Activity costs: order debited, work center cost center credited."
+      ]
+     ]
+    },
+    {
+     "t": "Same screen: spare parts",
+     "tc": "IW42",
+     "what": "Materials used issued to the order.",
+     "je": 1,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "KUNNR",
+        "RCNTR",
+        "PRCTR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Journal entry lines."
+      ]
+     ]
+    },
+    {
+     "t": "Technical completion",
+     "tc": "IW32",
+     "what": "TECO with a reference date.",
+     "nje": "TECO changes the status and closes open reservations; it posts nothing.",
+     "tb": [
+      [
+       "AUFK",
+       [
+        "AUFNR",
+        "PHAS1",
+        "PHAS2"
+       ],
+       "Changed order (for example released)."
+      ],
+      [
+       "AFIH",
+       [
+        "AUFNR",
+        "PRIOK",
+        "INGPR"
+       ],
+       "Changed maintenance data."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Time confirmed (CO only)",
+     "lines": [
+      [
+       "Maintenance order (activity)",
+       4000,
+       0
+      ],
+      [
+       "Maintenance cost center (credit)",
+       0,
+       4000
+      ]
+     ]
+    },
+    {
+     "when": "Spare parts issued (FI document)",
+     "lines": [
+      [
+       "Spare parts consumption (on the order)",
+       6000,
+       0
+      ],
+      [
+       "Spare parts stock",
+       0,
+       6000
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "CO",
+     "Order debited for time and material."
+    ],
+    [
+     "Stock",
+     "Spare parts issued; open reservations closed at TECO."
+    ],
+    [
+     "Status",
+     "Released, then TECO."
+    ]
+   ],
+   "errors": [
+    [
+     "Parts still reserved",
+     "TECO closes open reservations; requisitions without a PO get a deletion flag."
+    ]
+   ],
+   "interview": [
+    [
+     "What can a technician record with IW42 that IW41 does not cover?",
+     "Time, technical findings such as damage and cause, goods movements and measurement readings, all on one screen."
+    ]
+   ],
+   "s": [
+    "X_PMCNF",
+    "X_PMCMP",
+    "X_PMMOD",
+    "H_FAL",
+    "Q_ACDOCA",
+    "S_AFIH",
+    "Q_AFRU",
+    "Q_AUFK",
+    "Q_BKPF"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "Time is CO only; parts also move stock.",
+    "inputs": [
+     {
+      "k": "t",
+      "l": "Time confirmed",
+      "v": 4000
+     },
+     {
+      "k": "m",
+      "l": "Spare parts used",
+      "v": 6000
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Time",
+      "lines": [
+       [
+        "Maintenance order (activity)",
+        "t",
+        ""
+       ],
+       [
+        "Maintenance cost center",
+        "",
+        "t"
+       ]
+      ]
+     },
+     {
+      "when": "Parts",
+      "lines": [
+       [
+        "Spare parts consumption",
+        "m",
+        ""
+       ],
+       [
+        "Spare parts stock",
+        "",
+        "m"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "iw44team",
+   "node": "pm",
+   "level": "Core",
+   "cur": "INR",
+   "title": "Team reports time on several orders at once",
+   "situation": "A maintenance team worked on three orders today: 1,500, 2,000 and 2,500 of time. The supervisor enters all of it in one list.",
+   "steps": [
+    {
+     "t": "Collective confirmation",
+     "tc": "IW44",
+     "what": "One line per order and operation with actual work.",
+     "je": 0,
+     "tb": [
+      [
+       "AFRU",
+       [
+        "RUECK",
+        "RMZHL",
+        "AUFNR",
+        "VORNR",
+        "ARBPL",
+        "BUDAT",
+        "ISM01",
+        "ISE01"
+       ],
+       "The confirmation."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "KOKRS",
+        "RACCT",
+        "KSL",
+        "RCNTR",
+        "AUFNR",
+        "MSL",
+        "RUNIT"
+       ],
+       "Activity costs: order debited, work center cost center credited."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Time confirmed (CO only)",
+     "lines": [
+      [
+       "Order 1 (activity)",
+       1500,
+       0
+      ],
+      [
+       "Order 2 (activity)",
+       2000,
+       0
+      ],
+      [
+       "Order 3 (activity)",
+       2500,
+       0
+      ],
+      [
+       "Maintenance cost center (credit)",
+       0,
+       6000
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "CO",
+     "Each order debited; the work center's cost center credited."
+    ]
+   ],
+   "errors": [
+    [
+     "Line rejected",
+     "The order is not released or already TECO."
+    ]
+   ],
+   "interview": [
+    [
+     "When is IW44 better than IW41 for confirmations?",
+     "When a team reports many jobs at once: IW44 takes time for several orders or operations in one list."
+    ]
+   ],
+   "s": [
+    "X_PMCNF",
+    "H_FAL",
+    "Q_ACDOCA",
+    "Q_AFRU"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "The cost center is credited with the total.",
+    "inputs": [
+     {
+      "k": "a",
+      "l": "Order 1 time",
+      "v": 1500
+     },
+     {
+      "k": "b",
+      "l": "Order 2 time",
+      "v": 2000
+     },
+     {
+      "k": "c",
+      "l": "Order 3 time",
+      "v": 2500
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Time",
+      "lines": [
+       [
+        "Order 1",
+        "a",
+        ""
+       ],
+       [
+        "Order 2",
+        "b",
+        ""
+       ],
+       [
+        "Order 3",
+        "c",
+        ""
+       ],
+       [
+        "Maintenance cost center",
+        "",
+        "a+b+c"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "vfrel",
+   "node": "sd",
+   "level": "Core",
+   "cur": "INR",
+   "title": "Billing document stuck before accounting, then released",
+   "situation": "An invoice of 30,000 plus 18% GST is saved, but no accounting document is created because revenue account determination is missing. The account is fixed and the invoice released.",
+   "steps": [
+    {
+     "t": "Create the invoice",
+     "tc": "VF01",
+     "what": "Billing document saved; the accounting document is held back by the error.",
+     "nje": "The error holds back the accounting document; nothing reaches the ledger yet.",
+     "tb": [
+      [
+       "VBRK",
+       [
+        "VBELN",
+        "FKART",
+        "RFBSK"
+       ],
+       "Saved with transfer status not posted."
+      ]
+     ]
+    },
+    {
+     "t": "Find it",
+     "tc": "VFX3",
+     "what": "Lists billing documents not in accounting, with the error log.",
+     "nje": "A list; nothing posts.",
+     "tb": [
+      [
+       "VBRK",
+       [
+        "VBELN",
+        "FKART",
+        "RFBSK",
+        "BELNR"
+       ],
+       "Read: blocked or failed documents."
+      ]
+     ]
+    },
+    {
+     "t": "Release to accounting",
+     "tc": "VF02",
+     "what": "After the account determination fix, released from the billing document.",
+     "je": 0,
+     "tb": [
+      [
+       "VBRK",
+       [
+        "VBELN",
+        "FKDAT",
+        "RFBSK"
+       ],
+       "Changed header (for example release to accounting)."
+      ],
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "KUNNR",
+        "RCNTR",
+        "PRCTR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Journal entry lines."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Release to accounting",
+     "lines": [
+      [
+       "Customer",
+       35400,
+       0
+      ],
+      [
+       "Revenue",
+       0,
+       30000
+      ],
+      [
+       "Output GST",
+       0,
+       5400
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "Document",
+     "FI journal entry created at release."
+    ],
+    [
+     "GL",
+     "Customer, revenue and tax lines."
+    ],
+    [
+     "CO",
+     "Revenue reaches Margin Analysis."
+    ]
+   ],
+   "errors": [
+    [
+     "Still not released",
+     "The log still shows an error (for example account determination): fix it first."
+    ]
+   ],
+   "interview": [
+    [
+     "A billing document was saved but has no accounting document. What do you do?",
+     "Find it with VFX3, read the error, fix the cause such as account determination, then release it to accounting (VFX3 or VF02)."
+    ]
+   ],
+   "s": [
+    "LBILL",
+    "LSDPA",
+    "X_BIL2",
+    "H_FAL",
+    "Q_ACDOCA",
+    "Q_BKPF",
+    "Q_VBRK"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "The entry is the normal billing entry, created late.",
+    "inputs": [
+     {
+      "k": "n",
+      "l": "Net amount",
+      "v": 30000
+     },
+     {
+      "k": "t",
+      "l": "GST rate %",
+      "v": 18
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Release",
+      "lines": [
+       [
+        "Customer",
+        "n*(1+t/100)",
+        ""
+       ],
+       [
+        "Revenue",
+        "",
+        "n"
+       ],
+       [
+        "Output GST",
+        "",
+        "n*t/100"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mrn9",
+   "node": "close",
+   "level": "Core",
+   "cur": "INR",
+   "title": "Writing stock down at the balance sheet date",
+   "situation": "At year end, stock of one material is worth 3,000 less than its book value. The balance sheet values are determined and the difference posted as a delta posting.",
+   "steps": [
+    {
+     "t": "Determine balance sheet values",
+     "tc": "MRN9",
+     "what": "Company code and key date; values per account.",
+     "nje": "Without posting, the run only shows values."
+    },
+    {
+     "t": "Post the difference",
+     "tc": "MRN9",
+     "what": "Delta posting for the lower value.",
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "KUNNR",
+        "RCNTR",
+        "PRCTR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Journal entry lines."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Delta posting",
+     "lines": [
+      [
+       "Stock revaluation expense (UMD)",
+       3000,
+       0
+      ],
+      [
+       "Stock balance sheet adjustment (BSD)",
+       0,
+       3000
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "GL",
+     "Delta posting on the BSD and UMD accounts."
+    ],
+    [
+     "Stock",
+     "The material's own price is not changed."
+    ]
+   ],
+   "errors": [
+    [
+     "Wrong accounts",
+     "Account determination for the BSD and UMD keys is missing or wrong."
+    ]
+   ],
+   "interview": [
+    [
+     "Which accounts do MRN9 delta postings use?",
+     "The accounts behind the BSD and UMD keys."
+    ]
+   ],
+   "s": [
+    "LMMCL",
+    "Q_ACDOCA",
+    "Q_BKPF"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "A write-down at the key date.",
+    "inputs": [
+     {
+      "k": "a",
+      "l": "Write-down",
+      "v": 3000
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Delta",
+      "lines": [
+       [
+        "Stock revaluation expense (UMD)",
+        "a",
+        ""
+       ],
+       [
+        "Stock adjustment (BSD)",
+        "",
+        "a"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "ewmprdi",
+   "node": "ewm",
+   "level": "Core",
+   "cur": "INR",
+   "title": "EWM inbound delivery and task confirmation by T-code",
+   "situation": "A delivery for a purchase order of 50,000 arrives at an EWM warehouse. Goods receipt is posted from the inbound delivery and the putaway task is confirmed.",
+   "steps": [
+    {
+     "t": "Unload and post goods receipt",
+     "tc": "/SCWM/PRDI",
+     "what": "Inbound delivery: unloading and goods receipt.",
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "KUNNR",
+        "RCNTR",
+        "PRCTR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Journal entry lines."
+      ]
+     ]
+    },
+    {
+     "t": "Create putaway tasks",
+     "tc": "/SCWM/PRDI",
+     "what": "Warehouse tasks to the destination bins.",
+     "nje": "Warehouse tasks only plan the move."
+    },
+    {
+     "t": "Confirm the putaway",
+     "tc": "/SCWM/TO_CONF",
+     "what": "Actual quantity and bin confirmed.",
+     "nje": "Quants move from bin to bin inside the warehouse; the value was already posted at goods receipt."
+    }
+   ],
+   "je": [
+    {
+     "when": "Goods receipt",
+     "lines": [
+      [
+       "Stock",
+       50000,
+       0
+      ],
+      [
+       "GR/IR clearing",
+       0,
+       50000
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "Stock",
+     "Goods receipt posted in S/4HANA; quants then in the destination bin."
+    ],
+    [
+     "GL",
+     "Accounting document from the goods receipt."
+    ]
+   ],
+   "errors": [
+    [
+     "Stock not visible in the bin",
+     "The putaway task is not confirmed yet."
+    ]
+   ],
+   "interview": [
+    [
+     "In EWM, which step creates the accounting document: goods receipt or confirming the putaway task?",
+     "Goods receipt on the inbound delivery; confirming the warehouse task only moves quants between bins."
+    ]
+   ],
+   "s": [
+    "L_EWMGR",
+    "X_EWGI",
+    "L_P2PPOST",
+    "H_FAL",
+    "Q_ACDOCA",
+    "Q_BKPF"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "The putaway posts no value.",
+    "inputs": [
+     {
+      "k": "a",
+      "l": "Goods receipt value",
+      "v": 50000
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Goods receipt",
+      "lines": [
+       [
+        "Stock",
+        "a",
+        ""
+       ],
+       [
+        "GR/IR clearing",
+        "",
+        "a"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "lockbox",
+   "node": "ar",
+   "level": "Core",
+   "cur": "INR",
+   "title": "Lockbox file with one matched and one unmatched payment",
+   "situation": "The bank sends a lockbox file with two customer payments: 20,000 matches an invoice; 8,000 cannot be matched and stays on account until it is applied.",
+   "steps": [
+    {
+     "t": "Import the lockbox file",
+     "tc": "FLB2",
+     "what": "Matched payment clears its invoice.",
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "KUNNR",
+        "RCNTR",
+        "PRCTR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Journal entry lines."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RBUKRS",
+        "BELNR",
+        "GJAHR",
+        "DOCLN",
+        "RACCT",
+        "KUNNR",
+        "LIFNR",
+        "AUGBL",
+        "AUGDT"
+       ],
+       "The cleared items get the clearing document and date."
+      ]
+     ]
+    },
+    {
+     "t": "Same run: unmatched payment",
+     "tc": "FLB2",
+     "what": "Posted on account to the customer.",
+     "je": 1,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "KUNNR",
+        "RCNTR",
+        "PRCTR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Journal entry lines."
+      ]
+     ]
+    },
+    {
+     "t": "Apply the payment",
+     "tc": "FLB1",
+     "what": "The on-account payment is assigned to its invoices.",
+     "nje": "The on-account payment and the invoices net to zero; the items are only cleared.",
+     "tb": [
+      [
+       "ACDOCA",
+       [
+        "RBUKRS",
+        "BELNR",
+        "GJAHR",
+        "DOCLN",
+        "RACCT",
+        "KUNNR",
+        "LIFNR",
+        "AUGBL",
+        "AUGDT"
+       ],
+       "The cleared items get the clearing document and date."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Matched payment",
+     "lines": [
+      [
+       "Bank",
+       20000,
+       0
+      ],
+      [
+       "Customer",
+       0,
+       20000
+      ]
+     ]
+    },
+    {
+     "when": "Payment on account",
+     "lines": [
+      [
+       "Bank",
+       8000,
+       0
+      ],
+      [
+       "Customer (on account)",
+       0,
+       8000
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "Subledger",
+     "Matched invoice cleared at import; the other later in FLB1."
+    ]
+   ],
+   "errors": [
+    [
+     "Payment stays on account",
+     "No invoice matched: apply it in FLB1."
+    ]
+   ],
+   "interview": [
+    [
+     "What happens to lockbox payments that cannot be matched to invoices?",
+     "They post on account to the customer and are applied later in FLB1."
+    ]
+   ],
+   "s": [
+    "BLBX",
+    "Q_ACDOCA",
+    "Q_BKPF"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "Both payments reach the bank at once.",
+    "inputs": [
+     {
+      "k": "p",
+      "l": "Matched payment",
+      "v": 20000
+     },
+     {
+      "k": "q",
+      "l": "Unmatched payment",
+      "v": 8000
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Matched",
+      "lines": [
+       [
+        "Bank",
+        "p",
+        ""
+       ],
+       [
+        "Customer",
+        "",
+        "p"
+       ]
+      ]
+     },
+     {
+      "when": "On account",
+      "lines": [
+       [
+        "Bank",
+        "q",
+        ""
+       ],
+       [
+        "Customer (on account)",
+        "",
+        "q"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "stagepick",
+   "node": "pp",
+   "level": "Core",
+   "cur": "INR",
+   "title": "Staging and picking components for production",
+   "situation": "Components worth 12,000 are needed for production orders. They are first moved to the production storage location, then picked and issued to the orders.",
+   "steps": [
+    {
+     "t": "Stage the components",
+     "tc": "MF60",
+     "what": "Missing quantities checked; transfer to the production storage location.",
+     "nje": "A transfer between storage locations changes no value.",
+     "tb": [
+      [
+       "RESB",
+       [
+        "RSNUM",
+        "RSPOS",
+        "MATNR",
+        "BDMNG",
+        "LGORT"
+       ],
+       "Read: components to stage."
+      ]
+     ]
+    },
+    {
+     "t": "Pick and issue to the orders",
+     "tc": "CO27",
+     "what": "Pick quantities checked; goods issue posted.",
+     "je": 0,
+     "tb": [
+      [
+       "RESB",
+       [
+        "RSNUM",
+        "RSPOS",
+        "MATNR",
+        "BDMNG",
+        "LGORT",
+        "AUFNR"
+       ],
+       "Read: components to pick."
+      ],
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "KUNNR",
+        "RCNTR",
+        "PRCTR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Journal entry lines."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Goods issue",
+     "lines": [
+      [
+       "Raw material consumption (on the order)",
+       12000,
+       0
+      ],
+      [
+       "Raw material stock",
+       0,
+       12000
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "Stock",
+     "Transfer, then components leave stock."
+    ],
+    [
+     "CO",
+     "Material costs on the production orders."
+    ]
+   ],
+   "errors": [
+    [
+     "Nothing to pick",
+     "Components were not staged, or the orders are not released."
+    ]
+   ],
+   "interview": [
+    [
+     "Which of MF60 and CO27 posts a value to the ledger?",
+     "CO27: its goods issue credits stock and debits consumption on the order. MF60 staging is a transfer with no value change."
+    ]
+   ],
+   "s": [
+    "BJ5",
+    "X_GIPO",
+    "Q_ACDOCA",
+    "Q_BKPF",
+    "Q_RESB"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "Staging posts no value.",
+    "inputs": [
+     {
+      "k": "a",
+      "l": "Components value",
+      "v": 12000
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Goods issue",
+      "lines": [
+       [
+        "Raw material consumption",
+        "a",
+        ""
+       ],
+       [
+        "Raw material stock",
         "",
         "a"
        ]
