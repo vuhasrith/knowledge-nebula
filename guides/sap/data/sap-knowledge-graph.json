@@ -1,8 +1,16 @@
 {
  "meta": {
-  "guideVersion": "10.9.0",
+  "guideVersion": "10.10.0",
   "lastUpdated": "2026-12-18",
   "changelog": [
+   {
+    "version": "10.10.0",
+    "date": "2026-12-18",
+    "changes": [
+     "7 second scenarios: ABAVN fully depreciated asset, AIAB and AIBU split to two assets, FBCJ customer cash and bank deposit, VL09 quantity correction, MR8M invoice with a price variance, MRRL two receipts in one run, KGI2 material overhead.",
+     "Each step shows its entry or why there is none, plus tables; each scenario has a simulator."
+    ]
+   },
    {
     "version": "10.9.0",
     "date": "2026-12-18",
@@ -969,7 +977,7 @@
    "SAP changes quickly. Always check against SAP Help and the SAP Notes for your release before configuring a real system. Tax rates and legal rules (for example India GST) change by notification, so check the official government source too.",
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
-  "contentVersion": "8.9.0",
+  "contentVersion": "8.10.0",
   "appVersion": "10.0.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
@@ -91882,6 +91890,1724 @@
         "Exchange rate loss",
         "",
         "u*(n-o)"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "abavnfull",
+   "node": "aa",
+   "nodes": [
+    "ac-disposal"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "Fully depreciated asset scrapped: no loss",
+   "situation": "An old printer cost 50,000 and is fully depreciated (accumulated depreciation 50,000). It is scrapped without revenue.",
+   "steps": [
+    {
+     "t": "Retire without revenue",
+     "tc": "ABAVN",
+     "what": "Asset, retirement date, complete retirement.",
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "KOART",
+        "ANLN1",
+        "ANLN2",
+        "RCNTR"
+       ],
+       "One row per entry line, in every ledger the posting reaches."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Scrapping (net effect)",
+     "lines": [
+      [
+       "Accumulated depreciation",
+       50000,
+       0
+      ],
+      [
+       "Office equipment (APC)",
+       0,
+       50000
+      ]
+     ],
+     "note": "Book value is zero, so no loss on retirement posts."
+    }
+   ],
+   "changes": [
+    [
+     "Asset",
+     "APC and accumulated depreciation removed."
+    ],
+    [
+     "GL",
+     "No loss line because the book value is zero."
+    ]
+   ],
+   "errors": [
+    [
+     "Loss appears",
+     "Depreciation for the year of retirement was not yet complete, so a small book value remained."
+    ]
+   ],
+   "interview": [
+    [
+     "What does ABAVN post when a fully depreciated asset is scrapped?",
+     "Only the removal of acquisition value and accumulated depreciation; with a book value of zero there is no loss on retirement."
+    ]
+   ],
+   "s": [
+    "BBP",
+    "L_AARET",
+    "Q_ACDOCA",
+    "Q_BKPF"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "Loss = acquisition value − accumulated depreciation (zero here).",
+    "inputs": [
+     {
+      "k": "a",
+      "l": "Acquisition value",
+      "v": 50000
+     },
+     {
+      "k": "d",
+      "l": "Accumulated depreciation",
+      "v": 50000
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Scrapping",
+      "lines": [
+       [
+        "Accumulated depreciation",
+        "d",
+        ""
+       ],
+       [
+        "Loss on asset retirement",
+        "a-d",
+        ""
+       ],
+       [
+        "Office equipment (APC)",
+        "",
+        "a"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "aiabdist",
+   "node": "aa",
+   "level": "Core",
+   "cur": "INR",
+   "title": "Asset under construction split to two final assets",
+   "situation": "A new workshop collects 300,000 of invoices on an asset under construction managed with line items: 250,000 is the building and 50,000 a crane. A distribution rule splits the line items.",
+   "steps": [
+    {
+     "t": "Invoices to the AuC",
+     "tc": "FB60",
+     "what": "Supplier invoices posted to the asset under construction.",
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "PRCTR",
+        "ZUONR"
+       ],
+       "One row per entry line, in every ledger the posting reaches."
+      ]
+     ]
+    },
+    {
+     "t": "Distribution rule",
+     "tc": "AIAB",
+     "what": "Line items assigned to the building and to the crane.",
+     "nje": "The distribution rule only; nothing posts until AIBU."
+    },
+    {
+     "t": "Settle",
+     "tc": "AIBU",
+     "what": "AuC credited; both final assets debited.",
+     "je": 1,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KOART",
+        "ANLN1",
+        "ANLN2",
+        "KUNNR",
+        "LIFNR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Journal entry lines with the asset number."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Invoices to the AuC",
+     "lines": [
+      [
+       "Asset under construction",
+       300000,
+       0
+      ],
+      [
+       "Supplier",
+       0,
+       300000
+      ]
+     ]
+    },
+    {
+     "when": "Settlement",
+     "lines": [
+      [
+       "Buildings",
+       250000,
+       0
+      ],
+      [
+       "Machinery (crane)",
+       50000,
+       0
+      ],
+      [
+       "Asset under construction",
+       0,
+       300000
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "Asset",
+     "AuC credited; building and crane get acquisition values."
+    ],
+    [
+     "GL",
+     "Balance moves to the final assets' balance sheet accounts."
+    ]
+   ],
+   "errors": [
+    [
+     "AIBU settles nothing",
+     "No distribution rule for the line items: build it in AIAB first."
+    ]
+   ],
+   "interview": [
+    [
+     "What is the role of AIAB before AIBU?",
+     "AIAB builds the distribution rule that says which AuC line items go to which final asset; AIBU then settles them."
+    ]
+   ],
+   "s": [
+    "L_AUC",
+    "NPA",
+    "LOIC",
+    "Q_ACDOCA",
+    "Q_BKPF"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "The AuC empties into the two final assets.",
+    "inputs": [
+     {
+      "k": "b",
+      "l": "Building share",
+      "v": 250000
+     },
+     {
+      "k": "c",
+      "l": "Crane share",
+      "v": 50000
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Invoices",
+      "lines": [
+       [
+        "Asset under construction",
+        "b+c",
+        ""
+       ],
+       [
+        "Supplier",
+        "",
+        "b+c"
+       ]
+      ]
+     },
+     {
+      "when": "Settlement",
+      "lines": [
+       [
+        "Buildings",
+        "b",
+        ""
+       ],
+       [
+        "Machinery (crane)",
+        "c",
+        ""
+       ],
+       [
+        "Asset under construction",
+        "",
+        "b+c"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "fbcjrec",
+   "node": "bank",
+   "nodes": [
+    "gl"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "Cash from a customer, then deposited at the bank",
+   "situation": "A walk-in customer pays an invoice of 3,500 in cash at the office. At the end of the week the cash is deposited at the bank.",
+   "steps": [
+    {
+     "t": "Cash receipt from the customer",
+     "tc": "FBCJ",
+     "what": "Receipt entry on the customer.",
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "RCNTR",
+        "PRCTR",
+        "SEGMENT",
+        "SGTXT"
+       ],
+       "Each cash journal entry posts as a journal entry."
+      ]
+     ]
+    },
+    {
+     "t": "Deposit at the bank",
+     "tc": "FBCJ",
+     "what": "Payment entry to the bank.",
+     "je": 1,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "RCNTR",
+        "PRCTR",
+        "SEGMENT",
+        "SGTXT"
+       ],
+       "Each cash journal entry posts as a journal entry."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Customer pays in cash",
+     "lines": [
+      [
+       "Petty cash",
+       3500,
+       0
+      ],
+      [
+       "Customer",
+       0,
+       3500
+      ]
+     ]
+    },
+    {
+     "when": "Deposit",
+     "lines": [
+      [
+       "Bank",
+       3500,
+       0
+      ],
+      [
+       "Petty cash",
+       0,
+       3500
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "GL",
+     "Cash journal account up, then down."
+    ],
+    [
+     "Subledger",
+     "Customer credited with the cash."
+    ]
+   ],
+   "errors": [
+    [
+     "Customer invoice still open",
+     "The receipt was posted without clearing: clear it with F-32."
+    ]
+   ],
+   "interview": [
+    [
+     "Besides expenses, what can the cash journal (FBCJ) post against?",
+     "Revenue, bank, customer or supplier accounts, for example a customer paying cash or a deposit to the bank."
+    ]
+   ],
+   "s": [
+    "U_CLS",
+    "K_FBCJ",
+    "Q_ACDOCA",
+    "Q_BKPF"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "Cash in, then to the bank.",
+    "inputs": [
+     {
+      "k": "a",
+      "l": "Cash received",
+      "v": 3500
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Receipt",
+      "lines": [
+       [
+        "Petty cash",
+        "a",
+        ""
+       ],
+       [
+        "Customer",
+        "",
+        "a"
+       ]
+      ]
+     },
+     {
+      "when": "Deposit",
+      "lines": [
+       [
+        "Bank",
+        "a",
+        ""
+       ],
+       [
+        "Petty cash",
+        "",
+        "a"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "vl09qty",
+   "node": "sd",
+   "level": "Core",
+   "cur": "INR",
+   "title": "Wrong quantity shipped: goods issue reversed and posted again",
+   "situation": "Goods issue was posted for 50 units at 400 each, but only 45 were loaded. It is reversed, the delivery quantity corrected, and goods issue posted again.",
+   "steps": [
+    {
+     "t": "Goods issue",
+     "tc": "VL02N",
+     "what": "50 units.",
+     "je": 0,
+     "tb": [
+      [
+       "LIKP",
+       [
+        "VBELN",
+        "LFART",
+        "VSTEL",
+        "KUNNR",
+        "WBSTK",
+        "WADAT_IST",
+        "KOSTK"
+       ],
+       "Status and goods issue date updated."
+      ],
+      [
+       "LIPS",
+       [
+        "VBELN",
+        "POSNR",
+        "MATNR",
+        "LFIMG",
+        "WERKS",
+        "LGORT",
+        "VGBEL",
+        "VGPOS"
+       ],
+       "Picked quantities."
+      ],
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Goods issue journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KTOSL",
+        "MATNR",
+        "WERKS",
+        "MSL",
+        "RUNIT",
+        "PRCTR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Stock credited, cost of goods sold debited."
+      ]
+     ]
+    },
+    {
+     "t": "Reverse goods issue",
+     "tc": "VL09",
+     "what": "Delivery open again.",
+     "je": 1,
+     "tb": [
+      [
+       "LIKP",
+       [
+        "VBELN",
+        "WBSTK",
+        "WADAT_IST"
+       ],
+       "Goods movement status set back."
+      ],
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Reversal journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KTOSL",
+        "MATNR",
+        "WERKS",
+        "MSL",
+        "RUNIT",
+        "PRCTR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Cost of goods sold credited, stock debited."
+      ]
+     ]
+    },
+    {
+     "t": "Correct and post again",
+     "tc": "VL02N",
+     "what": "Quantity 45; goods issue.",
+     "je": 2,
+     "tb": [
+      [
+       "LIKP",
+       [
+        "VBELN",
+        "LFART",
+        "VSTEL",
+        "KUNNR",
+        "WBSTK",
+        "WADAT_IST",
+        "KOSTK"
+       ],
+       "Status and goods issue date updated."
+      ],
+      [
+       "LIPS",
+       [
+        "VBELN",
+        "POSNR",
+        "MATNR",
+        "LFIMG",
+        "WERKS",
+        "LGORT",
+        "VGBEL",
+        "VGPOS"
+       ],
+       "Picked quantities."
+      ],
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Goods issue journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KTOSL",
+        "MATNR",
+        "WERKS",
+        "MSL",
+        "RUNIT",
+        "PRCTR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Stock credited, cost of goods sold debited."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Goods issue 50",
+     "lines": [
+      [
+       "Cost of goods sold",
+       20000,
+       0
+      ],
+      [
+       "Finished goods stock",
+       0,
+       20000
+      ]
+     ]
+    },
+    {
+     "when": "Reversal",
+     "lines": [
+      [
+       "Finished goods stock",
+       20000,
+       0
+      ],
+      [
+       "Cost of goods sold",
+       0,
+       20000
+      ]
+     ]
+    },
+    {
+     "when": "Goods issue 45",
+     "lines": [
+      [
+       "Cost of goods sold",
+       18000,
+       0
+      ],
+      [
+       "Finished goods stock",
+       0,
+       18000
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "Stock",
+     "50 back, then 45 out."
+    ],
+    [
+     "Status",
+     "Goods movement status open again after VL09."
+    ]
+   ],
+   "errors": [
+    [
+     "Cannot reverse",
+     "The delivery is already billed: cancel the billing document first."
+    ]
+   ],
+   "interview": [
+    [
+     "Why reverse a goods issue with VL09 instead of posting a correction?",
+     "VL09 reverses the whole goods issue and reopens the delivery's goods movement status, so the quantity can be changed and posted again correctly."
+    ]
+   ],
+   "s": [
+    "L_SHIP",
+    "H_FAL",
+    "Q_ACDOCA",
+    "Q_BKPF",
+    "Q_LIKP",
+    "Q_LIPS"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "Net effect: only the correct quantity leaves stock.",
+    "inputs": [
+     {
+      "k": "q",
+      "l": "Quantity first posted",
+      "v": 50
+     },
+     {
+      "k": "r",
+      "l": "Correct quantity",
+      "v": 45
+     },
+     {
+      "k": "p",
+      "l": "Cost per unit",
+      "v": 400
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Goods issue",
+      "lines": [
+       [
+        "Cost of goods sold",
+        "q*p",
+        ""
+       ],
+       [
+        "Finished goods stock",
+        "",
+        "q*p"
+       ]
+      ]
+     },
+     {
+      "when": "Reversal",
+      "lines": [
+       [
+        "Finished goods stock",
+        "q*p",
+        ""
+       ],
+       [
+        "Cost of goods sold",
+        "",
+        "q*p"
+       ]
+      ]
+     },
+     {
+      "when": "Goods issue again",
+      "lines": [
+       [
+        "Cost of goods sold",
+        "r*p",
+        ""
+       ],
+       [
+        "Finished goods stock",
+        "",
+        "r*p"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mr8mvar",
+   "node": "ap",
+   "nodes": [
+    "mm"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "Invoice with a price variance cancelled",
+   "situation": "A supplier invoice is posted at 10,500 for goods received at 10,000 on the PO (standard-price material), plus 18% GST. The price was wrong, so the invoice is cancelled with MR8M.",
+   "steps": [
+    {
+     "t": "Invoice with variance",
+     "tc": "MIRO",
+     "what": "GR/IR at the PO value; the extra 500 to price difference.",
+     "je": 0,
+     "tb": [
+      [
+       "RBKP",
+       [
+        "BELNR",
+        "GJAHR",
+        "BUKRS",
+        "LIFNR",
+        "XBLNR",
+        "RMWWR",
+        "WMWST",
+        "ZTERM",
+        "ZLSPR"
+       ],
+       "Invoice header."
+      ],
+      [
+       "RSEG",
+       [
+        "BELNR",
+        "GJAHR",
+        "BUZEI",
+        "EBELN",
+        "EBELP",
+        "MENGE",
+        "WRBTR",
+        "MWSKZ",
+        "LFBNR"
+       ],
+       "Invoice items per PO item."
+      ],
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "KTOSL",
+        "MATNR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Invoice lines: GR/IR, tax, supplier."
+      ],
+      [
+       "EKBE",
+       [
+        "EBELN",
+        "EBELP",
+        "VGABE",
+        "BELNR",
+        "MENGE",
+        "WRBTR",
+        "LFBNR"
+       ],
+       "Invoice receipt event on the PO item."
+      ]
+     ]
+    },
+    {
+     "t": "Cancel the invoice",
+     "tc": "MR8M",
+     "what": "Reversal reason; the PO is open for invoicing again.",
+     "je": 1,
+     "tb": [
+      [
+       "RBKP",
+       [
+        "BELNR",
+        "GJAHR",
+        "STBLG",
+        "STJAH"
+       ],
+       "Reversal invoice; the original gets the reversal reference."
+      ],
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Reversal journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "KTOSL",
+        "MATNR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Reversal lines."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Invoice",
+     "lines": [
+      [
+       "GR/IR clearing",
+       10000,
+       0
+      ],
+      [
+       "Price difference",
+       500,
+       0
+      ],
+      [
+       "Input tax",
+       1890,
+       0
+      ],
+      [
+       "Supplier",
+       0,
+       12390
+      ]
+     ]
+    },
+    {
+     "when": "Cancellation (MR8M)",
+     "lines": [
+      [
+       "Supplier",
+       12390,
+       0
+      ],
+      [
+       "GR/IR clearing",
+       0,
+       10000
+      ],
+      [
+       "Price difference",
+       0,
+       500
+      ],
+      [
+       "Input tax",
+       0,
+       1890
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "GL",
+     "GR/IR, supplier and variance lines reversed."
+    ],
+    [
+     "Status",
+     "PO history shows the cancellation."
+    ]
+   ],
+   "errors": [
+    [
+     "Cannot cancel",
+     "The invoice is already paid: reset the clearing first."
+    ]
+   ],
+   "interview": [
+    [
+     "When MR8M cancels an invoice that had a price variance, what happens to the variance line?",
+     "It is reversed with the GR/IR, supplier and tax lines; the PO is open for invoicing again."
+    ]
+   ],
+   "s": [
+    "BBP",
+    "LMIRO",
+    "L_IVVAR",
+    "Q_ACDOCA",
+    "Q_BKPF",
+    "Q_EKBE",
+    "Q_RBKP",
+    "Q_RSEG"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "The cancellation mirrors the invoice.",
+    "inputs": [
+     {
+      "k": "g",
+      "l": "PO value received",
+      "v": 10000
+     },
+     {
+      "k": "i",
+      "l": "Invoiced net",
+      "v": 10500
+     },
+     {
+      "k": "t",
+      "l": "GST rate %",
+      "v": 18
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Invoice",
+      "lines": [
+       [
+        "GR/IR clearing",
+        "g",
+        ""
+       ],
+       [
+        "Price difference",
+        "i-g",
+        ""
+       ],
+       [
+        "Input tax",
+        "i*t/100",
+        ""
+       ],
+       [
+        "Supplier",
+        "",
+        "i*(1+t/100)"
+       ]
+      ]
+     },
+     {
+      "when": "Cancellation",
+      "lines": [
+       [
+        "Supplier",
+        "i*(1+t/100)",
+        ""
+       ],
+       [
+        "GR/IR clearing",
+        "",
+        "g"
+       ],
+       [
+        "Price difference",
+        "",
+        "i-g"
+       ],
+       [
+        "Input tax",
+        "",
+        "i*t/100"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mrrl2gr",
+   "node": "ap",
+   "nodes": [
+    "mm"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "Two goods receipts settled in one ERS run",
+   "situation": "A supplier on evaluated receipt settlement delivers twice in a week: 6,000 and 4,000. One MRRL run creates the invoices from both receipts, with 18% tax from the PO item.",
+   "steps": [
+    {
+     "t": "First goods receipt",
+     "tc": "MIGO",
+     "what": "6,000.",
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry (valuated movements only)."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KTOSL",
+        "MATNR",
+        "WERKS",
+        "MSL",
+        "RUNIT",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Journal entry of the goods movement; the material document itself is stored in MATDOC."
+      ],
+      [
+       "EKBE",
+       [
+        "EBELN",
+        "EBELP",
+        "VGABE",
+        "BELNR",
+        "BUDAT",
+        "MENGE",
+        "DMBTR"
+       ],
+       "Goods receipt event on the PO item (for PO receipts)."
+      ]
+     ]
+    },
+    {
+     "t": "Second goods receipt",
+     "tc": "MIGO",
+     "what": "4,000.",
+     "je": 1,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry (valuated movements only)."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KTOSL",
+        "MATNR",
+        "WERKS",
+        "MSL",
+        "RUNIT",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Journal entry of the goods movement; the material document itself is stored in MATDOC."
+      ],
+      [
+       "EKBE",
+       [
+        "EBELN",
+        "EBELP",
+        "VGABE",
+        "BELNR",
+        "BUDAT",
+        "MENGE",
+        "DMBTR"
+       ],
+       "Goods receipt event on the PO item (for PO receipts)."
+      ]
+     ]
+    },
+    {
+     "t": "ERS run",
+     "tc": "MRRL",
+     "what": "Goods receipts not yet settled for ERS PO items.",
+     "je": 2,
+     "tb": [
+      [
+       "RBKP",
+       [
+        "BELNR",
+        "GJAHR",
+        "LIFNR",
+        "RMWWR",
+        "WMWST",
+        "ZTERM"
+       ],
+       "Invoice created by the system."
+      ],
+      [
+       "RSEG",
+       [
+        "BELNR",
+        "BUZEI",
+        "EBELN",
+        "EBELP",
+        "MENGE",
+        "WRBTR",
+        "LFBNR"
+       ],
+       "One item per settled goods receipt."
+      ],
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "KTOSL",
+        "MATNR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "GR/IR, tax and supplier lines."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Goods receipt 1",
+     "lines": [
+      [
+       "Stock",
+       6000,
+       0
+      ],
+      [
+       "GR/IR clearing",
+       0,
+       6000
+      ]
+     ]
+    },
+    {
+     "when": "Goods receipt 2",
+     "lines": [
+      [
+       "Stock",
+       4000,
+       0
+      ],
+      [
+       "GR/IR clearing",
+       0,
+       4000
+      ]
+     ]
+    },
+    {
+     "when": "ERS invoices",
+     "lines": [
+      [
+       "GR/IR clearing",
+       10000,
+       0
+      ],
+      [
+       "Input tax",
+       1800,
+       0
+      ],
+      [
+       "Supplier",
+       0,
+       11800
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "GL",
+     "GR/IR cleared; supplier payable and tax created."
+    ]
+   ],
+   "errors": [
+    [
+     "Receipt not settled",
+     "The PO item is not agreed for ERS, or the receipt is outside the selection."
+    ]
+   ],
+   "interview": [
+    [
+     "Which goods receipts does MRRL pick up?",
+     "Those not yet settled for PO items agreed for evaluated receipt settlement; it creates the supplier invoices, with tax from the PO item."
+    ]
+   ],
+   "s": [
+    "X_ERS",
+    "H_FAL",
+    "L_P2PPOST",
+    "Q_ACDOCA",
+    "Q_BKPF",
+    "Q_EKBE",
+    "Q_RBKP",
+    "Q_RSEG"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "Both receipts settle in the run.",
+    "inputs": [
+     {
+      "k": "a",
+      "l": "Receipt 1",
+      "v": 6000
+     },
+     {
+      "k": "b",
+      "l": "Receipt 2",
+      "v": 4000
+     },
+     {
+      "k": "t",
+      "l": "Tax rate %",
+      "v": 18
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Receipt 1",
+      "lines": [
+       [
+        "Stock",
+        "a",
+        ""
+       ],
+       [
+        "GR/IR clearing",
+        "",
+        "a"
+       ]
+      ]
+     },
+     {
+      "when": "Receipt 2",
+      "lines": [
+       [
+        "Stock",
+        "b",
+        ""
+       ],
+       [
+        "GR/IR clearing",
+        "",
+        "b"
+       ]
+      ]
+     },
+     {
+      "when": "ERS",
+      "lines": [
+       [
+        "GR/IR clearing",
+        "a+b",
+        ""
+       ],
+       [
+        "Input tax",
+        "(a+b)*t/100",
+        ""
+       ],
+       [
+        "Supplier",
+        "",
+        "(a+b)*(1+t/100)"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "kgi2mat",
+   "node": "pc",
+   "nodes": [
+    "cca"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "Material overhead at 10% on two production orders",
+   "situation": "Two production orders consumed materials of 30,000 and 20,000 this month. The costing sheet applies 10% material overhead, credited to the materials management cost center.",
+   "steps": [
+    {
+     "t": "Overhead run",
+     "tc": "KGI2",
+     "what": "Plant, period and fiscal year; test, then real run.",
+     "je": 0,
+     "tb": [
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "KOKRS",
+        "RACCT",
+        "KSL",
+        "RKCUR",
+        "RCNTR",
+        "AUFNR",
+        "PRCTR",
+        "PPRCTR"
+       ],
+       "Orders debited, credit object (usually a cost center) credited on an overhead cost element."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Overhead (CO only)",
+     "lines": [
+      [
+       "Order 1 (overhead cost element)",
+       3000,
+       0
+      ],
+      [
+       "Order 2 (overhead cost element)",
+       2000,
+       0
+      ],
+      [
+       "Materials management cost center (credit)",
+       0,
+       5000
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "CO",
+     "Orders debited; credit object credited on the overhead cost element."
+    ]
+   ],
+   "errors": [
+    [
+     "No overhead",
+     "The order has no costing sheet, or the base cost element is not in it."
+    ]
+   ],
+   "interview": [
+    [
+     "What three things does a costing sheet need for overhead with KGI2?",
+     "A base (for example material cost), an overhead rate and a credit object, usually a cost center."
+    ]
+   ],
+   "s": [
+    "X_PERCO",
+    "LCCPEC",
+    "H_FAL",
+    "Q_ACDOCA"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "Overhead = base × rate.",
+    "inputs": [
+     {
+      "k": "a",
+      "l": "Order 1 materials",
+      "v": 30000
+     },
+     {
+      "k": "b",
+      "l": "Order 2 materials",
+      "v": 20000
+     },
+     {
+      "k": "r",
+      "l": "Overhead rate %",
+      "v": 10
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Overhead",
+      "lines": [
+       [
+        "Order 1",
+        "a*r/100",
+        ""
+       ],
+       [
+        "Order 2",
+        "b*r/100",
+        ""
+       ],
+       [
+        "Materials management cost center",
+        "",
+        "(a+b)*r/100"
        ]
       ]
      }

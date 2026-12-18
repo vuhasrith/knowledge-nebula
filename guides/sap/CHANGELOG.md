@@ -2,6 +2,11 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 10.10.0 (2026-12-18)
+
+- 7 second scenarios: ABAVN fully depreciated asset, AIAB and AIBU split to two assets, FBCJ customer cash and bank deposit, VL09 quantity correction, MR8M invoice with a price variance, MRRL two receipts in one run, KGI2 material overhead.
+- Each step shows its entry or why there is none, plus tables; each scenario has a simulator.
+
 ## 10.9.0 (2026-12-18)
 
 - 10 new scenarios: F-02 accrual, F-04 and FB05 post with clearing, F-32 on-account clearing, KSPI and KP26 plan prices used in actual allocations, F110S scheduled payment run, AS11 sub-number with F-90 and AS02, MI07 shortage, FAGL_FCV supplier valuation.
