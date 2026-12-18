@@ -2,6 +2,11 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 10.20.0 (2026-12-18)
+
+- 18 new scenarios: revenue reposting (KB41N), collective conversion (CO41), budget return (KO26), collective requisition release (ME55), late receipt after MMPV, voided cheque (FCH9), changed assessment cycle (KSU2), scheduling agreement (ME31L), WBS settlement rules (CJB2), order overhead and revaluation (CO43, MFN2), frozen count with recount (MI33, MI11), new price record (VK31), background billing (VF06, VF31), cost center lock (KS01, KS02), payment block (FB02), TDS challan reversal (J1INREV), time-based maintenance plan (IP41), valuation delta reversal (MRN9DELTA).
+- Each step shows its entry or why there is none; each scenario has a simulator.
+
 ## 10.19.0 (2026-12-18)
 
 - 13 new scenarios: parked PO invoice (MIR7), parked credit memo (FV65, FBV0), dunning run (F150), automatic GR/IR clearing (F.13), PO release (ME29N), contract release order (ME31K), collective delivery and billing (VL10, VF04), hand-written cheque (FCH5), manual bank statement (FF67), line item reposting (KB61), year-end carryforward and asset close (FAGLGVTR, FAA_CLOSE_FISC_YEARS, OKP1), TDS correction (J1INJV), reviewed PO accrual (ACEPROPOSALRUN).
