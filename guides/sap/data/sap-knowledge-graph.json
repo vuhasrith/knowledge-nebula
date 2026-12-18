@@ -1,8 +1,16 @@
 {
  "meta": {
-  "guideVersion": "10.22.0",
+  "guideVersion": "10.23.0",
   "lastUpdated": "2026-12-18",
   "changelog": [
+   {
+    "version": "10.23.0",
+    "date": "2026-12-18",
+    "changes": [
+     "Table dictionary +12: FEBKO, FEBEP (bank statements and lockbox), T030 (automatic account determination), T007A (tax codes), T003 (document types), TBSL (posting keys), T052 (payment terms), T001 (company codes), T001W (plants), TVKO (sales organizations), TKA01 (controlling areas), T811C (allocation cycles). Field names from se80.co.uk (tier 4).",
+     "127 card table rows and 14 scenario step rows: clearing, asset, bank statement, CO reposting, display and key configuration cards now show their tables."
+    ]
+   },
    {
     "version": "10.22.0",
     "date": "2026-12-18",
@@ -1076,7 +1084,7 @@
    "SAP changes quickly. Always check against SAP Help and the SAP Notes for your release before configuring a real system. Tax rates and legal rules (for example India GST) change by notification, so check the official government source too.",
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
-  "contentVersion": "8.22.0",
+  "contentVersion": "8.23.0",
   "appVersion": "10.0.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
@@ -5000,6 +5008,78 @@
   "S_QMFE": {
    "label": "se80.co.uk (third-party data dictionary mirror): table QMFE (notification items)",
    "url": "https://www.se80.co.uk/sap-tables/?name=qmfe",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "S_FEBKO": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table FEBKO (bank statement header)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=febko",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "S_FEBEP": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table FEBEP (bank statement line items)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=febep",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "S_T030": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table T030 (standard accounts (automatic account determination))",
+   "url": "https://www.se80.co.uk/sap-tables/?name=t030",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "S_T007A": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table T007A (tax codes)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=t007a",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "S_T003": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table T003 (document types)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=t003",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "S_TBSL": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table TBSL (posting keys)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=tbsl",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "S_T052": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table T052 (terms of payment)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=t052",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "S_T001": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table T001 (company codes)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=t001",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "S_T001W": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table T001W (plants)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=t001w",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "S_TVKO": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table TVKO (sales organizations)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=tvko",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "S_TKA01": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table TKA01 (controlling areas)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=tka01",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "S_T811C": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table T811C (allocation cycles)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=t811c",
    "tier": 4,
    "checked": "2026-12-18"
   }
@@ -46927,10 +47007,27 @@
     ]
    ],
    "s": [
-    "UREV"
+    "UREV",
+    "Q_ACDOCA"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "ACDOCA",
+     "Read: lines totalled per period.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "RACCT",
+      "HSL",
+      "POPER"
+     ]
+    ]
    ]
   },
   "FAGLL03": {
@@ -46950,10 +47047,30 @@
    ],
    "ed": "In S/4HANA the Fiori app Display Line Items in General Ledger offers the same view.",
    "s": [
-    "UREV"
+    "UREV",
+    "Q_ACDOCA"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "ACDOCA",
+     "Read: G/L line items.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "RACCT",
+      "HSL",
+      "BUDAT",
+      "AUGBL",
+      "ZUONR",
+      "SGTXT"
+     ]
+    ]
    ]
   },
   "FS00": {
@@ -47157,11 +47274,27 @@
    "undo": "Clear the items again (F-03, F-32, F-44).",
    "s": [
     "L_GLCLR",
-    "UREV"
+    "UREV",
+    "Q_ACDOCA"
    ],
    "v": [
     "S/4HANA (all)",
     "ECC 6.0"
+   ],
+   "tb": [
+    [
+     "ACDOCA",
+     "Clearing document and date removed from the items.",
+     [
+      "RBUKRS",
+      "BELNR",
+      "GJAHR",
+      "DOCLN",
+      "RACCT",
+      "AUGBL",
+      "AUGDT"
+     ]
+    ]
    ]
   },
   "F-03": {
@@ -47192,7 +47325,9 @@
    "s": [
     "L_GLCLR",
     "LOIC",
-    "UREV"
+    "UREV",
+    "Q_BKPF",
+    "Q_ACDOCA"
    ],
    "v": [
     "S/4HANA (all)",
@@ -47208,7 +47343,36 @@
      "LUJ",
      "H_FAL"
     ]
-   }
+   },
+   "tb": [
+    [
+     "BKPF",
+     "Clearing document header.",
+     [
+      "BUKRS",
+      "BELNR",
+      "GJAHR",
+      "BLART",
+      "BUDAT",
+      "TCODE",
+      "AWTYP",
+      "AWKEY"
+     ]
+    ],
+    [
+     "ACDOCA",
+     "Cleared items get the clearing document and date.",
+     [
+      "RBUKRS",
+      "BELNR",
+      "GJAHR",
+      "DOCLN",
+      "RACCT",
+      "AUGBL",
+      "AUGDT"
+     ]
+    ]
+   ]
   },
   "OB52": {
    "t": "Open and close posting periods",
@@ -47302,10 +47466,26 @@
    "undo": "Reset with FBRA.",
    "s": [
     "J58",
-    "L_GLCLR"
+    "L_GLCLR",
+    "Q_ACDOCA"
    ],
    "v": [
     "S/4HANA Cloud Public (2608)"
+   ],
+   "tb": [
+    [
+     "ACDOCA",
+     "Cleared items get the clearing document and date.",
+     [
+      "RBUKRS",
+      "BELNR",
+      "GJAHR",
+      "DOCLN",
+      "RACCT",
+      "AUGBL",
+      "AUGDT"
+     ]
+    ]
    ]
   },
   "FB01": {
@@ -47334,7 +47514,9 @@
    "undo": "Reverse with FB08.",
    "s": [
     "BBP",
-    "LDOC"
+    "LDOC",
+    "Q_BKPF",
+    "Q_ACDOCA"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
@@ -47346,7 +47528,39 @@
     "s": [
      "LUJ"
     ]
-   }
+   },
+   "tb": [
+    [
+     "BKPF",
+     "Journal entry header.",
+     [
+      "BUKRS",
+      "BELNR",
+      "GJAHR",
+      "BLART",
+      "BUDAT",
+      "TCODE",
+      "AWTYP",
+      "AWKEY"
+     ]
+    ],
+    [
+     "ACDOCA",
+     "Lines of any account type.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "RACCT",
+      "HSL",
+      "KOART",
+      "LIFNR",
+      "KUNNR"
+     ]
+    ]
+   ]
   },
   "FB05": {
    "t": "Post with clearing",
@@ -47502,7 +47716,9 @@
    ],
    "pre": "Interest indicator and interest terms in Customising and the account master.",
    "s": [
-    "NINT"
+    "NINT",
+    "Q_BKPF",
+    "Q_ACDOCA"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
@@ -47514,7 +47730,36 @@
     "s": [
      "LUJ"
     ]
-   }
+   },
+   "tb": [
+    [
+     "BKPF",
+     "Journal entry header.",
+     [
+      "BUKRS",
+      "BELNR",
+      "GJAHR",
+      "BLART",
+      "BUDAT",
+      "TCODE",
+      "AWTYP",
+      "AWKEY"
+     ]
+    ],
+    [
+     "ACDOCA",
+     "Interest expense or revenue lines.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "RACCT",
+      "HSL"
+     ]
+    ]
+   ]
   },
   "FBU8": {
    "t": "Reverse cross-company document",
@@ -47537,7 +47782,9 @@
    ],
    "s": [
     "NXCC",
-    "L_XCC"
+    "L_XCC",
+    "Q_BKPF",
+    "Q_ACDOCA"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
@@ -47549,7 +47796,36 @@
     "s": [
      "LUJ"
     ]
-   }
+   },
+   "tb": [
+    [
+     "BKPF",
+     "Journal entry header.",
+     [
+      "BUKRS",
+      "BELNR",
+      "GJAHR",
+      "BLART",
+      "BUDAT",
+      "TCODE",
+      "AWTYP",
+      "AWKEY"
+     ]
+    ],
+    [
+     "ACDOCA",
+     "Reversal lines in each company code.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "RACCT",
+      "HSL"
+     ]
+    ]
+   ]
   },
   "F-53": {
    "t": "Post outgoing payment",
@@ -48282,10 +48558,29 @@
     ]
    ],
    "s": [
-    "BBP"
+    "BBP",
+    "Q_ACDOCA"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "ACDOCA",
+     "Read: supplier items.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "RACCT",
+      "HSL",
+      "LIFNR",
+      "AUGBL",
+      "AUGDT"
+     ]
+    ]
    ]
   },
   "ME29N": {
@@ -48345,10 +48640,42 @@
    "undo": "Reset with FBRA.",
    "s": [
     "U_CLS",
-    "LOIC"
+    "LOIC",
+    "Q_BKPF",
+    "Q_ACDOCA"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "BKPF",
+     "Clearing document header.",
+     [
+      "BUKRS",
+      "BELNR",
+      "GJAHR",
+      "BLART",
+      "BUDAT",
+      "TCODE",
+      "AWTYP",
+      "AWKEY"
+     ]
+    ],
+    [
+     "ACDOCA",
+     "Supplier items cleared.",
+     [
+      "RBUKRS",
+      "BELNR",
+      "GJAHR",
+      "DOCLN",
+      "RACCT",
+      "AUGBL",
+      "AUGDT",
+      "LIFNR"
+     ]
+    ]
    ]
   },
   "F110S": {
@@ -48476,11 +48803,29 @@
     ]
    ],
    "s": [
-    "UAR1"
+    "UAR1",
+    "Q_ACDOCA"
    ],
    "v": [
     "S/4HANA (all)",
     "ECC 6.0"
+   ],
+   "tb": [
+    [
+     "ACDOCA",
+     "Read: customer totals per period.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "RACCT",
+      "HSL",
+      "KUNNR",
+      "POPER"
+     ]
+    ]
    ]
   },
   "F150": {
@@ -48560,7 +48905,9 @@
    "undo": "Reverse with FB08.",
    "s": [
     "BBP",
-    "UAR1"
+    "UAR1",
+    "Q_BKPF",
+    "Q_ACDOCA"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
@@ -48572,7 +48919,37 @@
     "s": [
      "LUJ"
     ]
-   }
+   },
+   "tb": [
+    [
+     "BKPF",
+     "Journal entry header.",
+     [
+      "BUKRS",
+      "BELNR",
+      "GJAHR",
+      "BLART",
+      "BUDAT",
+      "TCODE",
+      "AWTYP",
+      "AWKEY"
+     ]
+    ],
+    [
+     "ACDOCA",
+     "Customer and revenue lines.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "RACCT",
+      "HSL",
+      "KUNNR"
+     ]
+    ]
+   ]
   },
   "FBL5H": {
    "t": "Customer line item browser",
@@ -48589,10 +48966,29 @@
     ]
    ],
    "s": [
-    "BBP"
+    "BBP",
+    "Q_ACDOCA"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "ACDOCA",
+     "Read: customer items.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "RACCT",
+      "HSL",
+      "KUNNR",
+      "AUGBL",
+      "AUGDT"
+     ]
+    ]
    ]
   },
   "F-32": {
@@ -48617,10 +49013,42 @@
    "undo": "Reset with FBRA.",
    "s": [
     "U_CLS",
-    "LOIC"
+    "LOIC",
+    "Q_BKPF",
+    "Q_ACDOCA"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "BKPF",
+     "Clearing document header.",
+     [
+      "BUKRS",
+      "BELNR",
+      "GJAHR",
+      "BLART",
+      "BUDAT",
+      "TCODE",
+      "AWTYP",
+      "AWKEY"
+     ]
+    ],
+    [
+     "ACDOCA",
+     "Customer items cleared.",
+     [
+      "RBUKRS",
+      "BELNR",
+      "GJAHR",
+      "DOCLN",
+      "RACCT",
+      "AUGBL",
+      "AUGDT",
+      "KUNNR"
+     ]
+    ]
    ]
   },
   "EC08": {
@@ -48853,7 +49281,9 @@
    ],
    "s": [
     "NPA",
-    "L_AARET"
+    "L_AARET",
+    "Q_BKPF",
+    "Q_ACDOCA"
    ],
    "v": [
     "S/4HANA (all)",
@@ -48869,7 +49299,39 @@
      "LUJ",
      "H_FAL"
     ]
-   }
+   },
+   "tb": [
+    [
+     "BKPF",
+     "Journal entry header.",
+     [
+      "BUKRS",
+      "BELNR",
+      "GJAHR",
+      "BLART",
+      "BUDAT",
+      "TCODE",
+      "AWTYP",
+      "AWKEY"
+     ]
+    ],
+    [
+     "ACDOCA",
+     "Asset retirement, revenue and customer lines.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "RACCT",
+      "HSL",
+      "ANLN1",
+      "ANLN2",
+      "KUNNR"
+     ]
+    ]
+   ]
   },
   "AB01L": {
    "t": "Asset posting (S/4HANA general entry)",
@@ -48893,7 +49355,9 @@
    "ed": "The L transactions replace the older classic asset transactions.",
    "s": [
     "CTC",
-    "BNAA"
+    "BNAA",
+    "Q_BKPF",
+    "Q_ACDOCA"
    ],
    "v": [
     "S/4HANA (all)"
@@ -48905,7 +49369,38 @@
     "s": [
      "H_NAA"
     ]
-   }
+   },
+   "tb": [
+    [
+     "BKPF",
+     "Journal entry header.",
+     [
+      "BUKRS",
+      "BELNR",
+      "GJAHR",
+      "BLART",
+      "BUDAT",
+      "TCODE",
+      "AWTYP",
+      "AWKEY"
+     ]
+    ],
+    [
+     "ACDOCA",
+     "Asset lines per ledger.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "RACCT",
+      "HSL",
+      "ANLN1",
+      "ANLN2"
+     ]
+    ]
+   ]
   },
   "FAA_CLOSE_FISC_YEARS": {
    "t": "Asset Accounting year-end close",
@@ -48951,7 +49446,9 @@
     ]
    ],
    "s": [
-    "J62"
+    "J62",
+    "Q_BKPF",
+    "Q_ACDOCA"
    ],
    "v": [
     "S/4HANA Cloud Public (2608)"
@@ -48965,7 +49462,38 @@
     "s": [
      "H_NAA"
     ]
-   }
+   },
+   "tb": [
+    [
+     "BKPF",
+     "Journal entry header.",
+     [
+      "BUKRS",
+      "BELNR",
+      "GJAHR",
+      "BLART",
+      "BUDAT",
+      "TCODE",
+      "AWTYP",
+      "AWKEY"
+     ]
+    ],
+    [
+     "ACDOCA",
+     "Write-up lines on the asset.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "RACCT",
+      "HSL",
+      "ANLN1",
+      "ANLN2"
+     ]
+    ]
+   ]
   },
   "J1IDEPCALPOST": {
    "t": "India income-tax depreciation (asset blocks)",
@@ -49049,7 +49577,8 @@
     ]
    ],
    "s": [
-    "BBP"
+    "BBP",
+    "Q_ANLA"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
@@ -49062,7 +49591,22 @@
      "H_FAL"
     ],
     "by": []
-   }
+   },
+   "tb": [
+    [
+     "ANLA",
+     "Read: asset master.",
+     [
+      "BUKRS",
+      "ANLN1",
+      "ANLN2",
+      "ANLKL",
+      "TXT50",
+      "AKTIV",
+      "KOSTL"
+     ]
+    ]
+   ]
   },
   "AS11": {
    "t": "Create sub-asset",
@@ -49207,7 +49751,9 @@
    ],
    "s": [
     "BBP",
-    "L_AATRF"
+    "L_AATRF",
+    "Q_BKPF",
+    "Q_ACDOCA"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
@@ -49219,7 +49765,38 @@
     "s": [
      "LUJ"
     ]
-   }
+   },
+   "tb": [
+    [
+     "BKPF",
+     "Journal entry header.",
+     [
+      "BUKRS",
+      "BELNR",
+      "GJAHR",
+      "BLART",
+      "BUDAT",
+      "TCODE",
+      "AWTYP",
+      "AWKEY"
+     ]
+    ],
+    [
+     "ACDOCA",
+     "Transfer lines on sending and receiving assets.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "RACCT",
+      "HSL",
+      "ANLN1",
+      "ANLN2"
+     ]
+    ]
+   ]
   },
   "ABLDT": {
    "t": "Legacy asset data transfer",
@@ -49301,10 +49878,64 @@
     ]
    ],
    "s": [
-    "BLBX"
+    "BLBX",
+    "S_FEBKO",
+    "S_FEBEP",
+    "Q_BKPF",
+    "Q_ACDOCA"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "FEBKO",
+     "Lockbox file header.",
+     [
+      "KUKEY",
+      "AZNUM",
+      "AZDAT"
+     ]
+    ],
+    [
+     "FEBEP",
+     "Cheque lines.",
+     [
+      "KUKEY",
+      "ESNUM",
+      "KWBTR",
+      "XBLNR",
+      "BELNR"
+     ]
+    ],
+    [
+     "BKPF",
+     "Journal entry header.",
+     [
+      "BUKRS",
+      "BELNR",
+      "GJAHR",
+      "BLART",
+      "BUDAT",
+      "TCODE",
+      "AWTYP",
+      "AWKEY"
+     ]
+    ],
+    [
+     "ACDOCA",
+     "Bank and customer lines.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "RACCT",
+      "HSL",
+      "KUNNR"
+     ]
+    ]
    ]
   },
   "FLB1": {
@@ -49323,10 +49954,23 @@
     ]
    ],
    "s": [
-    "BLBX"
+    "BLBX",
+    "S_FEBEP"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "FEBEP",
+     "Lines assigned and posted.",
+     [
+      "KUKEY",
+      "ESNUM",
+      "BELNR",
+      "EPERL"
+     ]
+    ]
    ]
   },
   "FF67": {
@@ -49349,10 +49993,66 @@
     ]
    ],
    "s": [
-    "BBP"
+    "BBP",
+    "S_FEBKO",
+    "S_FEBEP",
+    "Q_BKPF",
+    "Q_ACDOCA"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "FEBKO",
+     "Statement header.",
+     [
+      "KUKEY",
+      "BUKRS",
+      "HKONT",
+      "AZNUM",
+      "AZDAT"
+     ]
+    ],
+    [
+     "FEBEP",
+     "Statement lines with the documents posted.",
+     [
+      "KUKEY",
+      "ESNUM",
+      "KWBTR",
+      "VALUT",
+      "VGINT",
+      "BELNR"
+     ]
+    ],
+    [
+     "BKPF",
+     "Journal entry header.",
+     [
+      "BUKRS",
+      "BELNR",
+      "GJAHR",
+      "BLART",
+      "BUDAT",
+      "TCODE",
+      "AWTYP",
+      "AWKEY"
+     ]
+    ],
+    [
+     "ACDOCA",
+     "Bank and offset lines.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "RACCT",
+      "HSL"
+     ]
+    ]
    ]
   },
   "FEBAN": {
@@ -49375,10 +50075,53 @@
     ]
    ],
    "s": [
-    "BBP"
+    "BBP",
+    "S_FEBEP",
+    "Q_BKPF",
+    "Q_ACDOCA"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "FEBEP",
+     "Lines completed or re-posted.",
+     [
+      "KUKEY",
+      "ESNUM",
+      "VGINT",
+      "BELNR",
+      "EPERL"
+     ]
+    ],
+    [
+     "BKPF",
+     "Journal entry header.",
+     [
+      "BUKRS",
+      "BELNR",
+      "GJAHR",
+      "BLART",
+      "BUDAT",
+      "TCODE",
+      "AWTYP",
+      "AWKEY"
+     ]
+    ],
+    [
+     "ACDOCA",
+     "Postings made during post-processing.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "RACCT",
+      "HSL"
+     ]
+    ]
    ]
   },
   "FCHI": {
@@ -49655,7 +50398,9 @@
     ]
    ],
    "s": [
-    "H_TRMIN"
+    "H_TRMIN",
+    "Q_BKPF",
+    "Q_ACDOCA"
    ],
    "v": [
     "S/4HANA 2025 FPS02 (on-premise)"
@@ -49667,7 +50412,36 @@
     "s": [
      "LUJ"
     ]
-   }
+   },
+   "tb": [
+    [
+     "BKPF",
+     "Journal entry header.",
+     [
+      "BUKRS",
+      "BELNR",
+      "GJAHR",
+      "BLART",
+      "BUDAT",
+      "TCODE",
+      "AWTYP",
+      "AWKEY"
+     ]
+    ],
+    [
+     "ACDOCA",
+     "Treasury flow lines.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "RACCT",
+      "HSL"
+     ]
+    ]
+   ]
   },
   "FBCJ": {
    "t": "Cash journal",
@@ -49770,10 +50544,70 @@
     ]
    ],
    "s": [
-    "U_CLS"
+    "U_CLS",
+    "S_FEBKO",
+    "S_FEBEP",
+    "Q_BKPF",
+    "Q_ACDOCA"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "FEBKO",
+     "Imported statement header.",
+     [
+      "KUKEY",
+      "ABSND",
+      "AZIDT",
+      "AZNUM",
+      "AZDAT",
+      "ASTAT"
+     ]
+    ],
+    [
+     "FEBEP",
+     "Imported lines.",
+     [
+      "KUKEY",
+      "ESNUM",
+      "KWBTR",
+      "VALUT",
+      "VGEXT",
+      "VGINT",
+      "BELNR",
+      "EPERL"
+     ]
+    ],
+    [
+     "BKPF",
+     "Journal entry header.",
+     [
+      "BUKRS",
+      "BELNR",
+      "GJAHR",
+      "BLART",
+      "BUDAT",
+      "TCODE",
+      "AWTYP",
+      "AWKEY"
+     ]
+    ],
+    [
+     "ACDOCA",
+     "Bank, clearing and customer lines.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "RACCT",
+      "HSL",
+      "KUNNR"
+     ]
+    ]
    ]
   },
   "OBBG": {
@@ -49905,10 +50739,41 @@
     ]
    ],
    "s": [
-    "BBP"
+    "BBP",
+    "Q_BKPF",
+    "Q_ACDOCA"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "BKPF",
+     "Journal entry header.",
+     [
+      "BUKRS",
+      "BELNR",
+      "GJAHR",
+      "BLART",
+      "BUDAT",
+      "TCODE",
+      "AWTYP",
+      "AWKEY"
+     ]
+    ],
+    [
+     "ACDOCA",
+     "TCS payable and bank lines.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "RACCT",
+      "HSL"
+     ]
+    ]
    ]
   },
   "J1INBANK": {
@@ -50175,7 +51040,9 @@
     ]
    ],
    "s": [
-    "LACR"
+    "LACR",
+    "Q_BKPF",
+    "Q_ACDOCA"
    ],
    "v": [
     "S/4HANA (all)"
@@ -50187,7 +51054,36 @@
     "s": [
      "LUJ"
     ]
-   }
+   },
+   "tb": [
+    [
+     "BKPF",
+     "Journal entry header.",
+     [
+      "BUKRS",
+      "BELNR",
+      "GJAHR",
+      "BLART",
+      "BUDAT",
+      "TCODE",
+      "AWTYP",
+      "AWKEY"
+     ]
+    ],
+    [
+     "ACDOCA",
+     "Accrual expense and liability lines.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "RACCT",
+      "HSL"
+     ]
+    ]
+   ]
   },
   "FCLOCO": {
    "t": "Closing cockpit",
@@ -50333,7 +51229,9 @@
    "ed": "In current S/4HANA releases the program FAGL_CL_REGROUP does this.",
    "s": [
     "J58",
-    "L_REGRP"
+    "L_REGRP",
+    "Q_BKPF",
+    "Q_ACDOCA"
    ],
    "v": [
     "S/4HANA Cloud Public (2608)"
@@ -50346,7 +51244,36 @@
      "L_REGRP",
      "LUJ"
     ]
-   }
+   },
+   "tb": [
+    [
+     "BKPF",
+     "Journal entry header.",
+     [
+      "BUKRS",
+      "BELNR",
+      "GJAHR",
+      "BLART",
+      "BUDAT",
+      "TCODE",
+      "AWTYP",
+      "AWKEY"
+     ]
+    ],
+    [
+     "ACDOCA",
+     "Regrouping adjustment lines.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "RACCT",
+      "HSL"
+     ]
+    ]
+   ]
   },
   "MR21": {
    "t": "Change material price",
@@ -50517,10 +51444,42 @@
     ]
    ],
    "s": [
-    "LMMCL"
+    "LMMCL",
+    "Q_BKPF",
+    "Q_ACDOCA"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "BKPF",
+     "Journal entry header.",
+     [
+      "BUKRS",
+      "BELNR",
+      "GJAHR",
+      "BLART",
+      "BUDAT",
+      "TCODE",
+      "AWTYP",
+      "AWKEY"
+     ]
+    ],
+    [
+     "ACDOCA",
+     "Reversal of the delta posting.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "RACCT",
+      "HSL",
+      "MATNR"
+     ]
+    ]
    ]
   },
   "CK11N": {
@@ -50730,7 +51689,8 @@
     "CTC",
     "LALLOC",
     "LCCPEC",
-    "UFIO"
+    "UFIO",
+    "S_T811C"
    ],
    "v": [
     "S/4HANA (all)"
@@ -50744,7 +51704,20 @@
      "H_FAL"
     ],
     "by": []
-   }
+   },
+   "tb": [
+    [
+     "T811C",
+     "Assessment cycle header.",
+     [
+      "TAB",
+      "CYCLE",
+      "SDATE",
+      "EDATE",
+      "IPKNZ"
+     ]
+    ]
+   ]
   },
   "KSU2": {
    "t": "Change assessment cycle",
@@ -50764,7 +51737,8 @@
    "s": [
     "CTC",
     "LALLOC",
-    "UFIO"
+    "UFIO",
+    "S_T811C"
    ],
    "v": [
     "S/4HANA (all)"
@@ -50778,7 +51752,19 @@
      "H_FAL"
     ],
     "by": []
-   }
+   },
+   "tb": [
+    [
+     "T811C",
+     "Cycle changed.",
+     [
+      "TAB",
+      "CYCLE",
+      "SDATE",
+      "EDATE"
+     ]
+    ]
+   ]
   },
   "KSU5": {
    "t": "Run assessment",
@@ -50857,7 +51843,8 @@
    "s": [
     "CTC",
     "LALLOC",
-    "UFIO"
+    "UFIO",
+    "S_T811C"
    ],
    "v": [
     "S/4HANA (all)"
@@ -50871,7 +51858,20 @@
      "H_FAL"
     ],
     "by": []
-   }
+   },
+   "tb": [
+    [
+     "T811C",
+     "Distribution cycle header.",
+     [
+      "TAB",
+      "CYCLE",
+      "SDATE",
+      "EDATE",
+      "IPKNZ"
+     ]
+    ]
+   ]
   },
   "KSV2": {
    "t": "Change distribution cycle",
@@ -50891,7 +51891,8 @@
    "s": [
     "CTC",
     "LALLOC",
-    "UFIO"
+    "UFIO",
+    "S_T811C"
    ],
    "v": [
     "S/4HANA (all)"
@@ -50905,7 +51906,19 @@
      "H_FAL"
     ],
     "by": []
-   }
+   },
+   "tb": [
+    [
+     "T811C",
+     "Cycle changed.",
+     [
+      "TAB",
+      "CYCLE",
+      "SDATE",
+      "EDATE"
+     ]
+    ]
+   ]
   },
   "KSV5": {
    "t": "Run distribution",
@@ -51812,10 +52825,23 @@
    "pre": "AuC with line item management; final asset created (AS01); settlement profile assigned (standard profile AI).",
    "s": [
     "L_AUC",
-    "NPA"
+    "NPA",
+    "Q_ANLA"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "ANLA",
+     "Read: the asset under construction and receivers.",
+     [
+      "BUKRS",
+      "ANLN1",
+      "ANLN2",
+      "ANLKL"
+     ]
+    ]
    ]
   },
   "AIBU": {
@@ -51841,7 +52867,9 @@
    "undo": "Reverse the settlement document (AIST).",
    "s": [
     "L_AUC",
-    "NPA"
+    "NPA",
+    "Q_BKPF",
+    "Q_ACDOCA"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
@@ -51853,7 +52881,38 @@
     "s": [
      "LUJ"
     ]
-   }
+   },
+   "tb": [
+    [
+     "BKPF",
+     "Journal entry header.",
+     [
+      "BUKRS",
+      "BELNR",
+      "GJAHR",
+      "BLART",
+      "BUDAT",
+      "TCODE",
+      "AWTYP",
+      "AWKEY"
+     ]
+    ],
+    [
+     "ACDOCA",
+     "Settlement from AuC to the final asset.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "RACCT",
+      "HSL",
+      "ANLN1",
+      "ANLN2"
+     ]
+    ]
+   ]
   },
   "MM02": {
    "t": "Change material",
@@ -51943,7 +53002,8 @@
     ]
    ],
    "s": [
-    "LMAT"
+    "LMAT",
+    "Q_MARC"
    ],
    "v": [
     "S/4HANA (all)",
@@ -51957,7 +53017,17 @@
      "LMAT"
     ],
     "by": []
-   }
+   },
+   "tb": [
+    [
+     "MARC",
+     "Plant data added for the missing views.",
+     [
+      "MATNR",
+      "WERKS"
+     ]
+    ]
+   ]
   },
   "MM17": {
    "t": "Mass maintenance of materials",
@@ -51976,7 +53046,9 @@
    ],
    "pre": "Authorisation for mass maintenance; test on a few records first.",
    "s": [
-    "LMAT"
+    "LMAT",
+    "Q_MARA",
+    "Q_MARC"
    ],
    "v": [
     "S/4HANA (all)",
@@ -51991,7 +53063,28 @@
      "H_FAL"
     ],
     "by": []
-   }
+   },
+   "tb": [
+    [
+     "MARA",
+     "General data changed for many materials.",
+     [
+      "MATNR",
+      "MTART",
+      "MATKL"
+     ]
+    ],
+    [
+     "MARC",
+     "Plant data changed for many materials.",
+     [
+      "MATNR",
+      "WERKS",
+      "DISPO",
+      "EKGRP"
+     ]
+    ]
+   ]
   },
   "FLETS": {
    "t": "Activate extended material number",
@@ -52270,10 +53363,29 @@
     ]
    ],
    "s": [
-    "BBP"
+    "BBP",
+    "S_MATDOC"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "MATDOC",
+     "Read: movements between the two dates.",
+     [
+      "MBLNR",
+      "MJAHR",
+      "ZEILE",
+      "BWART",
+      "MATNR",
+      "WERKS",
+      "MENGE",
+      "DMBTR",
+      "SHKZG",
+      "BUDAT"
+     ]
+    ]
    ]
   },
   "ME11": {
@@ -53543,10 +54655,54 @@
     ]
    ],
    "s": [
-    "X_BIL2"
+    "X_BIL2",
+    "Q_VBRK",
+    "Q_BKPF",
+    "Q_ACDOCA"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "VBRK",
+     "Billing documents created by the job.",
+     [
+      "VBELN",
+      "FKART",
+      "FKDAT",
+      "KUNRG",
+      "NETWR"
+     ]
+    ],
+    [
+     "BKPF",
+     "Journal entry header.",
+     [
+      "BUKRS",
+      "BELNR",
+      "GJAHR",
+      "BLART",
+      "BUDAT",
+      "TCODE",
+      "AWTYP",
+      "AWKEY"
+     ]
+    ],
+    [
+     "ACDOCA",
+     "Receivable and revenue lines.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "RACCT",
+      "HSL",
+      "KUNNR"
+     ]
+    ]
    ]
   },
   "VF11": {
@@ -54537,10 +55693,25 @@
     ]
    ],
    "s": [
-    "UGL1"
+    "UGL1",
+    "S_T001"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "T001",
+     "Company code record.",
+     [
+      "BUKRS",
+      "BUTXT",
+      "ORT01",
+      "LAND1",
+      "WAERS",
+      "SPRAS"
+     ]
+    ]
    ]
   },
   "OX16": {
@@ -54559,10 +55730,21 @@
     ]
    ],
    "s": [
-    "UGL1"
+    "UGL1",
+    "S_T001"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "T001",
+     "Company assigned to the company code.",
+     [
+      "BUKRS",
+      "RCOMP"
+     ]
+    ]
    ]
   },
   "OB13": {
@@ -54603,10 +55785,22 @@
     ]
    ],
    "s": [
-    "LPLANT"
+    "LPLANT",
+    "S_T001W"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "T001W",
+     "Plant copied, deleted or checked.",
+     [
+      "WERKS",
+      "NAME1",
+      "BWKEY"
+     ]
+    ]
    ]
   },
   "BP": {
@@ -55532,10 +56726,25 @@
    "s": [
     "NXCC",
     "LORGFI",
-    "L_TRP"
+    "L_TRP",
+    "S_T001"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "T001",
+     "Copied company code record.",
+     [
+      "BUKRS",
+      "BUTXT",
+      "LAND1",
+      "WAERS",
+      "KTOPL",
+      "PERIV"
+     ]
+    ]
    ]
   },
   "EC07": {
@@ -55730,11 +56939,24 @@
     "LTAXC",
     "K_GSTRATE",
     "K_FTXP",
-    "L_TRP"
+    "L_TRP",
+    "S_T007A"
    ],
    "v": [
     "On-premise & private (IMG)",
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "T007A",
+     "Tax code settings.",
+     [
+      "KALSM",
+      "MWSKZ",
+      "MWART",
+      "PRUEF"
+     ]
+    ]
    ]
   },
   "KO8N": {
@@ -56076,10 +57298,21 @@
    "ed": "Set up under: General Ledger › Fiscal year and posting periods.",
    "s": [
     "BBPC",
-    "L_TRP"
+    "L_TRP",
+    "S_T001"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "T001",
+     "Fiscal year variant of the company code.",
+     [
+      "BUKRS",
+      "PERIV"
+     ]
+    ]
    ]
   },
   "OB40": {
@@ -56125,10 +57358,25 @@
    "ed": "Set up under: FI · Financial Accounting › Company code global settings.",
    "s": [
     "BBPC",
-    "L_TRP"
+    "L_TRP",
+    "S_TBSL"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "TBSL",
+     "Posting key settings.",
+     [
+      "BSCHL",
+      "SHKZG",
+      "KOART",
+      "STBSL",
+      "XZAHL",
+      "XSONU"
+     ]
+    ]
    ]
   },
   "OB46": {
@@ -56249,10 +57497,21 @@
    "ed": "Set up under: General Ledger › G/L account master data.",
    "s": [
     "BBPC",
-    "L_TRP"
+    "L_TRP",
+    "S_T001"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "T001",
+     "Chart of accounts of the company code.",
+     [
+      "BUKRS",
+      "KTOPL"
+     ]
+    ]
    ]
   },
   "OB81": {
@@ -56402,10 +57661,25 @@
     "LDOC",
     "BBPC",
     "NFX",
-    "L_TRP"
+    "L_TRP",
+    "S_T003"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "T003",
+     "Document type settings.",
+     [
+      "BLART",
+      "NUMKR",
+      "KOARS",
+      "STBLA",
+      "XMREF",
+      "XNEGP"
+     ]
+    ]
    ]
   },
   "OBAA": {
@@ -56525,10 +57799,28 @@
    "s": [
     "NTOP",
     "LPT",
-    "L_TRP"
+    "L_TRP",
+    "S_T052"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "T052",
+     "Payment terms.",
+     [
+      "ZTERM",
+      "ZDART",
+      "ZTAGG",
+      "ZTAG1",
+      "ZPRZ1",
+      "ZTAG2",
+      "ZPRZ2",
+      "ZTAG3",
+      "KOART"
+     ]
+    ]
    ]
   },
   "OBB9": {
@@ -56550,10 +57842,21 @@
    "s": [
     "NTOP",
     "LPT",
-    "L_TRP"
+    "L_TRP",
+    "S_T052"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "T052",
+     "Installment indicator on the terms.",
+     [
+      "ZTERM",
+      "XSPLT"
+     ]
+    ]
    ]
   },
   "OBBH": {
@@ -56896,10 +58199,26 @@
     "NMM",
     "X_AGC",
     "LAAD3",
-    "L_TRP"
+    "L_TRP",
+    "S_T030"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "T030",
+     "G/L accounts per transaction key, valuation modifier and valuation class.",
+     [
+      "KTOPL",
+      "KTOSL",
+      "BWMOD",
+      "KOMOK",
+      "BKLAS",
+      "KONTS",
+      "KONTH"
+     ]
+    ]
    ]
   },
   "OBYN": {
@@ -57046,10 +58365,26 @@
     "LOKKP",
     "LCCMD",
     "NPA",
-    "L_TRP"
+    "L_TRP",
+    "S_TKA01"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "TKA01",
+     "Controlling area settings.",
+     [
+      "KOKRS",
+      "BEZEI",
+      "WAERS",
+      "KTOPL",
+      "LMONA",
+      "KHINR",
+      "ERKRS"
+     ]
+    ]
    ]
   },
   "OKO6": {
@@ -57727,10 +59062,21 @@
    "s": [
     "NSD",
     "LORGSD",
-    "L_TRP"
+    "L_TRP",
+    "S_TVKO"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "TVKO",
+     "Company code of the sales organization.",
+     [
+      "VKORG",
+      "BUKRS"
+     ]
+    ]
    ]
   },
   "OVX5": {
@@ -57753,10 +59099,22 @@
     "NSD",
     "LORGSD",
     "X_SDORG",
-    "L_TRP"
+    "L_TRP",
+    "S_TVKO"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "TVKO",
+     "Sales organization record.",
+     [
+      "VKORG",
+      "WAERS",
+      "BUKRS"
+     ]
+    ]
    ]
   },
   "OVX6": {
@@ -57947,10 +59305,24 @@
    "ed": "Set up under: Organisational structure › Define the logistics units; MM · Procurement & inventory › Organizational units.",
    "s": [
     "NMM",
-    "L_TRP"
+    "L_TRP",
+    "S_T001W"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "T001W",
+     "Plant record.",
+     [
+      "WERKS",
+      "NAME1",
+      "BWKEY",
+      "FABKL",
+      "LAND1"
+     ]
+    ]
    ]
   },
   "OX17": {
@@ -62491,10 +63863,23 @@
     ]
    ],
    "s": [
-    "H_FAL"
+    "H_FAL",
+    "S_BPGE"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "BPGE",
+     "Read: original budget totals.",
+     [
+      "OBJNR",
+      "WRTTP",
+      "VORGA",
+      "WTGES"
+     ]
+    ]
    ]
   },
   "KE5Z": {
@@ -62672,10 +64057,24 @@
     ]
    ],
    "s": [
-    "H_FAL"
+    "H_FAL",
+    "S_T811C"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "T811C",
+     "Read: cycle.",
+     [
+      "TAB",
+      "CYCLE",
+      "SDATE",
+      "EDATE",
+      "LASTEXEC"
+     ]
+    ]
    ]
   },
   "KSU3": {
@@ -62694,10 +64093,24 @@
     ]
    ],
    "s": [
-    "H_FAL"
+    "H_FAL",
+    "S_T811C"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "T811C",
+     "Read: cycle.",
+     [
+      "TAB",
+      "CYCLE",
+      "SDATE",
+      "EDATE",
+      "LASTEXEC"
+     ]
+    ]
    ]
   },
   "KAH1": {
@@ -63242,10 +64655,34 @@
     ]
    ],
    "s": [
-    "H_FAL"
+    "H_FAL",
+    "S_KONH",
+    "S_KONP"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "KONH",
+     "Read: condition header.",
+     [
+      "KNUMH",
+      "KAPPL",
+      "KSCHL",
+      "DATAB",
+      "DATBI"
+     ]
+    ],
+    [
+     "KONP",
+     "Read: rate.",
+     [
+      "KNUMH",
+      "KBETR",
+      "KONWA"
+     ]
+    ]
    ]
   },
   "MB5S": {
@@ -65266,10 +66703,41 @@
     ]
    ],
    "s": [
-    "H_FAL"
+    "H_FAL",
+    "Q_BKPF",
+    "Q_ACDOCA"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "BKPF",
+     "Read: header in each company code.",
+     [
+      "BUKRS",
+      "BELNR",
+      "GJAHR",
+      "BLART",
+      "BUDAT",
+      "TCODE",
+      "AWTYP",
+      "AWKEY"
+     ]
+    ],
+    [
+     "ACDOCA",
+     "Read: lines.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "RACCT",
+      "HSL"
+     ]
+    ]
    ]
   },
   "FK10N": {
@@ -65288,10 +66756,28 @@
     ]
    ],
    "s": [
-    "H_FAL"
+    "H_FAL",
+    "Q_ACDOCA"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "ACDOCA",
+     "Read: supplier totals per period.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "RACCT",
+      "HSL",
+      "LIFNR",
+      "POPER"
+     ]
+    ]
    ]
   },
   "F.08": {
@@ -65310,10 +66796,27 @@
     ]
    ],
    "s": [
-    "H_FAL"
+    "H_FAL",
+    "Q_ACDOCA"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "ACDOCA",
+     "Read: balances from journal entry lines.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "RACCT",
+      "HSL",
+      "POPER"
+     ]
+    ]
    ]
   },
   "FBV5": {
@@ -65382,10 +66885,26 @@
    ],
    "s": [
     "LPRUN",
-    "H_FAL"
+    "H_FAL",
+    "Q_REGUH"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "REGUH",
+     "Read: payment proposal data.",
+     [
+      "LAUFD",
+      "LAUFI",
+      "XVORL",
+      "ZBUKR",
+      "LIFNR",
+      "RZAWE",
+      "RWBTR"
+     ]
+    ]
    ]
   },
   "FBD3": {
@@ -65829,10 +67348,24 @@
    ],
    "s": [
     "L_IOBUD",
-    "H_FAL"
+    "H_FAL",
+    "S_BPEJ"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "BPEJ",
+     "Read: supplement lines.",
+     [
+      "BELNR",
+      "OBJNR",
+      "GJAHR",
+      "VORGA",
+      "WTJHR"
+     ]
+    ]
    ]
   },
   "KO27": {
@@ -65852,10 +67385,24 @@
    ],
    "s": [
     "L_IOBUD",
-    "H_FAL"
+    "H_FAL",
+    "S_BPEJ"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "BPEJ",
+     "Read: return lines.",
+     [
+      "BELNR",
+      "OBJNR",
+      "GJAHR",
+      "VORGA",
+      "WTJHR"
+     ]
+    ]
    ]
   },
   "KOB4": {
@@ -66001,10 +67548,30 @@
    ],
    "s": [
     "X_REPOST",
-    "H_FAL"
+    "H_FAL",
+    "Q_ACDOCA"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "ACDOCA",
+     "Read: line item repostings.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "KOKRS",
+      "RACCT",
+      "KSL",
+      "RCNTR",
+      "AUFNR",
+      "PRCTR"
+     ]
+    ]
    ]
   },
   "KB64": {
@@ -66023,10 +67590,30 @@
     ]
    ],
    "s": [
-    "H_FAL"
+    "H_FAL",
+    "Q_ACDOCA"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "ACDOCA",
+     "Reversal of the reposting lines.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "KOKRS",
+      "RACCT",
+      "KSL",
+      "RCNTR",
+      "AUFNR",
+      "PRCTR"
+     ]
+    ]
    ]
   },
   "KB41N": {
@@ -66087,10 +67674,30 @@
     ]
    ],
    "s": [
-    "H_FAL"
+    "H_FAL",
+    "Q_ACDOCA"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "ACDOCA",
+     "Read: manual repostings.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "KOKRS",
+      "RACCT",
+      "KSL",
+      "RCNTR",
+      "AUFNR",
+      "PRCTR"
+     ]
+    ]
    ]
   },
   "KB14N": {
@@ -66109,10 +67716,30 @@
     ]
    ],
    "s": [
-    "H_FAL"
+    "H_FAL",
+    "Q_ACDOCA"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "ACDOCA",
+     "Reversal of the reposting lines.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "KOKRS",
+      "RACCT",
+      "KSL",
+      "RCNTR",
+      "AUFNR",
+      "PRCTR"
+     ]
+    ]
    ]
   },
   "KB33N": {
@@ -66466,10 +68093,30 @@
     ]
    ],
    "s": [
-    "H_FAL"
+    "H_FAL",
+    "Q_ACDOCA"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "ACDOCA",
+     "Read: CO actual documents.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "KOKRS",
+      "RACCT",
+      "KSL",
+      "RCNTR",
+      "AUFNR",
+      "PRCTR"
+     ]
+    ]
    ]
   },
   "KSB2": {
@@ -66602,10 +68249,24 @@
    ],
    "s": [
     "LALLOC",
-    "H_FAL"
+    "H_FAL",
+    "S_T811C"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "T811C",
+     "Read: cycles.",
+     [
+      "TAB",
+      "CYCLE",
+      "SDATE",
+      "LASTEXEC",
+      "LEXECBY"
+     ]
+    ]
    ]
   },
   "KSV6": {
@@ -66625,10 +68286,24 @@
    ],
    "s": [
     "LALLOC",
-    "H_FAL"
+    "H_FAL",
+    "S_T811C"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "T811C",
+     "Read: cycles.",
+     [
+      "TAB",
+      "CYCLE",
+      "SDATE",
+      "LASTEXEC",
+      "LEXECBY"
+     ]
+    ]
    ]
   },
   "KE24": {
@@ -66648,10 +68323,31 @@
    ],
    "s": [
     "LMGA",
-    "H_FAL"
+    "H_FAL",
+    "Q_ACDOCA"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "ACDOCA",
+     "Read: margin analysis lines.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "RACCT",
+      "HSL",
+      "KOKRS",
+      "PRCTR",
+      "SEGMENT",
+      "KUNNR",
+      "MATNR"
+     ]
+    ]
    ]
   },
   "ME14": {
@@ -66671,10 +68367,36 @@
    ],
    "s": [
     "L_INFO",
-    "H_FAL"
+    "H_FAL",
+    "S_CDHDR",
+    "S_CDPOS"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "CDHDR",
+     "Read: change documents of the info record.",
+     [
+      "OBJECTCLAS",
+      "OBJECTID",
+      "CHANGENR",
+      "USERNAME",
+      "UDATE"
+     ]
+    ],
+    [
+     "CDPOS",
+     "Read: old and new values.",
+     [
+      "CHANGENR",
+      "TABNAME",
+      "FNAME",
+      "VALUE_OLD",
+      "VALUE_NEW"
+     ]
+    ]
    ]
   },
   "ME15": {
@@ -66694,10 +68416,23 @@
    ],
    "s": [
     "L_INFO",
-    "H_FAL"
+    "H_FAL",
+    "Q_EINA"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "EINA",
+     "Deletion flag set.",
+     [
+      "INFNR",
+      "MATNR",
+      "LIFNR",
+      "LOEKZ"
+     ]
+    ]
    ]
   },
   "ME1W": {
@@ -66717,10 +68452,23 @@
    ],
    "s": [
     "L_INFO",
-    "H_FAL"
+    "H_FAL",
+    "Q_EINA"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "EINA",
+     "Read: info records by material group.",
+     [
+      "INFNR",
+      "MATNR",
+      "MATKL",
+      "LIFNR"
+     ]
+    ]
    ]
   },
   "ME04": {
@@ -66740,10 +68488,36 @@
    ],
    "s": [
     "L_SL",
-    "H_FAL"
+    "H_FAL",
+    "S_CDHDR",
+    "S_CDPOS"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "CDHDR",
+     "Read: change documents of the source list.",
+     [
+      "OBJECTCLAS",
+      "OBJECTID",
+      "CHANGENR",
+      "USERNAME",
+      "UDATE"
+     ]
+    ],
+    [
+     "CDPOS",
+     "Read: changes.",
+     [
+      "CHANGENR",
+      "TABNAME",
+      "FNAME",
+      "VALUE_OLD",
+      "VALUE_NEW"
+     ]
+    ]
    ]
   },
   "ME06": {
@@ -66763,10 +68537,25 @@
    ],
    "s": [
     "L_SL",
-    "H_FAL"
+    "H_FAL",
+    "Q_EORD"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "EORD",
+     "Read: source list records.",
+     [
+      "MATNR",
+      "WERKS",
+      "LIFNR",
+      "LIFAB",
+      "LIFBI",
+      "FESTE"
+     ]
+    ]
    ]
   },
   "ME3N": {
@@ -66786,10 +68575,22 @@
    ],
    "s": [
     "L_CONTR",
-    "H_FAL"
+    "H_FAL",
+    "Q_EKKO"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "EKKO",
+     "Read: outline agreement headers.",
+     [
+      "EBELN",
+      "BSART",
+      "EKORG"
+     ]
+    ]
    ]
   },
   "ME35K": {
@@ -66809,10 +68610,22 @@
    ],
    "s": [
     "L_CONTR",
-    "H_FAL"
+    "H_FAL",
+    "Q_EKKO"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "EKKO",
+     "Release status of the contract.",
+     [
+      "EBELN",
+      "FRGZU",
+      "FRGSX"
+     ]
+    ]
    ]
   },
   "ME32L": {
@@ -66880,10 +68693,31 @@
    ],
    "s": [
     "L_CONTR",
-    "H_FAL"
+    "H_FAL",
+    "Q_EKKO",
+    "Q_EKPO"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "EKKO",
+     "Read: agreement header.",
+     [
+      "EBELN",
+      "BSART"
+     ]
+    ],
+    [
+     "EKPO",
+     "Read: items.",
+     [
+      "EBELN",
+      "EBELP",
+      "MATNR"
+     ]
+    ]
    ]
   },
   "MI02": {
@@ -67386,10 +69220,35 @@
    ],
    "s": [
     "L_PI",
-    "H_FAL"
+    "H_FAL",
+    "S_IKPF",
+    "S_ISEG"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "IKPF",
+     "Cycle counting documents.",
+     [
+      "IBLNR",
+      "GJAHR",
+      "WERKS",
+      "LGORT",
+      "GIDAT"
+     ]
+    ],
+    [
+     "ISEG",
+     "Items to count.",
+     [
+      "IBLNR",
+      "GJAHR",
+      "ZEILI",
+      "MATNR"
+     ]
+    ]
    ]
   },
   "MIBC": {
@@ -67546,10 +69405,25 @@
     ]
    ],
    "s": [
-    "H_FAL"
+    "H_FAL",
+    "Q_RESB"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "RESB",
+     "Reservation items changed.",
+     [
+      "RSNUM",
+      "RSPOS",
+      "BDMNG",
+      "BDTER",
+      "KZEAR",
+      "XLOEK"
+     ]
+    ]
    ]
   },
   "MB23": {
@@ -67568,10 +69442,24 @@
     ]
    ],
    "s": [
-    "H_FAL"
+    "H_FAL",
+    "Q_RESB"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "RESB",
+     "Read: reservation items.",
+     [
+      "RSNUM",
+      "RSPOS",
+      "MATNR",
+      "BDMNG",
+      "ENMNG"
+     ]
+    ]
    ]
   },
   "MB24": {
@@ -67590,10 +69478,26 @@
     ]
    ],
    "s": [
-    "H_FAL"
+    "H_FAL",
+    "Q_RESB"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "RESB",
+     "Read: reservations.",
+     [
+      "RSNUM",
+      "RSPOS",
+      "MATNR",
+      "WERKS",
+      "BDMNG",
+      "ENMNG",
+      "BDTER"
+     ]
+    ]
    ]
   },
   "MB53": {
@@ -67612,10 +69516,25 @@
     ]
    ],
    "s": [
-    "H_FAL"
+    "H_FAL",
+    "Q_MARD"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "MARD",
+     "Read: stock per storage location.",
+     [
+      "MATNR",
+      "WERKS",
+      "LGORT",
+      "LABST",
+      "INSME",
+      "SPEME"
+     ]
+    ]
    ]
   },
   "MB59": {
@@ -67634,10 +69553,27 @@
     ]
    ],
    "s": [
-    "H_FAL"
+    "H_FAL",
+    "S_MATDOC"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "MATDOC",
+     "Read: material documents.",
+     [
+      "MBLNR",
+      "MJAHR",
+      "ZEILE",
+      "BWART",
+      "MATNR",
+      "WERKS",
+      "BUDAT",
+      "USNAM"
+     ]
+    ]
    ]
   },
   "MB5L": {
@@ -68466,10 +70402,25 @@
    ],
    "s": [
     "L_PORD",
-    "H_FAL"
+    "H_FAL",
+    "Q_AFRU"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "AFRU",
+     "Confirmations entered.",
+     [
+      "RUECK",
+      "RMZHL",
+      "AUFNR",
+      "VORNR",
+      "BUDAT",
+      "ISM01"
+     ]
+    ]
    ]
   },
   "CO16N": {
@@ -68878,10 +70829,33 @@
    ],
    "s": [
     "X_QM5",
-    "H_FAL"
+    "H_FAL",
+    "S_QAVE",
+    "S_QALS"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "QAVE",
+     "Usage decisions recorded.",
+     [
+      "PRUEFLOS",
+      "VCODEGRP",
+      "VCODE",
+      "VBEWERTUNG",
+      "VDATUM"
+     ]
+    ],
+    [
+     "QALS",
+     "Lot status updated.",
+     [
+      "PRUEFLOS",
+      "STAT35"
+     ]
+    ]
    ]
   },
   "QE01": {
@@ -93217,6 +95191,20 @@
         "AUGDT"
        ],
        "The cleared items get the clearing document and date."
+      ],
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Clearing document header."
       ]
      ]
     },
@@ -93913,6 +95901,20 @@
         "AUGDT"
        ],
        "The cleared items get the clearing document and date."
+      ],
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Clearing document header."
       ]
      ]
     }
@@ -95432,6 +97434,32 @@
         "AUGDT"
        ],
        "The cleared items get the clearing document and date."
+      ],
+      [
+       "FEBKO",
+       [
+        "KUKEY",
+        "ABSND",
+        "AZIDT",
+        "AZNUM",
+        "AZDAT",
+        "ASTAT"
+       ],
+       "Imported statement header."
+      ],
+      [
+       "FEBEP",
+       [
+        "KUKEY",
+        "ESNUM",
+        "KWBTR",
+        "VALUT",
+        "VGEXT",
+        "VGINT",
+        "BELNR",
+        "EPERL"
+       ],
+       "Imported lines."
       ]
      ]
     },
@@ -95489,6 +97517,17 @@
         "AUGDT"
        ],
        "The cleared items get the clearing document and date."
+      ],
+      [
+       "FEBEP",
+       [
+        "KUKEY",
+        "ESNUM",
+        "VGINT",
+        "BELNR",
+        "EPERL"
+       ],
+       "Lines completed or re-posted."
       ]
      ]
     }
@@ -95551,7 +97590,9 @@
     "U_CLS",
     "BBP",
     "Q_ACDOCA",
-    "Q_BKPF"
+    "Q_BKPF",
+    "S_FEBKO",
+    "S_FEBEP"
    ],
    "v": [
     "S/4HANA (all)"
@@ -97424,6 +99465,26 @@
         "AUGDT"
        ],
        "The cleared items get the clearing document and date."
+      ],
+      [
+       "FEBKO",
+       [
+        "KUKEY",
+        "AZNUM",
+        "AZDAT"
+       ],
+       "Lockbox file header."
+      ],
+      [
+       "FEBEP",
+       [
+        "KUKEY",
+        "ESNUM",
+        "KWBTR",
+        "XBLNR",
+        "BELNR"
+       ],
+       "Cheque lines."
       ]
      ]
     },
@@ -97466,6 +99527,26 @@
         "AWREF"
        ],
        "Journal entry lines."
+      ],
+      [
+       "FEBKO",
+       [
+        "KUKEY",
+        "AZNUM",
+        "AZDAT"
+       ],
+       "Lockbox file header."
+      ],
+      [
+       "FEBEP",
+       [
+        "KUKEY",
+        "ESNUM",
+        "KWBTR",
+        "XBLNR",
+        "BELNR"
+       ],
+       "Cheque lines."
       ]
      ]
     },
@@ -97489,6 +99570,16 @@
         "AUGDT"
        ],
        "The cleared items get the clearing document and date."
+      ],
+      [
+       "FEBEP",
+       [
+        "KUKEY",
+        "ESNUM",
+        "BELNR",
+        "EPERL"
+       ],
+       "Lines assigned and posted."
       ]
      ]
     }
@@ -97546,7 +99637,9 @@
    "s": [
     "BLBX",
     "Q_ACDOCA",
-    "Q_BKPF"
+    "Q_BKPF",
+    "S_FEBKO",
+    "S_FEBEP"
    ],
    "v": [
     "S/4HANA (all)"
@@ -99888,6 +101981,20 @@
         "AUGDT"
        ],
        "The cleared items get the clearing document and date."
+      ],
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Clearing document header."
       ]
      ]
     }
@@ -105635,6 +107742,20 @@
         "AUGDT"
        ],
        "The cleared items get the clearing document and date."
+      ],
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Clearing document header."
       ]
      ]
     }
@@ -109447,6 +111568,29 @@
         "AWREF"
        ],
        "Journal entry lines."
+      ],
+      [
+       "FEBKO",
+       [
+        "KUKEY",
+        "BUKRS",
+        "HKONT",
+        "AZNUM",
+        "AZDAT"
+       ],
+       "Statement header."
+      ],
+      [
+       "FEBEP",
+       [
+        "KUKEY",
+        "ESNUM",
+        "KWBTR",
+        "VALUT",
+        "VGINT",
+        "BELNR"
+       ],
+       "Statement lines with the documents posted."
       ]
      ]
     }
@@ -109509,7 +111653,9 @@
     "BBP",
     "U_CLS",
     "Q_ACDOCA",
-    "Q_BKPF"
+    "Q_BKPF",
+    "S_FEBKO",
+    "S_FEBEP"
    ],
    "v": [
     "S/4HANA (all)"
@@ -198513,6 +200659,606 @@
    ],
    "s": [
     "S_QMFE"
+   ]
+  },
+  "FEBKO": {
+   "t": "Bank statement header: sending bank, account, statement number and date, opening balance type and status.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "ANWND",
+     "Application"
+    ],
+    [
+     "ABSND",
+     "Sending bank"
+    ],
+    [
+     "AZIDT",
+     "Statement identification"
+    ],
+    [
+     "KUKEY",
+     "Short key (links the lines)"
+    ],
+    [
+     "ASTAT",
+     "Statement status"
+    ],
+    [
+     "HKONT",
+     "G/L account of the bank"
+    ],
+    [
+     "KTONR",
+     "Bank account number"
+    ],
+    [
+     "AZNUM",
+     "Statement number"
+    ],
+    [
+     "AZDAT",
+     "Statement date"
+    ],
+    [
+     "BUKRS",
+     "Company code"
+    ],
+    [
+     "WAERS",
+     "Currency"
+    ]
+   ],
+   "s": [
+    "S_FEBKO"
+   ]
+  },
+  "FEBEP": {
+   "t": "Bank statement lines: amount, value date, external transaction and posting rule, and the accounting document posted.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "KUKEY",
+     "Short key (statement)"
+    ],
+    [
+     "ESNUM",
+     "Line number"
+    ],
+    [
+     "EPERL",
+     "Line completed"
+    ],
+    [
+     "BELNR",
+     "Accounting document"
+    ],
+    [
+     "GJAHR",
+     "Fiscal year"
+    ],
+    [
+     "BUDAT",
+     "Posting date"
+    ],
+    [
+     "VALUT",
+     "Value date"
+    ],
+    [
+     "KWAER",
+     "Account currency"
+    ],
+    [
+     "KWBTR",
+     "Amount in account currency"
+    ],
+    [
+     "VGEXT",
+     "External business transaction"
+    ],
+    [
+     "VGINT",
+     "Posting rule"
+    ],
+    [
+     "XBLNR",
+     "Reference"
+    ],
+    [
+     "ZUONR",
+     "Assignment"
+    ],
+    [
+     "PARTN",
+     "Business partner"
+    ]
+   ],
+   "s": [
+    "S_FEBEP"
+   ]
+  },
+  "T030": {
+   "t": "Automatic account determination: G/L account per chart of accounts, transaction key, valuation grouping code, account modifier and valuation class.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "KTOPL",
+     "Chart of accounts"
+    ],
+    [
+     "KTOSL",
+     "Transaction key (for example BSX, WRX)"
+    ],
+    [
+     "BWMOD",
+     "Valuation grouping code"
+    ],
+    [
+     "KOMOK",
+     "Account modifier"
+    ],
+    [
+     "BKLAS",
+     "Valuation class"
+    ],
+    [
+     "KONTS",
+     "G/L account"
+    ],
+    [
+     "KONTH",
+     "G/L account (second)"
+    ]
+   ],
+   "s": [
+    "S_T030"
+   ]
+  },
+  "T007A": {
+   "t": "Tax codes per tax procedure: tax type and control indicators.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "KALSM",
+     "Tax procedure"
+    ],
+    [
+     "MWSKZ",
+     "Tax code"
+    ],
+    [
+     "MWART",
+     "Tax type (input or output)"
+    ],
+    [
+     "PRUEF",
+     "Error message for invalid tax amount"
+    ],
+    [
+     "ZMWSK",
+     "Target tax code (deferred tax)"
+    ],
+    [
+     "TOLERANCE",
+     "Tolerance % for tax calculation"
+    ]
+   ],
+   "s": [
+    "S_T007A"
+   ]
+  },
+  "T003": {
+   "t": "Document types: number range, reversal document type and which account types may be posted.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "BLART",
+     "Document type"
+    ],
+    [
+     "NUMKR",
+     "Number range"
+    ],
+    [
+     "KOARS",
+     "Account types allowed"
+    ],
+    [
+     "STBLA",
+     "Reversal document type"
+    ],
+    [
+     "XNETB",
+     "Posted net"
+    ],
+    [
+     "XKKPR",
+     "Only one customer/supplier"
+    ],
+    [
+     "XMREF",
+     "Reference number required"
+    ],
+    [
+     "XMTXT",
+     "Header text required"
+    ],
+    [
+     "XNEGP",
+     "Negative postings permitted"
+    ],
+    [
+     "KURST",
+     "Exchange rate type"
+    ]
+   ],
+   "s": [
+    "S_T003"
+   ]
+  },
+  "TBSL": {
+   "t": "Posting keys: debit or credit, account type, field selection and reversal key.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "BSCHL",
+     "Posting key"
+    ],
+    [
+     "SHKZG",
+     "Debit/credit"
+    ],
+    [
+     "KOART",
+     "Account type"
+    ],
+    [
+     "XUMSW",
+     "Sales-related"
+    ],
+    [
+     "XZAHL",
+     "Payment transaction"
+    ],
+    [
+     "STBSL",
+     "Posting key for reversal"
+    ],
+    [
+     "XSONU",
+     "Special G/L posting key"
+    ],
+    [
+     "FAUS1",
+     "Field selection"
+    ]
+   ],
+   "s": [
+    "S_TBSL"
+   ]
+  },
+  "T052": {
+   "t": "Terms of payment: baseline date rules, day limits and up to three discount periods.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "ZTERM",
+     "Payment terms key"
+    ],
+    [
+     "ZTAGG",
+     "Day limit"
+    ],
+    [
+     "ZDART",
+     "Baseline date type"
+    ],
+    [
+     "ZFAEL",
+     "Fixed baseline day"
+    ],
+    [
+     "ZMONA",
+     "Additional months"
+    ],
+    [
+     "ZTAG1",
+     "Days (period 1)"
+    ],
+    [
+     "ZPRZ1",
+     "Discount % (period 1)"
+    ],
+    [
+     "ZTAG2",
+     "Days (period 2)"
+    ],
+    [
+     "ZPRZ2",
+     "Discount % (period 2)"
+    ],
+    [
+     "ZTAG3",
+     "Days (period 3, net)"
+    ],
+    [
+     "ZSCHF",
+     "Default payment block"
+    ],
+    [
+     "ZLSCH",
+     "Payment method"
+    ],
+    [
+     "KOART",
+     "Account type"
+    ],
+    [
+     "XSPLT",
+     "Installment terms"
+    ]
+   ],
+   "s": [
+    "S_T052"
+   ]
+  },
+  "T001": {
+   "t": "Company codes: name, country, currency, chart of accounts, fiscal year variant, company and credit control area.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "BUKRS",
+     "Company code"
+    ],
+    [
+     "BUTXT",
+     "Name"
+    ],
+    [
+     "ORT01",
+     "City"
+    ],
+    [
+     "LAND1",
+     "Country"
+    ],
+    [
+     "WAERS",
+     "Currency"
+    ],
+    [
+     "SPRAS",
+     "Language"
+    ],
+    [
+     "KTOPL",
+     "Chart of accounts"
+    ],
+    [
+     "PERIV",
+     "Fiscal year variant"
+    ],
+    [
+     "RCOMP",
+     "Company"
+    ],
+    [
+     "KKBER",
+     "Credit control area"
+    ],
+    [
+     "STCEG",
+     "VAT registration number"
+    ]
+   ],
+   "s": [
+    "S_T001"
+   ]
+  },
+  "T001W": {
+   "t": "Plants: name, valuation area, address, purchasing organization and maintenance planning plant.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "WERKS",
+     "Plant"
+    ],
+    [
+     "NAME1",
+     "Name"
+    ],
+    [
+     "BWKEY",
+     "Valuation area"
+    ],
+    [
+     "FABKL",
+     "Factory calendar"
+    ],
+    [
+     "ORT01",
+     "City"
+    ],
+    [
+     "LAND1",
+     "Country"
+    ],
+    [
+     "REGIO",
+     "Region (state)"
+    ],
+    [
+     "EKORG",
+     "Purchasing organization"
+    ],
+    [
+     "IWERK",
+     "Maintenance planning plant"
+    ],
+    [
+     "KUNNR",
+     "Customer number of the plant"
+    ],
+    [
+     "LIFNR",
+     "Supplier number of the plant"
+    ]
+   ],
+   "s": [
+    "S_T001W"
+   ]
+  },
+  "TVKO": {
+   "t": "Sales organizations and the company code each belongs to.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "VKORG",
+     "Sales organization"
+    ],
+    [
+     "WAERS",
+     "Statistics currency"
+    ],
+    [
+     "BUKRS",
+     "Company code"
+    ],
+    [
+     "KUNNR",
+     "Customer for intercompany billing"
+    ],
+    [
+     "VKOKL",
+     "Calendar"
+    ]
+   ],
+   "s": [
+    "S_TVKO"
+   ]
+  },
+  "TKA01": {
+   "t": "Controlling areas: currency, chart of accounts, fiscal year variant, standard hierarchy and operating concern.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "KOKRS",
+     "Controlling area"
+    ],
+    [
+     "BEZEI",
+     "Name"
+    ],
+    [
+     "WAERS",
+     "Currency"
+    ],
+    [
+     "KTOPL",
+     "Chart of accounts"
+    ],
+    [
+     "LMONA",
+     "Fiscal year variant"
+    ],
+    [
+     "KHINR",
+     "Standard hierarchy for cost centers"
+    ],
+    [
+     "ERKRS",
+     "Operating concern"
+    ],
+    [
+     "DPRCT",
+     "Dummy profit center"
+    ]
+   ],
+   "s": [
+    "S_TKA01"
+   ]
+  },
+  "T811C": {
+   "t": "Allocation cycles (assessment, distribution): validity, status and last run.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "TAB",
+     "Table name"
+    ],
+    [
+     "CYCLE",
+     "Cycle"
+    ],
+    [
+     "SDATE",
+     "Start date"
+    ],
+    [
+     "EDATE",
+     "End date"
+    ],
+    [
+     "IPKNZ",
+     "Actual/plan indicator"
+    ],
+    [
+     "CRDATE",
+     "Created on"
+    ],
+    [
+     "PUSER",
+     "Entered by"
+    ],
+    [
+     "LASTEXEC",
+     "Last executed on"
+    ],
+    [
+     "LEXECBY",
+     "Last executed by"
+    ]
+   ],
+   "s": [
+    "S_T811C"
    ]
   }
  }

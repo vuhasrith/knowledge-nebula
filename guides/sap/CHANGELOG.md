@@ -2,6 +2,11 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 10.23.0 (2026-12-18)
+
+- Table dictionary +12: FEBKO, FEBEP (bank statements and lockbox), T030 (automatic account determination), T007A (tax codes), T003 (document types), TBSL (posting keys), T052 (payment terms), T001 (company codes), T001W (plants), TVKO (sales organizations), TKA01 (controlling areas), T811C (allocation cycles). Field names from se80.co.uk (tier 4).
+- 127 card table rows and 14 scenario step rows: clearing, asset, bank statement, CO reposting, display and key configuration cards now show their tables.
+
 ## 10.22.0 (2026-12-18)
 
 - Table dictionary +18: IKPF, ISEG (physical inventory), MHND (dunning), PAYR (cheques), WITH_ITEM (withholding tax items, India challan fields), AGR_USERS, USR02 (roles and users), VBKPF (parked documents), IMPTT, IMRG (measuring points and readings), KONH, KONP (condition records), CDHDR, CDPOS (change documents), MARV (MM periods), T001B (posting periods), TCURR (exchange rates), QAMR (inspection results), QMFE (notification items). Field names from se80.co.uk (tier 4), checked against each table's full field list.
