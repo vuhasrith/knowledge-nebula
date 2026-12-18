@@ -1,8 +1,17 @@
 {
  "meta": {
-  "guideVersion": "10.13.0",
+  "guideVersion": "10.14.0",
   "lastUpdated": "2026-12-18",
   "changelog": [
+   {
+    "version": "10.14.0",
+    "date": "2026-12-18",
+    "changes": [
+     "17 new Finance T-code cards: FB03L, FB04, FBU3, FK10N, F.08, FBV5, FBZ8, FBD3, F.15, FF7AN, FF7BN, FF65, FB07, FBS1, F.81, FBD1, F.14.",
+     "Two new scenarios: accrual entered with FBS1 and reversed with F.81; monthly rent posted by the recurring entry program (FBD1, F.14).",
+     "New source: SAP Learning lesson on posting accruals and deferrals."
+    ]
+   },
    {
     "version": "10.13.0",
     "date": "2026-12-18",
@@ -1002,7 +1011,7 @@
    "SAP changes quickly. Always check against SAP Help and the SAP Notes for your release before configuring a real system. Tax rates and legal rules (for example India GST) change by notification, so check the official government source too.",
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
-  "contentVersion": "8.13.0",
+  "contentVersion": "8.14.0",
   "appVersion": "10.0.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
@@ -4747,6 +4756,12 @@
    "label": "sapdatasheet.org (third-party data dictionary mirror): table PA0008 (HR infotype 0008, basic pay)",
    "url": "https://www.sapdatasheet.org/abap/tabl/pa0008.html",
    "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "L_ACCDEF": {
+   "label": "SAP Learning: Posting accruals and deferrals (accrual/deferral documents reversed later; recurring entry program for frequent accruals)",
+   "url": "https://learning.sap.com/courses/configuring-the-financial-closing-in-sap-s-4hana/posting-accruals-and-deferrals",
+   "tier": 2,
    "checked": "2026-12-18"
   }
  },
@@ -8500,6 +8515,121 @@
        "H_FAL",
        "Q_BKPF"
       ]
+     ],
+     [
+      "Display journal entry for a ledger",
+      "FB03L",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "Display journal entry changes",
+      "FB04",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "Display cross-company journal entry",
+      "FBU3",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "Display G/L account balances (report)",
+      "F.08",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "Display parked journal entry changes",
+      "FBV5",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "L_PARK",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Display recurring entry",
+      "FBD3",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "L_ACCDEF",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Recurring entries overview",
+      "F.15",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "L_ACCDEF",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Control totals: amounts posted",
+      "FB07",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "Enter recurring entry",
+      "FBD1",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "L_ACCDEF",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Carry out recurring entries",
+      "F.14",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "L_ACCDEF",
+       "H_FAL"
+      ]
      ]
     ],
     "work": [
@@ -10078,6 +10208,29 @@
        "LSGL",
        "Q_BKPF",
        "Q_ACDOCA",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Display supplier balances",
+      "FK10N",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "Display payment proposals",
+      "FBZ8",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "LPRUN",
        "H_FAL"
       ]
      ]
@@ -13079,6 +13232,39 @@
       ],
       [
        "U_CLS"
+      ]
+     ],
+     [
+      "Display cash position",
+      "FF7AN",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "Display liquidity forecast",
+      "FF7BN",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "Display memo records",
+      "FF65",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "H_FAL"
       ]
      ]
     ],
@@ -34679,6 +34865,32 @@
       ],
       [
        "NFX"
+      ]
+     ],
+     [
+      "Enter accrual/deferral journal entry",
+      "FBS1",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "L_ACCDEF",
+       "IFRS_CF",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Reverse accrual/deferral journal entries",
+      "F.81",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "L_ACCDEF",
+       "L_REV",
+       "H_FAL"
       ]
      ]
     ],
@@ -61778,6 +61990,546 @@
     "LSGL",
     "Q_BKPF",
     "Q_ACDOCA",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "BKPF",
+     "Journal entry header.",
+     [
+      "BUKRS",
+      "BELNR",
+      "GJAHR",
+      "BLART",
+      "BUDAT",
+      "TCODE",
+      "AWTYP",
+      "AWKEY"
+     ]
+    ],
+    [
+     "ACDOCA",
+     "Journal entry lines.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "RACCT",
+      "HSL",
+      "KOART",
+      "LIFNR",
+      "KUNNR",
+      "RCNTR",
+      "PRCTR",
+      "AWTYP",
+      "AWREF"
+     ]
+    ]
+   ]
+  },
+  "FB03L": {
+   "t": "Display journal entry for a ledger",
+   "what": "Shows a journal entry as it was posted in one chosen ledger.",
+   "how": [
+    "Enter document number, company code, fiscal year and ledger.",
+    "Read the lines of that ledger.",
+    "Switch ledger to compare."
+   ],
+   "why": "Ledger-specific postings can differ between ledgers.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "BKPF",
+     "Read: header.",
+     [
+      "BUKRS",
+      "BELNR",
+      "GJAHR",
+      "BLART",
+      "BUDAT",
+      "TCODE",
+      "AWTYP",
+      "AWKEY"
+     ]
+    ],
+    [
+     "ACDOCA",
+     "Read: lines of the chosen ledger (RLDNR).",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "RACCT",
+      "HSL",
+      "KOART",
+      "LIFNR",
+      "KUNNR",
+      "RCNTR",
+      "PRCTR",
+      "AWTYP",
+      "AWREF"
+     ]
+    ]
+   ]
+  },
+  "FB04": {
+   "t": "Display journal entry changes",
+   "what": "Shows who changed which fields of a posted journal entry, and when.",
+   "how": [
+    "Enter document number, company code and fiscal year.",
+    "Choose the changed fields.",
+    "Read old and new values."
+   ],
+   "why": "Audit trail for changes after posting.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "FBU3": {
+   "t": "Display cross-company journal entry",
+   "what": "Shows all journal entries of one cross-company transaction together.",
+   "how": [
+    "Enter the cross-company number or one of its documents.",
+    "Read the documents of each company code.",
+    "Open a document for detail."
+   ],
+   "why": "One transaction spans several company codes.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "FK10N": {
+   "t": "Display supplier balances",
+   "what": "Shows a supplier's debit, credit and balance per period of a fiscal year.",
+   "how": [
+    "Enter supplier, company code and fiscal year.",
+    "Read the period totals.",
+    "Double-click a period to see its items."
+   ],
+   "why": "Quick view of what is owed over the year.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "F.08": {
+   "t": "Display G/L account balances (report)",
+   "what": "Lists G/L account balances per period for a selection of accounts.",
+   "how": [
+    "Enter chart of accounts, accounts, company code and fiscal year.",
+    "Run.",
+    "Read the balances per period."
+   ],
+   "why": "Overview of many accounts at once.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "FBV5": {
+   "t": "Display parked journal entry changes",
+   "what": "Shows the changes made to a parked journal entry before it was posted.",
+   "how": [
+    "Enter the parked document.",
+    "Read who changed what.",
+    "Compare old and new values."
+   ],
+   "why": "Audit trail during approval.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "L_PARK",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "FBZ8": {
+   "t": "Display payment proposals",
+   "what": "Shows the payment proposals of payment runs.",
+   "how": [
+    "Enter run date and identification.",
+    "Read the proposed payments and exceptions.",
+    "Open a line for detail."
+   ],
+   "why": "Check what a payment run would pay.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "LPRUN",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "FBD3": {
+   "t": "Display recurring entry",
+   "what": "Shows a recurring entry document: its run schedule and lines.",
+   "how": [
+    "Enter the recurring entry document.",
+    "Read the first and last run dates and interval.",
+    "Read the lines."
+   ],
+   "why": "Check what the recurring entry program will post.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "L_ACCDEF",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "F.15": {
+   "t": "Recurring entries overview",
+   "what": "Lists recurring entry documents with their schedule.",
+   "how": [
+    "Select by company code and run dates.",
+    "Run.",
+    "Read the list."
+   ],
+   "why": "See which recurring entries are due.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "L_ACCDEF",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "FF7AN": {
+   "t": "Display cash position",
+   "what": "Shows short-term cash balances by bank account and day.",
+   "how": [
+    "Enter company code, grouping and date.",
+    "Run.",
+    "Drill down to the items."
+   ],
+   "why": "Daily view of available cash.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "FF7BN": {
+   "t": "Display liquidity forecast",
+   "what": "Shows expected incoming and outgoing cash over the coming periods.",
+   "how": [
+    "Enter company code, grouping and horizon.",
+    "Run.",
+    "Drill down to the items."
+   ],
+   "why": "Medium-term view of liquidity.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "FF65": {
+   "t": "Display memo records",
+   "what": "Lists memo records entered for cash planning.",
+   "how": [
+    "Select by company code, planning level and date.",
+    "Run.",
+    "Open a record."
+   ],
+   "why": "Check planned cash items that are not postings.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "FB07": {
+   "t": "Control totals: amounts posted",
+   "what": "Shows control totals of amounts posted by a user session.",
+   "how": [
+    "Start the display.",
+    "Read the totals.",
+    "Compare with the input batch."
+   ],
+   "why": "Checks a batch of manual entries.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "FBS1": {
+   "t": "Enter accrual/deferral journal entry",
+   "what": "Posts an accrual or deferral entry together with the date on which it is to be reversed.",
+   "how": [
+    "Enter header data, reversal reason and reversal date.",
+    "Enter the lines, for example expense against accrued liabilities.",
+    "Post."
+   ],
+   "why": "Accruals and deferrals are entered at period end and reversed in a later step.",
+   "changes": [
+    [
+     "Document",
+     "A journal entry that carries its planned reversal date."
+    ],
+    [
+     "GL",
+     "Lines post at once; the reversal follows with F.81."
+    ]
+   ],
+   "s": [
+    "L_ACCDEF",
+    "IFRS_CF",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "BKPF",
+     "Journal entry header.",
+     [
+      "BUKRS",
+      "BELNR",
+      "GJAHR",
+      "BLART",
+      "BUDAT",
+      "TCODE",
+      "AWTYP",
+      "AWKEY"
+     ]
+    ],
+    [
+     "ACDOCA",
+     "Journal entry lines.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "RACCT",
+      "HSL",
+      "KOART",
+      "LIFNR",
+      "KUNNR",
+      "RCNTR",
+      "PRCTR",
+      "AWTYP",
+      "AWREF"
+     ]
+    ]
+   ]
+  },
+  "F.81": {
+   "t": "Reverse accrual/deferral journal entries",
+   "what": "Reverses accrual and deferral entries whose reversal date has come, in one run.",
+   "how": [
+    "Enter company code, document selection and reversal date range.",
+    "Run as a test.",
+    "Run for real."
+   ],
+   "why": "The accruals entered at period end must be reversed in the new period.",
+   "changes": [
+    [
+     "Document",
+     "Reversal documents; each is posted on the original's reversal date."
+    ],
+    [
+     "GL",
+     "Opposite entries to the accruals."
+    ]
+   ],
+   "s": [
+    "L_ACCDEF",
+    "L_REV",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "BKPF",
+     "Journal entry header.",
+     [
+      "BUKRS",
+      "BELNR",
+      "GJAHR",
+      "BLART",
+      "BUDAT",
+      "TCODE",
+      "AWTYP",
+      "AWKEY"
+     ]
+    ],
+    [
+     "ACDOCA",
+     "Journal entry lines.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "RACCT",
+      "HSL",
+      "KOART",
+      "LIFNR",
+      "KUNNR",
+      "RCNTR",
+      "PRCTR",
+      "AWTYP",
+      "AWREF"
+     ]
+    ]
+   ]
+  },
+  "FBD1": {
+   "t": "Enter recurring entry",
+   "what": "Saves a recurring entry document: lines and a run schedule (first run, last run, interval).",
+   "how": [
+    "Enter company code, first and last run date and interval.",
+    "Enter the lines.",
+    "Save."
+   ],
+   "why": "Accruals and other postings that repeat are entered once.",
+   "changes": [
+    [
+     "Document",
+     "A recurring entry document is saved; it posts nothing itself."
+    ]
+   ],
+   "s": [
+    "L_ACCDEF",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "F.14": {
+   "t": "Carry out recurring entries",
+   "what": "Runs the recurring entry program: posts the recurring entry documents that are due.",
+   "how": [
+    "Enter company code and the settlement period (run dates).",
+    "Run as a test.",
+    "Run for real, often as a background job."
+   ],
+   "why": "The recurring entry program posts what FBD1 scheduled.",
+   "changes": [
+    [
+     "Document",
+     "Journal entries created from the due recurring entries."
+    ],
+    [
+     "GL",
+     "The recurring lines post to their accounts."
+    ]
+   ],
+   "s": [
+    "L_ACCDEF",
     "H_FAL"
    ],
    "v": [
@@ -97221,6 +97973,350 @@
        ],
        [
         "Supplier",
+        "",
+        "a"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "accdef",
+   "node": "close",
+   "nodes": [
+    "gl"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "Accrual entered with a reversal date and reversed in one run",
+   "situation": "Audit fees of 60,000 for March will be invoiced in April. The accountant enters the accrual on 31 March with reversal date 1 April; F.81 reverses it.",
+   "steps": [
+    {
+     "t": "Enter the accrual",
+     "tc": "FBS1",
+     "what": "Reversal reason and reversal date 1 April.",
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "KUNNR",
+        "RCNTR",
+        "PRCTR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Journal entry lines."
+      ]
+     ]
+    },
+    {
+     "t": "Reverse accruals due",
+     "tc": "F.81",
+     "what": "Run for reversal dates up to 1 April.",
+     "je": 1,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "KUNNR",
+        "RCNTR",
+        "PRCTR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Journal entry lines."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Accrual, 31 March",
+     "lines": [
+      [
+       "Audit fees",
+       60000,
+       0
+      ],
+      [
+       "Accrued liabilities",
+       0,
+       60000
+      ]
+     ]
+    },
+    {
+     "when": "Reversal, 1 April",
+     "lines": [
+      [
+       "Accrued liabilities",
+       60000,
+       0
+      ],
+      [
+       "Audit fees",
+       0,
+       60000
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "GL",
+     "March carries the expense; April's reversal offsets the invoice when it arrives."
+    ],
+    [
+     "Document",
+     "The reversal is posted on the reversal date."
+    ]
+   ],
+   "errors": [
+    [
+     "Not reversed",
+     "The reversal date is outside the F.81 selection."
+    ]
+   ],
+   "interview": [
+    [
+     "Which date does F.81 use as the posting date of the reversal?",
+     "The reversal date entered on the original accrual/deferral document."
+    ]
+   ],
+   "s": [
+    "L_ACCDEF",
+    "IFRS_CF",
+    "H_FAL",
+    "Q_ACDOCA",
+    "Q_BKPF"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "The reversal mirrors the accrual.",
+    "inputs": [
+     {
+      "k": "a",
+      "l": "Accrued amount",
+      "v": 60000
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Accrual",
+      "lines": [
+       [
+        "Audit fees",
+        "a",
+        ""
+       ],
+       [
+        "Accrued liabilities",
+        "",
+        "a"
+       ]
+      ]
+     },
+     {
+      "when": "Reversal",
+      "lines": [
+       [
+        "Accrued liabilities",
+        "a",
+        ""
+       ],
+       [
+        "Audit fees",
+        "",
+        "a"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "recurrent",
+   "node": "gl",
+   "level": "Core",
+   "cur": "INR",
+   "title": "Monthly rent accrued by the recurring entry program",
+   "situation": "Office rent of 45,000 a month is accrued on the last day of each month for a year. The entry is saved once as a recurring entry and posted each month by the program.",
+   "steps": [
+    {
+     "t": "Save the recurring entry",
+     "tc": "FBD1",
+     "what": "First run 31 January, last run 31 December, monthly; lines.",
+     "nje": "A recurring entry document is a schedule; it posts nothing itself."
+    },
+    {
+     "t": "Monthly run",
+     "tc": "F.14",
+     "what": "Run for the month's date.",
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "KUNNR",
+        "RCNTR",
+        "PRCTR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Journal entry lines."
+      ]
+     ]
+    },
+    {
+     "t": "Check what is due",
+     "tc": "F.15",
+     "what": "Overview of recurring entries.",
+     "nje": "A list; nothing posts."
+    }
+   ],
+   "je": [
+    {
+     "when": "Each month-end run",
+     "lines": [
+      [
+       "Rent expense",
+       45000,
+       0
+      ],
+      [
+       "Accrued rent",
+       0,
+       45000
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "GL",
+     "One journal entry per run."
+    ],
+    [
+     "Document",
+     "The recurring entry document stays as the schedule."
+    ]
+   ],
+   "errors": [
+    [
+     "Month missing",
+     "The run date is outside the schedule, or the program was not run."
+    ]
+   ],
+   "interview": [
+    [
+     "What does FBD1 save, and what posts it?",
+     "FBD1 saves a recurring entry document with lines and a schedule; the recurring entry program (F.14) posts the entries that are due."
+    ]
+   ],
+   "s": [
+    "L_ACCDEF",
+    "H_FAL",
+    "Q_ACDOCA",
+    "Q_BKPF"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "Same entry every month.",
+    "inputs": [
+     {
+      "k": "a",
+      "l": "Monthly rent",
+      "v": 45000
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Monthly run",
+      "lines": [
+       [
+        "Rent expense",
+        "a",
+        ""
+       ],
+       [
+        "Accrued rent",
         "",
         "a"
        ]

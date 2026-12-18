@@ -2,6 +2,12 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 10.14.0 (2026-12-18)
+
+- 17 new Finance T-code cards: FB03L, FB04, FBU3, FK10N, F.08, FBV5, FBZ8, FBD3, F.15, FF7AN, FF7BN, FF65, FB07, FBS1, F.81, FBD1, F.14.
+- Two new scenarios: accrual entered with FBS1 and reversed with F.81; monthly rent posted by the recurring entry program (FBD1, F.14).
+- New source: SAP Learning lesson on posting accruals and deferrals.
+
 ## 10.13.0 (2026-12-18)
 
 - 6 second scenarios: F-92 asset sold at a loss, IW41 partial and final confirmation, F-44 invoice against two credit memos, F-03 clearing with a small difference, KO8G settlement to assets under construction, FV60 parked supplier invoice posted with FBV0.
