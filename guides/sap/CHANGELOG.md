@@ -2,6 +2,11 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 10.6.0 (2026-12-18)
+
+- 14 new Finance scenarios for T-codes that had none: FB75, F-44 and FBRA, FBV0, FB01, F-03, F-92, ABUMN, AIBU, ABZU, ACEPOSTINGRUN, FAGLF101, FBU8, FF.5 and FEBAN, F.52.
+- Each step shows its entry or why there is none, plus tables; each scenario has a simulator.
+
 ## 10.5.0 (2026-12-18)
 
 - Plan 10 complete: every scenario step in the guide now shows its accounting entry or why there is none (142 steps added in this batch), and 197 of 364 steps list their tables.

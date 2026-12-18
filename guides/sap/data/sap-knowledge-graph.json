@@ -1,8 +1,16 @@
 {
  "meta": {
-  "guideVersion": "10.5.0",
+  "guideVersion": "10.6.0",
   "lastUpdated": "2026-12-18",
   "changelog": [
+   {
+    "version": "10.6.0",
+    "date": "2026-12-18",
+    "changes": [
+     "14 new Finance scenarios for T-codes that had none: FB75, F-44 and FBRA, FBV0, FB01, F-03, F-92, ABUMN, AIBU, ABZU, ACEPOSTINGRUN, FAGLF101, FBU8, FF.5 and FEBAN, F.52.",
+     "Each step shows its entry or why there is none, plus tables; each scenario has a simulator."
+    ]
+   },
    {
     "version": "10.5.0",
     "date": "2026-12-18",
@@ -936,7 +944,7 @@
    "SAP changes quickly. Always check against SAP Help and the SAP Notes for your release before configuring a real system. Tax rates and legal rules (for example India GST) change by notification, so check the official government source too.",
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
-  "contentVersion": "8.5.0",
+  "contentVersion": "8.6.0",
   "appVersion": "10.0.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
@@ -83770,6 +83778,2898 @@
         "Maintenance order",
         "",
         "h*r"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "arcm",
+   "node": "ar",
+   "level": "Core",
+   "cur": "INR",
+   "title": "Customer credit memo for a price complaint, then payment",
+   "situation": "A customer was invoiced 10,000 plus 18% GST and complains about the price. A credit memo of 1,000 plus GST is agreed; the customer pays the net 10,620.",
+   "steps": [
+    {
+     "t": "Customer invoice",
+     "tc": "FB70",
+     "what": "Service revenue with output GST.",
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "KOART",
+        "KUNNR",
+        "PRCTR",
+        "ZUONR"
+       ],
+       "One row per entry line, in every ledger the posting reaches."
+      ]
+     ]
+    },
+    {
+     "t": "Credit memo",
+     "tc": "FB75",
+     "what": "1,000 plus GST credited to the customer.",
+     "je": 1,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "KUNNR",
+        "RCNTR",
+        "PRCTR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Journal entry lines."
+      ]
+     ]
+    },
+    {
+     "t": "Incoming payment clears both",
+     "tc": "F-28",
+     "what": "Invoice and credit memo selected; the amounts net to the payment.",
+     "je": 2,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "KOART",
+        "KUNNR",
+        "AUGBL",
+        "AUGDT"
+       ],
+       "One row per entry line, in every ledger the posting reaches."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Invoice",
+     "lines": [
+      [
+       "Customer",
+       11800,
+       0
+      ],
+      [
+       "Revenue",
+       0,
+       10000
+      ],
+      [
+       "Output GST",
+       0,
+       1800
+      ]
+     ]
+    },
+    {
+     "when": "Credit memo",
+     "lines": [
+      [
+       "Revenue",
+       1000,
+       0
+      ],
+      [
+       "Output GST",
+       180,
+       0
+      ],
+      [
+       "Customer",
+       0,
+       1180
+      ]
+     ]
+    },
+    {
+     "when": "Payment",
+     "lines": [
+      [
+       "Bank",
+       10620,
+       0
+      ],
+      [
+       "Customer",
+       0,
+       10620
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "Subledger",
+     "Invoice and credit memo cleared by the payment."
+    ],
+    [
+     "GL",
+     "Revenue and output GST reduced by the credit memo."
+    ]
+   ],
+   "errors": [
+    [
+     "Payment does not match",
+     "Select the credit memo together with the invoice; the payment equals invoice minus credit memo."
+    ]
+   ],
+   "interview": [
+    [
+     "How is a customer credit memo without SD billing posted?",
+     "With FB75: revenue and output tax are debited, the customer credited; it then clears against the invoice when the customer pays the net amount."
+    ]
+   ],
+   "s": [
+    "BBP",
+    "UAR1",
+    "LOIC",
+    "Q_ACDOCA",
+    "Q_BKPF"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "Payment = (invoice − credit memo) plus tax.",
+    "inputs": [
+     {
+      "k": "n",
+      "l": "Invoice net amount",
+      "v": 10000
+     },
+     {
+      "k": "c",
+      "l": "Credit memo net amount",
+      "v": 1000
+     },
+     {
+      "k": "t",
+      "l": "GST rate %",
+      "v": 18
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Invoice",
+      "lines": [
+       [
+        "Customer",
+        "n*(1+t/100)",
+        ""
+       ],
+       [
+        "Revenue",
+        "",
+        "n"
+       ],
+       [
+        "Output GST",
+        "",
+        "n*t/100"
+       ]
+      ]
+     },
+     {
+      "when": "Credit memo",
+      "lines": [
+       [
+        "Revenue",
+        "c",
+        ""
+       ],
+       [
+        "Output GST",
+        "c*t/100",
+        ""
+       ],
+       [
+        "Customer",
+        "",
+        "c*(1+t/100)"
+       ]
+      ]
+     },
+     {
+      "when": "Payment",
+      "lines": [
+       [
+        "Bank",
+        "(n-c)*(1+t/100)",
+        ""
+       ],
+       [
+        "Customer",
+        "",
+        "(n-c)*(1+t/100)"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "apnet",
+   "node": "ap",
+   "level": "Core",
+   "cur": "INR",
+   "title": "Supplier invoice and credit memo cleared against each other",
+   "situation": "A supplier invoice of 5,000 is fully credited because the service was cancelled. The two items are cleared; later the clearing is found to be wrong and reset.",
+   "steps": [
+    {
+     "t": "Supplier invoice",
+     "tc": "FB60",
+     "what": "Expense 5,000.",
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "PRCTR",
+        "ZUONR"
+       ],
+       "One row per entry line, in every ledger the posting reaches."
+      ]
+     ]
+    },
+    {
+     "t": "Supplier credit memo",
+     "tc": "FB65",
+     "what": "Full credit, 5,000.",
+     "je": 1,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "PRCTR",
+        "ZUONR"
+       ],
+       "One row per entry line, in every ledger the posting reaches."
+      ]
+     ]
+    },
+    {
+     "t": "Clear the two items",
+     "tc": "F-44",
+     "what": "Invoice and credit memo net to zero.",
+     "nje": "The items net to zero, so the clearing document moves no balance; it only marks them cleared.",
+     "tb": [
+      [
+       "ACDOCA",
+       [
+        "RBUKRS",
+        "BELNR",
+        "GJAHR",
+        "DOCLN",
+        "RACCT",
+        "KUNNR",
+        "LIFNR",
+        "AUGBL",
+        "AUGDT"
+       ],
+       "The cleared items get the clearing document and date."
+      ]
+     ]
+    },
+    {
+     "t": "Reset the clearing",
+     "tc": "FBRA",
+     "what": "Wrong items were matched; both are open again.",
+     "nje": "Resetting removes the clearing data; optionally the clearing document is reversed, which also moves no balance.",
+     "tb": [
+      [
+       "ACDOCA",
+       [
+        "RBUKRS",
+        "BELNR",
+        "DOCLN",
+        "AUGBL",
+        "AUGDT"
+       ],
+       "Clearing document and date removed from the items."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Invoice",
+     "lines": [
+      [
+       "Expense",
+       5000,
+       0
+      ],
+      [
+       "Supplier",
+       0,
+       5000
+      ]
+     ]
+    },
+    {
+     "when": "Credit memo",
+     "lines": [
+      [
+       "Supplier",
+       5000,
+       0
+      ],
+      [
+       "Expense",
+       0,
+       5000
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "Subledger",
+     "Items cleared, then open again after the reset."
+    ],
+    [
+     "Status",
+     "Clearing document and date set, then removed."
+    ]
+   ],
+   "errors": [
+    [
+     "Cannot reset",
+     "A payment run or later clearing already uses the items: reset that first."
+    ]
+   ],
+   "interview": [
+    [
+     "What does resetting a clearing (FBRA) change?",
+     "The cleared items become open again because the clearing document and date are removed; optionally the clearing document itself is reversed."
+    ]
+   ],
+   "s": [
+    "U_CLS",
+    "LOIC",
+    "L_GLCLR",
+    "UREV",
+    "Q_ACDOCA",
+    "Q_BKPF"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "The credit memo mirrors the invoice.",
+    "inputs": [
+     {
+      "k": "a",
+      "l": "Invoice amount",
+      "v": 5000
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Invoice",
+      "lines": [
+       [
+        "Expense",
+        "a",
+        ""
+       ],
+       [
+        "Supplier",
+        "",
+        "a"
+       ]
+      ]
+     },
+     {
+      "when": "Credit memo",
+      "lines": [
+       [
+        "Supplier",
+        "a",
+        ""
+       ],
+       [
+        "Expense",
+        "",
+        "a"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "parkpost",
+   "node": "gl",
+   "level": "Core",
+   "cur": "INR",
+   "title": "Parked journal entry completed and posted",
+   "situation": "An accountant parks a 12,000 office maintenance entry because the cost center is still unknown. A colleague completes it and posts it.",
+   "steps": [
+    {
+     "t": "Park the entry",
+     "tc": "FV50",
+     "what": "Saved as parked.",
+     "nje": "A parked document updates no balances.",
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "BSTAT",
+        "PPNAM"
+       ],
+       "Parked: header with status and the user who parked it; no ledger lines until it is posted."
+      ]
+     ]
+    },
+    {
+     "t": "Complete and post",
+     "tc": "FBV0",
+     "what": "Cost center added; the document keeps its number.",
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "KUNNR",
+        "RCNTR",
+        "PRCTR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Journal entry lines."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Posted",
+     "lines": [
+      [
+       "Office maintenance expense (cost center)",
+       12000,
+       0
+      ],
+      [
+       "Bank",
+       0,
+       12000
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "Document",
+     "Same document number; the parked version is replaced by the posted one."
+    ],
+    [
+     "GL",
+     "Balances change only at posting."
+    ]
+   ],
+   "errors": [
+    [
+     "Post fails",
+     "Required fields such as the cost center are still missing."
+    ]
+   ],
+   "interview": [
+    [
+     "What happens to the parked version when a parked document is posted with FBV0?",
+     "It becomes a complete document with the same number; the parked version is deleted and balances are updated."
+    ]
+   ],
+   "s": [
+    "L_PARK",
+    "X_JEV",
+    "Q_ACDOCA",
+    "Q_BKPF"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "Parking posts nothing; posting moves the full amount.",
+    "inputs": [
+     {
+      "k": "a",
+      "l": "Amount",
+      "v": 12000
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Posted",
+      "lines": [
+       [
+        "Office maintenance expense",
+        "a",
+        ""
+       ],
+       [
+        "Bank",
+        "",
+        "a"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "fb01rev",
+   "node": "gl",
+   "level": "Core",
+   "cur": "INR",
+   "title": "General posting to a customer and its reversal",
+   "situation": "A service invoice of 5,000 plus 18% GST is entered with FB01 using posting keys, but to the wrong customer. It is reversed with FB08 and entered again.",
+   "steps": [
+    {
+     "t": "General posting",
+     "tc": "FB01",
+     "what": "Customer line and revenue and tax lines with posting keys.",
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "KUNNR",
+        "RCNTR",
+        "PRCTR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Journal entry lines."
+      ]
+     ]
+    },
+    {
+     "t": "Reverse it",
+     "tc": "FB08",
+     "what": "Reversal reason and date; the original gets the reversal reference.",
+     "je": 1,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY",
+        "STBLG",
+        "STJAH"
+       ],
+       "The reversal document gets its own header; the original header points to it."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "RCNTR",
+        "PRCTR",
+        "SEGMENT",
+        "SGTXT"
+       ],
+       "Lines with the signs swapped."
+      ]
+     ]
+    },
+    {
+     "t": "Post again to the right customer",
+     "tc": "FB01",
+     "what": "Same lines, correct customer.",
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "KUNNR",
+        "RCNTR",
+        "PRCTR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Journal entry lines."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "General posting",
+     "lines": [
+      [
+       "Customer",
+       5900,
+       0
+      ],
+      [
+       "Service revenue",
+       0,
+       5000
+      ],
+      [
+       "Output GST",
+       0,
+       900
+      ]
+     ]
+    },
+    {
+     "when": "Reversal",
+     "lines": [
+      [
+       "Service revenue",
+       5000,
+       0
+      ],
+      [
+       "Output GST",
+       900,
+       0
+      ],
+      [
+       "Customer",
+       0,
+       5900
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "Document",
+     "Original, reversal and new document; the original points to its reversal."
+    ],
+    [
+     "Subledger",
+     "Wrong customer back to zero."
+    ]
+   ],
+   "errors": [
+    [
+     "Reversal refused",
+     "The customer item is already cleared: reset the clearing first."
+    ]
+   ],
+   "interview": [
+    [
+     "Which account types can one FB01 document post to?",
+     "Any: G/L accounts, customers, suppliers and assets, chosen line by line with posting keys."
+    ]
+   ],
+   "s": [
+    "BBP",
+    "LDOC",
+    "Q_ACDOCA",
+    "Q_BKPF"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "The reversal mirrors the posting.",
+    "inputs": [
+     {
+      "k": "n",
+      "l": "Net amount",
+      "v": 5000
+     },
+     {
+      "k": "t",
+      "l": "GST rate %",
+      "v": 18
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Posting",
+      "lines": [
+       [
+        "Customer",
+        "n*(1+t/100)",
+        ""
+       ],
+       [
+        "Service revenue",
+        "",
+        "n"
+       ],
+       [
+        "Output GST",
+        "",
+        "n*t/100"
+       ]
+      ]
+     },
+     {
+      "when": "Reversal",
+      "lines": [
+       [
+        "Service revenue",
+        "n",
+        ""
+       ],
+       [
+        "Output GST",
+        "n*t/100",
+        ""
+       ],
+       [
+        "Customer",
+        "",
+        "n*(1+t/100)"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "glclear",
+   "node": "gl",
+   "level": "Core",
+   "cur": "INR",
+   "title": "Salary clearing account cleared after payment",
+   "situation": "Salaries of 50,000 are posted to a salary payable clearing account managed by open items, then paid from the bank. The two open items are cleared.",
+   "steps": [
+    {
+     "t": "Post salaries",
+     "tc": "FB50",
+     "what": "Expense against the clearing account.",
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "RCNTR",
+        "PRCTR",
+        "SEGMENT",
+        "SGTXT"
+       ],
+       "One row per entry line, in every ledger the posting reaches."
+      ]
+     ]
+    },
+    {
+     "t": "Pay from the bank",
+     "tc": "FB50",
+     "what": "Clearing account against bank.",
+     "je": 1,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "RCNTR",
+        "PRCTR",
+        "SEGMENT",
+        "SGTXT"
+       ],
+       "One row per entry line, in every ledger the posting reaches."
+      ]
+     ]
+    },
+    {
+     "t": "Clear the open items",
+     "tc": "F-03",
+     "what": "Debit and credit net to zero on the clearing account.",
+     "nje": "The items net to zero, so no balance changes; the clearing document only marks them cleared.",
+     "tb": [
+      [
+       "ACDOCA",
+       [
+        "RBUKRS",
+        "BELNR",
+        "GJAHR",
+        "DOCLN",
+        "RACCT",
+        "KUNNR",
+        "LIFNR",
+        "AUGBL",
+        "AUGDT"
+       ],
+       "The cleared items get the clearing document and date."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Salaries",
+     "lines": [
+      [
+       "Salary expense",
+       50000,
+       0
+      ],
+      [
+       "Salary payable (clearing)",
+       0,
+       50000
+      ]
+     ]
+    },
+    {
+     "when": "Payment",
+     "lines": [
+      [
+       "Salary payable (clearing)",
+       50000,
+       0
+      ],
+      [
+       "Bank",
+       0,
+       50000
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "Status",
+     "Both items cleared with clearing date and document."
+    ],
+    [
+     "GL",
+     "Clearing account balance is zero and shows no open items."
+    ]
+   ],
+   "errors": [
+    [
+     "Difference left",
+     "Items do not net to zero; a difference within tolerance posts to the account set in Customising."
+    ]
+   ],
+   "interview": [
+    [
+     "Why does F-03 on a balanced clearing account not change the account balance?",
+     "The selected open items already net to zero; clearing only sets the clearing document and date on them. Only a difference within tolerance would post."
+    ]
+   ],
+   "s": [
+    "L_GLCLR",
+    "LOIC",
+    "Q_ACDOCA",
+    "Q_BKPF"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "Payment equals the posted salaries.",
+    "inputs": [
+     {
+      "k": "a",
+      "l": "Salaries",
+      "v": 50000
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Salaries",
+      "lines": [
+       [
+        "Salary expense",
+        "a",
+        ""
+       ],
+       [
+        "Salary payable (clearing)",
+        "",
+        "a"
+       ]
+      ]
+     },
+     {
+      "when": "Payment",
+      "lines": [
+       [
+        "Salary payable (clearing)",
+        "a",
+        ""
+       ],
+       [
+        "Bank",
+        "",
+        "a"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "assale",
+   "node": "aa",
+   "level": "Core",
+   "cur": "INR",
+   "title": "Selling a used asset to a customer",
+   "situation": "A machine with acquisition value 100,000 and accumulated depreciation 60,000 is sold to a customer for 50,000 (tax left out to keep it simple).",
+   "steps": [
+    {
+     "t": "Post the sale with retirement",
+     "tc": "F-92",
+     "what": "Customer, revenue and the asset in one step; full retirement.",
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KOART",
+        "ANLN1",
+        "ANLN2",
+        "KUNNR",
+        "LIFNR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Journal entry lines with the asset number."
+      ]
+     ]
+    },
+    {
+     "t": "Check the asset",
+     "tc": "AW01N",
+     "what": "Values removed; gain shown.",
+     "nje": "Display only; nothing posts.",
+     "tb": [
+      [
+       "ANLA",
+       [
+        "BUKRS",
+        "ANLN1",
+        "ANLN2"
+       ],
+       "Read: the retired asset."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Sale and retirement (net effect)",
+     "lines": [
+      [
+       "Customer",
+       50000,
+       0
+      ],
+      [
+       "Accumulated depreciation",
+       60000,
+       0
+      ],
+      [
+       "Machinery (acquisition value)",
+       0,
+       100000
+      ],
+      [
+       "Gain on asset sale",
+       0,
+       10000
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "Asset",
+     "Acquisition value and accumulated depreciation removed."
+    ],
+    [
+     "GL",
+     "Gain = revenue 50,000 − book value 40,000."
+    ],
+    [
+     "Subledger",
+     "Customer open item."
+    ]
+   ],
+   "errors": [
+    [
+     "Wrong gain or loss",
+     "Check the asset value date: depreciation up to the retirement date changes the book value."
+    ]
+   ],
+   "interview": [
+    [
+     "How does the system work out gain or loss when an asset is sold with F-92?",
+     "From the acquisition value, the accumulated value adjustments and the revenue: revenue minus book value is the gain (or loss)."
+    ]
+   ],
+   "s": [
+    "NPA",
+    "L_AARET",
+    "Q_ACDOCA",
+    "Q_ANLA",
+    "Q_BKPF"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "Gain = price − (acquisition value − depreciation). A negative gain is a loss.",
+    "inputs": [
+     {
+      "k": "a",
+      "l": "Acquisition value",
+      "v": 100000
+     },
+     {
+      "k": "d",
+      "l": "Accumulated depreciation",
+      "v": 60000
+     },
+     {
+      "k": "r",
+      "l": "Sale price",
+      "v": 50000
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Sale and retirement",
+      "lines": [
+       [
+        "Customer",
+        "r",
+        ""
+       ],
+       [
+        "Accumulated depreciation",
+        "d",
+        ""
+       ],
+       [
+        "Machinery (acquisition value)",
+        "",
+        "a"
+       ],
+       [
+        "Gain on asset sale",
+        "",
+        "r-(a-d)"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "astrf",
+   "node": "aa",
+   "level": "Core",
+   "cur": "INR",
+   "title": "Moving an asset to another asset class in the same company code",
+   "situation": "A vehicle was capitalised by mistake as machinery: acquisition value 80,000, accumulated depreciation 20,000. It is transferred to a new vehicle asset.",
+   "steps": [
+    {
+     "t": "Create the receiving asset",
+     "tc": "AS01",
+     "what": "Asset class Vehicles.",
+     "nje": "Creating an asset master posts nothing.",
+     "tb": [
+      [
+       "ANLA",
+       [
+        "BUKRS",
+        "ANLN1",
+        "ANLN2",
+        "ANLKL",
+        "TXT50",
+        "KOSTL",
+        "WERKS"
+       ],
+       "The new asset master record."
+      ]
+     ]
+    },
+    {
+     "t": "Transfer within the company code",
+     "tc": "ABUMN",
+     "what": "Full transfer of values to the new asset.",
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KOART",
+        "ANLN1",
+        "ANLN2",
+        "KUNNR",
+        "LIFNR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Journal entry lines with the asset number."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Transfer (different balance sheet accounts)",
+     "lines": [
+      [
+       "Vehicles (acquisition value)",
+       80000,
+       0
+      ],
+      [
+       "Accumulated depreciation, machinery",
+       20000,
+       0
+      ],
+      [
+       "Machinery (acquisition value)",
+       0,
+       80000
+      ],
+      [
+       "Accumulated depreciation, vehicles",
+       0,
+       20000
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "Asset",
+     "Values move from sender to receiver."
+    ],
+    [
+     "GL",
+     "Posts only because the two asset classes use different accounts."
+    ]
+   ],
+   "errors": [
+    [
+     "No G/L posting",
+     "Both assets use the same accounts: then only the asset values move."
+    ]
+   ],
+   "interview": [
+    [
+     "When does a transfer within a company code (ABUMN) create a G/L posting?",
+     "Only when sender and receiver assets use different balance sheet accounts; otherwise only the asset values move."
+    ]
+   ],
+   "s": [
+    "L_AATRF",
+    "BBP",
+    "Q_ACDOCA",
+    "Q_ANLA",
+    "Q_BKPF"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "Both values move in full.",
+    "inputs": [
+     {
+      "k": "a",
+      "l": "Acquisition value",
+      "v": 80000
+     },
+     {
+      "k": "d",
+      "l": "Accumulated depreciation",
+      "v": 20000
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Transfer",
+      "lines": [
+       [
+        "Vehicles (acquisition value)",
+        "a",
+        ""
+       ],
+       [
+        "Accumulated depreciation, machinery",
+        "d",
+        ""
+       ],
+       [
+        "Machinery (acquisition value)",
+        "",
+        "a"
+       ],
+       [
+        "Accumulated depreciation, vehicles",
+        "",
+        "d"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "aucinv",
+   "node": "aa",
+   "level": "Core",
+   "cur": "INR",
+   "title": "Building costs on an asset under construction, then settled",
+   "situation": "Supplier invoices of 300,000 for a warehouse extension are posted to an asset under construction. When it is finished, the AuC is settled to the building.",
+   "steps": [
+    {
+     "t": "Supplier invoice to the AuC",
+     "tc": "FB60",
+     "node": "ap",
+     "what": "Account assignment: the asset under construction.",
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KOART",
+        "ANLN1",
+        "ANLN2",
+        "KUNNR",
+        "LIFNR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Journal entry lines with the asset number."
+      ]
+     ]
+    },
+    {
+     "t": "Create the final asset",
+     "tc": "AS01",
+     "what": "Asset class Buildings.",
+     "nje": "Creating an asset master posts nothing.",
+     "tb": [
+      [
+       "ANLA",
+       [
+        "BUKRS",
+        "ANLN1",
+        "ANLN2",
+        "ANLKL",
+        "TXT50",
+        "KOSTL",
+        "WERKS"
+       ],
+       "The new asset master record."
+      ]
+     ]
+    },
+    {
+     "t": "Settle the AuC",
+     "tc": "AIBU",
+     "what": "Distribution rule 100% to the building.",
+     "je": 1,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KOART",
+        "ANLN1",
+        "ANLN2",
+        "KUNNR",
+        "LIFNR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Journal entry lines with the asset number."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Invoice to the AuC",
+     "lines": [
+      [
+       "Asset under construction",
+       300000,
+       0
+      ],
+      [
+       "Supplier",
+       0,
+       300000
+      ]
+     ]
+    },
+    {
+     "when": "AuC settlement",
+     "lines": [
+      [
+       "Buildings",
+       300000,
+       0
+      ],
+      [
+       "Asset under construction",
+       0,
+       300000
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "Asset",
+     "AuC credited, building debited with the acquisition value."
+    ],
+    [
+     "GL",
+     "Balance moves from the AuC account to the buildings account."
+    ]
+   ],
+   "errors": [
+    [
+     "Settlement refused",
+     "No distribution rule, or the line items are not yet distributed."
+    ]
+   ],
+   "interview": [
+    [
+     "How do costs collected on an asset under construction reach the final asset without an order?",
+     "The AuC line items are distributed and settled with AIBU: the AuC is credited and the final asset debited; reverse with AIST if needed."
+    ]
+   ],
+   "s": [
+    "L_AUC",
+    "NPA",
+    "Q_ACDOCA",
+    "Q_ANLA",
+    "Q_BKPF"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "Settlement moves the full AuC value.",
+    "inputs": [
+     {
+      "k": "a",
+      "l": "Construction costs",
+      "v": 300000
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Invoice",
+      "lines": [
+       [
+        "Asset under construction",
+        "a",
+        ""
+       ],
+       [
+        "Supplier",
+        "",
+        "a"
+       ]
+      ]
+     },
+     {
+      "when": "Settlement",
+      "lines": [
+       [
+        "Buildings",
+        "a",
+        ""
+       ],
+       [
+        "Asset under construction",
+        "",
+        "a"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "aswup",
+   "node": "aa",
+   "level": "Core",
+   "cur": "INR",
+   "title": "Asset write-up after an impairment is reversed",
+   "situation": "An asset's earlier impairment is partly reversed; a write-up of 15,000 increases its book value.",
+   "steps": [
+    {
+     "t": "Post the write-up",
+     "tc": "ABZU",
+     "what": "Write-up transaction type for the asset.",
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KOART",
+        "ANLN1",
+        "ANLN2",
+        "KUNNR",
+        "LIFNR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Journal entry lines with the asset number."
+      ]
+     ]
+    },
+    {
+     "t": "Check the asset",
+     "tc": "AW01N",
+     "what": "Book value 15,000 higher.",
+     "nje": "Display only; nothing posts.",
+     "tb": [
+      [
+       "ANLA",
+       [
+        "BUKRS",
+        "ANLN1",
+        "ANLN2"
+       ],
+       "Read: the asset."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Write-up",
+     "lines": [
+      [
+       "Asset value adjustment",
+       15000,
+       0
+      ],
+      [
+       "Write-up income",
+       0,
+       15000
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "Asset",
+     "Book value increases."
+    ],
+    [
+     "GL",
+     "Asset value adjustment against write-up income."
+    ]
+   ],
+   "errors": [
+    [
+     "Write-up larger than allowed",
+     "Check your accounting principle's limit on reversals of impairment."
+    ]
+   ],
+   "interview": [
+    [
+     "What does an asset write-up (ABZU) post?",
+     "It increases the book value: the asset value adjustment account is debited and a write-up income account credited."
+    ]
+   ],
+   "s": [
+    "J62",
+    "Q_ACDOCA",
+    "Q_ANLA",
+    "Q_BKPF"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "One line each way.",
+    "inputs": [
+     {
+      "k": "a",
+      "l": "Write-up amount",
+      "v": 15000
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Write-up",
+      "lines": [
+       [
+        "Asset value adjustment",
+        "a",
+        ""
+       ],
+       [
+        "Write-up income",
+        "",
+        "a"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "poaccr",
+   "node": "close",
+   "level": "Core",
+   "cur": "INR",
+   "title": "Month-end accrual for a service purchase order",
+   "situation": "A consulting PO of 40,000 has been delivered this month but not yet invoiced. Purchase order accruals post the expense at month-end.",
+   "steps": [
+    {
+     "t": "Purchase order for the service",
+     "tc": "ME21N",
+     "node": "mm",
+     "what": "40,000 for consulting this month.",
+     "nje": "A purchase order posts nothing.",
+     "tb": [
+      [
+       "EKKO",
+       [
+        "EBELN",
+        "BUKRS",
+        "BSART",
+        "BEDAT",
+        "EKORG",
+        "EKGRP"
+       ],
+       "PO header."
+      ],
+      [
+       "EKPO",
+       [
+        "EBELN",
+        "EBELP",
+        "MATNR",
+        "MATKL",
+        "KNTTP",
+        "EINDT",
+        "KOSTL"
+       ],
+       "PO items."
+      ]
+     ]
+    },
+    {
+     "t": "Run the accrual posting",
+     "tc": "ACEPOSTINGRUN",
+     "what": "Approved accruals are posted.",
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "KUNNR",
+        "RCNTR",
+        "PRCTR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Journal entry lines."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Accrual",
+     "lines": [
+      [
+       "Consulting expense",
+       40000,
+       0
+      ],
+      [
+       "Accrued liabilities",
+       0,
+       40000
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "GL",
+     "Expense in the right month; accrued liability until the invoice."
+    ]
+   ],
+   "errors": [
+    [
+     "Nothing posted",
+     "The accrual was not approved before the run."
+    ]
+   ],
+   "interview": [
+    [
+     "What does the accrual posting run post for a purchase order accrual?",
+     "The approved accrual amount: expense debited, accrued liabilities credited."
+    ]
+   ],
+   "s": [
+    "LACR",
+    "Q_ACDOCA",
+    "Q_BKPF",
+    "Q_EKKO",
+    "Q_EKPO"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "The approved amount posts.",
+    "inputs": [
+     {
+      "k": "a",
+      "l": "Accrued amount",
+      "v": 40000
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Accrual",
+      "lines": [
+       [
+        "Consulting expense",
+        "a",
+        ""
+       ],
+       [
+        "Accrued liabilities",
+        "",
+        "a"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "regrp",
+   "node": "close",
+   "level": "Core",
+   "cur": "INR",
+   "title": "Supplier with a debit balance at year-end: regrouping",
+   "situation": "At the key date a supplier owes the company 8,000 (a debit balance after an overpayment). It is shown as a receivable in the balance sheet by regrouping.",
+   "steps": [
+    {
+     "t": "Run regrouping",
+     "tc": "FAGLF101",
+     "what": "Key date; suppliers with debit balances.",
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "KUNNR",
+        "RCNTR",
+        "PRCTR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Journal entry lines."
+      ]
+     ]
+    },
+    {
+     "t": "Next period: reversal",
+     "tc": "FAGLF101",
+     "what": "The transfer postings are reversed.",
+     "je": 1,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "KUNNR",
+        "RCNTR",
+        "PRCTR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Journal entry lines."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Regrouping at the key date",
+     "lines": [
+      [
+       "Receivables from suppliers (target account)",
+       8000,
+       0
+      ],
+      [
+       "Payables adjustment account",
+       0,
+       8000
+      ]
+     ]
+    },
+    {
+     "when": "Reversal next period",
+     "lines": [
+      [
+       "Payables adjustment account",
+       8000,
+       0
+      ],
+      [
+       "Receivables from suppliers (target account)",
+       0,
+       8000
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "GL",
+     "Adjustment against target account, because reconciliation accounts cannot be posted directly."
+    ]
+   ],
+   "errors": [
+    [
+     "Not reversed",
+     "Run the reversal in the next period."
+    ]
+   ],
+   "interview": [
+    [
+     "Why does regrouping post to an adjustment account instead of the payables reconciliation account?",
+     "Reconciliation accounts cannot be posted directly, so the reclassification goes through an adjustment account to the target account, and is reversed next period."
+    ]
+   ],
+   "s": [
+    "J58",
+    "L_REGRP",
+    "Q_ACDOCA",
+    "Q_BKPF"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "Reversed in full next period.",
+    "inputs": [
+     {
+      "k": "a",
+      "l": "Supplier debit balance",
+      "v": 8000
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Regrouping",
+      "lines": [
+       [
+        "Receivables from suppliers",
+        "a",
+        ""
+       ],
+       [
+        "Payables adjustment",
+        "",
+        "a"
+       ]
+      ]
+     },
+     {
+      "when": "Reversal",
+      "lines": [
+       [
+        "Payables adjustment",
+        "a",
+        ""
+       ],
+       [
+        "Receivables from suppliers",
+        "",
+        "a"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "xccrev",
+   "node": "gl",
+   "level": "Core",
+   "cur": "INR",
+   "title": "Cross-company expense reversed in both company codes",
+   "situation": "Company A pays a 10,000 expense that belongs to company B in one cross-company entry. It was the wrong company, so the whole transaction is reversed with its cross-company number.",
+   "steps": [
+    {
+     "t": "Cross-company posting",
+     "tc": "FB50",
+     "what": "Company A: bank; company B: expense. The system adds the intercompany lines.",
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "KUNNR",
+        "RCNTR",
+        "PRCTR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Journal entry lines."
+      ]
+     ]
+    },
+    {
+     "t": "Reverse in both companies",
+     "tc": "FBU8",
+     "what": "Cross-company number entered once.",
+     "je": 1,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "KUNNR",
+        "RCNTR",
+        "PRCTR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Journal entry lines."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Cross-company posting",
+     "lines": [
+      [
+       "B: Expense",
+       10000,
+       0
+      ],
+      [
+       "B: Payable to A",
+       0,
+       10000
+      ],
+      [
+       "A: Receivable from B",
+       10000,
+       0
+      ],
+      [
+       "A: Bank",
+       0,
+       10000
+      ]
+     ]
+    },
+    {
+     "when": "Reversal",
+     "lines": [
+      [
+       "B: Payable to A",
+       10000,
+       0
+      ],
+      [
+       "B: Expense",
+       0,
+       10000
+      ],
+      [
+       "A: Bank",
+       10000,
+       0
+      ],
+      [
+       "A: Receivable from B",
+       0,
+       10000
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "Document",
+     "One document per company code, linked by the cross-company number; reversal documents in each."
+    ],
+    [
+     "GL",
+     "Intercompany receivable and payable reversed."
+    ]
+   ],
+   "errors": [
+    [
+     "Only one company reversed",
+     "Use FBU8, not FB08, so all documents of the transaction are reversed together."
+    ]
+   ],
+   "interview": [
+    [
+     "How do you reverse a cross-company transaction?",
+     "With FBU8 and the cross-company number: it reverses the documents in every company code involved, including the intercompany lines."
+    ]
+   ],
+   "s": [
+    "NXCC",
+    "L_XCC",
+    "Q_ACDOCA",
+    "Q_BKPF"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "Each company balances on its own.",
+    "inputs": [
+     {
+      "k": "a",
+      "l": "Amount",
+      "v": 10000
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Posting",
+      "lines": [
+       [
+        "B: Expense",
+        "a",
+        ""
+       ],
+       [
+        "B: Payable to A",
+        "",
+        "a"
+       ],
+       [
+        "A: Receivable from B",
+        "a",
+        ""
+       ],
+       [
+        "A: Bank",
+        "",
+        "a"
+       ]
+      ]
+     },
+     {
+      "when": "Reversal",
+      "lines": [
+       [
+        "B: Payable to A",
+        "a",
+        ""
+       ],
+       [
+        "B: Expense",
+        "",
+        "a"
+       ],
+       [
+        "A: Bank",
+        "a",
+        ""
+       ],
+       [
+        "A: Receivable from B",
+        "",
+        "a"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "bankstmt",
+   "node": "bank",
+   "level": "Core",
+   "cur": "INR",
+   "title": "Electronic bank statement: automatic and manual clearing",
+   "situation": "The bank statement has a customer payment of 59,000 that matches an invoice, and 3,000 from a customer with no usable reference.",
+   "steps": [
+    {
+     "t": "Import the statement",
+     "tc": "FF.5",
+     "what": "Posting rules post the lines; the 59,000 clears the matching invoice.",
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "KUNNR",
+        "RCNTR",
+        "PRCTR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Journal entry lines."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RBUKRS",
+        "BELNR",
+        "GJAHR",
+        "DOCLN",
+        "RACCT",
+        "KUNNR",
+        "LIFNR",
+        "AUGBL",
+        "AUGDT"
+       ],
+       "The cleared items get the clearing document and date."
+      ]
+     ]
+    },
+    {
+     "t": "Post-process the unmatched line",
+     "tc": "FEBAN",
+     "what": "The clerk finds the invoice and assigns it.",
+     "je": 1,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "KUNNR",
+        "RCNTR",
+        "PRCTR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Journal entry lines."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RBUKRS",
+        "BELNR",
+        "GJAHR",
+        "DOCLN",
+        "RACCT",
+        "KUNNR",
+        "LIFNR",
+        "AUGBL",
+        "AUGDT"
+       ],
+       "The cleared items get the clearing document and date."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Matched payment",
+     "lines": [
+      [
+       "Bank",
+       59000,
+       0
+      ],
+      [
+       "Customer",
+       0,
+       59000
+      ]
+     ]
+    },
+    {
+     "when": "Manually assigned payment",
+     "lines": [
+      [
+       "Bank",
+       3000,
+       0
+      ],
+      [
+       "Customer",
+       0,
+       3000
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "Subledger",
+     "Both invoices cleared."
+    ],
+    [
+     "Bank",
+     "Statement stored with each line's status."
+    ]
+   ],
+   "errors": [
+    [
+     "Line stays unposted",
+     "No reference matched: process it in FEBAN."
+    ]
+   ],
+   "interview": [
+    [
+     "What do you do with bank statement lines that were not cleared automatically?",
+     "Post-process them in FEBAN: find and assign the open items, then post."
+    ]
+   ],
+   "s": [
+    "U_CLS",
+    "BBP",
+    "Q_ACDOCA",
+    "Q_BKPF"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "Each line clears its customer item.",
+    "inputs": [
+     {
+      "k": "p",
+      "l": "Matched payment",
+      "v": 59000
+     },
+     {
+      "k": "q",
+      "l": "Unmatched payment",
+      "v": 3000
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Matched",
+      "lines": [
+       [
+        "Bank",
+        "p",
+        ""
+       ],
+       [
+        "Customer",
+        "",
+        "p"
+       ]
+      ]
+     },
+     {
+      "when": "Manual",
+      "lines": [
+       [
+        "Bank",
+        "q",
+        ""
+       ],
+       [
+        "Customer",
+        "",
+        "q"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "glint",
+   "node": "gl",
+   "level": "Core",
+   "cur": "INR",
+   "title": "Interest on an overdraft account balance",
+   "situation": "An overdraft G/L account is charged interest of 2,500 for the quarter by balance interest calculation.",
+   "steps": [
+    {
+     "t": "Run balance interest calculation",
+     "tc": "F.52",
+     "what": "Interest indicator on the account; posting option on.",
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "KUNNR",
+        "RCNTR",
+        "PRCTR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Journal entry lines."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Interest",
+     "lines": [
+      [
+       "Interest expense",
+       2500,
+       0
+      ],
+      [
+       "Bank overdraft",
+       0,
+       2500
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "GL",
+     "Interest expense against the account."
+    ]
+   ],
+   "errors": [
+    [
+     "No interest",
+     "The account has no interest indicator."
+    ]
+   ],
+   "interview": [
+    [
+     "What does balance interest calculation (F.52) post for an overdraft account?",
+     "Interest expense against the account whose balance the interest was calculated on."
+    ]
+   ],
+   "s": [
+    "NINT",
+    "Q_ACDOCA",
+    "Q_BKPF"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "Calculated on the account balance.",
+    "inputs": [
+     {
+      "k": "a",
+      "l": "Interest",
+      "v": 2500
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Interest",
+      "lines": [
+       [
+        "Interest expense",
+        "a",
+        ""
+       ],
+       [
+        "Bank overdraft",
+        "",
+        "a"
        ]
       ]
      }
