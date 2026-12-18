@@ -2,6 +2,15 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 10.4.0 (2026-12-18)
+
+- Plan 10, Production, Quality, Maintenance, Warehouse: 16 new tables with field names (AFKO, AFPO, RESB, AFRU, STKO, STPO, CRHD, PLAF, PLKO, QALS, QAVE, QMEL, EQUI, IFLOT, AFIH, MPLA).
+- 62 cards show where the data goes.
+- Every Production, Quality, Maintenance and Warehouse scenario step shows its entry or why there is none, plus tables (27 of 31 steps with tables).
+- 3 new scenarios: a production order table by table, an inspection lot rejected and scrapped, preventive maintenance from a plan.
+- 18 new cards: CO40, CO41, CO13, MD05, MD06, MD13, CS11, CS15, CM01, QA03, QM03, IW23, IW29, IW33, IW39, IW47, IP03, IH01.
+- Build & extend tabs on PP, QM, PM and EWM. No EWM table field names yet (no reachable source).
+
 ## 10.3.0 (2026-12-18)
 
 - Plan 10, Sales: new tables with field names (VBAK, VBAP, VBEP, LIKP, LIPS, VBRK, VBRP, VBFA, KNA1, KNVV).

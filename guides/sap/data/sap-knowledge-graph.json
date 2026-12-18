@@ -1,8 +1,20 @@
 {
  "meta": {
-  "guideVersion": "10.3.0",
+  "guideVersion": "10.4.0",
   "lastUpdated": "2026-12-18",
   "changelog": [
+   {
+    "version": "10.4.0",
+    "date": "2026-12-18",
+    "changes": [
+     "Plan 10, Production, Quality, Maintenance, Warehouse: 16 new tables with field names (AFKO, AFPO, RESB, AFRU, STKO, STPO, CRHD, PLAF, PLKO, QALS, QAVE, QMEL, EQUI, IFLOT, AFIH, MPLA).",
+     "62 cards show where the data goes.",
+     "Every Production, Quality, Maintenance and Warehouse scenario step shows its entry or why there is none, plus tables (27 of 31 steps with tables).",
+     "3 new scenarios: a production order table by table, an inspection lot rejected and scrapped, preventive maintenance from a plan.",
+     "18 new cards: CO40, CO41, CO13, MD05, MD06, MD13, CS11, CS15, CM01, QA03, QM03, IW23, IW29, IW33, IW39, IW47, IP03, IH01.",
+     "Build & extend tabs on PP, QM, PM and EWM. No EWM table field names yet (no reachable source)."
+    ]
+   },
    {
     "version": "10.3.0",
     "date": "2026-12-18",
@@ -913,7 +925,7 @@
    "SAP changes quickly. Always check against SAP Help and the SAP Notes for your release before configuring a real system. Tax rates and legal rules (for example India GST) change by notification, so check the official government source too.",
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
-  "contentVersion": "8.3.0",
+  "contentVersion": "8.4.0",
   "appVersion": "10.0.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
@@ -4537,6 +4549,102 @@
   "Q_IBD": {
    "label": "QueryViz CDS reference: I_BillingDocument (released CDS view)",
    "url": "https://queryviz.io/cds-views/I_BillingDocument",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "Q_AFKO": {
+   "label": "QueryViz table reference: AFKO (production order header)",
+   "url": "https://queryviz.io/tables/AFKO",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "Q_AFPO": {
+   "label": "QueryViz table reference: AFPO (production order item)",
+   "url": "https://queryviz.io/tables/AFPO",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "Q_RESB": {
+   "label": "QueryViz table reference: RESB (reservations and dependent requirements)",
+   "url": "https://queryviz.io/tables/RESB",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "Q_AFRU": {
+   "label": "QueryViz table reference: AFRU (order confirmations)",
+   "url": "https://queryviz.io/tables/AFRU",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "Q_STKO": {
+   "label": "QueryViz table reference: STKO (bill of material header)",
+   "url": "https://queryviz.io/tables/STKO",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "Q_STPO": {
+   "label": "QueryViz table reference: STPO (bill of material item)",
+   "url": "https://queryviz.io/tables/STPO",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "Q_CRHD": {
+   "label": "QueryViz table reference: CRHD (work center header)",
+   "url": "https://queryviz.io/tables/CRHD",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "S_PLAF": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table PLAF (planned order)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/plaf.html",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "S_PLKO": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table PLKO (task list header)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/plko.html",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "S_QALS": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table QALS (inspection lot record)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/qals.html",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "S_QAVE": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table QAVE (usage decision)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/qave.html",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "S_QMEL": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table QMEL (notification header)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/qmel.html",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "S_EQUI": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table EQUI (equipment master)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/equi.html",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "S_IFLOT": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table IFLOT (functional location)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/iflot.html",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "S_AFIH": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table AFIH (maintenance order header)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/afih.html",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "S_MPLA": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table MPLA (maintenance plan)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/mpla.html",
    "tier": 4,
    "checked": "2026-12-18"
   }
@@ -22824,6 +22932,108 @@
        "X_POMD",
        "H_FAL"
       ]
+     ],
+     [
+      "Convert planned order to production order",
+      "CO40",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "X_POCONV",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Convert planned orders (collective)",
+      "CO41",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "X_POCONV",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Cancel production order confirmation",
+      "CO13",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "Q_AFRU",
+       "H_FAL"
+      ]
+     ],
+     [
+      "MRP list (single material)",
+      "MD05",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "MRP list (collective)",
+      "MD06",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "Display planned order",
+      "MD13",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "Display BOM level by level",
+      "CS11",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "Where-used list for a component",
+      "CS15",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "Work center load",
+      "CM01",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "H_FAL"
+      ]
      ]
     ],
     "work": [
@@ -23952,7 +24162,87 @@
     ],
     "cat": [
      "PP"
-    ]
+    ],
+    "build": {
+     "r": [
+      [
+       "R",
+       "Production order reports",
+       "Order header, items, components and confirmations sit in AFKO, AFPO, RESB and AFRU; costs are read from ACDOCA by order number.",
+       [
+        "Q_AFKO",
+        "Q_AFPO",
+        "Q_RESB",
+        "Q_AFRU",
+        "Q_AUFK"
+       ]
+      ],
+      [
+       "I",
+       "Planning with SAP IBP",
+       "Order-based planning in SAP IBP exchanges orders and master data with S/4HANA through real-time integration.",
+       [
+        "L_IBPRTI"
+       ]
+      ],
+      [
+       "C",
+       "Migration of BOMs, routings and work centers",
+       "New implementations load master data with the Migration Cockpit.",
+       [
+        "M_DMC"
+       ]
+      ]
+     ],
+     "abap": [
+      [
+       "Costs come from the universal journal",
+       "Order costs from goods movements, confirmations and settlement are ACDOCA lines with the order number; read them through I_JournalEntryItem.",
+       [
+        "Q_AFKO",
+        "Q_AFRU",
+        "Q_JEI"
+       ]
+      ],
+      [
+       "Master data tables are unchanged",
+       "BOM (STKO/STPO), work center (CRHD) and order tables (AFKO, AFPO, AFRU) keep their structure in S/4HANA, so existing reads keep working.",
+       [
+        "Q_STKO",
+        "Q_STPO",
+        "Q_CRHD",
+        "Q_AFKO",
+        "Q_AFPO",
+        "Q_AFRU"
+       ]
+      ],
+      [
+       "Clean core",
+       "Stay on released APIs and extension points; modifications and direct table writes carry the highest upgrade risk.",
+       [
+        "NCC"
+       ]
+      ]
+     ],
+     "btp": [
+      [
+       "Integration Suite",
+       "Connects plant systems and non-SAP applications through integration flows and APIs.",
+       [
+        "LIS",
+        "LBTP"
+       ]
+      ],
+      [
+       "SAP Build",
+       "Low-code apps and automation on released APIs, outside the core.",
+       [
+        "LBTP",
+        "NCC"
+       ]
+      ]
+     ]
+    }
    },
    "facts": [],
    "archive": [],
@@ -24262,6 +24552,28 @@
       ],
       [
        "LQM",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Display inspection lot",
+      "QA03",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "Display quality notification",
+      "QM03",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
        "H_FAL"
       ]
      ]
@@ -24712,7 +25024,62 @@
     ],
     "cat": [
      "QM"
-    ]
+    ],
+    "build": {
+     "r": [
+      [
+       "R",
+       "Inspection lot and usage decision reports",
+       "Lots are in QALS with status flags (for example usage decision made); decisions with code and valuation are in QAVE.",
+       [
+        "S_QALS",
+        "S_QAVE"
+       ]
+      ],
+      [
+       "C",
+       "Migration of quality master data",
+       "New implementations load master data with the Migration Cockpit.",
+       [
+        "M_DMC"
+       ]
+      ]
+     ],
+     "abap": [
+      [
+       "Read status from the lot",
+       "Check QALS status flags such as STAT35 (usage decision made) rather than inferring status from stock.",
+       [
+        "S_QALS"
+       ]
+      ],
+      [
+       "Clean core",
+       "Stay on released APIs and extension points; modifications and direct table writes carry the highest upgrade risk.",
+       [
+        "NCC"
+       ]
+      ]
+     ],
+     "btp": [
+      [
+       "Integration Suite",
+       "Connects plant systems and non-SAP applications through integration flows and APIs.",
+       [
+        "LIS",
+        "LBTP"
+       ]
+      ],
+      [
+       "SAP Build",
+       "Low-code apps and automation on released APIs, outside the core.",
+       [
+        "LBTP",
+        "NCC"
+       ]
+      ]
+     ]
+    }
    },
    "facts": [],
    "archive": [],
@@ -25177,6 +25544,85 @@
       ],
       [
        "X_PMMOD",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Display maintenance notification",
+      "IW23",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "Display notifications (list)",
+      "IW29",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "Display maintenance order",
+      "IW33",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "Display maintenance orders (list)",
+      "IW39",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "Confirmation list",
+      "IW47",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "Display maintenance plan",
+      "IP03",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "X_PMPLN",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Functional location structure",
+      "IH01",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "X_PMTAS",
        "H_FAL"
       ]
      ]
@@ -25748,7 +26194,65 @@
     "cat": [
      "PM",
      "EAM"
-    ]
+    ],
+    "build": {
+     "r": [
+      [
+       "R",
+       "Notification and order reports",
+       "Notifications are in QMEL; maintenance orders combine AUFK with the maintenance data in AFIH (object, notification, plan and call).",
+       [
+        "S_QMEL",
+        "S_AFIH",
+        "Q_AUFK"
+       ]
+      ],
+      [
+       "C",
+       "Migration of equipment and functional locations",
+       "New implementations load master data with the Migration Cockpit.",
+       [
+        "M_DMC"
+       ]
+      ]
+     ],
+     "abap": [
+      [
+       "Costs come from the universal journal",
+       "Order costs from goods movements, confirmations and settlement are ACDOCA lines with the order number; read them through I_JournalEntryItem.",
+       [
+        "Q_AFKO",
+        "Q_AFRU",
+        "Q_JEI"
+       ]
+      ],
+      [
+       "Clean core",
+       "Stay on released APIs and extension points; modifications and direct table writes carry the highest upgrade risk.",
+       [
+        "NCC"
+       ]
+      ]
+     ],
+     "btp": [
+      [
+       "Integration Suite",
+       "Connects plant systems and non-SAP applications through integration flows and APIs.",
+       [
+        "LIS",
+        "LBTP"
+       ]
+      ],
+      [
+       "SAP Build",
+       "Low-code apps and automation on released APIs, outside the core.",
+       [
+        "LBTP",
+        "NCC"
+       ]
+      ]
+     ]
+    }
    },
    "facts": [],
    "archive": [],
@@ -26354,7 +26858,48 @@
     ],
     "cat": [
      "SCM-EWM"
-    ]
+    ],
+    "build": {
+     "r": [
+      [
+       "R",
+       "Warehouse monitor",
+       "The warehouse management monitor (/SCWM/MON) is the standard place to report and act on warehouse documents and stock.",
+       [
+        "L_EWMGR",
+        "X_EWWAV",
+        "H_FAL"
+       ]
+      ]
+     ],
+     "abap": [
+      [
+       "Clean core",
+       "Stay on released APIs and extension points; modifications and direct table writes carry the highest upgrade risk.",
+       [
+        "NCC"
+       ]
+      ]
+     ],
+     "btp": [
+      [
+       "Integration Suite",
+       "Connects plant systems and non-SAP applications through integration flows and APIs.",
+       [
+        "LIS",
+        "LBTP"
+       ]
+      ],
+      [
+       "SAP Build",
+       "Low-code apps and automation on released APIs, outside the core.",
+       [
+        "LBTP",
+        "NCC"
+       ]
+      ]
+     ]
+    }
    },
    "facts": [],
    "archive": [],
@@ -49912,7 +50457,8 @@
    "ed": "MRP Live no longer creates static MRP lists, so this live list is the view to use. Fiori: Monitor Stock/Requirements List, Manage Material Coverage.",
    "s": [
     "LMRPL",
-    "L_MRPI"
+    "L_MRPI",
+    "S_PLAF"
    ],
    "v": [
     "S/4HANA (all)",
@@ -49927,7 +50473,20 @@
      "H_FAL"
     ],
     "by": []
-   }
+   },
+   "tb": [
+    [
+     "PLAF",
+     "Read: planned orders in the stock/requirements list.",
+     [
+      "PLNUM",
+      "MATNR",
+      "GSMNG",
+      "PEDTR",
+      "AUFFX"
+     ]
+    ]
+   ]
   },
   "MD01N": {
    "t": "MRP Live",
@@ -49954,7 +50513,9 @@
     "L_MRPI",
     "LMRPL",
     "X_MRPL1",
-    "UAPL"
+    "UAPL",
+    "S_PLAF",
+    "Q_EBAN"
    ],
    "v": [
     "S/4HANA (all)"
@@ -49967,7 +50528,33 @@
      "L_MRPI"
     ],
     "by": []
-   }
+   },
+   "tb": [
+    [
+     "PLAF",
+     "Planned orders for in-house production.",
+     [
+      "PLNUM",
+      "MATNR",
+      "PLWRK",
+      "GSMNG",
+      "PSTTR",
+      "PEDTR",
+      "BESKZ"
+     ]
+    ],
+    [
+     "EBAN",
+     "Purchase requisitions for external procurement.",
+     [
+      "BANFN",
+      "BNFPO",
+      "MATNR",
+      "MENGE",
+      "ESTKZ"
+     ]
+    ]
+   ]
   },
   "MF60": {
    "t": "Stage materials for production",
@@ -49985,10 +50572,24 @@
     ]
    ],
    "s": [
-    "BJ5"
+    "BJ5",
+    "Q_RESB"
    ],
    "v": [
     "S/4HANA Cloud Public (2608)"
+   ],
+   "tb": [
+    [
+     "RESB",
+     "Read: components to stage.",
+     [
+      "RSNUM",
+      "RSPOS",
+      "MATNR",
+      "BDMNG",
+      "LGORT"
+     ]
+    ]
    ]
   },
   "CO27": {
@@ -50017,7 +50618,8 @@
    "pre": "Order released.",
    "s": [
     "BJ5",
-    "X_GIPO"
+    "X_GIPO",
+    "Q_RESB"
    ],
    "v": [
     "S/4HANA Cloud Public (2608)"
@@ -50029,7 +50631,21 @@
     "s": [
      "LUJ"
     ]
-   }
+   },
+   "tb": [
+    [
+     "RESB",
+     "Read: components to pick.",
+     [
+      "RSNUM",
+      "RSPOS",
+      "MATNR",
+      "BDMNG",
+      "LGORT",
+      "AUFNR"
+     ]
+    ]
+   ]
   },
   "CO11N": {
    "t": "Confirm production order operation",
@@ -50059,7 +50675,9 @@
    "ed": "Fiori: Confirm Production Operation.",
    "s": [
     "BJ5",
-    "L_PORD"
+    "L_PORD",
+    "Q_AFRU",
+    "Q_ACDOCA"
    ],
    "v": [
     "S/4HANA Cloud Public (2608)"
@@ -50071,7 +50689,41 @@
     "s": [
      "LUJ"
     ]
-   }
+   },
+   "tb": [
+    [
+     "AFRU",
+     "The confirmation.",
+     [
+      "RUECK",
+      "RMZHL",
+      "AUFNR",
+      "VORNR",
+      "ARBPL",
+      "BUDAT",
+      "ISM01",
+      "ISE01"
+     ]
+    ],
+    [
+     "ACDOCA",
+     "Activity costs: order debited, work center cost center credited.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "KOKRS",
+      "RACCT",
+      "KSL",
+      "RCNTR",
+      "AUFNR",
+      "MSL",
+      "RUNIT"
+     ]
+    ]
+   ]
   },
   "CO03": {
    "t": "Display production order",
@@ -50088,10 +50740,63 @@
     ]
    ],
    "s": [
-    "BJ5"
+    "BJ5",
+    "Q_AUFK",
+    "Q_AFKO",
+    "Q_AFPO",
+    "Q_RESB"
    ],
    "v": [
     "S/4HANA Cloud Public (2608)"
+   ],
+   "tb": [
+    [
+     "AUFK",
+     "Read: order master record.",
+     [
+      "AUFNR",
+      "AUART",
+      "AUTYP",
+      "WERKS",
+      "PHAS0",
+      "PHAS1"
+     ]
+    ],
+    [
+     "AFKO",
+     "Read: order header: quantity, dates, routing and bom.",
+     [
+      "AUFNR",
+      "GAMNG",
+      "GSTRP",
+      "GLTRP",
+      "PLNNR",
+      "STLNR"
+     ]
+    ],
+    [
+     "AFPO",
+     "Read: order item: material and receiving storage location.",
+     [
+      "AUFNR",
+      "POSNR",
+      "MATNR",
+      "PSMNG",
+      "LGORT"
+     ]
+    ],
+    [
+     "RESB",
+     "Read: component reservations.",
+     [
+      "RSNUM",
+      "RSPOS",
+      "MATNR",
+      "BDMNG",
+      "BDTER",
+      "AUFNR"
+     ]
+    ]
    ]
   },
   "QP03": {
@@ -50109,10 +50814,23 @@
     ]
    ],
    "s": [
-    "1FM"
+    "1FM",
+    "S_PLKO"
    ],
    "v": [
     "S/4HANA Cloud Public (2608)"
+   ],
+   "tb": [
+    [
+     "PLKO",
+     "Read: inspection plan header.",
+     [
+      "PLNTY",
+      "PLNNR",
+      "PLNAL",
+      "KTEXT"
+     ]
+    ]
    ]
   },
   "CO99": {
@@ -50132,10 +50850,21 @@
    ],
    "pre": "Orders settled and with zero balance.",
    "s": [
-    "BF7"
+    "BF7",
+    "Q_AUFK"
    ],
    "v": [
     "S/4HANA Cloud Public (2608)"
+   ],
+   "tb": [
+    [
+     "AUFK",
+     "Closed phase set.",
+     [
+      "AUFNR",
+      "PHAS3"
+     ]
+    ]
    ]
   },
   "CJ30": {
@@ -54885,13 +55614,66 @@
    "s": [
     "X_POCONV",
     "X_POMD",
-    "H_FAL"
+    "H_FAL",
+    "Q_AUFK",
+    "Q_AFKO",
+    "Q_AFPO",
+    "Q_RESB"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
    ],
    "pre": "Material, BOM, routing and work centers exist.",
-   "ed": "Fiori: Manage Production Orders (F2336) for follow-up."
+   "ed": "Fiori: Manage Production Orders (F2336) for follow-up.",
+   "tb": [
+    [
+     "AUFK",
+     "Order master record.",
+     [
+      "AUFNR",
+      "AUART",
+      "AUTYP",
+      "WERKS",
+      "PHAS0",
+      "PHAS1"
+     ]
+    ],
+    [
+     "AFKO",
+     "Order header: quantity, dates, routing and BOM.",
+     [
+      "AUFNR",
+      "GAMNG",
+      "GSTRP",
+      "GLTRP",
+      "PLNNR",
+      "STLNR"
+     ]
+    ],
+    [
+     "AFPO",
+     "Order item: material and receiving storage location.",
+     [
+      "AUFNR",
+      "POSNR",
+      "MATNR",
+      "PSMNG",
+      "LGORT"
+     ]
+    ],
+    [
+     "RESB",
+     "Component reservations.",
+     [
+      "RSNUM",
+      "RSPOS",
+      "MATNR",
+      "BDMNG",
+      "BDTER",
+      "AUFNR"
+     ]
+    ]
+   ]
   },
   "CO02": {
    "t": "Change production order",
@@ -54911,10 +55693,33 @@
    "s": [
     "X_POATP",
     "X_PORL",
-    "H_FAL"
+    "H_FAL",
+    "Q_AUFK",
+    "Q_AFKO"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "AUFK",
+     "Status phase (for example released).",
+     [
+      "AUFNR",
+      "PHAS1",
+      "PHAS2"
+     ]
+    ],
+    [
+     "AFKO",
+     "Changed dates or quantity.",
+     [
+      "AUFNR",
+      "GAMNG",
+      "GSTRP",
+      "GLTRP"
+     ]
+    ]
    ]
   },
   "CO05N": {
@@ -54934,12 +55739,23 @@
    ],
    "s": [
     "X_PORL",
-    "H_FAL"
+    "H_FAL",
+    "Q_AUFK"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
    ],
-   "pre": "Availability check and capacity check done as your process requires."
+   "pre": "Availability check and capacity check done as your process requires.",
+   "tb": [
+    [
+     "AUFK",
+     "Released phase set for each order.",
+     [
+      "AUFNR",
+      "PHAS1"
+     ]
+    ]
+   ]
   },
   "COHV": {
    "t": "Mass processing: production orders",
@@ -54958,10 +55774,33 @@
    ],
    "s": [
     "X_POATP",
-    "H_FAL"
+    "H_FAL",
+    "Q_AUFK",
+    "Q_AFKO"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "AUFK",
+     "Read: orders selected for mass processing.",
+     [
+      "AUFNR",
+      "AUART",
+      "WERKS",
+      "PHAS1"
+     ]
+    ],
+    [
+     "AFKO",
+     "Read: dates and quantities.",
+     [
+      "AUFNR",
+      "GAMNG",
+      "GSTRP"
+     ]
+    ]
    ]
   },
   "CO24": {
@@ -54981,10 +55820,25 @@
    ],
    "s": [
     "X_POATP",
-    "H_FAL"
+    "H_FAL",
+    "Q_RESB"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "RESB",
+     "Read: components short against requirements.",
+     [
+      "RSNUM",
+      "RSPOS",
+      "MATNR",
+      "BDMNG",
+      "ENMNG",
+      "AUFNR"
+     ]
+    ]
    ]
   },
   "MD61": {
@@ -55028,10 +55882,39 @@
    ],
    "s": [
     "X_POMD",
-    "H_FAL"
+    "H_FAL",
+    "Q_STKO",
+    "Q_STPO"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "STKO",
+     "BOM header.",
+     [
+      "STLNR",
+      "STLAL",
+      "STLAN",
+      "BMENG",
+      "BMEIN",
+      "DATUV"
+     ]
+    ],
+    [
+     "STPO",
+     "BOM items.",
+     [
+      "STLNR",
+      "POSNR",
+      "POSTP",
+      "IDNRK",
+      "MENGE",
+      "MEINS",
+      "AUSCH"
+     ]
+    ]
    ]
   },
   "CS02": {
@@ -55051,10 +55934,34 @@
    ],
    "s": [
     "X_POMD",
-    "H_FAL"
+    "H_FAL",
+    "Q_STKO",
+    "Q_STPO"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "STKO",
+     "Changed header (with a change number).",
+     [
+      "STLNR",
+      "STLAL",
+      "AENNR"
+     ]
+    ],
+    [
+     "STPO",
+     "Changed items.",
+     [
+      "STLNR",
+      "POSNR",
+      "IDNRK",
+      "MENGE",
+      "AENNR"
+     ]
+    ]
    ]
   },
   "CS03": {
@@ -55074,10 +55981,34 @@
    ],
    "s": [
     "X_POMD",
-    "H_FAL"
+    "H_FAL",
+    "Q_STKO",
+    "Q_STPO"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "STKO",
+     "Read: header.",
+     [
+      "STLNR",
+      "STLAL",
+      "STLAN",
+      "BMENG"
+     ]
+    ],
+    [
+     "STPO",
+     "Read: items.",
+     [
+      "STLNR",
+      "POSNR",
+      "IDNRK",
+      "MENGE"
+     ]
+    ]
    ]
   },
   "CA01": {
@@ -55097,10 +56028,27 @@
    ],
    "s": [
     "X_POMD",
-    "H_FAL"
+    "H_FAL",
+    "S_PLKO"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "PLKO",
+     "Routing header (task list type for routings).",
+     [
+      "PLNTY",
+      "PLNNR",
+      "PLNAL",
+      "WERKS",
+      "VERWE",
+      "STATU",
+      "LOSVN",
+      "LOSBS"
+     ]
+    ]
    ]
   },
   "CA02": {
@@ -55120,10 +56068,23 @@
    ],
    "s": [
     "X_POMD",
-    "H_FAL"
+    "H_FAL",
+    "S_PLKO"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "PLKO",
+     "Changed routing header.",
+     [
+      "PLNTY",
+      "PLNNR",
+      "PLNAL",
+      "STATU"
+     ]
+    ]
    ]
   },
   "CA03": {
@@ -55143,10 +56104,24 @@
    ],
    "s": [
     "X_POMD",
-    "H_FAL"
+    "H_FAL",
+    "S_PLKO"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "PLKO",
+     "Read: routing header.",
+     [
+      "PLNTY",
+      "PLNNR",
+      "PLNAL",
+      "WERKS",
+      "KTEXT"
+     ]
+    ]
    ]
   },
   "CR01": {
@@ -55166,10 +56141,25 @@
    ],
    "s": [
     "X_POMD",
-    "H_FAL"
+    "H_FAL",
+    "Q_CRHD"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "CRHD",
+     "The new work center.",
+     [
+      "OBJID",
+      "ARBPL",
+      "WERKS",
+      "VERWE",
+      "STEUS",
+      "BEGDA"
+     ]
+    ]
    ]
   },
   "CR02": {
@@ -55189,10 +56179,23 @@
    ],
    "s": [
     "X_POMD",
-    "H_FAL"
+    "H_FAL",
+    "Q_CRHD"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "CRHD",
+     "Changed work center.",
+     [
+      "OBJID",
+      "ARBPL",
+      "WERKS",
+      "STEUS"
+     ]
+    ]
    ]
   },
   "CR03": {
@@ -55212,10 +56215,23 @@
    ],
    "s": [
     "X_POMD",
-    "H_FAL"
+    "H_FAL",
+    "Q_CRHD"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "CRHD",
+     "Read: work center.",
+     [
+      "OBJID",
+      "ARBPL",
+      "WERKS",
+      "KTEXT"
+     ]
+    ]
    ]
   },
   "C223": {
@@ -55327,10 +56343,25 @@
    ],
    "s": [
     "X_QMPLN",
-    "H_FAL"
+    "H_FAL",
+    "S_PLKO"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "PLKO",
+     "Inspection plan header (task list type for inspection plans).",
+     [
+      "PLNTY",
+      "PLNNR",
+      "PLNAL",
+      "WERKS",
+      "VERWE",
+      "STATU"
+     ]
+    ]
    ]
   },
   "QP02": {
@@ -55350,10 +56381,23 @@
    ],
    "s": [
     "X_QMPLN",
-    "H_FAL"
+    "H_FAL",
+    "S_PLKO"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "PLKO",
+     "Changed inspection plan header.",
+     [
+      "PLNTY",
+      "PLNNR",
+      "PLNAL",
+      "STATU"
+     ]
+    ]
    ]
   },
   "QA32": {
@@ -55373,10 +56417,25 @@
    ],
    "s": [
     "X_QM4",
-    "H_FAL"
+    "H_FAL",
+    "S_QALS"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "QALS",
+     "Read: inspection lots and status.",
+     [
+      "PRUEFLOS",
+      "WERK",
+      "ART",
+      "HERKUNFT",
+      "MATNR",
+      "STAT35"
+     ]
+    ]
    ]
   },
   "QE51N": {
@@ -55396,12 +56455,24 @@
    ],
    "s": [
     "X_QM4",
-    "H_FAL"
+    "H_FAL",
+    "S_QALS"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
    ],
-   "undo": "Results cannot be changed after the usage decision."
+   "undo": "Results cannot be changed after the usage decision.",
+   "tb": [
+    [
+     "QALS",
+     "Read: lots whose results are recorded.",
+     [
+      "PRUEFLOS",
+      "ART",
+      "MATNR"
+     ]
+    ]
+   ]
   },
   "QA11": {
    "t": "Record usage decision",
@@ -55425,13 +56496,38 @@
    "s": [
     "X_QM4",
     "X_QM5",
-    "H_FAL"
+    "H_FAL",
+    "S_QAVE",
+    "S_QALS"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
    ],
    "undo": "Revoke in the Manage Usage Decisions app; follow-up actions already run are not undone.",
-   "ed": "Fiori: Manage Usage Decisions (F2345)."
+   "ed": "Fiori: Manage Usage Decisions (F2345).",
+   "tb": [
+    [
+     "QAVE",
+     "The usage decision.",
+     [
+      "PRUEFLOS",
+      "VCODEGRP",
+      "VCODE",
+      "VBEWERTUNG",
+      "VNAME",
+      "VDATUM"
+     ]
+    ],
+    [
+     "QALS",
+     "Lot status: decision made, stock postings done.",
+     [
+      "PRUEFLOS",
+      "STAT35",
+      "STAT34"
+     ]
+    ]
+   ]
   },
   "QM01": {
    "t": "Create quality notification",
@@ -55450,10 +56546,25 @@
    ],
    "s": [
     "LQM",
-    "H_FAL"
+    "H_FAL",
+    "S_QMEL"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "QMEL",
+     "The quality notification.",
+     [
+      "QMNUM",
+      "QMART",
+      "QMTXT",
+      "PRIOK",
+      "QMDAT",
+      "MATNR"
+     ]
+    ]
    ]
   },
   "IW21": {
@@ -55473,10 +56584,24 @@
    ],
    "s": [
     "X_PMMOD",
-    "H_FAL"
+    "H_FAL",
+    "S_QMEL"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "QMEL",
+     "The maintenance notification header.",
+     [
+      "QMNUM",
+      "QMART",
+      "QMTXT",
+      "PRIOK",
+      "QMDAT"
+     ]
+    ]
    ]
   },
   "IW22": {
@@ -55497,12 +56622,24 @@
    "s": [
     "X_PMMOD",
     "X_PMCMP",
-    "H_FAL"
+    "H_FAL",
+    "S_QMEL"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
    ],
-   "pre": "Completion needs all tasks closed (no OSTS)."
+   "pre": "Completion needs all tasks closed (no OSTS).",
+   "tb": [
+    [
+     "QMEL",
+     "Changed notification.",
+     [
+      "QMNUM",
+      "QMTXT",
+      "PRIOK"
+     ]
+    ]
+   ]
   },
   "IW31": {
    "t": "Create maintenance order",
@@ -55521,12 +56658,39 @@
    ],
    "s": [
     "X_PMMOD",
-    "H_FAL"
+    "H_FAL",
+    "Q_AUFK",
+    "S_AFIH"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
    ],
-   "ed": "Fiori (Cloud Private): Manage Maintenance Notifications and Orders (F4604)."
+   "ed": "Fiori (Cloud Private): Manage Maintenance Notifications and Orders (F4604).",
+   "tb": [
+    [
+     "AUFK",
+     "Order master record.",
+     [
+      "AUFNR",
+      "AUART",
+      "AUTYP",
+      "KOSTL",
+      "PHAS1"
+     ]
+    ],
+    [
+     "AFIH",
+     "Maintenance data of the order.",
+     [
+      "AUFNR",
+      "EQUNR",
+      "ILOAN",
+      "QMNUM",
+      "PRIOK",
+      "IWERK"
+     ]
+    ]
+   ]
   },
   "IW32": {
    "t": "Change maintenance order",
@@ -55550,12 +56714,34 @@
    "s": [
     "X_PMMOD",
     "X_PMCMP",
-    "H_FAL"
+    "H_FAL",
+    "Q_AUFK",
+    "S_AFIH"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
    ],
-   "undo": "Reverse TECO to restore the previous status; reservations and capacities are rebuilt."
+   "undo": "Reverse TECO to restore the previous status; reservations and capacities are rebuilt.",
+   "tb": [
+    [
+     "AUFK",
+     "Changed order (for example released).",
+     [
+      "AUFNR",
+      "PHAS1",
+      "PHAS2"
+     ]
+    ],
+    [
+     "AFIH",
+     "Changed maintenance data.",
+     [
+      "AUFNR",
+      "PRIOK",
+      "INGPR"
+     ]
+    ]
+   ]
   },
   "IW38": {
    "t": "Change maintenance orders (list)",
@@ -55575,10 +56761,23 @@
    "s": [
     "X_PMCNF",
     "X_PMCMP",
-    "H_FAL"
+    "H_FAL",
+    "S_AFIH"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "AFIH",
+     "Read: maintenance orders listed.",
+     [
+      "AUFNR",
+      "EQUNR",
+      "PRIOK",
+      "IWERK"
+     ]
+    ]
    ]
   },
   "IW41": {
@@ -55602,12 +56801,48 @@
    ],
    "s": [
     "X_PMCNF",
-    "H_FAL"
+    "H_FAL",
+    "Q_AFRU",
+    "Q_ACDOCA"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
    ],
-   "undo": "Confirmations can be reversed."
+   "undo": "Confirmations can be reversed.",
+   "tb": [
+    [
+     "AFRU",
+     "The confirmation.",
+     [
+      "RUECK",
+      "RMZHL",
+      "AUFNR",
+      "VORNR",
+      "ARBPL",
+      "BUDAT",
+      "ISM01",
+      "ISE01"
+     ]
+    ],
+    [
+     "ACDOCA",
+     "Activity costs: order debited, work center cost center credited.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "KOKRS",
+      "RACCT",
+      "KSL",
+      "RCNTR",
+      "AUFNR",
+      "MSL",
+      "RUNIT"
+     ]
+    ]
+   ]
   },
   "IW42": {
    "t": "Overall completion confirmation",
@@ -55630,10 +56865,46 @@
    ],
    "s": [
     "X_PMCNF",
-    "H_FAL"
+    "H_FAL",
+    "Q_AFRU",
+    "Q_ACDOCA"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "AFRU",
+     "The confirmation.",
+     [
+      "RUECK",
+      "RMZHL",
+      "AUFNR",
+      "VORNR",
+      "ARBPL",
+      "BUDAT",
+      "ISM01",
+      "ISE01"
+     ]
+    ],
+    [
+     "ACDOCA",
+     "Activity costs: order debited, work center cost center credited.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "KOKRS",
+      "RACCT",
+      "KSL",
+      "RCNTR",
+      "AUFNR",
+      "MSL",
+      "RUNIT"
+     ]
+    ]
    ]
   },
   "IW44": {
@@ -55653,10 +56924,46 @@
    ],
    "s": [
     "X_PMCNF",
-    "H_FAL"
+    "H_FAL",
+    "Q_AFRU",
+    "Q_ACDOCA"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "AFRU",
+     "The confirmation.",
+     [
+      "RUECK",
+      "RMZHL",
+      "AUFNR",
+      "VORNR",
+      "ARBPL",
+      "BUDAT",
+      "ISM01",
+      "ISE01"
+     ]
+    ],
+    [
+     "ACDOCA",
+     "Activity costs: order debited, work center cost center credited.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "KOKRS",
+      "RACCT",
+      "KSL",
+      "RCNTR",
+      "AUFNR",
+      "MSL",
+      "RUNIT"
+     ]
+    ]
    ]
   },
   "IE01": {
@@ -55676,10 +56983,25 @@
    ],
    "s": [
     "X_PMEQ",
-    "H_FAL"
+    "H_FAL",
+    "S_EQUI"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "EQUI",
+     "The new equipment.",
+     [
+      "EQUNR",
+      "EQTYP",
+      "EQART",
+      "HERST",
+      "SERGE",
+      "ANSDT"
+     ]
+    ]
    ]
   },
   "IE02": {
@@ -55699,10 +57021,23 @@
    ],
    "s": [
     "X_PMEQ",
-    "H_FAL"
+    "H_FAL",
+    "S_EQUI"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "EQUI",
+     "Changed equipment.",
+     [
+      "EQUNR",
+      "EQART",
+      "HERST",
+      "SERGE"
+     ]
+    ]
    ]
   },
   "IE03": {
@@ -55722,10 +57057,22 @@
    ],
    "s": [
     "X_PMEQ",
-    "H_FAL"
+    "H_FAL",
+    "S_EQUI"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "EQUI",
+     "Read: equipment.",
+     [
+      "EQUNR",
+      "EQTYP",
+      "EQART"
+     ]
+    ]
    ]
   },
   "IL01": {
@@ -55746,10 +57093,23 @@
    "s": [
     "X_PMTAS",
     "X_PMEQ",
-    "H_FAL"
+    "H_FAL",
+    "S_IFLOT"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "IFLOT",
+     "The new functional location.",
+     [
+      "TPLNR",
+      "FLTYP",
+      "TPLMA",
+      "IWERK"
+     ]
+    ]
    ]
   },
   "IL02": {
@@ -55770,10 +57130,21 @@
    "s": [
     "X_PMTAS",
     "X_PMEQ",
-    "H_FAL"
+    "H_FAL",
+    "S_IFLOT"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "IFLOT",
+     "Changed functional location.",
+     [
+      "TPLNR",
+      "TPLMA"
+     ]
+    ]
    ]
   },
   "IL03": {
@@ -55794,10 +57165,22 @@
    "s": [
     "X_PMTAS",
     "X_PMEQ",
-    "H_FAL"
+    "H_FAL",
+    "S_IFLOT"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "IFLOT",
+     "Read: functional location.",
+     [
+      "TPLNR",
+      "FLTYP",
+      "TPLMA"
+     ]
+    ]
    ]
   },
   "IQ01": {
@@ -55886,10 +57269,27 @@
    ],
    "s": [
     "X_PMPLN",
-    "H_FAL"
+    "H_FAL",
+    "S_MPLA"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "MPLA",
+     "The maintenance plan.",
+     [
+      "WARPL",
+      "MPTYP",
+      "STRAT",
+      "WPTXT",
+      "ABRHO",
+      "HORIZ",
+      "CALL_CONFIRM",
+      "STADT"
+     ]
+    ]
    ]
   },
   "IP10": {
@@ -55909,10 +57309,33 @@
    ],
    "s": [
     "X_PMSCH",
-    "H_FAL"
+    "H_FAL",
+    "S_MPLA",
+    "S_AFIH"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "MPLA",
+     "Read: plan scheduling settings.",
+     [
+      "WARPL",
+      "STRAT",
+      "HORIZ",
+      "STADT"
+     ]
+    ],
+    [
+     "AFIH",
+     "Orders created by calls point back to the plan and call number.",
+     [
+      "AUFNR",
+      "WARPL",
+      "ABNUM"
+     ]
+    ]
    ]
   },
   "IP11": {
@@ -59137,6 +60560,754 @@
       "PRCTR",
       "AWTYP",
       "AWREF"
+     ]
+    ]
+   ]
+  },
+  "CO40": {
+   "t": "Convert planned order to production order",
+   "what": "Converts one planned order into a production order; the planned order is deleted.",
+   "how": [
+    "Enter the planned order.",
+    "Check order type and dates.",
+    "Save the production order."
+   ],
+   "why": "Moves from planning to execution.",
+   "changes": [
+    [
+     "Status",
+     "Production order created; planned order removed; nothing posts."
+    ]
+   ],
+   "s": [
+    "X_POCONV",
+    "H_FAL",
+    "S_PLAF",
+    "Q_AUFK",
+    "Q_AFKO",
+    "Q_AFPO",
+    "Q_RESB"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "PLAF",
+     "The planned order is replaced.",
+     [
+      "PLNUM",
+      "MATNR",
+      "GSMNG"
+     ]
+    ],
+    [
+     "AUFK",
+     "Order master record.",
+     [
+      "AUFNR",
+      "AUART",
+      "AUTYP",
+      "WERKS",
+      "PHAS0",
+      "PHAS1"
+     ]
+    ],
+    [
+     "AFKO",
+     "Order header: quantity, dates, routing and BOM.",
+     [
+      "AUFNR",
+      "GAMNG",
+      "GSTRP",
+      "GLTRP",
+      "PLNNR",
+      "STLNR"
+     ]
+    ],
+    [
+     "AFPO",
+     "Order item: material and receiving storage location.",
+     [
+      "AUFNR",
+      "POSNR",
+      "MATNR",
+      "PSMNG",
+      "LGORT"
+     ]
+    ],
+    [
+     "RESB",
+     "Component reservations.",
+     [
+      "RSNUM",
+      "RSPOS",
+      "MATNR",
+      "BDMNG",
+      "BDTER",
+      "AUFNR"
+     ]
+    ]
+   ]
+  },
+  "CO41": {
+   "t": "Convert planned orders (collective)",
+   "what": "Converts many planned orders into production orders at once.",
+   "how": [
+    "Select planned orders by plant, MRP controller or dates.",
+    "Check the list.",
+    "Convert."
+   ],
+   "why": "Converts a whole planning horizon in one go.",
+   "changes": [
+    [
+     "Status",
+     "Production orders created; nothing posts."
+    ]
+   ],
+   "s": [
+    "X_POCONV",
+    "H_FAL",
+    "S_PLAF",
+    "Q_AUFK",
+    "Q_AFKO",
+    "Q_AFPO",
+    "Q_RESB"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "PLAF",
+     "Planned orders replaced.",
+     [
+      "PLNUM",
+      "MATNR",
+      "GSMNG"
+     ]
+    ],
+    [
+     "AUFK",
+     "Order master record.",
+     [
+      "AUFNR",
+      "AUART",
+      "AUTYP",
+      "WERKS",
+      "PHAS0",
+      "PHAS1"
+     ]
+    ],
+    [
+     "AFKO",
+     "Order header: quantity, dates, routing and BOM.",
+     [
+      "AUFNR",
+      "GAMNG",
+      "GSTRP",
+      "GLTRP",
+      "PLNNR",
+      "STLNR"
+     ]
+    ],
+    [
+     "AFPO",
+     "Order item: material and receiving storage location.",
+     [
+      "AUFNR",
+      "POSNR",
+      "MATNR",
+      "PSMNG",
+      "LGORT"
+     ]
+    ],
+    [
+     "RESB",
+     "Component reservations.",
+     [
+      "RSNUM",
+      "RSPOS",
+      "MATNR",
+      "BDMNG",
+      "BDTER",
+      "AUFNR"
+     ]
+    ]
+   ]
+  },
+  "CO13": {
+   "t": "Cancel production order confirmation",
+   "what": "Cancels a confirmation of a production order operation.",
+   "how": [
+    "Enter the confirmation or order and operation.",
+    "Check the confirmation.",
+    "Save the cancellation."
+   ],
+   "why": "Corrects a wrong confirmation.",
+   "changes": [
+    [
+     "Status",
+     "The confirmation is flagged as cancelled (AFRU-STOKZ)."
+    ]
+   ],
+   "s": [
+    "Q_AFRU",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "AFRU",
+     "Confirmation flagged as cancelled.",
+     [
+      "RUECK",
+      "RMZHL",
+      "AUFNR",
+      "STOKZ"
+     ]
+    ]
+   ]
+  },
+  "MD05": {
+   "t": "MRP list (single material)",
+   "what": "Shows the result of the last MRP run for one material.",
+   "how": [
+    "Enter material and plant.",
+    "Read requirements and receipts.",
+    "Check exception messages."
+   ],
+   "why": "Static snapshot of planning.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "H_FAL",
+    "S_PLAF"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "PLAF",
+     "Read: planned orders from the last MRP run.",
+     [
+      "PLNUM",
+      "MATNR",
+      "GSMNG",
+      "PEDTR"
+     ]
+    ]
+   ]
+  },
+  "MD06": {
+   "t": "MRP list (collective)",
+   "what": "Shows MRP lists for many materials, for example by MRP controller.",
+   "how": [
+    "Enter plant and MRP controller.",
+    "Sort by exception.",
+    "Open a material."
+   ],
+   "why": "Work list for planners.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "H_FAL",
+    "S_PLAF"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "PLAF",
+     "Read: planned orders for many materials.",
+     [
+      "PLNUM",
+      "MATNR",
+      "DISPO",
+      "GSMNG"
+     ]
+    ]
+   ]
+  },
+  "MD13": {
+   "t": "Display planned order",
+   "what": "Shows a planned order: material, quantity, dates and firming.",
+   "how": [
+    "Enter the planned order.",
+    "Read quantities and dates.",
+    "Check components."
+   ],
+   "why": "Check a proposal before conversion.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "H_FAL",
+    "S_PLAF"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "PLAF",
+     "Read: the planned order.",
+     [
+      "PLNUM",
+      "MATNR",
+      "PLWRK",
+      "GSMNG",
+      "PSTTR",
+      "PEDTR",
+      "AUFFX"
+     ]
+    ]
+   ]
+  },
+  "CS11": {
+   "t": "Display BOM level by level",
+   "what": "Explodes a bill of material one level at a time.",
+   "how": [
+    "Enter material, plant and usage.",
+    "Run.",
+    "Read each level."
+   ],
+   "why": "Understand a product structure.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "H_FAL",
+    "Q_STPO"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "STPO",
+     "Read: items level by level.",
+     [
+      "STLNR",
+      "POSNR",
+      "IDNRK",
+      "MENGE"
+     ]
+    ]
+   ]
+  },
+  "CS15": {
+   "t": "Where-used list for a component",
+   "what": "Finds the bills of material that use a component.",
+   "how": [
+    "Enter the component.",
+    "Choose direct or multi-level.",
+    "Run."
+   ],
+   "why": "Impact of changing a component.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "H_FAL",
+    "Q_STPO"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "STPO",
+     "Read: BOMs that use the component.",
+     [
+      "STLNR",
+      "IDNRK",
+      "MENGE"
+     ]
+    ]
+   ]
+  },
+  "CM01": {
+   "t": "Work center load",
+   "what": "Shows capacity requirements against available capacity per work center.",
+   "how": [
+    "Enter work center and plant.",
+    "Read load per period.",
+    "Find overloads."
+   ],
+   "why": "Spot bottlenecks.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "H_FAL",
+    "Q_CRHD"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "CRHD",
+     "Read: work centers whose load is shown.",
+     [
+      "OBJID",
+      "ARBPL",
+      "WERKS"
+     ]
+    ]
+   ]
+  },
+  "QA03": {
+   "t": "Display inspection lot",
+   "what": "Shows an inspection lot: origin, material, quantity and status.",
+   "how": [
+    "Enter the lot.",
+    "Read data and status.",
+    "Check the usage decision."
+   ],
+   "why": "Trace a quality check.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "H_FAL",
+    "S_QALS"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "QALS",
+     "Read: the inspection lot.",
+     [
+      "PRUEFLOS",
+      "ART",
+      "HERKUNFT",
+      "MATNR",
+      "CHARG"
+     ]
+    ]
+   ]
+  },
+  "QM03": {
+   "t": "Display quality notification",
+   "what": "Shows a quality notification with its items and tasks.",
+   "how": [
+    "Enter the notification.",
+    "Read defects and tasks.",
+    "Check status."
+   ],
+   "why": "Follow a complaint or defect.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "H_FAL",
+    "S_QMEL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "QMEL",
+     "Read: the notification.",
+     [
+      "QMNUM",
+      "QMART",
+      "QMTXT",
+      "PRIOK"
+     ]
+    ]
+   ]
+  },
+  "IW23": {
+   "t": "Display maintenance notification",
+   "what": "Shows a maintenance notification.",
+   "how": [
+    "Enter the notification.",
+    "Read object, damage and priority.",
+    "Check the linked order."
+   ],
+   "why": "Follow a reported problem.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "H_FAL",
+    "S_QMEL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "QMEL",
+     "Read: notification.",
+     [
+      "QMNUM",
+      "QMART",
+      "QMTXT"
+     ]
+    ]
+   ]
+  },
+  "IW29": {
+   "t": "Display notifications (list)",
+   "what": "Lists maintenance notifications by status, object or date.",
+   "how": [
+    "Enter selection criteria.",
+    "Run the list.",
+    "Open a notification."
+   ],
+   "why": "Work list for planners.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "H_FAL",
+    "S_QMEL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "QMEL",
+     "Read: notifications listed.",
+     [
+      "QMNUM",
+      "QMART",
+      "PRIOK",
+      "QMDAT"
+     ]
+    ]
+   ]
+  },
+  "IW33": {
+   "t": "Display maintenance order",
+   "what": "Shows a maintenance order: operations, components and costs.",
+   "how": [
+    "Enter the order.",
+    "Read operations and components.",
+    "Check costs and status."
+   ],
+   "why": "Follow repair work.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "H_FAL",
+    "Q_AUFK",
+    "S_AFIH"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "AUFK",
+     "Read: order master record.",
+     [
+      "AUFNR",
+      "AUART",
+      "AUTYP",
+      "KOSTL",
+      "PHAS1"
+     ]
+    ],
+    [
+     "AFIH",
+     "Read: maintenance data of the order.",
+     [
+      "AUFNR",
+      "EQUNR",
+      "ILOAN",
+      "QMNUM",
+      "PRIOK",
+      "IWERK"
+     ]
+    ]
+   ]
+  },
+  "IW39": {
+   "t": "Display maintenance orders (list)",
+   "what": "Lists maintenance orders.",
+   "how": [
+    "Enter selection criteria.",
+    "Run the list.",
+    "Open an order."
+   ],
+   "why": "Track open work.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "H_FAL",
+    "S_AFIH"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "AFIH",
+     "Read: maintenance orders listed.",
+     [
+      "AUFNR",
+      "EQUNR",
+      "PRIOK",
+      "IWERK"
+     ]
+    ]
+   ]
+  },
+  "IW47": {
+   "t": "Confirmation list",
+   "what": "Lists confirmations entered for maintenance orders.",
+   "how": [
+    "Enter order or work center.",
+    "Run.",
+    "Check hours."
+   ],
+   "why": "Review recorded work.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "H_FAL",
+    "Q_AFRU"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "AFRU",
+     "Read: confirmations listed.",
+     [
+      "RUECK",
+      "AUFNR",
+      "VORNR",
+      "BUDAT",
+      "ISM01"
+     ]
+    ]
+   ]
+  },
+  "IP03": {
+   "t": "Display maintenance plan",
+   "what": "Shows a maintenance plan with its items and scheduling data.",
+   "how": [
+    "Enter the plan.",
+    "Read cycles and items.",
+    "Check scheduled calls."
+   ],
+   "why": "See what preventive work is planned.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "X_PMPLN",
+    "H_FAL",
+    "S_MPLA"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "MPLA",
+     "Read: maintenance plan.",
+     [
+      "WARPL",
+      "MPTYP",
+      "STRAT",
+      "WPTXT"
+     ]
+    ]
+   ]
+  },
+  "IH01": {
+   "t": "Functional location structure",
+   "what": "Shows a technical structure: functional locations and installed equipment.",
+   "how": [
+    "Enter the top functional location.",
+    "Expand the tree.",
+    "Open an object."
+   ],
+   "why": "Navigate the plant.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "X_PMTAS",
+    "H_FAL",
+    "S_IFLOT"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "IFLOT",
+     "Read: the location structure.",
+     [
+      "TPLNR",
+      "TPLMA"
      ]
     ]
    ]
@@ -68371,30 +70542,174 @@
     {
      "t": "Enter planned independent requirements",
      "node": "pp",
-     "what": "Maintain PIRs: 120."
+     "what": "Maintain PIRs: 120.",
+     "nje": "Planned independent requirements are planning figures; nothing posts."
     },
     {
      "t": "Run MRP Live",
      "tc": "MD01N",
      "node": "pp",
-     "what": "Net requirement 90 for the bike; BOM explosion gives 90 frames."
+     "what": "Net requirement 90 for the bike; BOM explosion gives 90 frames.",
+     "nje": "MRP creates proposals (planned orders, requisitions); nothing posts.",
+     "tb": [
+      [
+       "PLAF",
+       [
+        "PLNUM",
+        "MATNR",
+        "PLWRK",
+        "GSMNG",
+        "PSTTR",
+        "PEDTR",
+        "BESKZ"
+       ],
+       "Planned orders for in-house production."
+      ],
+      [
+       "EBAN",
+       [
+        "BANFN",
+        "BNFPO",
+        "MATNR",
+        "MENGE",
+        "ESTKZ"
+       ],
+       "Purchase requisitions for external procurement."
+      ]
+     ]
     },
     {
      "t": "Check the result",
      "tc": "MD04",
      "node": "pp",
-     "what": "Planned order for 90 bikes; purchase requisition for 90 frames (no planned orders for bought materials)."
+     "what": "Planned order for 90 bikes; purchase requisition for 90 frames (no planned orders for bought materials).",
+     "nje": "A planning list; nothing posts.",
+     "tb": [
+      [
+       "PLAF",
+       [
+        "PLNUM",
+        "MATNR",
+        "GSMNG",
+        "PEDTR",
+        "AUFFX"
+       ],
+       "Read: planned orders in the stock/requirements list."
+      ]
+     ]
     },
     {
      "t": "Convert the planned order",
      "node": "pp",
-     "what": "Becomes a production order."
+     "what": "Becomes a production order.",
+     "nje": "Converting creates a production order; nothing posts.",
+     "tb": [
+      [
+       "PLAF",
+       [
+        "PLNUM",
+        "MATNR",
+        "GSMNG"
+       ],
+       "The planned order is replaced."
+      ],
+      [
+       "AUFK",
+       [
+        "AUFNR",
+        "AUART",
+        "AUTYP",
+        "WERKS",
+        "PHAS0",
+        "PHAS1"
+       ],
+       "Order master record."
+      ],
+      [
+       "AFKO",
+       [
+        "AUFNR",
+        "GAMNG",
+        "GSTRP",
+        "GLTRP",
+        "PLNNR",
+        "STLNR"
+       ],
+       "Order header: quantity, dates, routing and BOM."
+      ],
+      [
+       "AFPO",
+       [
+        "AUFNR",
+        "POSNR",
+        "MATNR",
+        "PSMNG",
+        "LGORT"
+       ],
+       "Order item: material and receiving storage location."
+      ],
+      [
+       "RESB",
+       [
+        "RSNUM",
+        "RSPOS",
+        "MATNR",
+        "BDMNG",
+        "BDTER",
+        "AUFNR"
+       ],
+       "Component reservations."
+      ]
+     ]
     },
     {
      "t": "Convert the requisition",
      "tc": "ME59N",
      "node": "mm",
-     "what": "Becomes a purchase order."
+     "what": "Becomes a purchase order.",
+     "nje": "A purchase order posts nothing.",
+     "tb": [
+      [
+       "EBAN",
+       [
+        "BANFN",
+        "BNFPO",
+        "MATNR",
+        "MENGE",
+        "WERKS",
+        "EINDT",
+        "EKGRP",
+        "LIFNR",
+        "EBELN",
+        "EBELP"
+       ],
+       "Read: released requisitions; the PO number is written back."
+      ],
+      [
+       "EKKO",
+       [
+        "EBELN",
+        "BUKRS",
+        "BSART",
+        "BEDAT",
+        "EKORG",
+        "EKGRP"
+       ],
+       "PO headers created."
+      ],
+      [
+       "EKPO",
+       [
+        "EBELN",
+        "EBELP",
+        "MATNR",
+        "MATKL",
+        "KNTTP",
+        "EINDT"
+       ],
+       "PO items created."
+      ]
+     ]
     }
    ],
    "je": [],
@@ -68464,7 +70779,15 @@
    "s": [
     "L_MRPI",
     "LMRPL",
-    "BJ5"
+    "BJ5",
+    "Q_AFKO",
+    "Q_AFPO",
+    "Q_AUFK",
+    "Q_EBAN",
+    "Q_EKKO",
+    "Q_EKPO",
+    "S_PLAF",
+    "Q_RESB"
    ],
    "v": [
     "S/4HANA (all)",
@@ -68487,17 +70810,100 @@
      "tc": "MIGO",
      "node": "mm",
      "what": "Stock in quality inspection; inspection lot created automatically.",
-     "je": 0
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry (valuated movements only)."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KTOSL",
+        "MATNR",
+        "WERKS",
+        "MSL",
+        "RUNIT",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Journal entry of the goods movement; the material document itself is stored in MATDOC."
+      ],
+      [
+       "QALS",
+       [
+        "PRUEFLOS",
+        "ART",
+        "HERKUNFT",
+        "MATNR",
+        "CHARG"
+       ],
+       "Inspection lot created for the receipt."
+      ]
+     ]
     },
     {
      "t": "Inspect and record results",
      "node": "qm",
-     "what": "Record Inspection Results; inspection plan from QP03."
+     "what": "Record Inspection Results; inspection plan from QP03.",
+     "nje": "Results are recorded on the lot; nothing posts.",
+     "tb": [
+      [
+       "QALS",
+       [
+        "PRUEFLOS",
+        "ART",
+        "MATNR"
+       ],
+       "Read: the lot."
+      ]
+     ]
     },
     {
      "t": "Usage decision",
      "node": "qm",
-     "what": "Accept: stock to unrestricted. Reject: blocked, returned or scrapped."
+     "what": "Accept: stock to unrestricted. Reject: blocked, returned or scrapped.",
+     "nje": "Moving stock out of quality inspection changes the stock type, not the value; no journal entry.",
+     "tb": [
+      [
+       "QAVE",
+       [
+        "PRUEFLOS",
+        "VCODEGRP",
+        "VCODE",
+        "VBEWERTUNG",
+        "VNAME",
+        "VDATUM"
+       ],
+       "The usage decision."
+      ],
+      [
+       "QALS",
+       [
+        "PRUEFLOS",
+        "STAT35",
+        "STAT34"
+       ],
+       "Lot status: decision made, stock postings done."
+      ]
+     ]
     }
    ],
    "je": [
@@ -68617,7 +71023,11 @@
     "X_QM4",
     "X_QM5",
     "1FM",
-    "X_UGI"
+    "X_UGI",
+    "Q_ACDOCA",
+    "Q_BKPF",
+    "S_QALS",
+    "S_QAVE"
    ],
    "v": [
     "S/4HANA (all)",
@@ -68639,36 +71049,179 @@
     {
      "t": "Report the malfunction",
      "node": "pm",
-     "what": "Request Maintenance / notification."
+     "what": "Request Maintenance / notification.",
+     "nje": "A notification posts nothing.",
+     "tb": [
+      [
+       "QMEL",
+       [
+        "QMNUM",
+        "QMART",
+        "QMTXT",
+        "PRIOK",
+        "QMDAT"
+       ],
+       "The maintenance notification header."
+      ]
+     ]
     },
     {
      "t": "Create and release the order",
      "node": "pm",
-     "what": "Planner turns it into a maintenance order."
+     "what": "Planner turns it into a maintenance order.",
+     "nje": "Creating and releasing the order posts nothing.",
+     "tb": [
+      [
+       "AUFK",
+       [
+        "AUFNR",
+        "AUART",
+        "AUTYP",
+        "KOSTL",
+        "PHAS1"
+       ],
+       "Order master record."
+      ],
+      [
+       "AFIH",
+       [
+        "AUFNR",
+        "EQUNR",
+        "ILOAN",
+        "QMNUM",
+        "PRIOK",
+        "IWERK"
+       ],
+       "Maintenance data of the order."
+      ]
+     ]
     },
     {
      "t": "Issue the spare part to the order",
      "node": "pm",
      "what": "Seal from stock.",
-     "je": 0
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Goods issue journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KTOSL",
+        "MATNR",
+        "WERKS",
+        "MSL",
+        "RUNIT",
+        "AUFNR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Component consumption on the order, stock credited."
+      ],
+      [
+       "RESB",
+       [
+        "RSNUM",
+        "RSPOS",
+        "MATNR",
+        "ENMNG",
+        "KZEAR"
+       ],
+       "Withdrawn quantity updated."
+      ]
+     ]
     },
     {
      "t": "Confirm time",
      "node": "pm",
      "what": "Perform Maintenance Jobs: 6 hours.",
-     "je": 1
+     "je": 1,
+     "tb": [
+      [
+       "AFRU",
+       [
+        "RUECK",
+        "RMZHL",
+        "AUFNR",
+        "VORNR",
+        "ARBPL",
+        "BUDAT",
+        "ISM01",
+        "ISE01"
+       ],
+       "The confirmation."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "KOKRS",
+        "RACCT",
+        "KSL",
+        "RCNTR",
+        "AUFNR",
+        "MSL",
+        "RUNIT"
+       ],
+       "Activity costs: order debited, work center cost center credited."
+      ]
+     ]
     },
     {
      "t": "Technically complete",
      "node": "pm",
-     "what": "TECO: no cost flow; order stays open for late invoices."
+     "what": "TECO: no cost flow; order stays open for late invoices.",
+     "nje": "Technical completion changes the status only.",
+     "tb": [
+      [
+       "AUFK",
+       [
+        "AUFNR",
+        "PHAS2"
+       ],
+       "Technically completed phase set."
+      ]
+     ]
     },
     {
      "t": "Settle and close",
      "tc": "CO99",
      "node": "pm",
      "what": "Costs to the cost center, then status Closed.",
-     "je": 2
+     "je": 2,
+     "tb": [
+      [
+       "AUFK",
+       [
+        "AUFNR",
+        "PHAS3"
+       ],
+       "Closed phase set."
+      ]
+     ]
     }
    ],
    "je": [
@@ -68820,7 +71373,14 @@
     "X_EAM5",
     "L_PMCONF",
     "BH1",
-    "BF7"
+    "BF7",
+    "Q_ACDOCA",
+    "S_AFIH",
+    "Q_AFRU",
+    "Q_AUFK",
+    "Q_BKPF",
+    "S_QMEL",
+    "Q_RESB"
    ],
    "v": [
     "S/4HANA (all)",
@@ -69026,23 +71586,62 @@
     {
      "t": "Inbound delivery",
      "node": "ewm",
-     "what": "Created for the PO; distributed to EWM."
+     "what": "Created for the PO; distributed to EWM.",
+     "nje": "An inbound delivery posts nothing."
     },
     {
      "t": "Post goods receipt",
      "node": "ewm",
      "what": "Material and accounting documents in S/4HANA.",
-     "je": 0
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry (valuated movements only)."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KTOSL",
+        "MATNR",
+        "WERKS",
+        "MSL",
+        "RUNIT",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Journal entry of the goods movement; the material document itself is stored in MATDOC."
+      ]
+     ]
     },
     {
      "t": "Putaway warehouse tasks",
      "node": "ewm",
-     "what": "Grouped into warehouse orders; stock moves from the dock to its bin."
+     "what": "Grouped into warehouse orders; stock moves from the dock to its bin.",
+     "nje": "Putaway moves stock between bins inside the warehouse; no journal entry."
     },
     {
      "t": "Confirm the tasks",
      "node": "ewm",
-     "what": "Differences need an exception code."
+     "what": "Differences need an exception code.",
+     "nje": "Confirming warehouse tasks posts nothing to the ledger."
     }
    ],
    "je": [
@@ -69127,7 +71726,9 @@
     ]
    ],
    "s": [
-    "L_EWMGR"
+    "L_EWMGR",
+    "Q_ACDOCA",
+    "Q_BKPF"
    ],
    "v": [
     "S/4HANA (all)",
@@ -78603,6 +81204,919 @@
         "Output GST",
         "",
         "r*t/100"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "prodord",
+   "node": "pp",
+   "nodes": [
+    "pc"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "One production order, table by table",
+   "situation": "A planned order for 50 units is converted, released, supplied with components (40,000), confirmed (15,000 of activities) and received into stock at a standard price of 1,100.",
+   "steps": [
+    {
+     "t": "Convert the planned order",
+     "tc": "CO40",
+     "what": "Production order with routing and BOM copied in.",
+     "nje": "Creating the order posts nothing.",
+     "tb": [
+      [
+       "PLAF",
+       [
+        "PLNUM",
+        "MATNR",
+        "GSMNG"
+       ],
+       "The planned order is replaced."
+      ],
+      [
+       "AUFK",
+       [
+        "AUFNR",
+        "AUART",
+        "AUTYP",
+        "WERKS",
+        "PHAS0",
+        "PHAS1"
+       ],
+       "Order master record."
+      ],
+      [
+       "AFKO",
+       [
+        "AUFNR",
+        "GAMNG",
+        "GSTRP",
+        "GLTRP",
+        "PLNNR",
+        "STLNR"
+       ],
+       "Order header: quantity, dates, routing and BOM."
+      ],
+      [
+       "AFPO",
+       [
+        "AUFNR",
+        "POSNR",
+        "MATNR",
+        "PSMNG",
+        "LGORT"
+       ],
+       "Order item: material and receiving storage location."
+      ],
+      [
+       "RESB",
+       [
+        "RSNUM",
+        "RSPOS",
+        "MATNR",
+        "BDMNG",
+        "BDTER",
+        "AUFNR"
+       ],
+       "Component reservations."
+      ]
+     ]
+    },
+    {
+     "t": "Release the order",
+     "tc": "CO02",
+     "what": "Status released; goods movements and confirmations are now allowed.",
+     "nje": "Release changes the status only.",
+     "tb": [
+      [
+       "AUFK",
+       [
+        "AUFNR",
+        "PHAS1",
+        "PHAS2"
+       ],
+       "Status phase (for example released)."
+      ],
+      [
+       "AFKO",
+       [
+        "AUFNR",
+        "GAMNG",
+        "GSTRP",
+        "GLTRP"
+       ],
+       "Changed dates or quantity."
+      ]
+     ]
+    },
+    {
+     "t": "Issue components",
+     "tc": "MIGO",
+     "node": "mm",
+     "what": "Goods issue to the order against its reservations.",
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Goods issue journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KTOSL",
+        "MATNR",
+        "WERKS",
+        "MSL",
+        "RUNIT",
+        "AUFNR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Component consumption on the order, stock credited."
+      ],
+      [
+       "RESB",
+       [
+        "RSNUM",
+        "RSPOS",
+        "MATNR",
+        "ENMNG",
+        "KZEAR"
+       ],
+       "Withdrawn quantity updated."
+      ]
+     ]
+    },
+    {
+     "t": "Confirm the operations",
+     "tc": "CO11N",
+     "what": "Machine and labour time per operation.",
+     "je": 1,
+     "tb": [
+      [
+       "AFRU",
+       [
+        "RUECK",
+        "RMZHL",
+        "AUFNR",
+        "VORNR",
+        "ARBPL",
+        "BUDAT",
+        "ISM01",
+        "ISE01"
+       ],
+       "The confirmation."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "KOKRS",
+        "RACCT",
+        "KSL",
+        "RCNTR",
+        "AUFNR",
+        "MSL",
+        "RUNIT"
+       ],
+       "Activity costs: order debited, work center cost center credited."
+      ]
+     ]
+    },
+    {
+     "t": "Receive the product",
+     "tc": "MIGO",
+     "node": "mm",
+     "what": "Goods receipt of 50 units for the order.",
+     "je": 2,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Goods receipt journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KTOSL",
+        "MATNR",
+        "WERKS",
+        "MSL",
+        "RUNIT",
+        "AUFNR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Stock debited, order credited."
+      ],
+      [
+       "AFKO",
+       [
+        "AUFNR",
+        "GASMG"
+       ],
+       "Delivered quantity updated."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Goods issue of components",
+     "lines": [
+      [
+       "Raw material consumption (on the order)",
+       40000,
+       0
+      ],
+      [
+       "Raw material stock",
+       0,
+       40000
+      ]
+     ]
+    },
+    {
+     "when": "Confirmation (CO only)",
+     "lines": [
+      [
+       "Production order (activity cost element)",
+       15000,
+       0
+      ],
+      [
+       "Work center cost center (credit)",
+       0,
+       15000
+      ]
+     ]
+    },
+    {
+     "when": "Goods receipt at standard price",
+     "lines": [
+      [
+       "Finished goods stock",
+       55000,
+       0
+      ],
+      [
+       "Inventory change (factory output)",
+       0,
+       55000
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "Document",
+     "Order (AUFK, AFKO, AFPO), reservations (RESB), confirmations (AFRU), journal entries (BKPF, ACDOCA)."
+    ],
+    [
+     "CO",
+     "The order collects 55,000 of costs and is credited 55,000 at receipt; any difference becomes a variance at settlement."
+    ]
+   ],
+   "errors": [
+    [
+     "Goods issue not allowed",
+     "The order is not released yet."
+    ]
+   ],
+   "interview": [
+    [
+     "Which tables hold a production order's header, items, components and confirmations?",
+     "AUFK (order master) and AFKO (header), AFPO (items), RESB (component reservations) and AFRU (confirmations); the costs are lines in ACDOCA with the order number."
+    ]
+   ],
+   "s": [
+    "X_POCONV",
+    "X_PORL",
+    "LVAR",
+    "LSETL",
+    "Q_ACDOCA",
+    "Q_AFKO",
+    "Q_AFPO",
+    "Q_AFRU",
+    "Q_AUFK",
+    "Q_BKPF",
+    "S_PLAF",
+    "Q_RESB"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "Receipt at standard price; the difference to actual cost is the variance.",
+    "inputs": [
+     {
+      "k": "m",
+      "l": "Component cost",
+      "v": 40000
+     },
+     {
+      "k": "a",
+      "l": "Activity cost",
+      "v": 15000
+     },
+     {
+      "k": "q",
+      "l": "Quantity received",
+      "v": 50
+     },
+     {
+      "k": "s",
+      "l": "Standard price per unit",
+      "v": 1100
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Goods issue",
+      "lines": [
+       [
+        "Raw material consumption (order)",
+        "m",
+        ""
+       ],
+       [
+        "Raw material stock",
+        "",
+        "m"
+       ]
+      ]
+     },
+     {
+      "when": "Confirmation",
+      "lines": [
+       [
+        "Production order (activity)",
+        "a",
+        ""
+       ],
+       [
+        "Work center cost center",
+        "",
+        "a"
+       ]
+      ]
+     },
+     {
+      "when": "Goods receipt",
+      "lines": [
+       [
+        "Finished goods stock",
+        "q*s",
+        ""
+       ],
+       [
+        "Inventory change (factory output)",
+        "",
+        "q*s"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "qmrej",
+   "node": "qm",
+   "nodes": [
+    "mm"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "Inspection lot rejected and the goods scrapped",
+   "situation": "A goods receipt of 8,000 goes into quality inspection stock. The inspection fails: the usage decision rejects the lot and the goods are scrapped.",
+   "steps": [
+    {
+     "t": "Goods receipt into quality inspection",
+     "tc": "MIGO",
+     "node": "mm",
+     "what": "Inspection lot created automatically.",
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry (valuated movements only)."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KTOSL",
+        "MATNR",
+        "WERKS",
+        "MSL",
+        "RUNIT",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Journal entry of the goods movement; the material document itself is stored in MATDOC."
+      ],
+      [
+       "QALS",
+       [
+        "PRUEFLOS",
+        "ART",
+        "HERKUNFT",
+        "MATNR"
+       ],
+       "Inspection lot created for the receipt."
+      ]
+     ]
+    },
+    {
+     "t": "Work through the lot",
+     "tc": "QA32",
+     "what": "Results recorded against the inspection plan.",
+     "nje": "Results are recorded on the lot; nothing posts.",
+     "tb": [
+      [
+       "QALS",
+       [
+        "PRUEFLOS",
+        "WERK",
+        "ART",
+        "HERKUNFT",
+        "MATNR",
+        "STAT35"
+       ],
+       "Read: inspection lots and status."
+      ]
+     ]
+    },
+    {
+     "t": "Usage decision: reject",
+     "tc": "QA11",
+     "what": "Reject code; stock posted from quality inspection to blocked stock.",
+     "nje": "Moving stock between quality inspection and blocked stock changes the stock type, not the value; no journal entry.",
+     "tb": [
+      [
+       "QAVE",
+       [
+        "PRUEFLOS",
+        "VCODEGRP",
+        "VCODE",
+        "VBEWERTUNG",
+        "VNAME",
+        "VDATUM"
+       ],
+       "The usage decision."
+      ],
+      [
+       "QALS",
+       [
+        "PRUEFLOS",
+        "STAT35",
+        "STAT34"
+       ],
+       "Lot status: decision made, stock postings done."
+      ]
+     ]
+    },
+    {
+     "t": "Scrap the blocked stock",
+     "tc": "MIGO",
+     "node": "mm",
+     "what": "Scrapping (551) from blocked stock.",
+     "je": 1,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry (valuated movements only)."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KTOSL",
+        "MATNR",
+        "WERKS",
+        "MSL",
+        "RUNIT",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Journal entry of the goods movement; the material document itself is stored in MATDOC."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Goods receipt (quality inspection stock is valuated)",
+     "lines": [
+      [
+       "Stock",
+       8000,
+       0
+      ],
+      [
+       "GR/IR clearing",
+       0,
+       8000
+      ]
+     ]
+    },
+    {
+     "when": "Scrapping 551",
+     "lines": [
+      [
+       "Scrapping expense",
+       8000,
+       0
+      ],
+      [
+       "Stock",
+       0,
+       8000
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "Status",
+     "Lot: usage decision made, stock postings completed (QALS)."
+    ],
+    [
+     "Stock",
+     "Quality inspection, then blocked, then gone."
+    ]
+   ],
+   "errors": [
+    [
+     "Stock cannot be used",
+     "Stock in quality inspection is not available until the usage decision posts it."
+    ]
+   ],
+   "interview": [
+    [
+     "Does a rejected usage decision post to the general ledger?",
+     "Not by itself: moving stock from quality inspection to blocked stock changes only the stock type. The ledger changes when the blocked stock is scrapped or returned."
+    ]
+   ],
+   "s": [
+    "L_QMGR",
+    "X_QM4",
+    "X_UGI",
+    "X_MVT",
+    "Q_ACDOCA",
+    "Q_BKPF",
+    "S_QALS",
+    "S_QAVE"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "Scrapping takes the whole lot's value.",
+    "inputs": [
+     {
+      "k": "v",
+      "l": "Value received",
+      "v": 8000
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Goods receipt",
+      "lines": [
+       [
+        "Stock",
+        "v",
+        ""
+       ],
+       [
+        "GR/IR clearing",
+        "",
+        "v"
+       ]
+      ]
+     },
+     {
+      "when": "Scrapping",
+      "lines": [
+       [
+        "Scrapping expense",
+        "v",
+        ""
+       ],
+       [
+        "Stock",
+        "",
+        "v"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "pmprev",
+   "node": "pm",
+   "level": "Core",
+   "cur": "INR",
+   "title": "Preventive maintenance from a maintenance plan",
+   "situation": "A compressor needs a service every three months. A maintenance plan creates the order automatically; 4 hours at 750 are confirmed and settled to the plant cost center.",
+   "steps": [
+    {
+     "t": "Create the maintenance plan",
+     "tc": "IP01",
+     "what": "Cycle, task list and the object.",
+     "nje": "A plan is master data; nothing posts.",
+     "tb": [
+      [
+       "MPLA",
+       [
+        "WARPL",
+        "MPTYP",
+        "STRAT",
+        "WPTXT",
+        "ABRHO",
+        "HORIZ",
+        "CALL_CONFIRM",
+        "STADT"
+       ],
+       "The maintenance plan."
+      ]
+     ]
+    },
+    {
+     "t": "Schedule the plan",
+     "tc": "IP10",
+     "what": "The due call creates a maintenance order.",
+     "nje": "Scheduling creates the order; nothing posts.",
+     "tb": [
+      [
+       "MPLA",
+       [
+        "WARPL",
+        "STRAT",
+        "HORIZ",
+        "STADT"
+       ],
+       "Read: plan scheduling settings."
+      ],
+      [
+       "AFIH",
+       [
+        "AUFNR",
+        "WARPL",
+        "ABNUM"
+       ],
+       "Orders created by calls point back to the plan and call number."
+      ]
+     ]
+    },
+    {
+     "t": "Confirm the work",
+     "tc": "IW41",
+     "what": "4 hours.",
+     "je": 0,
+     "tb": [
+      [
+       "AFRU",
+       [
+        "RUECK",
+        "RMZHL",
+        "AUFNR",
+        "VORNR",
+        "ARBPL",
+        "BUDAT",
+        "ISM01",
+        "ISE01"
+       ],
+       "The confirmation."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "KOKRS",
+        "RACCT",
+        "KSL",
+        "RCNTR",
+        "AUFNR",
+        "MSL",
+        "RUNIT"
+       ],
+       "Activity costs: order debited, work center cost center credited."
+      ]
+     ]
+    },
+    {
+     "t": "Settle the order",
+     "tc": "KO88",
+     "node": "io",
+     "what": "To the plant cost center from the settlement rule.",
+     "je": 1,
+     "tb": [
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "KOKRS",
+        "RACCT",
+        "KSL",
+        "RCNTR",
+        "AUFNR"
+       ],
+       "Order credited, cost center debited on the settlement cost element."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Time confirmed (CO only)",
+     "lines": [
+      [
+       "Maintenance order (activity)",
+       3000,
+       0
+      ],
+      [
+       "Maintenance cost center (credit)",
+       0,
+       3000
+      ]
+     ]
+    },
+    {
+     "when": "Settlement (CO only)",
+     "lines": [
+      [
+       "Plant cost center",
+       3000,
+       0
+      ],
+      [
+       "Maintenance order (credit)",
+       0,
+       3000
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "Document",
+     "Plan (MPLA), order with plan and call number (AFIH), confirmation (AFRU), CO lines in ACDOCA."
+    ]
+   ],
+   "errors": [
+    [
+     "No order created",
+     "The call date is outside the call horizon, or the plan has not been started."
+    ]
+   ],
+   "interview": [
+    [
+     "How does a maintenance order know which maintenance plan created it?",
+     "The order's maintenance data (AFIH) stores the maintenance plan and the call number."
+    ]
+   ],
+   "s": [
+    "X_PMPLN",
+    "X_PMSCH",
+    "X_PMCNF",
+    "BF7",
+    "Q_ACDOCA",
+    "S_AFIH",
+    "Q_AFRU",
+    "S_MPLA"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "Activity cost = hours × rate.",
+    "inputs": [
+     {
+      "k": "h",
+      "l": "Hours confirmed",
+      "v": 4
+     },
+     {
+      "k": "r",
+      "l": "Activity rate per hour",
+      "v": 750
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Confirmation",
+      "lines": [
+       [
+        "Maintenance order (activity)",
+        "h*r",
+        ""
+       ],
+       [
+        "Maintenance cost center",
+        "",
+        "h*r"
+       ]
+      ]
+     },
+     {
+      "when": "Settlement",
+      "lines": [
+       [
+        "Plant cost center",
+        "h*r",
+        ""
+       ],
+       [
+        "Maintenance order",
+        "",
+        "h*r"
        ]
       ]
      }
@@ -161080,6 +164594,962 @@
    ],
    "s": [
     "Q_KNVV"
+   ]
+  },
+  "AFKO": {
+   "t": "Production order header: quantities, dates, routing and BOM used.",
+   "key": [
+    "MANDT",
+    "AUFNR"
+   ],
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "AUFNR",
+     "Order number"
+    ],
+    [
+     "GAMNG",
+     "Total order quantity"
+    ],
+    [
+     "GMEIN",
+     "Unit"
+    ],
+    [
+     "GSTRP",
+     "Scheduled start"
+    ],
+    [
+     "GLTRP",
+     "Scheduled finish"
+    ],
+    [
+     "FTRMS",
+     "Scheduled release date"
+    ],
+    [
+     "GSTRI",
+     "Actual start"
+    ],
+    [
+     "GETRI",
+     "Actual finish"
+    ],
+    [
+     "IGMNG",
+     "Confirmed yield"
+    ],
+    [
+     "GASMG",
+     "Quantity delivered"
+    ],
+    [
+     "PLNTY",
+     "Task list type"
+    ],
+    [
+     "PLNNR",
+     "Routing group"
+    ],
+    [
+     "PLNAL",
+     "Group counter"
+    ],
+    [
+     "AUFPL",
+     "Routing number of the order"
+    ],
+    [
+     "STLNR",
+     "BOM number"
+    ],
+    [
+     "STLAL",
+     "Alternative BOM"
+    ],
+    [
+     "WERKS",
+     "Plant"
+    ]
+   ],
+   "s": [
+    "Q_AFKO"
+   ],
+   "note": "Order costs from goods movements, confirmations and settlement are lines in ACDOCA with the order number."
+  },
+  "AFPO": {
+   "t": "Production order items: the material produced, quantity and receiving storage location.",
+   "key": [
+    "MANDT",
+    "AUFNR",
+    "POSNR"
+   ],
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "AUFNR",
+     "Order number"
+    ],
+    [
+     "POSNR",
+     "Item"
+    ],
+    [
+     "MATNR",
+     "Material produced"
+    ],
+    [
+     "PSMNG",
+     "Item quantity"
+    ],
+    [
+     "MEINS",
+     "Unit"
+    ],
+    [
+     "PWERK",
+     "Production plant"
+    ],
+    [
+     "LGORT",
+     "Receiving storage location"
+    ],
+    [
+     "CHARG",
+     "Batch"
+    ],
+    [
+     "KDAUF",
+     "Sales order (make-to-order)"
+    ],
+    [
+     "KDPOS",
+     "Sales order item"
+    ],
+    [
+     "DISPO",
+     "MRP controller"
+    ]
+   ],
+   "s": [
+    "Q_AFPO"
+   ]
+  },
+  "RESB": {
+   "t": "Reservations and dependent requirements: components an order needs, with required and withdrawn quantities.",
+   "key": [
+    "MANDT",
+    "RSNUM",
+    "RSPOS",
+    "RSART"
+   ],
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "RSNUM",
+     "Reservation number"
+    ],
+    [
+     "RSPOS",
+     "Item"
+    ],
+    [
+     "RSART",
+     "Record type"
+    ],
+    [
+     "MATNR",
+     "Component"
+    ],
+    [
+     "WERKS",
+     "Plant"
+    ],
+    [
+     "LGORT",
+     "Storage location"
+    ],
+    [
+     "BDMNG",
+     "Requirement quantity"
+    ],
+    [
+     "ENMNG",
+     "Quantity withdrawn"
+    ],
+    [
+     "MEINS",
+     "Unit"
+    ],
+    [
+     "BDTER",
+     "Requirement date"
+    ],
+    [
+     "BWART",
+     "Movement type"
+    ],
+    [
+     "AUFNR",
+     "Order"
+    ],
+    [
+     "KOSTL",
+     "Cost center"
+    ],
+    [
+     "RGEKZ",
+     "Backflush"
+    ],
+    [
+     "KZEAR",
+     "Final issue"
+    ],
+    [
+     "XLOEK",
+     "Deleted"
+    ]
+   ],
+   "s": [
+    "Q_RESB"
+   ]
+  },
+  "AFRU": {
+   "t": "Order confirmations: one row per confirmation of an operation, with times, activities and work center.",
+   "key": [
+    "MANDT",
+    "RUECK",
+    "RMZHL"
+   ],
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "RUECK",
+     "Confirmation number"
+    ],
+    [
+     "RMZHL",
+     "Confirmation counter"
+    ],
+    [
+     "AUFNR",
+     "Order"
+    ],
+    [
+     "VORNR",
+     "Operation"
+    ],
+    [
+     "ARBPL",
+     "Work center"
+    ],
+    [
+     "WERKS",
+     "Plant"
+    ],
+    [
+     "BUDAT",
+     "Posting date"
+    ],
+    [
+     "ISM01",
+     "Activity 1 confirmed"
+    ],
+    [
+     "ISE01",
+     "Unit of activity 1"
+    ],
+    [
+     "ISM02",
+     "Activity 2 confirmed"
+    ],
+    [
+     "ISM03",
+     "Activity 3 confirmed"
+    ],
+    [
+     "ISDD",
+     "Actual start date"
+    ],
+    [
+     "IEDD",
+     "Actual finish date"
+    ],
+    [
+     "STOKZ",
+     "Cancelled"
+    ],
+    [
+     "UNAME",
+     "Entered by"
+    ]
+   ],
+   "s": [
+    "Q_AFRU"
+   ],
+   "note": "Activity costs of a confirmation post to ACDOCA as Controlling lines (order debited, work center cost center credited)."
+  },
+  "STKO": {
+   "t": "Bill of material header: usage, base quantity, status and validity.",
+   "key": [
+    "MANDT",
+    "STLTY",
+    "STLNR",
+    "STLAL"
+   ],
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "STLTY",
+     "BOM category"
+    ],
+    [
+     "STLNR",
+     "BOM number"
+    ],
+    [
+     "STLAL",
+     "Alternative BOM"
+    ],
+    [
+     "STLAN",
+     "BOM usage"
+    ],
+    [
+     "STLST",
+     "BOM status"
+    ],
+    [
+     "BMENG",
+     "Base quantity"
+    ],
+    [
+     "BMEIN",
+     "Base unit"
+    ],
+    [
+     "DATUV",
+     "Valid from"
+    ],
+    [
+     "AENNR",
+     "Change number"
+    ],
+    [
+     "STKTX",
+     "BOM text"
+    ],
+    [
+     "LOEKZ",
+     "Deletion flag"
+    ]
+   ],
+   "s": [
+    "Q_STKO"
+   ]
+  },
+  "STPO": {
+   "t": "Bill of material items: components with quantity, item category and scrap.",
+   "key": [
+    "MANDT",
+    "STLTY",
+    "STLNR",
+    "STLKN"
+   ],
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "STLTY",
+     "BOM category"
+    ],
+    [
+     "STLNR",
+     "BOM number"
+    ],
+    [
+     "STLKN",
+     "BOM node"
+    ],
+    [
+     "POSNR",
+     "Item number"
+    ],
+    [
+     "POSTP",
+     "Item category"
+    ],
+    [
+     "IDNRK",
+     "Component"
+    ],
+    [
+     "MENGE",
+     "Component quantity"
+    ],
+    [
+     "MEINS",
+     "Unit"
+    ],
+    [
+     "AUSCH",
+     "Component scrap %"
+    ],
+    [
+     "DATUV",
+     "Valid from"
+    ],
+    [
+     "AENNR",
+     "Change number"
+    ]
+   ],
+   "s": [
+    "Q_STPO"
+   ]
+  },
+  "CRHD": {
+   "t": "Work center header: one row per work center and plant.",
+   "key": [
+    "MANDT",
+    "OBJTY",
+    "OBJID"
+   ],
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "OBJTY",
+     "Object type"
+    ],
+    [
+     "OBJID",
+     "Internal work center ID"
+    ],
+    [
+     "ARBPL",
+     "Work center"
+    ],
+    [
+     "WERKS",
+     "Plant"
+    ],
+    [
+     "VERWE",
+     "Work center category"
+    ],
+    [
+     "KTEXT",
+     "Description"
+    ],
+    [
+     "STEUS",
+     "Default control key"
+    ],
+    [
+     "BEGDA",
+     "Valid from"
+    ],
+    [
+     "ENDDA",
+     "Valid to"
+    ],
+    [
+     "LOEKZ",
+     "Deletion flag"
+    ]
+   ],
+   "s": [
+    "Q_CRHD"
+   ]
+  },
+  "PLAF": {
+   "t": "Planned orders created by MRP: material, quantity, dates and procurement type.",
+   "key": [
+    "MANDT",
+    "PLNUM"
+   ],
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "PLNUM",
+     "Planned order"
+    ],
+    [
+     "MATNR",
+     "Material"
+    ],
+    [
+     "PLWRK",
+     "Planning plant"
+    ],
+    [
+     "GSMNG",
+     "Planned quantity"
+    ],
+    [
+     "PSTTR",
+     "Start date"
+    ],
+    [
+     "PEDTR",
+     "Finish date"
+    ],
+    [
+     "PAART",
+     "Order type"
+    ],
+    [
+     "BESKZ",
+     "Procurement type"
+    ],
+    [
+     "DISPO",
+     "MRP controller"
+    ],
+    [
+     "AUFFX",
+     "Firmed"
+    ]
+   ],
+   "s": [
+    "S_PLAF"
+   ]
+  },
+  "PLKO": {
+   "t": "Task list header: routings, inspection plans and maintenance task lists.",
+   "key": [
+    "MANDT",
+    "PLNTY",
+    "PLNNR",
+    "PLNAL",
+    "ZAEHL"
+   ],
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "PLNTY",
+     "Task list type"
+    ],
+    [
+     "PLNNR",
+     "Task list group"
+    ],
+    [
+     "PLNAL",
+     "Group counter"
+    ],
+    [
+     "ZAEHL",
+     "Internal counter"
+    ],
+    [
+     "DATUV",
+     "Valid from"
+    ],
+    [
+     "WERKS",
+     "Plant"
+    ],
+    [
+     "VERWE",
+     "Usage"
+    ],
+    [
+     "STATU",
+     "Status"
+    ],
+    [
+     "LOSVN",
+     "From lot size"
+    ],
+    [
+     "LOSBS",
+     "To lot size"
+    ],
+    [
+     "KTEXT",
+     "Description"
+    ]
+   ],
+   "s": [
+    "S_PLKO"
+   ]
+  },
+  "QALS": {
+   "t": "Inspection lot record: one row per inspection lot, with origin, material, quantities and status flags.",
+   "key": [
+    "MANDANT",
+    "PRUEFLOS"
+   ],
+   "f": [
+    [
+     "MANDANT",
+     "Client"
+    ],
+    [
+     "PRUEFLOS",
+     "Inspection lot"
+    ],
+    [
+     "WERK",
+     "Plant"
+    ],
+    [
+     "ART",
+     "Inspection type"
+    ],
+    [
+     "HERKUNFT",
+     "Lot origin (for example goods receipt, production)"
+    ],
+    [
+     "MATNR",
+     "Material"
+    ],
+    [
+     "CHARG",
+     "Batch"
+    ],
+    [
+     "AUFNR",
+     "Order"
+    ],
+    [
+     "STAT11",
+     "Goods receipt into blocked stock"
+    ],
+    [
+     "STAT34",
+     "Stock postings completed"
+    ],
+    [
+     "STAT35",
+     "Usage decision made"
+    ]
+   ],
+   "s": [
+    "S_QALS"
+   ]
+  },
+  "QAVE": {
+   "t": "Usage decision: the code, valuation, who decided and when, per inspection lot.",
+   "key": [
+    "MANDANT",
+    "PRUEFLOS",
+    "KZART",
+    "ZAEHLER"
+   ],
+   "f": [
+    [
+     "MANDANT",
+     "Client"
+    ],
+    [
+     "PRUEFLOS",
+     "Inspection lot"
+    ],
+    [
+     "KZART",
+     "Lot, partial lot or single unit"
+    ],
+    [
+     "ZAEHLER",
+     "Counter"
+    ],
+    [
+     "VCODEGRP",
+     "Code group"
+    ],
+    [
+     "VCODE",
+     "Usage decision code"
+    ],
+    [
+     "VBEWERTUNG",
+     "Valuation (accept or reject)"
+    ],
+    [
+     "VNAME",
+     "Decided by"
+    ],
+    [
+     "VDATUM",
+     "Decision date"
+    ]
+   ],
+   "s": [
+    "S_QAVE"
+   ]
+  },
+  "QMEL": {
+   "t": "Notification header: one row per notification, with type, text, priority and links to material or order.",
+   "key": [
+    "MANDT",
+    "QMNUM"
+   ],
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "QMNUM",
+     "Notification"
+    ],
+    [
+     "QMART",
+     "Notification type"
+    ],
+    [
+     "QMTXT",
+     "Short text"
+    ],
+    [
+     "PRIOK",
+     "Priority"
+    ],
+    [
+     "QMDAT",
+     "Notification date"
+    ],
+    [
+     "ERNAM",
+     "Created by"
+    ],
+    [
+     "MATNR",
+     "Material"
+    ],
+    [
+     "AUFNR",
+     "Order"
+    ]
+   ],
+   "s": [
+    "S_QMEL"
+   ]
+  },
+  "EQUI": {
+   "t": "Equipment master: one row per piece of equipment.",
+   "key": [
+    "MANDT",
+    "EQUNR"
+   ],
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "EQUNR",
+     "Equipment"
+    ],
+    [
+     "EQTYP",
+     "Equipment category"
+    ],
+    [
+     "EQART",
+     "Object type"
+    ],
+    [
+     "HERST",
+     "Manufacturer"
+    ],
+    [
+     "SERGE",
+     "Manufacturer serial number"
+    ],
+    [
+     "MATNR",
+     "Material"
+    ],
+    [
+     "ANSDT",
+     "Acquisition date"
+    ],
+    [
+     "ERDAT",
+     "Created on"
+    ],
+    [
+     "OBJNR",
+     "Object number"
+    ]
+   ],
+   "s": [
+    "S_EQUI"
+   ]
+  },
+  "IFLOT": {
+   "t": "Functional location: the places in a technical structure where equipment is installed.",
+   "key": [
+    "MANDT",
+    "TPLNR"
+   ],
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "TPLNR",
+     "Functional location"
+    ],
+    [
+     "FLTYP",
+     "Category"
+    ],
+    [
+     "TPLMA",
+     "Superior functional location"
+    ],
+    [
+     "IWERK",
+     "Maintenance planning plant"
+    ],
+    [
+     "OBJNR",
+     "Object number"
+    ],
+    [
+     "ERDAT",
+     "Created on"
+    ]
+   ],
+   "s": [
+    "S_IFLOT"
+   ]
+  },
+  "AFIH": {
+   "t": "Maintenance order header: the maintenance data of an order (the order itself is in AUFK).",
+   "key": [
+    "MANDT",
+    "AUFNR"
+   ],
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "AUFNR",
+     "Order"
+    ],
+    [
+     "IPHAS",
+     "Maintenance processing phase"
+    ],
+    [
+     "EQUNR",
+     "Equipment"
+    ],
+    [
+     "ILOAN",
+     "Location and account assignment"
+    ],
+    [
+     "QMNUM",
+     "Notification"
+    ],
+    [
+     "WARPL",
+     "Maintenance plan"
+    ],
+    [
+     "ABNUM",
+     "Maintenance plan call number"
+    ],
+    [
+     "PRIOK",
+     "Priority"
+    ],
+    [
+     "INGPR",
+     "Planner group"
+    ],
+    [
+     "IWERK",
+     "Maintenance planning plant"
+    ]
+   ],
+   "s": [
+    "S_AFIH"
+   ]
+  },
+  "MPLA": {
+   "t": "Maintenance plan: category, strategy, scheduling period and call horizon.",
+   "key": [
+    "MANDT",
+    "WARPL"
+   ],
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "WARPL",
+     "Maintenance plan"
+    ],
+    [
+     "MPTYP",
+     "Plan category"
+    ],
+    [
+     "STRAT",
+     "Strategy"
+    ],
+    [
+     "WPTXT",
+     "Text"
+    ],
+    [
+     "ABRHO",
+     "Scheduling period"
+    ],
+    [
+     "HORIZ",
+     "Call horizon"
+    ],
+    [
+     "CALL_CONFIRM",
+     "New call only after the previous one is completed"
+    ],
+    [
+     "STADT",
+     "Start date"
+    ]
+   ],
+   "s": [
+    "S_MPLA"
    ]
   }
  }
