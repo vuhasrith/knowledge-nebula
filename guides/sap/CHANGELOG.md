@@ -2,6 +2,11 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 10.19.0 (2026-12-18)
+
+- 13 new scenarios: parked PO invoice (MIR7), parked credit memo (FV65, FBV0), dunning run (F150), automatic GR/IR clearing (F.13), PO release (ME29N), contract release order (ME31K), collective delivery and billing (VL10, VF04), hand-written cheque (FCH5), manual bank statement (FF67), line item reposting (KB61), year-end carryforward and asset close (FAGLGVTR, FAA_CLOSE_FISC_YEARS, OKP1), TDS correction (J1INJV), reviewed PO accrual (ACEPROPOSALRUN).
+- Each step shows its entry or why there is none; each scenario has a simulator.
+
 ## 10.18.0 (2026-12-18)
 
 - 6 new scenarios that use the new cards: manual inspection lot (QA01, QE01, QF01, QA11), counter-based maintenance (IK01, IP43, IK11, IP10, IW41), reservation then goods issue (MB21, MIGO), planned order to purchase (MD11, MD14, ME21N, MIGO), year-end batch count (MI31, MI32, MI34, MI37), order budget supplement (KO22, KO24, FB60).

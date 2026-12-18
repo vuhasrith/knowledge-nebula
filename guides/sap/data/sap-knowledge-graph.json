@@ -1,8 +1,16 @@
 {
  "meta": {
-  "guideVersion": "10.18.0",
+  "guideVersion": "10.19.0",
   "lastUpdated": "2026-12-18",
   "changelog": [
+   {
+    "version": "10.19.0",
+    "date": "2026-12-18",
+    "changes": [
+     "13 new scenarios: parked PO invoice (MIR7), parked credit memo (FV65, FBV0), dunning run (F150), automatic GR/IR clearing (F.13), PO release (ME29N), contract release order (ME31K), collective delivery and billing (VL10, VF04), hand-written cheque (FCH5), manual bank statement (FF67), line item reposting (KB61), year-end carryforward and asset close (FAGLGVTR, FAA_CLOSE_FISC_YEARS, OKP1), TDS correction (J1INJV), reviewed PO accrual (ACEPROPOSALRUN).",
+     "Each step shows its entry or why there is none; each scenario has a simulator."
+    ]
+   },
    {
     "version": "10.18.0",
     "date": "2026-12-18",
@@ -1043,7 +1051,7 @@
    "SAP changes quickly. Always check against SAP Help and the SAP Notes for your release before configuring a real system. Tax rates and legal rules (for example India GST) change by notification, so check the official government source too.",
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
-  "contentVersion": "8.18.0",
+  "contentVersion": "8.19.0",
   "appVersion": "10.0.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
@@ -104526,6 +104534,2347 @@
         "Supplier",
         "",
         "c"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mir7park",
+   "node": "mm",
+   "level": "Core",
+   "cur": "INR",
+   "title": "PO invoice parked for approval, then posted",
+   "situation": "An invoice for 40 units at 500 arrives against a received purchase order. The clerk parks it because the department head must check it first; after the check it is posted.",
+   "steps": [
+    {
+     "t": "Park the invoice",
+     "tc": "MIR7",
+     "what": "Entered as in MIRO, then parked.",
+     "nje": "A parked invoice is a document without an accounting document; nothing posts."
+    },
+    {
+     "t": "Check the parked invoice",
+     "tc": "MIR4",
+     "what": "The approver opens the invoice document.",
+     "nje": "Displaying posts nothing."
+    },
+    {
+     "t": "Complete and post",
+     "tc": "MIR7",
+     "what": "The parked invoice is completed and posted.",
+     "je": 0,
+     "tb": [
+      [
+       "RBKP",
+       [
+        "BELNR",
+        "GJAHR",
+        "BUKRS",
+        "LIFNR",
+        "XBLNR",
+        "RMWWR",
+        "WMWST",
+        "ZTERM",
+        "ZLSPR"
+       ],
+       "Invoice header."
+      ],
+      [
+       "RSEG",
+       [
+        "BELNR",
+        "GJAHR",
+        "BUZEI",
+        "EBELN",
+        "EBELP",
+        "MENGE",
+        "WRBTR",
+        "MWSKZ",
+        "LFBNR"
+       ],
+       "Invoice items per PO item."
+      ],
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "KTOSL",
+        "MATNR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Invoice lines: GR/IR, tax, supplier."
+      ],
+      [
+       "EKBE",
+       [
+        "EBELN",
+        "EBELP",
+        "VGABE",
+        "BELNR",
+        "MENGE",
+        "WRBTR",
+        "LFBNR"
+       ],
+       "Invoice receipt event on the PO item."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Invoice posted",
+     "lines": [
+      [
+       "GR/IR clearing",
+       20000,
+       0
+      ],
+      [
+       "Supplier",
+       0,
+       20000
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "Document",
+     "Parked invoice, then an invoice with an accounting document."
+    ],
+    [
+     "GL",
+     "GR/IR cleared against the supplier only at posting."
+    ]
+   ],
+   "errors": [
+    [
+     "Not in the payment run",
+     "The invoice is still parked, so there is no open supplier item."
+    ]
+   ],
+   "interview": [
+    [
+     "What is the difference between parking (MIR7) and posting a supplier invoice?",
+     "A parked invoice is saved without an accounting document, so no balances change; only posting creates the journal entry and the open supplier item."
+    ]
+   ],
+   "s": [
+    "BBP",
+    "L_PARK",
+    "L_P2PPOST",
+    "Q_ACDOCA",
+    "Q_BKPF",
+    "Q_EKBE",
+    "Q_RBKP",
+    "Q_RSEG"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "Parking posts nothing; the posting moves the full amount.",
+    "inputs": [
+     {
+      "k": "q",
+      "l": "Units invoiced",
+      "v": 40
+     },
+     {
+      "k": "p",
+      "l": "Price",
+      "v": 500
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Parked: no entry",
+      "msg": 1,
+      "lines": []
+     },
+     {
+      "when": "Posted",
+      "lines": [
+       [
+        "GR/IR clearing",
+        "q*p",
+        ""
+       ],
+       [
+        "Supplier",
+        "",
+        "q*p"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "fv65park",
+   "node": "ap",
+   "level": "Core",
+   "cur": "INR",
+   "title": "Supplier credit memo parked, then posted",
+   "situation": "A supplier sends a credit memo of 3,000 for a price error on a service. It is parked until purchasing confirms it, then posted.",
+   "steps": [
+    {
+     "t": "Park the credit memo",
+     "tc": "FV65",
+     "what": "Entered as in FB65, then parked.",
+     "nje": "A parked document updates no balances."
+    },
+    {
+     "t": "Post the parked document",
+     "tc": "FBV0",
+     "what": "Completed and posted.",
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "PRCTR",
+        "ZUONR"
+       ],
+       "One row per entry line, in every ledger the posting reaches."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Credit memo posted",
+     "lines": [
+      [
+       "Supplier",
+       3000,
+       0
+      ],
+      [
+       "Service expense",
+       0,
+       3000
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "Document",
+     "Parked, then posted."
+    ],
+    [
+     "AP",
+     "The supplier balance falls only at posting."
+    ]
+   ],
+   "errors": [
+    [
+     "Payment run pays too much",
+     "The credit memo was still parked, so it was not offset."
+    ]
+   ],
+   "interview": [
+    [
+     "Does a parked supplier credit memo reduce what the payment run pays?",
+     "No: parked documents update no balances; it reduces the supplier balance only once posted."
+    ]
+   ],
+   "s": [
+    "BBP",
+    "L_PARK",
+    "UAP1",
+    "Q_ACDOCA",
+    "Q_BKPF"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "Only the posting moves the amount.",
+    "inputs": [
+     {
+      "k": "c",
+      "l": "Credit memo",
+      "v": 3000
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Parked: no entry",
+      "msg": 1,
+      "lines": []
+     },
+     {
+      "when": "Posted",
+      "lines": [
+       [
+        "Supplier",
+        "c",
+        ""
+       ],
+       [
+        "Service expense",
+        "",
+        "c"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "f150dun",
+   "node": "ar",
+   "level": "Core",
+   "cur": "INR",
+   "title": "Monthly dunning run for overdue customers",
+   "situation": "At month end the receivables team runs dunning. Overdue items are selected, the proposal is checked, one disputed item is blocked, and notices are printed.",
+   "steps": [
+    {
+     "t": "Review overdue items",
+     "tc": "FBL5N",
+     "what": "Open items with due dates.",
+     "nje": "A list posts nothing."
+    },
+    {
+     "t": "Run the proposal",
+     "tc": "F150",
+     "what": "Run date, identification, parameters; proposal run.",
+     "nje": "The proposal posts nothing."
+    },
+    {
+     "t": "Block the disputed item",
+     "tc": "F150",
+     "what": "Item blocked in the proposal.",
+     "nje": "Changing the proposal posts nothing."
+    },
+    {
+     "t": "Print the notices",
+     "tc": "F150",
+     "what": "Notices printed.",
+     "nje": "Printing writes the dunning date and level to the items; no journal entry."
+    }
+   ],
+   "je": [],
+   "changes": [
+    [
+     "Status",
+     "Dunning level and date on dunned items and accounts."
+    ],
+    [
+     "Document",
+     "Dunning notices."
+    ]
+   ],
+   "errors": [
+    [
+     "Item not dunned",
+     "It is not yet overdue by the dunning interval, or it is blocked."
+    ]
+   ],
+   "interview": [
+    [
+     "Does a dunning run post a journal entry?",
+     "No: it prints notices and writes the dunning level and date to the dunned items and accounts."
+    ]
+   ],
+   "s": [
+    "NAR",
+    "LDUN",
+    "L_DUNRUN",
+    "UAR1"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "Dunning posts nothing; pick the item's case.",
+    "inputs": [
+     {
+      "k": "d",
+      "l": "Item",
+      "v": 1,
+      "opts": [
+       [
+        1,
+        "Overdue, not blocked"
+       ],
+       [
+        0,
+        "Blocked in the proposal"
+       ]
+      ]
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Dunned: level and date written to the item",
+      "if": "d==1",
+      "msg": 1,
+      "lines": []
+     },
+     {
+      "when": "Not dunned: blocked item left out",
+      "if": "d==0",
+      "msg": 1,
+      "lines": []
+     }
+    ]
+   }
+  },
+  {
+   "id": "f13grir",
+   "node": "mm",
+   "level": "Core",
+   "cur": "INR",
+   "title": "GR/IR items cleared by the automatic clearing run",
+   "situation": "Goods worth 30,000 were received and the matching invoice posted. Both GR/IR items remain open until the automatic clearing run matches and clears them.",
+   "steps": [
+    {
+     "t": "Goods receipt",
+     "tc": "MIGO",
+     "what": "Against the PO.",
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry (valuated movements only)."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KTOSL",
+        "MATNR",
+        "WERKS",
+        "MSL",
+        "RUNIT",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Journal entry of the goods movement; the material document itself is stored in MATDOC."
+      ],
+      [
+       "EKBE",
+       [
+        "EBELN",
+        "EBELP",
+        "VGABE",
+        "BELNR",
+        "BUDAT",
+        "MENGE",
+        "DMBTR"
+       ],
+       "Goods receipt event on the PO item (for PO receipts)."
+      ]
+     ]
+    },
+    {
+     "t": "Invoice",
+     "tc": "MIRO",
+     "what": "Same PO, same value.",
+     "je": 1,
+     "tb": [
+      [
+       "RBKP",
+       [
+        "BELNR",
+        "GJAHR",
+        "BUKRS",
+        "LIFNR",
+        "XBLNR",
+        "RMWWR",
+        "WMWST",
+        "ZTERM",
+        "ZLSPR"
+       ],
+       "Invoice header."
+      ],
+      [
+       "RSEG",
+       [
+        "BELNR",
+        "GJAHR",
+        "BUZEI",
+        "EBELN",
+        "EBELP",
+        "MENGE",
+        "WRBTR",
+        "MWSKZ",
+        "LFBNR"
+       ],
+       "Invoice items per PO item."
+      ],
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "KTOSL",
+        "MATNR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Invoice lines: GR/IR, tax, supplier."
+      ],
+      [
+       "EKBE",
+       [
+        "EBELN",
+        "EBELP",
+        "VGABE",
+        "BELNR",
+        "MENGE",
+        "WRBTR",
+        "LFBNR"
+       ],
+       "Invoice receipt event on the PO item."
+      ]
+     ]
+    },
+    {
+     "t": "Automatic clearing",
+     "tc": "F.13",
+     "what": "Test run, check the log, then the real run.",
+     "nje": "The items net to zero, so clearing changes no balance; it writes a clearing document and marks the items cleared.",
+     "tb": [
+      [
+       "ACDOCA",
+       [
+        "RBUKRS",
+        "BELNR",
+        "GJAHR",
+        "DOCLN",
+        "RACCT",
+        "KUNNR",
+        "LIFNR",
+        "AUGBL",
+        "AUGDT"
+       ],
+       "The cleared items get the clearing document and date."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Goods receipt",
+     "lines": [
+      [
+       "Stock",
+       30000,
+       0
+      ],
+      [
+       "GR/IR clearing",
+       0,
+       30000
+      ]
+     ]
+    },
+    {
+     "when": "Invoice",
+     "lines": [
+      [
+       "GR/IR clearing",
+       30000,
+       0
+      ],
+      [
+       "Supplier",
+       0,
+       30000
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "GL",
+     "GR/IR balance zero after the invoice; items open until cleared."
+    ],
+    [
+     "Status",
+     "Items cleared with the clearing document and date."
+    ]
+   ],
+   "errors": [
+    [
+     "Items stay open",
+     "They do not share the grouping criteria or do not net to zero."
+    ]
+   ],
+   "interview": [
+    [
+     "What does F.13 need before it clears open items?",
+     "Items on an open-item-managed account that share the grouping criteria and net to zero; a test run shows what will clear."
+    ]
+   ],
+   "s": [
+    "J58",
+    "L_GLCLR",
+    "L_P2PPOST",
+    "Q_ACDOCA",
+    "Q_BKPF",
+    "Q_EKBE",
+    "Q_RBKP",
+    "Q_RSEG"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "Clearing moves no amount.",
+    "inputs": [
+     {
+      "k": "q",
+      "l": "Units",
+      "v": 60
+     },
+     {
+      "k": "p",
+      "l": "Price",
+      "v": 500
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Goods receipt",
+      "lines": [
+       [
+        "Stock",
+        "q*p",
+        ""
+       ],
+       [
+        "GR/IR clearing",
+        "",
+        "q*p"
+       ]
+      ]
+     },
+     {
+      "when": "Invoice",
+      "lines": [
+       [
+        "GR/IR clearing",
+        "q*p",
+        ""
+       ],
+       [
+        "Supplier",
+        "",
+        "q*p"
+       ]
+      ]
+     },
+     {
+      "when": "Clearing: no amounts, items marked cleared",
+      "msg": 1,
+      "lines": []
+     }
+    ]
+   }
+  },
+  {
+   "id": "me29nrel",
+   "node": "mm",
+   "level": "Core",
+   "cur": "INR",
+   "title": "Purchase order held for approval, released, received",
+   "situation": "A purchase order for 10 laptops at 70,000 falls under a release strategy. The warehouse cannot receive it until the manager releases it.",
+   "steps": [
+    {
+     "t": "Create the PO",
+     "tc": "ME21N",
+     "what": "Release strategy applies.",
+     "nje": "A purchase order posts nothing."
+    },
+    {
+     "t": "Release",
+     "tc": "ME29N",
+     "what": "Release code; final release.",
+     "nje": "Release changes status only."
+    },
+    {
+     "t": "Goods receipt",
+     "tc": "MIGO",
+     "what": "After final release.",
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry (valuated movements only)."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KTOSL",
+        "MATNR",
+        "WERKS",
+        "MSL",
+        "RUNIT",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Journal entry of the goods movement; the material document itself is stored in MATDOC."
+      ],
+      [
+       "EKBE",
+       [
+        "EBELN",
+        "EBELP",
+        "VGABE",
+        "BELNR",
+        "BUDAT",
+        "MENGE",
+        "DMBTR"
+       ],
+       "Goods receipt event on the PO item (for PO receipts)."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Goods receipt",
+     "lines": [
+      [
+       "Stock",
+       700000,
+       0
+      ],
+      [
+       "GR/IR clearing",
+       0,
+       700000
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "Status",
+     "Blocked, then released."
+    ],
+    [
+     "Stock",
+     "Received and valued."
+    ]
+   ],
+   "errors": [
+    [
+     "Cannot receive or output",
+     "The PO is not finally released."
+    ]
+   ],
+   "interview": [
+    [
+     "Why might the warehouse be unable to post a goods receipt for a PO?",
+     "The PO is subject to a release strategy and has no final release yet; it can be output and received only after final release."
+    ]
+   ],
+   "s": [
+    "BBP",
+    "LPOC",
+    "L_P2PPOST",
+    "Q_ACDOCA",
+    "Q_BKPF",
+    "Q_EKBE"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "Only the receipt posts.",
+    "inputs": [
+     {
+      "k": "q",
+      "l": "Units",
+      "v": 10
+     },
+     {
+      "k": "p",
+      "l": "Price",
+      "v": 70000
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Goods receipt",
+      "lines": [
+       [
+        "Stock",
+        "q*p",
+        ""
+       ],
+       [
+        "GR/IR clearing",
+        "",
+        "q*p"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "contrel",
+   "node": "mm",
+   "level": "Core",
+   "cur": "INR",
+   "title": "Release order against a quantity contract",
+   "situation": "A yearly contract fixes 1,000 units of packaging at 40. In March a release order for 200 units is created, received and invoiced; the contract shows 800 still open.",
+   "steps": [
+    {
+     "t": "Create the contract",
+     "tc": "ME31K",
+     "what": "Quantity contract, target 1,000.",
+     "nje": "An outline agreement posts nothing."
+    },
+    {
+     "t": "Release order",
+     "tc": "ME21N",
+     "what": "PO referencing the contract item.",
+     "nje": "A purchase order posts nothing; the contract's release documentation shows the released quantity."
+    },
+    {
+     "t": "Goods receipt",
+     "tc": "MIGO",
+     "what": "200 units.",
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry (valuated movements only)."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KTOSL",
+        "MATNR",
+        "WERKS",
+        "MSL",
+        "RUNIT",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Journal entry of the goods movement; the material document itself is stored in MATDOC."
+      ],
+      [
+       "EKBE",
+       [
+        "EBELN",
+        "EBELP",
+        "VGABE",
+        "BELNR",
+        "BUDAT",
+        "MENGE",
+        "DMBTR"
+       ],
+       "Goods receipt event on the PO item (for PO receipts)."
+      ]
+     ]
+    },
+    {
+     "t": "Invoice",
+     "tc": "MIRO",
+     "what": "200 × 40.",
+     "je": 1,
+     "tb": [
+      [
+       "RBKP",
+       [
+        "BELNR",
+        "GJAHR",
+        "BUKRS",
+        "LIFNR",
+        "XBLNR",
+        "RMWWR",
+        "WMWST",
+        "ZTERM",
+        "ZLSPR"
+       ],
+       "Invoice header."
+      ],
+      [
+       "RSEG",
+       [
+        "BELNR",
+        "GJAHR",
+        "BUZEI",
+        "EBELN",
+        "EBELP",
+        "MENGE",
+        "WRBTR",
+        "MWSKZ",
+        "LFBNR"
+       ],
+       "Invoice items per PO item."
+      ],
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "KTOSL",
+        "MATNR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Invoice lines: GR/IR, tax, supplier."
+      ],
+      [
+       "EKBE",
+       [
+        "EBELN",
+        "EBELP",
+        "VGABE",
+        "BELNR",
+        "MENGE",
+        "WRBTR",
+        "LFBNR"
+       ],
+       "Invoice receipt event on the PO item."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Goods receipt",
+     "lines": [
+      [
+       "Stock",
+       8000,
+       0
+      ],
+      [
+       "GR/IR clearing",
+       0,
+       8000
+      ]
+     ]
+    },
+    {
+     "when": "Invoice",
+     "lines": [
+      [
+       "GR/IR clearing",
+       8000,
+       0
+      ],
+      [
+       "Supplier",
+       0,
+       8000
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "Contract",
+     "Released 200, open 800."
+    ],
+    [
+     "GL",
+     "Stock and supplier at the contract price."
+    ]
+   ],
+   "errors": [
+    [
+     "Contract not proposed",
+     "It is outside its validity or the plant is excluded."
+    ]
+   ],
+   "interview": [
+    [
+     "What is a contract release order?",
+     "A purchase order that references a contract item; each release updates the contract's release documentation (quantity or value released and still open)."
+    ]
+   ],
+   "s": [
+    "L_CONTR",
+    "L_P2PPOST",
+    "Q_ACDOCA",
+    "Q_BKPF",
+    "Q_EKBE",
+    "Q_RBKP",
+    "Q_RSEG"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "Contract target 1,000 minus released units = open quantity.",
+    "inputs": [
+     {
+      "k": "q",
+      "l": "Units released",
+      "v": 200
+     },
+     {
+      "k": "p",
+      "l": "Contract price",
+      "v": 40
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Goods receipt",
+      "lines": [
+       [
+        "Stock",
+        "q*p",
+        ""
+       ],
+       [
+        "GR/IR clearing",
+        "",
+        "q*p"
+       ]
+      ]
+     },
+     {
+      "when": "Invoice",
+      "lines": [
+       [
+        "GR/IR clearing",
+        "q*p",
+        ""
+       ],
+       [
+        "Supplier",
+        "",
+        "q*p"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "vl10vf04",
+   "node": "sd",
+   "level": "Core",
+   "cur": "INR",
+   "title": "Collective deliveries and collective billing",
+   "situation": "Three sales orders for one customer are due. Deliveries are created from the due list, goods issue is posted, and the billing due list bills them in one run: 30 units at 2,000, cost 1,200.",
+   "steps": [
+    {
+     "t": "Create deliveries",
+     "tc": "VL10",
+     "what": "Due list by shipping point and date.",
+     "nje": "Creating deliveries posts nothing."
+    },
+    {
+     "t": "Post goods issue",
+     "tc": "VL02N",
+     "what": "Each delivery.",
+     "je": 0,
+     "tb": [
+      [
+       "LIKP",
+       [
+        "VBELN",
+        "LFART",
+        "VSTEL",
+        "KUNNR",
+        "WBSTK",
+        "WADAT_IST",
+        "KOSTK"
+       ],
+       "Status and goods issue date updated."
+      ],
+      [
+       "LIPS",
+       [
+        "VBELN",
+        "POSNR",
+        "MATNR",
+        "LFIMG",
+        "WERKS",
+        "LGORT",
+        "VGBEL",
+        "VGPOS"
+       ],
+       "Picked quantities."
+      ],
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Goods issue journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KTOSL",
+        "MATNR",
+        "WERKS",
+        "MSL",
+        "RUNIT",
+        "PRCTR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Stock credited, cost of goods sold debited."
+      ]
+     ]
+    },
+    {
+     "t": "Bill collectively",
+     "tc": "VF04",
+     "what": "Billing due list; collective billing.",
+     "je": 1,
+     "tb": [
+      [
+       "VBRK",
+       [
+        "VBELN",
+        "FKART",
+        "FKDAT",
+        "KUNRG",
+        "NETWR",
+        "MWSBK",
+        "BUKRS",
+        "BELNR",
+        "RFBSK"
+       ],
+       "Billing document header."
+      ],
+      [
+       "VBRP",
+       [
+        "VBELN",
+        "POSNR",
+        "MATNR",
+        "FKIMG",
+        "NETWR",
+        "MWSBT",
+        "VGBEL",
+        "AUBEL"
+       ],
+       "Billing items with delivery and order references."
+      ],
+      [
+       "VBFA",
+       [
+        "VBELV",
+        "POSNV",
+        "VBTYP_V",
+        "VBELN",
+        "POSNN",
+        "VBTYP_N",
+        "RFMNG"
+       ],
+       "Link from delivery (or order) to the billing document."
+      ],
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KOART",
+        "KUNNR",
+        "MATNR",
+        "PRCTR",
+        "SEGMENT",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Receivable, revenue and tax lines."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Goods issue",
+     "lines": [
+      [
+       "Cost of goods sold",
+       36000,
+       0
+      ],
+      [
+       "Finished goods stock",
+       0,
+       36000
+      ]
+     ]
+    },
+    {
+     "when": "Billing (tax left out)",
+     "lines": [
+      [
+       "Customer",
+       60000,
+       0
+      ],
+      [
+       "Revenue",
+       0,
+       60000
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "Documents",
+     "Deliveries, then billing documents and their journal entries."
+    ]
+   ],
+   "errors": [
+    [
+     "Order not on the billing due list",
+     "Goods issue is not yet posted for its delivery."
+    ]
+   ],
+   "interview": [
+    [
+     "What do VL10 and VF04 have in common?",
+     "Both are due lists that process many documents in one go: VL10 creates deliveries for due order items, VF04 bills due orders and deliveries."
+    ]
+   ],
+   "s": [
+    "X_DLV1",
+    "LBILL",
+    "L_SHIP",
+    "Q_ACDOCA",
+    "Q_BKPF",
+    "Q_LIKP",
+    "Q_LIPS",
+    "Q_VBFA",
+    "Q_VBRK",
+    "Q_VBRP"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "Tax left out to keep it simple.",
+    "inputs": [
+     {
+      "k": "q",
+      "l": "Units",
+      "v": 30
+     },
+     {
+      "k": "p",
+      "l": "Price",
+      "v": 2000
+     },
+     {
+      "k": "c",
+      "l": "Unit cost",
+      "v": 1200
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Goods issue",
+      "lines": [
+       [
+        "Cost of goods sold",
+        "q*c",
+        ""
+       ],
+       [
+        "Finished goods stock",
+        "",
+        "q*c"
+       ]
+      ]
+     },
+     {
+      "when": "Billing",
+      "lines": [
+       [
+        "Customer",
+        "q*p",
+        ""
+       ],
+       [
+        "Revenue",
+        "",
+        "q*p"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "chqman",
+   "node": "bank",
+   "level": "Core",
+   "cur": "INR",
+   "title": "Supplier paid by a hand-written cheque",
+   "situation": "A supplier is paid 18,000 by a hand-written cheque. The payment is posted, the cheque number recorded against it, and it shows in the cheque register.",
+   "steps": [
+    {
+     "t": "Post the payment",
+     "tc": "F-53",
+     "what": "Outgoing payment clearing the invoice.",
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "AUGBL",
+        "AUGDT"
+       ],
+       "One row per entry line, in every ledger the posting reaches."
+      ]
+     ]
+    },
+    {
+     "t": "Record the cheque",
+     "tc": "FCH5",
+     "what": "Payment document, house bank, cheque number.",
+     "nje": "A cheque record posts nothing."
+    },
+    {
+     "t": "Check the register",
+     "tc": "FCHN",
+     "what": "Issued cheques.",
+     "nje": "A list posts nothing."
+    }
+   ],
+   "je": [
+    {
+     "when": "Payment",
+     "lines": [
+      [
+       "Supplier",
+       18000,
+       0
+      ],
+      [
+       "Bank",
+       0,
+       18000
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "AP",
+     "Invoice cleared."
+    ],
+    [
+     "Cheque",
+     "Cheque record linked to the payment."
+    ]
+   ],
+   "errors": [
+    [
+     "Cheque number not accepted",
+     "No cheque lot exists for the house bank and account (FCHI)."
+    ]
+   ],
+   "interview": [
+    [
+     "Which T-code links a hand-written cheque to a posted payment?",
+     "FCH5: it records the cheque number against the payment document; the payment itself was posted before."
+    ]
+   ],
+   "s": [
+    "BBP",
+    "H_CHK",
+    "UAP1",
+    "Q_ACDOCA",
+    "Q_BKPF"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "Only the payment posts.",
+    "inputs": [
+     {
+      "k": "a",
+      "l": "Amount",
+      "v": 18000
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Payment",
+      "lines": [
+       [
+        "Supplier",
+        "a",
+        ""
+       ],
+       [
+        "Bank",
+        "",
+        "a"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "ff67man",
+   "node": "bank",
+   "level": "Core",
+   "cur": "INR",
+   "title": "Bank statement entered by hand",
+   "situation": "A small bank sends paper statements. Two lines are entered by hand: a customer payment of 25,000 and bank charges of 500.",
+   "steps": [
+    {
+     "t": "Enter and post the statement",
+     "tc": "FF67",
+     "what": "Header, then lines with transactions.",
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "KUNNR",
+        "RCNTR",
+        "PRCTR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Journal entry lines."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Customer payment",
+     "lines": [
+      [
+       "Bank",
+       25000,
+       0
+      ],
+      [
+       "Customer",
+       0,
+       25000
+      ]
+     ]
+    },
+    {
+     "when": "Bank charges",
+     "lines": [
+      [
+       "Bank charges",
+       500,
+       0
+      ],
+      [
+       "Bank",
+       0,
+       500
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "Bank",
+     "Statement stored."
+    ],
+    [
+     "GL",
+     "Lines posted by the posting rules."
+    ]
+   ],
+   "errors": [
+    [
+     "Line not posted",
+     "Its transaction has no posting rule."
+    ]
+   ],
+   "interview": [
+    [
+     "When is FF67 used instead of an electronic statement?",
+     "When the statement is entered by hand; each line posts through the posting rules of its transaction."
+    ]
+   ],
+   "s": [
+    "BBP",
+    "U_CLS",
+    "Q_ACDOCA",
+    "Q_BKPF"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "Each line posts by its transaction.",
+    "inputs": [
+     {
+      "k": "a",
+      "l": "Customer payment",
+      "v": 25000
+     },
+     {
+      "k": "b",
+      "l": "Charges",
+      "v": 500
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Customer payment",
+      "lines": [
+       [
+        "Bank",
+        "a",
+        ""
+       ],
+       [
+        "Customer",
+        "",
+        "a"
+       ]
+      ]
+     },
+     {
+      "when": "Charges",
+      "lines": [
+       [
+        "Bank charges",
+        "b",
+        ""
+       ],
+       [
+        "Bank",
+        "",
+        "b"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "kb61fix",
+   "node": "cca",
+   "level": "Core",
+   "cur": "INR",
+   "title": "Wrong cost center fixed line by line",
+   "situation": "A journal entry of 9,000 for printing went to the IT cost center instead of Marketing. The controller reposts the line item, keeping the link to the original document.",
+   "steps": [
+    {
+     "t": "Original posting",
+     "tc": "FB50",
+     "what": "Printing expense to cost center IT.",
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "RCNTR",
+        "PRCTR",
+        "SEGMENT",
+        "SGTXT"
+       ],
+       "One row per entry line, in every ledger the posting reaches."
+      ]
+     ]
+    },
+    {
+     "t": "Line item reposting",
+     "tc": "KB61",
+     "what": "Select the line, enter cost center Marketing.",
+     "je": 1
+    }
+   ],
+   "je": [
+    {
+     "when": "Journal entry",
+     "lines": [
+      [
+       "Printing expense (cost center IT)",
+       9000,
+       0
+      ],
+      [
+       "Bank",
+       0,
+       9000
+      ]
+     ]
+    },
+    {
+     "when": "Reposting (CO only, same account)",
+     "lines": [
+      [
+       "Printing expense (cost center Marketing)",
+       9000,
+       0
+      ],
+      [
+       "Printing expense (cost center IT, credit)",
+       0,
+       9000
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "CO",
+     "IT credited, Marketing debited, referencing the FI document."
+    ]
+   ],
+   "errors": [
+    [
+     "Line cannot be reposted",
+     "It is not a primary cost posting."
+    ]
+   ],
+   "interview": [
+    [
+     "How does KB61 differ from KB11N?",
+     "KB61 reposts selected line items and keeps the link to the original FI document; KB11N reposts an amount manually."
+    ]
+   ],
+   "s": [
+    "X_REPOST",
+    "H_FAL",
+    "LDOC",
+    "Q_ACDOCA",
+    "Q_BKPF"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "Same account, new cost center.",
+    "inputs": [
+     {
+      "k": "a",
+      "l": "Amount",
+      "v": 9000
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Journal entry",
+      "lines": [
+       [
+        "Printing expense (IT)",
+        "a",
+        ""
+       ],
+       [
+        "Bank",
+        "",
+        "a"
+       ]
+      ]
+     },
+     {
+      "when": "Reposting",
+      "lines": [
+       [
+        "Printing expense (Marketing)",
+        "a",
+        ""
+       ],
+       [
+        "Printing expense (IT)",
+        "",
+        "a"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "yearend",
+   "node": "close",
+   "level": "Core",
+   "cur": "INR",
+   "title": "Year-end: carry balances forward and close assets",
+   "situation": "After the last period is posted the team carries balances into the new year, closes the year in Asset Accounting and locks the old CO periods.",
+   "steps": [
+    {
+     "t": "Balance carryforward",
+     "tc": "FAGLGVTR",
+     "what": "Ledger, new year; test then real run.",
+     "nje": "Balance sheet accounts carry forward and P&L accounts carry to retained earnings, with no journal entry document."
+    },
+    {
+     "t": "Asset year-end close",
+     "tc": "FAA_CLOSE_FISC_YEARS",
+     "what": "Company code and year, after depreciation is fully posted.",
+     "nje": "Closing locks the year against asset postings; nothing posts."
+    },
+    {
+     "t": "Lock CO periods",
+     "tc": "OKP1",
+     "what": "Lock transactions for the old periods.",
+     "nje": "A period lock posts nothing."
+    }
+   ],
+   "je": [],
+   "changes": [
+    [
+     "GL",
+     "New year opens with carried balances."
+    ],
+    [
+     "Asset",
+     "Year closed."
+    ],
+    [
+     "CO",
+     "Periods locked."
+    ]
+   ],
+   "errors": [
+    [
+     "Late posting to the old year",
+     "Run the carryforward again afterwards."
+    ]
+   ],
+   "interview": [
+    [
+     "Does the balance carryforward create a journal entry?",
+     "No: it carries balance sheet balances and moves the P&L result to retained earnings without a journal entry document; run it again if old-year postings follow."
+    ]
+   ],
+   "s": [
+    "LTECH",
+    "NPA",
+    "LAACL",
+    "BNAA",
+    "LAACL",
+    "LPP",
+    "LTECH"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "Nothing posts; pick the year's result.",
+    "inputs": [
+     {
+      "k": "r",
+      "l": "Result",
+      "v": 1,
+      "opts": [
+       [
+        1,
+        "Profit"
+       ],
+       [
+        0,
+        "Loss"
+       ]
+      ]
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Profit carried to retained earnings (no document)",
+      "if": "r==1",
+      "msg": 1,
+      "lines": []
+     },
+     {
+      "when": "Loss carried to retained earnings (no document)",
+      "if": "r==0",
+      "msg": 1,
+      "lines": []
+     }
+    ]
+   }
+  },
+  {
+   "id": "j1injvfix",
+   "node": "tax",
+   "level": "Core",
+   "cur": "INR",
+   "title": "TDS missed on an invoice, corrected later",
+   "situation": "A consultant's invoice of 100,000 was posted without TDS. The correction posts the TDS of 10% (example rate) so it can be remitted.",
+   "steps": [
+    {
+     "t": "Invoice without TDS",
+     "tc": "FB60",
+     "what": "Withholding tax missed.",
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "PRCTR",
+        "ZUONR"
+       ],
+       "One row per entry line, in every ledger the posting reaches."
+      ]
+     ]
+    },
+    {
+     "t": "TDS correction",
+     "tc": "J1INJV",
+     "what": "Supplier, section, amounts.",
+     "je": 1
+    }
+   ],
+   "je": [
+    {
+     "when": "Invoice",
+     "lines": [
+      [
+       "Professional fees",
+       100000,
+       0
+      ],
+      [
+       "Supplier",
+       0,
+       100000
+      ]
+     ]
+    },
+    {
+     "when": "TDS correction",
+     "lines": [
+      [
+       "Supplier",
+       10000,
+       0
+      ],
+      [
+       "TDS payable",
+       0,
+       10000
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "Tax",
+     "TDS item created for the challan."
+    ],
+    [
+     "AP",
+     "Supplier owed the net amount."
+    ]
+   ],
+   "errors": [
+    [
+     "Not on the challan",
+     "The correction was not posted before J1INCHLN."
+    ]
+   ],
+   "interview": [
+    [
+     "What does J1INJV do?",
+     "It posts a TDS correction when tax was not deducted correctly on the original document, creating the TDS item."
+    ]
+   ],
+   "s": [
+    "BBP",
+    "K_WHTIN",
+    "K_WHTIN",
+    "Q_ACDOCA",
+    "Q_BKPF"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "Rates depend on the section.",
+    "inputs": [
+     {
+      "k": "a",
+      "l": "Invoice",
+      "v": 100000
+     },
+     {
+      "k": "r",
+      "l": "TDS rate % (example)",
+      "v": 10
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Invoice",
+      "lines": [
+       [
+        "Professional fees",
+        "a",
+        ""
+       ],
+       [
+        "Supplier",
+        "",
+        "a"
+       ]
+      ]
+     },
+     {
+      "when": "TDS correction",
+      "lines": [
+       [
+        "Supplier",
+        "a*r/100",
+        ""
+       ],
+       [
+        "TDS payable",
+        "",
+        "a*r/100"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "acerev",
+   "node": "close",
+   "level": "Core",
+   "cur": "INR",
+   "title": "PO accrual proposal reviewed before posting",
+   "situation": "A consulting PO of 40,000 has service received but no invoice at month end. The proposal suggests 40,000; the reviewer lowers it to 35,000 and posts.",
+   "steps": [
+    {
+     "t": "Accrual proposal",
+     "tc": "ACEPROPOSALRUN",
+     "what": "Company code and period.",
+     "nje": "Proposed amounts only; nothing posts."
+    },
+    {
+     "t": "Review",
+     "tc": "ACEPROPOSALRUN",
+     "what": "Amount changed to 35,000.",
+     "nje": "Changing the proposal posts nothing."
+    },
+    {
+     "t": "Post",
+     "tc": "ACEPOSTINGRUN",
+     "what": "Accrual posting run.",
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "KUNNR",
+        "RCNTR",
+        "PRCTR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Journal entry lines."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Accrual",
+     "lines": [
+      [
+       "Consulting expense",
+       35000,
+       0
+      ],
+      [
+       "Accrued liabilities",
+       0,
+       35000
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "GL",
+     "Accrual at the reviewed amount."
+    ]
+   ],
+   "errors": [
+    [
+     "Nothing posted",
+     "The proposal was not approved or the posting run was not executed."
+    ]
+   ],
+   "interview": [
+    [
+     "Can a purchase order accrual be changed before posting?",
+     "Yes: the proposal run calculates amounts that can be reviewed and changed; only the posting run posts them."
+    ]
+   ],
+   "s": [
+    "LACR",
+    "LACR",
+    "Q_ACDOCA",
+    "Q_BKPF"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "The reviewed amount posts.",
+    "inputs": [
+     {
+      "k": "a",
+      "l": "Reviewed amount",
+      "v": 35000
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Accrual",
+      "lines": [
+       [
+        "Consulting expense",
+        "a",
+        ""
+       ],
+       [
+        "Accrued liabilities",
+        "",
+        "a"
        ]
       ]
      }
