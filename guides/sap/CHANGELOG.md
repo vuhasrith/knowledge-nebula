@@ -2,6 +2,11 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 10.17.0 (2026-12-18)
+
+- 62 new Production, Quality and Maintenance T-code cards: CS12, CS13, CS14, CS20, CA11, CA13, CR11, CR13, CO14, CO15, CO12, CO16N, CO07, CO08, MD11, MD12, MD14, MD62, MD63, MD09, MD45, QA01, QA02, QA12, QA13, QA16, QE01, QE03, QF01, QF03, QM02, QM10, QM11, QS24, QS41, QS42, IA01, IA03, IA05, IA07, IB01, IB03, IK01, IK03, IK11, IK13, IP02, IP12, IP19, IP24, IP41, IP42, IP43, IW28, IW34, IW43, IW45, IW49, IE05, IH08, IH06, IQ09.
+- Covers BOM and routing displays, capacities, production confirmations, planned orders and planned independent requirements, inspection lots, usage decisions, results and defects, quality notifications, catalogs, task lists, equipment BOMs, measuring points, maintenance plans and strategies, and maintenance lists.
+
 ## 10.16.0 (2026-12-18)
 
 - 51 new Materials Management and Sales T-code cards: ME14, ME15, ME1W, ME04, ME06, ME3N, ME35K, ME32L, ME33L, MI02, MI03, MI05, MI06, MI11, MI31, MI32, MI33, MI34, MI37, MICN, MIBC, MMPV, MMRV, MB21, MB22, MB23, MB24, MB53, MB59, MB5L, MBLB, MM04, MM19, MIR5, VA11, VA13, VA15, VA22, VA45, V.01, V.14, V.15, VL06F, VL31N, VL33N, VK31, VK32, VK33, VF21, VF23, VF26.

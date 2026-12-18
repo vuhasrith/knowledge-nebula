@@ -1,8 +1,16 @@
 {
  "meta": {
-  "guideVersion": "10.16.0",
+  "guideVersion": "10.17.0",
   "lastUpdated": "2026-12-18",
   "changelog": [
+   {
+    "version": "10.17.0",
+    "date": "2026-12-18",
+    "changes": [
+     "62 new Production, Quality and Maintenance T-code cards: CS12, CS13, CS14, CS20, CA11, CA13, CR11, CR13, CO14, CO15, CO12, CO16N, CO07, CO08, MD11, MD12, MD14, MD62, MD63, MD09, MD45, QA01, QA02, QA12, QA13, QA16, QE01, QE03, QF01, QF03, QM02, QM10, QM11, QS24, QS41, QS42, IA01, IA03, IA05, IA07, IB01, IB03, IK01, IK03, IK11, IK13, IP02, IP12, IP19, IP24, IP41, IP42, IP43, IW28, IW34, IW43, IW45, IW49, IE05, IH08, IH06, IQ09.",
+     "Covers BOM and routing displays, capacities, production confirmations, planned orders and planned independent requirements, inspection lots, usage decisions, results and defects, quality notifications, catalogs, task lists, equipment BOMs, measuring points, maintenance plans and strategies, and maintenance lists."
+    ]
+   },
    {
     "version": "10.16.0",
     "date": "2026-12-18",
@@ -1027,7 +1035,7 @@
    "SAP changes quickly. Always check against SAP Help and the SAP Notes for your release before configuring a real system. Tax rates and legal rules (for example India GST) change by notification, so check the official government source too.",
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
-  "contentVersion": "8.16.0",
+  "contentVersion": "8.17.0",
   "appVersion": "10.0.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
@@ -24156,6 +24164,252 @@
       [
        "H_FAL"
       ]
+     ],
+     [
+      "Multilevel BOM explosion",
+      "CS12",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "X_POMD",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Summarized BOM",
+      "CS13",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "X_POMD",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Compare BOMs",
+      "CS14",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "X_POMD",
+       "H_FAL"
+      ]
+     ],
+     [
+      "BOM mass change",
+      "CS20",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "X_POMD",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Create reference routing",
+      "CA11",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "X_POMD",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Display reference routing",
+      "CA13",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "X_POMD",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Create capacity",
+      "CR11",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "X_POMD",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Display capacity",
+      "CR13",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "X_POMD",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Display production order confirmation",
+      "CO14",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "L_PORD",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Confirm production order (order header)",
+      "CO15",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "L_PORD",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Collective entry of confirmations",
+      "CO12",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "L_PORD",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Reprocess confirmations",
+      "CO16N",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "Create production order without material",
+      "CO07",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "Create production order for a sales order",
+      "CO08",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "Create planned order",
+      "MD11",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "X_POCONV",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Change planned order",
+      "MD12",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "X_POCONV",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Convert planned order to purchase requisition",
+      "MD14",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "Change planned independent requirements",
+      "MD62",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "LPO",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Display planned independent requirements",
+      "MD63",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "LPO",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Display pegged requirements",
+      "MD09",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "MRP list evaluation",
+      "MD45",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "H_FAL"
+      ]
      ]
     ],
     "work": [
@@ -25698,6 +25952,186 @@
       [
        "H_FAL"
       ]
+     ],
+     [
+      "Create inspection lot manually",
+      "QA01",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "X_QM4",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Change inspection lot",
+      "QA02",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "X_QM4",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Change usage decision",
+      "QA12",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "X_QM5",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Display usage decision",
+      "QA13",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "X_QM5",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Collective usage decision for accepted lots",
+      "QA16",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "X_QM5",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Record inspection results (operation)",
+      "QE01",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "X_QM4",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Display inspection results (operation)",
+      "QE03",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "X_QM4",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Record defects",
+      "QF01",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "X_QM4",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Display defects",
+      "QF03",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "X_QM4",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Change quality notification",
+      "QM02",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "LQM",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Quality notifications worklist (change)",
+      "QM10",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "LQM",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Quality notifications worklist (display)",
+      "QM11",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "LQM",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Display master inspection characteristic",
+      "QS24",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "X_QMMIC",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Edit code groups",
+      "QS41",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "X_QM1",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Display code groups",
+      "QS42",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "X_QM1",
+       "H_FAL"
+      ]
      ]
     ],
     "work": [
@@ -26745,6 +27179,318 @@
       ],
       [
        "X_PMTAS",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Create equipment task list",
+      "IA01",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "X_PMPLN",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Display equipment task list",
+      "IA03",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "X_PMPLN",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Create general task list",
+      "IA05",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "X_PMPLN",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Display general task list",
+      "IA07",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "X_PMPLN",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Create equipment BOM",
+      "IB01",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "X_PMTAS",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Display equipment BOM",
+      "IB03",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "X_PMTAS",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Create measuring point",
+      "IK01",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "X_PMTAS",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Display measuring point",
+      "IK03",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "X_PMTAS",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Create measurement document",
+      "IK11",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "X_PMCNF",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Display measurement document",
+      "IK13",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "X_PMCNF",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Change maintenance plan",
+      "IP02",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "X_PMPLN",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Maintenance strategies",
+      "IP12",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "X_PMSTR",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Maintenance scheduling overview (graphic)",
+      "IP19",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "X_PMSCH",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Scheduling overview (list)",
+      "IP24",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "X_PMSCH",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Create single cycle plan",
+      "IP41",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "X_PMPLN",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Create strategy-based plan",
+      "IP42",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "X_PMPLN",
+       "X_PMSTR",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Create multiple counter plan",
+      "IP43",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "X_PMPLN",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Change notifications (list)",
+      "IW28",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "X_PMMOD",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Create order for a notification",
+      "IW34",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "X_PMMOD",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Display maintenance order confirmation",
+      "IW43",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "X_PMCNF",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Cancel maintenance order confirmation",
+      "IW45",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "X_PMCNF",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Display operations (list)",
+      "IW49",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "Change equipment (list)",
+      "IE05",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "X_PMEQ",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Display equipment (list)",
+      "IH08",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "X_PMEQ",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Display functional locations (list)",
+      "IH06",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "X_PMTAS",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Display material serial numbers (list)",
+      "IQ09",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "X_PMEQ",
        "H_FAL"
       ]
      ]
@@ -65650,6 +66396,1465 @@
     ]
    ],
    "s": [
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "CS12": {
+   "t": "Multilevel BOM explosion",
+   "what": "Explodes a bill of material over all levels in one list.",
+   "how": [
+    "Enter material, plant, usage and date.",
+    "Run.",
+    "Read each level."
+   ],
+   "why": "See the full product structure at once.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "X_POMD",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "CS13": {
+   "t": "Summarized BOM",
+   "what": "Shows the total quantity of each component across all BOM levels.",
+   "how": [
+    "Enter material, plant, usage and quantity.",
+    "Run.",
+    "Read the totals."
+   ],
+   "why": "How much of each component one product needs.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "X_POMD",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "CS14": {
+   "t": "Compare BOMs",
+   "what": "Compares two bills of material and shows the differences.",
+   "how": [
+    "Enter the two BOMs.",
+    "Run.",
+    "Read the differences."
+   ],
+   "why": "Check a new version or alternative.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "X_POMD",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "CS20": {
+   "t": "BOM mass change",
+   "what": "Changes, adds or deletes a component in many bills of material at once.",
+   "how": [
+    "Choose the change (component, quantity, delete).",
+    "Select the BOMs.",
+    "Save."
+   ],
+   "why": "One component change can affect many BOMs.",
+   "changes": [
+    [
+     "Status",
+     "BOMs changed; nothing posts."
+    ]
+   ],
+   "s": [
+    "X_POMD",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "CA11": {
+   "t": "Create reference routing",
+   "what": "Creates a reusable routing that other routings can refer to.",
+   "how": [
+    "Enter group and plant.",
+    "Enter operations and work centers.",
+    "Save."
+   ],
+   "why": "Common operation sequences are kept once.",
+   "changes": [
+    [
+     "Status",
+     "Saved; nothing posts."
+    ]
+   ],
+   "s": [
+    "X_POMD",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "CA13": {
+   "t": "Display reference routing",
+   "what": "Shows a reference routing.",
+   "how": [
+    "Enter the group.",
+    "Read operations.",
+    "Check where it is used."
+   ],
+   "why": "Check a shared operation sequence.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "X_POMD",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "CR11": {
+   "t": "Create capacity",
+   "what": "Creates an available capacity, for example a machine or labour pool, for work centers.",
+   "how": [
+    "Enter capacity, plant and category.",
+    "Enter working times and units.",
+    "Save."
+   ],
+   "why": "Capacity planning compares load with available capacity.",
+   "changes": [
+    [
+     "Status",
+     "Saved; nothing posts."
+    ]
+   ],
+   "s": [
+    "X_POMD",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "CR13": {
+   "t": "Display capacity",
+   "what": "Shows an available capacity.",
+   "how": [
+    "Enter capacity and plant.",
+    "Read working times.",
+    "Check the work centers using it."
+   ],
+   "why": "Check how much a resource can do.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "X_POMD",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "CO14": {
+   "t": "Display production order confirmation",
+   "what": "Shows a confirmation of a production order operation.",
+   "how": [
+    "Enter the confirmation or order and operation.",
+    "Read yield, scrap and times.",
+    "Check goods movements."
+   ],
+   "why": "Check what was reported.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "L_PORD",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "CO15": {
+   "t": "Confirm production order (order header)",
+   "what": "Confirms a production order as a whole instead of operation by operation.",
+   "how": [
+    "Enter the order.",
+    "Enter yield, scrap and final confirmation.",
+    "Save."
+   ],
+   "why": "Faster when operations are not confirmed one by one.",
+   "changes": [
+    [
+     "CO",
+     "Activity costs on the order for confirmed operations."
+    ],
+    [
+     "Status",
+     "Order partly or finally confirmed."
+    ]
+   ],
+   "s": [
+    "L_PORD",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "AFRU",
+     "The confirmation.",
+     [
+      "RUECK",
+      "RMZHL",
+      "AUFNR",
+      "VORNR",
+      "BUDAT"
+     ]
+    ]
+   ]
+  },
+  "CO12": {
+   "t": "Collective entry of confirmations",
+   "what": "Enters confirmations for many orders or operations in one list.",
+   "how": [
+    "Enter order and operation lines.",
+    "Enter yields and times.",
+    "Save."
+   ],
+   "why": "Faster for many operations.",
+   "changes": [
+    [
+     "CO",
+     "Activity costs on each order."
+    ],
+    [
+     "Status",
+     "Operations confirmed."
+    ]
+   ],
+   "s": [
+    "L_PORD",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "CO16N": {
+   "t": "Reprocess confirmations",
+   "what": "Reprocesses confirmations whose follow-up steps (for example costs) failed.",
+   "how": [
+    "Select the failed confirmations.",
+    "Read the errors.",
+    "Reprocess."
+   ],
+   "why": "Errors in follow-up processing must be cleared at period end.",
+   "changes": [
+    [
+     "Status",
+     "Follow-up postings of the confirmations completed."
+    ]
+   ],
+   "s": [
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "CO07": {
+   "t": "Create production order without material",
+   "what": "Creates a production order that is not for a material.",
+   "how": [
+    "Enter order type and plant.",
+    "Enter operations.",
+    "Save."
+   ],
+   "why": "For work such as rework or special jobs.",
+   "changes": [
+    [
+     "Status",
+     "Saved; nothing posts."
+    ]
+   ],
+   "s": [
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "CO08": {
+   "t": "Create production order for a sales order",
+   "what": "Creates a production order linked to a sales order item.",
+   "how": [
+    "Enter sales order and item.",
+    "Check quantity and dates.",
+    "Save."
+   ],
+   "why": "Make-to-order production.",
+   "changes": [
+    [
+     "Status",
+     "Saved; nothing posts."
+    ]
+   ],
+   "s": [
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "MD11": {
+   "t": "Create planned order",
+   "what": "Creates a planned order manually.",
+   "how": [
+    "Enter material, plant and order profile.",
+    "Enter quantity and dates.",
+    "Save."
+   ],
+   "why": "Planned orders are normally created by MRP; this creates one by hand.",
+   "changes": [
+    [
+     "Status",
+     "Saved; nothing posts."
+    ]
+   ],
+   "s": [
+    "X_POCONV",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "PLAF",
+     "Planned order.",
+     [
+      "PLNUM",
+      "MATNR",
+      "PLWRK",
+      "GSMNG",
+      "PSTTR",
+      "PEDTR"
+     ]
+    ]
+   ]
+  },
+  "MD12": {
+   "t": "Change planned order",
+   "what": "Changes a planned order, for example quantity, dates or firming.",
+   "how": [
+    "Enter the planned order.",
+    "Change data.",
+    "Save."
+   ],
+   "why": "Planners adjust MRP proposals.",
+   "changes": [
+    [
+     "Status",
+     "Saved; nothing posts."
+    ]
+   ],
+   "s": [
+    "X_POCONV",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "MD14": {
+   "t": "Convert planned order to purchase requisition",
+   "what": "Converts a planned order for an externally procured material into a purchase requisition.",
+   "how": [
+    "Enter the planned order.",
+    "Check the data.",
+    "Convert."
+   ],
+   "why": "External procurement continues in purchasing.",
+   "changes": [
+    [
+     "Status",
+     "Purchase requisition created; planned order removed; nothing posts."
+    ]
+   ],
+   "s": [
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "MD62": {
+   "t": "Change planned independent requirements",
+   "what": "Changes planned independent requirements (demand forecasts) for materials.",
+   "how": [
+    "Enter material or requirements plan.",
+    "Change quantities per period.",
+    "Save."
+   ],
+   "why": "Forecasts drive MRP.",
+   "changes": [
+    [
+     "Status",
+     "Saved; nothing posts."
+    ]
+   ],
+   "s": [
+    "LPO",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "MD63": {
+   "t": "Display planned independent requirements",
+   "what": "Shows planned independent requirements.",
+   "how": [
+    "Enter material or plan.",
+    "Read quantities per period.",
+    "Check versions."
+   ],
+   "why": "Check the demand MRP uses.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "LPO",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "MD09": {
+   "t": "Display pegged requirements",
+   "what": "Shows which top-level requirements a receipt or requirement belongs to.",
+   "how": [
+    "Enter material and plant.",
+    "Choose an element.",
+    "Read the pegging."
+   ],
+   "why": "Find which sales order or forecast drives a requirement.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "MD45": {
+   "t": "MRP list evaluation",
+   "what": "Evaluates MRP lists, for example by exception messages.",
+   "how": [
+    "Enter selection.",
+    "Run.",
+    "Open a material."
+   ],
+   "why": "Work through planning exceptions.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "QA01": {
+   "t": "Create inspection lot manually",
+   "what": "Creates an inspection lot by hand, outside automatic triggers such as goods receipt.",
+   "how": [
+    "Enter material, plant and inspection lot origin.",
+    "Enter quantity.",
+    "Save."
+   ],
+   "why": "Inspections that no movement triggers.",
+   "changes": [
+    [
+     "Status",
+     "Inspection lot created; nothing posts."
+    ]
+   ],
+   "s": [
+    "X_QM4",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "QA02": {
+   "t": "Change inspection lot",
+   "what": "Changes an inspection lot, such as its quantity or inspection plan.",
+   "how": [
+    "Enter the lot.",
+    "Change data.",
+    "Save."
+   ],
+   "why": "Correct the lot before results are recorded.",
+   "changes": [
+    [
+     "Status",
+     "Saved; nothing posts."
+    ]
+   ],
+   "s": [
+    "X_QM4",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "QA12": {
+   "t": "Change usage decision",
+   "what": "Changes the usage decision of an inspection lot.",
+   "how": [
+    "Enter the lot.",
+    "Change the decision code.",
+    "Save."
+   ],
+   "why": "Corrects a decision.",
+   "changes": [
+    [
+     "Status",
+     "Usage decision changed."
+    ]
+   ],
+   "s": [
+    "X_QM5",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "QA13": {
+   "t": "Display usage decision",
+   "what": "Shows the usage decision of an inspection lot.",
+   "how": [
+    "Enter the lot.",
+    "Read code, valuation and stock postings.",
+    "Check the history."
+   ],
+   "why": "Check why stock was released or blocked.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "X_QM5",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "QA16": {
+   "t": "Collective usage decision for accepted lots",
+   "what": "Records the usage decision for many inspection lots without defects at once.",
+   "how": [
+    "Select the lots.",
+    "Choose the accept code.",
+    "Save."
+   ],
+   "why": "Saves deciding lots one by one.",
+   "changes": [
+    [
+     "Status",
+     "Usage decisions saved."
+    ],
+    [
+     "Stock",
+     "Stock-relevant lots move from quality inspection stock as the decision says."
+    ]
+   ],
+   "s": [
+    "X_QM5",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "QE01": {
+   "t": "Record inspection results (operation)",
+   "what": "Records results for the characteristics of an operation in an inspection lot.",
+   "how": [
+    "Enter the lot and operation.",
+    "Enter results per characteristic.",
+    "Save."
+   ],
+   "why": "Results lead to the usage decision.",
+   "changes": [
+    [
+     "Status",
+     "Results saved on the lot; nothing posts."
+    ]
+   ],
+   "s": [
+    "X_QM4",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "QE03": {
+   "t": "Display inspection results (operation)",
+   "what": "Shows results recorded for an operation.",
+   "how": [
+    "Enter the lot and operation.",
+    "Read the results.",
+    "Check valuations."
+   ],
+   "why": "Check the results behind a decision.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "X_QM4",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "QF01": {
+   "t": "Record defects",
+   "what": "Records defects found during inspection for an inspection lot.",
+   "how": [
+    "Enter the lot.",
+    "Enter defect codes and quantities.",
+    "Save."
+   ],
+   "why": "Defects can create a quality notification.",
+   "changes": [
+    [
+     "Status",
+     "Defects saved; nothing posts."
+    ]
+   ],
+   "s": [
+    "X_QM4",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "QF03": {
+   "t": "Display defects",
+   "what": "Shows defects recorded for an inspection lot.",
+   "how": [
+    "Enter the lot.",
+    "Read the defects.",
+    "Open a notification."
+   ],
+   "why": "Check what was wrong.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "X_QM4",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "QM02": {
+   "t": "Change quality notification",
+   "what": "Changes a quality notification: items, causes, tasks and activities.",
+   "how": [
+    "Enter the notification.",
+    "Add causes, tasks or activities.",
+    "Save or complete."
+   ],
+   "why": "Problems are worked through to completion.",
+   "changes": [
+    [
+     "Status",
+     "Saved; nothing posts."
+    ]
+   ],
+   "s": [
+    "LQM",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "QM10": {
+   "t": "Quality notifications worklist (change)",
+   "what": "Lists quality notifications to work on.",
+   "how": [
+    "Enter selection.",
+    "Run.",
+    "Open a notification."
+   ],
+   "why": "Daily work list for quality staff.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "LQM",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "QM11": {
+   "t": "Quality notifications worklist (display)",
+   "what": "Lists quality notifications for display.",
+   "how": [
+    "Enter selection.",
+    "Run.",
+    "Open a notification."
+   ],
+   "why": "Overview of open problems.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "LQM",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "QS24": {
+   "t": "Display master inspection characteristic",
+   "what": "Shows a master inspection characteristic.",
+   "how": [
+    "Enter characteristic and plant.",
+    "Read control data.",
+    "Check where it is used."
+   ],
+   "why": "Check what an inspection measures.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "X_QMMIC",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "QS41": {
+   "t": "Edit code groups",
+   "what": "Maintains code groups and codes in catalogs, such as defect types or usage decisions.",
+   "how": [
+    "Enter catalog and code group.",
+    "Add or change codes.",
+    "Save."
+   ],
+   "why": "Codes make results and decisions consistent.",
+   "changes": [
+    [
+     "Status",
+     "Catalog codes changed; nothing posts."
+    ]
+   ],
+   "s": [
+    "X_QM1",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "QS42": {
+   "t": "Display code groups",
+   "what": "Shows code groups and codes.",
+   "how": [
+    "Enter catalog and code group.",
+    "Read the codes.",
+    "Check status."
+   ],
+   "why": "Check available codes.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "X_QM1",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "IA01": {
+   "t": "Create equipment task list",
+   "what": "Creates a task list for a piece of equipment: operations, work centers and materials.",
+   "how": [
+    "Enter the equipment.",
+    "Enter operations, times and components.",
+    "Save."
+   ],
+   "why": "Task lists are reused in orders and maintenance plans.",
+   "changes": [
+    [
+     "Status",
+     "Saved; nothing posts."
+    ]
+   ],
+   "s": [
+    "X_PMPLN",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "IA03": {
+   "t": "Display equipment task list",
+   "what": "Shows an equipment task list.",
+   "how": [
+    "Enter the equipment.",
+    "Read operations.",
+    "Check components."
+   ],
+   "why": "Check standard work.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "X_PMPLN",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "IA05": {
+   "t": "Create general task list",
+   "what": "Creates a task list not tied to one object, usable for many.",
+   "how": [
+    "Enter group and plant.",
+    "Enter operations.",
+    "Save."
+   ],
+   "why": "Standard jobs for many objects.",
+   "changes": [
+    [
+     "Status",
+     "Saved; nothing posts."
+    ]
+   ],
+   "s": [
+    "X_PMPLN",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "IA07": {
+   "t": "Display general task list",
+   "what": "Shows a general task list.",
+   "how": [
+    "Enter the group.",
+    "Read operations.",
+    "Check where it is used."
+   ],
+   "why": "Check standard work.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "X_PMPLN",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "IB01": {
+   "t": "Create equipment BOM",
+   "what": "Creates a bill of material for a piece of equipment.",
+   "how": [
+    "Enter equipment and plant.",
+    "Enter components.",
+    "Save."
+   ],
+   "why": "Spare parts structure of the asset.",
+   "changes": [
+    [
+     "Status",
+     "Saved; nothing posts."
+    ]
+   ],
+   "s": [
+    "X_PMTAS",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "IB03": {
+   "t": "Display equipment BOM",
+   "what": "Shows an equipment bill of material.",
+   "how": [
+    "Enter equipment.",
+    "Read components.",
+    "Check quantities."
+   ],
+   "why": "Find spare parts.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "X_PMTAS",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "IK01": {
+   "t": "Create measuring point",
+   "what": "Creates a measuring point on equipment or a functional location, such as a counter or temperature.",
+   "how": [
+    "Enter the object.",
+    "Enter characteristic, unit and limits.",
+    "Save."
+   ],
+   "why": "Readings can trigger maintenance.",
+   "changes": [
+    [
+     "Status",
+     "Saved; nothing posts."
+    ]
+   ],
+   "s": [
+    "X_PMTAS",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "IK03": {
+   "t": "Display measuring point",
+   "what": "Shows a measuring point.",
+   "how": [
+    "Enter the point.",
+    "Read limits and readings.",
+    "Check the object."
+   ],
+   "why": "Check what is measured.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "X_PMTAS",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "IK11": {
+   "t": "Create measurement document",
+   "what": "Records a reading for a measuring point or counter.",
+   "how": [
+    "Enter the measuring point.",
+    "Enter the reading and date.",
+    "Save."
+   ],
+   "why": "Counter readings drive performance-based plans.",
+   "changes": [
+    [
+     "Status",
+     "Saved; nothing posts."
+    ]
+   ],
+   "s": [
+    "X_PMCNF",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "IK13": {
+   "t": "Display measurement document",
+   "what": "Shows a measurement document.",
+   "how": [
+    "Enter the document.",
+    "Read the reading.",
+    "Check the point."
+   ],
+   "why": "Check a reading.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "X_PMCNF",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "IP02": {
+   "t": "Change maintenance plan",
+   "what": "Changes a maintenance plan, such as cycles, items or scheduling parameters.",
+   "how": [
+    "Enter the plan.",
+    "Change data.",
+    "Save."
+   ],
+   "why": "Plans change as assets age.",
+   "changes": [
+    [
+     "Status",
+     "Saved; nothing posts."
+    ]
+   ],
+   "s": [
+    "X_PMPLN",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "IP12": {
+   "t": "Maintenance strategies",
+   "what": "Maintains strategies: packages of cycles used by strategy-based plans.",
+   "how": [
+    "Enter the strategy.",
+    "Maintain packages and cycles.",
+    "Save."
+   ],
+   "why": "One strategy serves many plans.",
+   "changes": [
+    [
+     "Status",
+     "Strategy changed; nothing posts."
+    ]
+   ],
+   "s": [
+    "X_PMSTR",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "IP19": {
+   "t": "Maintenance scheduling overview (graphic)",
+   "what": "Shows scheduled calls of maintenance plans over time.",
+   "how": [
+    "Select plans.",
+    "Run.",
+    "Read the calls."
+   ],
+   "why": "See upcoming maintenance.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "X_PMSCH",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "IP24": {
+   "t": "Scheduling overview (list)",
+   "what": "Lists scheduled calls of maintenance plans.",
+   "how": [
+    "Select plans and dates.",
+    "Run.",
+    "Open a call."
+   ],
+   "why": "Check what is due.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "X_PMSCH",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "IP41": {
+   "t": "Create single cycle plan",
+   "what": "Creates a maintenance plan with one cycle, such as every 3 months.",
+   "how": [
+    "Enter the cycle and object.",
+    "Enter the task list and order type.",
+    "Save."
+   ],
+   "why": "The simplest time-based plan.",
+   "changes": [
+    [
+     "Status",
+     "Saved; nothing posts."
+    ]
+   ],
+   "s": [
+    "X_PMPLN",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "IP42": {
+   "t": "Create strategy-based plan",
+   "what": "Creates a maintenance plan that uses a maintenance strategy.",
+   "how": [
+    "Enter the strategy and object.",
+    "Assign the task list with packages.",
+    "Save."
+   ],
+   "why": "Different work at different intervals.",
+   "changes": [
+    [
+     "Status",
+     "Saved; nothing posts."
+    ]
+   ],
+   "s": [
+    "X_PMPLN",
+    "X_PMSTR",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "IP43": {
+   "t": "Create multiple counter plan",
+   "what": "Creates a plan with several cycles, such as time and counter readings.",
+   "how": [
+    "Enter cycles and link type.",
+    "Enter object and task list.",
+    "Save."
+   ],
+   "why": "Whichever cycle is reached first (or all) triggers the call.",
+   "changes": [
+    [
+     "Status",
+     "Saved; nothing posts."
+    ]
+   ],
+   "s": [
+    "X_PMPLN",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "IW28": {
+   "t": "Change notifications (list)",
+   "what": "Lists maintenance notifications for changing.",
+   "how": [
+    "Enter selection.",
+    "Run.",
+    "Open a notification."
+   ],
+   "why": "Work list for planners.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "X_PMMOD",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "IW34": {
+   "t": "Create order for a notification",
+   "what": "Creates a maintenance order from a notification.",
+   "how": [
+    "Enter the notification.",
+    "Enter order type.",
+    "Save."
+   ],
+   "why": "Turns a reported problem into planned work.",
+   "changes": [
+    [
+     "Status",
+     "Order created; nothing posts."
+    ]
+   ],
+   "s": [
+    "X_PMMOD",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "IW43": {
+   "t": "Display maintenance order confirmation",
+   "what": "Shows a confirmation of a maintenance order.",
+   "how": [
+    "Enter the confirmation.",
+    "Read times and data.",
+    "Check the order."
+   ],
+   "why": "Check reported work.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "X_PMCNF",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "IW45": {
+   "t": "Cancel maintenance order confirmation",
+   "what": "Cancels a confirmation of a maintenance order operation.",
+   "how": [
+    "Enter the confirmation.",
+    "Check it.",
+    "Save the cancellation."
+   ],
+   "why": "Corrects a wrong confirmation.",
+   "changes": [
+    [
+     "Status",
+     "Confirmation cancelled."
+    ]
+   ],
+   "s": [
+    "X_PMCNF",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "IW49": {
+   "t": "Display operations (list)",
+   "what": "Lists maintenance order operations.",
+   "how": [
+    "Enter selection.",
+    "Run.",
+    "Open an operation."
+   ],
+   "why": "Overview of work by work center.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "IE05": {
+   "t": "Change equipment (list)",
+   "what": "Lists equipment records for changing.",
+   "how": [
+    "Enter selection.",
+    "Run.",
+    "Open a record."
+   ],
+   "why": "Maintain many records.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "X_PMEQ",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "IH08": {
+   "t": "Display equipment (list)",
+   "what": "Lists equipment records.",
+   "how": [
+    "Enter selection.",
+    "Run.",
+    "Open a record."
+   ],
+   "why": "Find equipment.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "X_PMEQ",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "IH06": {
+   "t": "Display functional locations (list)",
+   "what": "Lists functional locations.",
+   "how": [
+    "Enter selection.",
+    "Run.",
+    "Open a location."
+   ],
+   "why": "Find locations in the structure.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "X_PMTAS",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "IQ09": {
+   "t": "Display material serial numbers (list)",
+   "what": "Lists serial numbers of materials.",
+   "how": [
+    "Enter selection.",
+    "Run.",
+    "Open a serial number."
+   ],
+   "why": "Track individual items.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "X_PMEQ",
     "H_FAL"
    ],
    "v": [
