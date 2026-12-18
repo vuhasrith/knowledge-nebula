@@ -2,6 +2,15 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 10.3.0 (2026-12-18)
+
+- Plan 10, Sales: new tables with field names (VBAK, VBAP, VBEP, LIKP, LIPS, VBRK, VBRP, VBFA, KNA1, KNVV).
+- 29 cards show where the data goes, including the document flow (VBFA) from order to delivery to invoice; the BP card shows the customer and supplier views it fills.
+- Every Sales scenario step shows its entry or why there is none, plus tables (25 of 29 steps with tables).
+- 3 new scenarios: quotation to invoice with the document flow, reversing a goods issue (VL09), order on billing block.
+- 12 new cards: VA23, VA25, VA43, VA14L, V.02, V23, VL06G, VL06P, VL22N, VF05, VF31, VL09.
+- Build & extend tab on Sales: RICEFW, ABAP (I_SalesOrder, I_BillingDocument, simplified data model) and SAP BTP.
+
 ## 10.2.0 (2026-12-18)
 
 - Plan 10, Materials Management: new tables with field names (MARA, MARC, MARD, EBAN, EKBE, RBKP, RSEG, EINA, EINE, LFA1, EORD).

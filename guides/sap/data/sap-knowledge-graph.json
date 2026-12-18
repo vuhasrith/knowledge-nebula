@@ -1,8 +1,20 @@
 {
  "meta": {
-  "guideVersion": "10.2.0",
+  "guideVersion": "10.3.0",
   "lastUpdated": "2026-12-18",
   "changelog": [
+   {
+    "version": "10.3.0",
+    "date": "2026-12-18",
+    "changes": [
+     "Plan 10, Sales: new tables with field names (VBAK, VBAP, VBEP, LIKP, LIPS, VBRK, VBRP, VBFA, KNA1, KNVV).",
+     "29 cards show where the data goes, including the document flow (VBFA) from order to delivery to invoice; the BP card shows the customer and supplier views it fills.",
+     "Every Sales scenario step shows its entry or why there is none, plus tables (25 of 29 steps with tables).",
+     "3 new scenarios: quotation to invoice with the document flow, reversing a goods issue (VL09), order on billing block.",
+     "12 new cards: VA23, VA25, VA43, VA14L, V.02, V23, VL06G, VL06P, VL22N, VF05, VF31, VL09.",
+     "Build & extend tab on Sales: RICEFW, ABAP (I_SalesOrder, I_BillingDocument, simplified data model) and SAP BTP."
+    ]
+   },
    {
     "version": "10.2.0",
     "date": "2026-12-18",
@@ -901,7 +913,7 @@
    "SAP changes quickly. Always check against SAP Help and the SAP Notes for your release before configuring a real system. Tax rates and legal rules (for example India GST) change by notification, so check the official government source too.",
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
-  "contentVersion": "8.2.0",
+  "contentVersion": "8.3.0",
   "appVersion": "10.0.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
@@ -4453,6 +4465,78 @@
   "Q_IPR": {
    "label": "QueryViz CDS reference: I_PurchaseRequisition",
    "url": "https://queryviz.io/cds-views/I_PurchaseRequisition",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "Q_VBAK": {
+   "label": "QueryViz table reference: VBAK (sales document header)",
+   "url": "https://queryviz.io/tables/VBAK",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "Q_VBAP": {
+   "label": "QueryViz table reference: VBAP (sales document item)",
+   "url": "https://queryviz.io/tables/VBAP",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "Q_VBEP": {
+   "label": "QueryViz table reference: VBEP (sales document schedule lines)",
+   "url": "https://queryviz.io/tables/VBEP",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "Q_LIKP": {
+   "label": "QueryViz table reference: LIKP (delivery header)",
+   "url": "https://queryviz.io/tables/LIKP",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "Q_LIPS": {
+   "label": "QueryViz table reference: LIPS (delivery item)",
+   "url": "https://queryviz.io/tables/LIPS",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "Q_VBRK": {
+   "label": "QueryViz table reference: VBRK (billing document header)",
+   "url": "https://queryviz.io/tables/VBRK",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "Q_VBRP": {
+   "label": "QueryViz table reference: VBRP (billing document item)",
+   "url": "https://queryviz.io/tables/VBRP",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "Q_VBFA": {
+   "label": "QueryViz table reference: VBFA (sales document flow)",
+   "url": "https://queryviz.io/tables/VBFA",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "Q_KNA1": {
+   "label": "QueryViz table reference: KNA1 (customer master, general data)",
+   "url": "https://queryviz.io/tables/KNA1",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "Q_KNVV": {
+   "label": "QueryViz table reference: KNVV (customer master, sales area data)",
+   "url": "https://queryviz.io/tables/KNVV",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "Q_ISO": {
+   "label": "QueryViz CDS reference: I_SalesOrder (released CDS view)",
+   "url": "https://queryviz.io/cds-views/I_SalesOrder",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "Q_IBD": {
+   "label": "QueryViz CDS reference: I_BillingDocument (released CDS view)",
+   "url": "https://queryviz.io/cds-views/I_BillingDocument",
    "tier": 4,
    "checked": "2026-12-18"
   }
@@ -20397,6 +20481,142 @@
        "LBILL",
        "H_FAL"
       ]
+     ],
+     [
+      "Display sales quotation",
+      "VA23",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "List sales quotations",
+      "VA25",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "Display sales contract",
+      "VA43",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "Sales documents blocked for delivery",
+      "VA14L",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "List incomplete sales orders",
+      "V.02",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "Sales documents blocked for billing",
+      "V23",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "Outbound deliveries for goods issue",
+      "VL06G",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "L_SHIP",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Outbound deliveries for picking",
+      "VL06P",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "L_SHIP",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Display delivery change documents",
+      "VL22N",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "List billing documents",
+      "VF05",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "Output from billing documents",
+      "VF31",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "X_BIL2",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Reverse goods issue for outbound delivery",
+      "VL09",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "L_SHIP",
+       "H_FAL"
+      ]
      ]
     ],
     "work": [
@@ -21971,7 +22191,95 @@
     ],
     "cat": [
      "SD"
-    ]
+    ],
+    "build": {
+     "r": [
+      [
+       "R",
+       "Sales and billing reports (CDS)",
+       "I_SalesOrder (on VBAK) and I_BillingDocument (on VBRK) are released CDS views for sales order and billing reports.",
+       [
+        "Q_ISO",
+        "Q_IBD"
+       ]
+      ],
+      [
+       "I",
+       "Sales Cloud integration",
+       "Quotes are priced and checked in S/4HANA from SAP Sales Cloud in real time, and sales orders sync both ways.",
+       [
+        "L_CXINT"
+       ]
+      ],
+      [
+       "C",
+       "Migration of customer and open sales data",
+       "New implementations load master data such as customers with the Migration Cockpit.",
+       [
+        "M_DMC"
+       ]
+      ],
+      [
+       "F",
+       "Billing output",
+       "Billing documents waiting for output are printed or sent with VF31; output settings are part of billing.",
+       [
+        "X_BIL2",
+        "H_FAL"
+       ]
+      ],
+      [
+       "W",
+       "Sales document approval",
+       "Sales documents can go through approval workflows set up in Manage Sales Document Workflows (F2190), with approvals in My Inbox.",
+       [
+        "BD9"
+       ]
+      ]
+     ],
+     "abap": [
+      [
+       "Released sales views",
+       "Read sales orders through I_SalesOrder and billing documents through I_BillingDocument instead of VBAK and VBRK directly.",
+       [
+        "Q_ISO",
+        "Q_IBD"
+       ]
+      ],
+      [
+       "Simplified data model",
+       "Status fields of VBUK/VBUP now sit in VBAK/VBAP, LIKP/LIPS and VBRK, and pricing results are in PRCD_ELEMENTS instead of KONV: old custom code reading VBUK or KONV must change.",
+       [
+        "L_SDDM"
+       ]
+      ],
+      [
+       "Clean core",
+       "Stay on released APIs and extension points; modifications and direct table writes carry the highest upgrade risk.",
+       [
+        "NCC"
+       ]
+      ]
+     ],
+     "btp": [
+      [
+       "Integration Suite",
+       "Connects sales with web shops, CRM and other non-SAP systems through integration flows and APIs.",
+       [
+        "LIS",
+        "LBTP"
+       ]
+      ],
+      [
+       "SAP Build",
+       "Low-code apps and automation on top of released sales APIs, outside the core.",
+       [
+        "LBTP",
+        "NCC"
+       ]
+      ]
+     ]
+    }
    },
    "facts": [
     {
@@ -47465,7 +47773,8 @@
     "LSDPA",
     "X_BIL2",
     "Q_BKPF",
-    "Q_ACDOCA"
+    "Q_ACDOCA",
+    "Q_VBRK"
    ],
    "v": [
     "S/4HANA (all)"
@@ -47479,6 +47788,16 @@
     ]
    },
    "tb": [
+    [
+     "VBRK",
+     "Billing documents whose transfer to accounting is blocked or failed.",
+     [
+      "VBELN",
+      "FKART",
+      "RFBSK",
+      "BELNR"
+     ]
+    ],
     [
      "BKPF",
      "Released billing: journal entry header.",
@@ -47495,16 +47814,22 @@
     ],
     [
      "ACDOCA",
-     "Revenue and receivable lines with customer, material and profit center.",
+     "Revenue and receivable lines.",
      [
+      "RLDNR",
       "RBUKRS",
+      "GJAHR",
       "BELNR",
+      "DOCLN",
       "RACCT",
       "HSL",
+      "KOART",
       "KUNNR",
       "MATNR",
       "PRCTR",
-      "SEGMENT"
+      "SEGMENT",
+      "AWTYP",
+      "AWREF"
      ]
     ]
    ]
@@ -48923,7 +49248,10 @@
     "LVA",
     "L_COND",
     "L_CRMOPS",
-    "UFIO"
+    "UFIO",
+    "Q_VBAK",
+    "Q_VBAP",
+    "Q_VBEP"
    ],
    "v": [
     "S/4HANA (all)",
@@ -48937,7 +49265,55 @@
      "H_FAL"
     ],
     "by": []
-   }
+   },
+   "tb": [
+    [
+     "VBAK",
+     "Order header with sales area, customer and status.",
+     [
+      "VBELN",
+      "AUART",
+      "VBTYP",
+      "VKORG",
+      "VTWEG",
+      "SPART",
+      "KUNNR",
+      "NETWR",
+      "WAERK",
+      "BSTNK",
+      "ZTERM",
+      "LIFSK",
+      "FAKSK",
+      "KNUMV"
+     ]
+    ],
+    [
+     "VBAP",
+     "Order items.",
+     [
+      "VBELN",
+      "POSNR",
+      "MATNR",
+      "PSTYV",
+      "KWMENG",
+      "NETWR",
+      "WERKS"
+     ]
+    ],
+    [
+     "VBEP",
+     "Schedule lines after the availability check.",
+     [
+      "VBELN",
+      "POSNR",
+      "ETENR",
+      "ETTYP",
+      "EDATU",
+      "MBDAT",
+      "WADAT"
+     ]
+    ]
+   ]
   },
   "VL01N": {
    "t": "Create outbound delivery",
@@ -48963,7 +49339,10 @@
    "s": [
     "USDP",
     "L_DLVC",
-    "L_SHIP"
+    "L_SHIP",
+    "Q_LIKP",
+    "Q_LIPS",
+    "Q_VBFA"
    ],
    "v": [
     "S/4HANA (all)",
@@ -48977,7 +49356,48 @@
      "H_FAL"
     ],
     "by": []
-   }
+   },
+   "tb": [
+    [
+     "LIKP",
+     "Delivery header.",
+     [
+      "VBELN",
+      "LFART",
+      "VSTEL",
+      "KUNNR",
+      "ROUTE",
+      "LFSTK"
+     ]
+    ],
+    [
+     "LIPS",
+     "Delivery items, each pointing to its order item.",
+     [
+      "VBELN",
+      "POSNR",
+      "MATNR",
+      "LFIMG",
+      "WERKS",
+      "LGORT",
+      "VGBEL",
+      "VGPOS"
+     ]
+    ],
+    [
+     "VBFA",
+     "Link from order item to delivery item.",
+     [
+      "VBELV",
+      "POSNV",
+      "VBTYP_V",
+      "VBELN",
+      "POSNN",
+      "VBTYP_N",
+      "RFMNG"
+     ]
+    ]
+   ]
   },
   "VL10": {
    "t": "Delivery due list",
@@ -48995,7 +49415,9 @@
     ]
    ],
    "s": [
-    "X_DLV1"
+    "X_DLV1",
+    "Q_VBAK",
+    "Q_VBEP"
    ],
    "v": [
     "S/4HANA (all)",
@@ -49009,7 +49431,35 @@
      "H_FAL"
     ],
     "by": []
-   }
+   },
+   "tb": [
+    [
+     "VBAK",
+     "Read: orders due for delivery.",
+     [
+      "VBELN",
+      "AUART",
+      "VBTYP",
+      "VKORG",
+      "VTWEG",
+      "SPART",
+      "KUNNR",
+      "NETWR",
+      "WAERK"
+     ]
+    ],
+    [
+     "VBEP",
+     "Read: schedule lines due.",
+     [
+      "VBELN",
+      "POSNR",
+      "ETENR",
+      "WADAT",
+      "EDATU"
+     ]
+    ]
+   ]
   },
   "VL06O": {
    "t": "Outbound delivery monitor",
@@ -49036,7 +49486,8 @@
    ],
    "s": [
     "BD9",
-    "L_SHIP"
+    "L_SHIP",
+    "Q_LIKP"
    ],
    "v": [
     "S/4HANA Cloud Public (2608)"
@@ -49048,7 +49499,22 @@
     "s": [
      "LUJ"
     ]
-   }
+   },
+   "tb": [
+    [
+     "LIKP",
+     "Read: deliveries by status.",
+     [
+      "VBELN",
+      "LFART",
+      "VSTEL",
+      "KUNNR",
+      "WBSTK",
+      "WADAT_IST",
+      "KOSTK"
+     ]
+    ]
+   ]
   },
   "VF01": {
    "t": "Create billing document",
@@ -49082,7 +49548,12 @@
    "s": [
     "LBILL",
     "X_BIL2",
-    "LSDPA"
+    "LSDPA",
+    "Q_VBRK",
+    "Q_VBRP",
+    "Q_VBFA",
+    "Q_BKPF",
+    "Q_ACDOCA"
    ],
    "v": [
     "S/4HANA (all)",
@@ -49096,7 +49567,85 @@
      "H_FAL"
     ],
     "by": []
-   }
+   },
+   "tb": [
+    [
+     "VBRK",
+     "Billing document header.",
+     [
+      "VBELN",
+      "FKART",
+      "FKDAT",
+      "KUNRG",
+      "NETWR",
+      "MWSBK",
+      "BUKRS",
+      "BELNR",
+      "RFBSK"
+     ]
+    ],
+    [
+     "VBRP",
+     "Billing items with delivery and order references.",
+     [
+      "VBELN",
+      "POSNR",
+      "MATNR",
+      "FKIMG",
+      "NETWR",
+      "MWSBT",
+      "VGBEL",
+      "AUBEL"
+     ]
+    ],
+    [
+     "VBFA",
+     "Link from delivery (or order) to the billing document.",
+     [
+      "VBELV",
+      "POSNV",
+      "VBTYP_V",
+      "VBELN",
+      "POSNN",
+      "VBTYP_N",
+      "RFMNG"
+     ]
+    ],
+    [
+     "BKPF",
+     "Journal entry header.",
+     [
+      "BUKRS",
+      "BELNR",
+      "GJAHR",
+      "BLART",
+      "BUDAT",
+      "TCODE",
+      "AWTYP",
+      "AWKEY"
+     ]
+    ],
+    [
+     "ACDOCA",
+     "Receivable, revenue and tax lines.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "RACCT",
+      "HSL",
+      "KOART",
+      "KUNNR",
+      "MATNR",
+      "PRCTR",
+      "SEGMENT",
+      "AWTYP",
+      "AWREF"
+     ]
+    ]
+   ]
   },
   "VF04": {
    "t": "Maintain billing due list",
@@ -49114,7 +49663,12 @@
     ]
    ],
    "s": [
-    "LBILL"
+    "LBILL",
+    "Q_VBRK",
+    "Q_VBRP",
+    "Q_VBFA",
+    "Q_BKPF",
+    "Q_ACDOCA"
    ],
    "v": [
     "S/4HANA (all)",
@@ -49128,7 +49682,85 @@
      "H_FAL"
     ],
     "by": []
-   }
+   },
+   "tb": [
+    [
+     "VBRK",
+     "Billing document header.",
+     [
+      "VBELN",
+      "FKART",
+      "FKDAT",
+      "KUNRG",
+      "NETWR",
+      "MWSBK",
+      "BUKRS",
+      "BELNR",
+      "RFBSK"
+     ]
+    ],
+    [
+     "VBRP",
+     "Billing items with delivery and order references.",
+     [
+      "VBELN",
+      "POSNR",
+      "MATNR",
+      "FKIMG",
+      "NETWR",
+      "MWSBT",
+      "VGBEL",
+      "AUBEL"
+     ]
+    ],
+    [
+     "VBFA",
+     "Link from delivery (or order) to the billing document.",
+     [
+      "VBELV",
+      "POSNV",
+      "VBTYP_V",
+      "VBELN",
+      "POSNN",
+      "VBTYP_N",
+      "RFMNG"
+     ]
+    ],
+    [
+     "BKPF",
+     "Journal entry header.",
+     [
+      "BUKRS",
+      "BELNR",
+      "GJAHR",
+      "BLART",
+      "BUDAT",
+      "TCODE",
+      "AWTYP",
+      "AWKEY"
+     ]
+    ],
+    [
+     "ACDOCA",
+     "Receivable, revenue and tax lines.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "RACCT",
+      "HSL",
+      "KOART",
+      "KUNNR",
+      "MATNR",
+      "PRCTR",
+      "SEGMENT",
+      "AWTYP",
+      "AWREF"
+     ]
+    ]
+   ]
   },
   "VF06": {
    "t": "Billing due list in the background",
@@ -49177,7 +49809,10 @@
    ],
    "pre": "Period open.",
    "s": [
-    "X_BIL2"
+    "X_BIL2",
+    "Q_VBRK",
+    "Q_BKPF",
+    "Q_ACDOCA"
    ],
    "v": [
     "S/4HANA (all)"
@@ -49189,7 +49824,53 @@
     "s": [
      "LUJ"
     ]
-   }
+   },
+   "tb": [
+    [
+     "VBRK",
+     "Cancellation document pointing to the cancelled invoice; the original is flagged cancelled.",
+     [
+      "VBELN",
+      "FKART",
+      "SFAKN",
+      "FKSTO"
+     ]
+    ],
+    [
+     "BKPF",
+     "Reversal journal entry header.",
+     [
+      "BUKRS",
+      "BELNR",
+      "GJAHR",
+      "BLART",
+      "BUDAT",
+      "TCODE",
+      "AWTYP",
+      "AWKEY"
+     ]
+    ],
+    [
+     "ACDOCA",
+     "Receivable, revenue and tax reversed.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "RACCT",
+      "HSL",
+      "KOART",
+      "KUNNR",
+      "MATNR",
+      "PRCTR",
+      "SEGMENT",
+      "AWTYP",
+      "AWREF"
+     ]
+    ]
+   ]
   },
   "VKOA": {
    "t": "Revenue account determination",
@@ -49913,7 +50594,10 @@
     ]
    ],
    "s": [
-    "UAR2"
+    "UAR2",
+    "Q_KNA1",
+    "Q_KNVV",
+    "Q_LFA1"
    ],
    "pre": "BP groupings, number ranges and customer/vendor integration set up.",
    "v": [
@@ -49927,7 +50611,42 @@
      "K_2629812",
      "K_2517671"
     ]
-   }
+   },
+   "tb": [
+    [
+     "KNA1",
+     "Customer general data (customer role).",
+     [
+      "KUNNR",
+      "NAME1",
+      "LAND1",
+      "KTOKD"
+     ]
+    ],
+    [
+     "KNVV",
+     "Customer sales area data.",
+     [
+      "KUNNR",
+      "VKORG",
+      "VTWEG",
+      "SPART",
+      "KALKS",
+      "ZTERM",
+      "KTGRD"
+     ]
+    ],
+    [
+     "LFA1",
+     "Supplier general data (supplier role).",
+     [
+      "LIFNR",
+      "NAME1",
+      "LAND1",
+      "KTOKK"
+     ]
+    ]
+   ]
   },
   "BUCF": {
    "t": "Business partner number ranges",
@@ -55701,10 +56420,44 @@
    ],
    "s": [
     "X_PRES",
-    "H_FAL"
+    "H_FAL",
+    "Q_VBAK",
+    "Q_VBAP"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "VBAK",
+     "Quotation header with validity dates.",
+     [
+      "VBELN",
+      "AUART",
+      "VBTYP",
+      "VKORG",
+      "VTWEG",
+      "SPART",
+      "KUNNR",
+      "NETWR",
+      "WAERK",
+      "ANGDT",
+      "BNDDT"
+     ]
+    ],
+    [
+     "VBAP",
+     "Quotation items.",
+     [
+      "VBELN",
+      "POSNR",
+      "MATNR",
+      "PSTYV",
+      "KWMENG",
+      "NETWR",
+      "WERKS"
+     ]
+    ]
    ]
   },
   "VA02": {
@@ -55725,10 +56478,36 @@
    "s": [
     "X_CPYA",
     "X_PRES",
-    "H_FAL"
+    "H_FAL",
+    "Q_VBAK",
+    "Q_VBAP"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "VBAK",
+     "Changed header (for example blocks).",
+     [
+      "VBELN",
+      "LIFSK",
+      "FAKSK",
+      "NETWR",
+      "GBSTK"
+     ]
+    ],
+    [
+     "VBAP",
+     "Changed items (for example rejection).",
+     [
+      "VBELN",
+      "POSNR",
+      "KWMENG",
+      "NETWR",
+      "ABGRU"
+     ]
+    ]
    ]
   },
   "VA03": {
@@ -55748,10 +56527,57 @@
    ],
    "s": [
     "X_CPYA",
-    "H_FAL"
+    "H_FAL",
+    "Q_VBAK",
+    "Q_VBAP",
+    "Q_VBFA"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "VBAK",
+     "Read: header and status.",
+     [
+      "VBELN",
+      "AUART",
+      "VBTYP",
+      "VKORG",
+      "VTWEG",
+      "SPART",
+      "KUNNR",
+      "NETWR",
+      "WAERK",
+      "GBSTK"
+     ]
+    ],
+    [
+     "VBAP",
+     "Read: items.",
+     [
+      "VBELN",
+      "POSNR",
+      "MATNR",
+      "PSTYV",
+      "KWMENG",
+      "NETWR",
+      "WERKS"
+     ]
+    ],
+    [
+     "VBFA",
+     "Read: document flow to deliveries and invoices.",
+     [
+      "VBELV",
+      "POSNV",
+      "VBTYP_V",
+      "VBELN",
+      "POSNN",
+      "VBTYP_N",
+      "RFMNG"
+     ]
+    ]
    ]
   },
   "VA05": {
@@ -55770,10 +56596,30 @@
     ]
    ],
    "s": [
-    "H_FAL"
+    "H_FAL",
+    "Q_VBAK"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "VBAK",
+     "Read: orders listed.",
+     [
+      "VBELN",
+      "AUART",
+      "VBTYP",
+      "VKORG",
+      "VTWEG",
+      "SPART",
+      "KUNNR",
+      "NETWR",
+      "WAERK",
+      "AUDAT",
+      "GBSTK"
+     ]
+    ]
    ]
   },
   "VK12": {
@@ -55845,13 +56691,81 @@
    "s": [
     "L_DLVC",
     "L_SHIP",
-    "H_FAL"
+    "H_FAL",
+    "Q_LIKP",
+    "Q_LIPS",
+    "Q_BKPF",
+    "Q_ACDOCA"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
    ],
    "undo": "Goods issue is reversed with VL09 (Reverse GI - Outbound Delivery in SAP's apps library).",
-   "ed": "Lists: VL06O."
+   "ed": "Lists: VL06O.",
+   "tb": [
+    [
+     "LIKP",
+     "Status and goods issue date updated.",
+     [
+      "VBELN",
+      "LFART",
+      "VSTEL",
+      "KUNNR",
+      "WBSTK",
+      "WADAT_IST",
+      "KOSTK"
+     ]
+    ],
+    [
+     "LIPS",
+     "Picked quantities.",
+     [
+      "VBELN",
+      "POSNR",
+      "MATNR",
+      "LFIMG",
+      "WERKS",
+      "LGORT",
+      "VGBEL",
+      "VGPOS"
+     ]
+    ],
+    [
+     "BKPF",
+     "Goods issue journal entry header.",
+     [
+      "BUKRS",
+      "BELNR",
+      "GJAHR",
+      "BLART",
+      "BUDAT",
+      "TCODE",
+      "AWTYP",
+      "AWKEY"
+     ]
+    ],
+    [
+     "ACDOCA",
+     "Stock credited, cost of goods sold debited.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "RACCT",
+      "HSL",
+      "KTOSL",
+      "MATNR",
+      "WERKS",
+      "MSL",
+      "RUNIT",
+      "PRCTR",
+      "AWTYP",
+      "AWREF"
+     ]
+    ]
+   ]
   },
   "VL03N": {
    "t": "Display outbound delivery",
@@ -55870,10 +56784,40 @@
    ],
    "s": [
     "L_DLVC",
-    "H_FAL"
+    "H_FAL",
+    "Q_LIKP",
+    "Q_LIPS"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "LIKP",
+     "Read: delivery header.",
+     [
+      "VBELN",
+      "LFART",
+      "VSTEL",
+      "KUNNR",
+      "WBSTK",
+      "WADAT_IST"
+     ]
+    ],
+    [
+     "LIPS",
+     "Read: items.",
+     [
+      "VBELN",
+      "POSNR",
+      "MATNR",
+      "LFIMG",
+      "WERKS",
+      "LGORT",
+      "VGBEL",
+      "VGPOS"
+     ]
+    ]
    ]
   },
   "VF02": {
@@ -55893,10 +56837,22 @@
    ],
    "s": [
     "LBILL",
-    "H_FAL"
+    "H_FAL",
+    "Q_VBRK"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "VBRK",
+     "Changed header (for example release to accounting).",
+     [
+      "VBELN",
+      "FKDAT",
+      "RFBSK"
+     ]
+    ]
    ]
   },
   "VF03": {
@@ -55916,10 +56872,43 @@
    ],
    "s": [
     "LBILL",
-    "H_FAL"
+    "H_FAL",
+    "Q_VBRK",
+    "Q_VBRP"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "VBRK",
+     "Read: billing header.",
+     [
+      "VBELN",
+      "FKART",
+      "FKDAT",
+      "KUNRG",
+      "NETWR",
+      "MWSBK",
+      "BUKRS",
+      "BELNR",
+      "RFBSK"
+     ]
+    ],
+    [
+     "VBRP",
+     "Read: items.",
+     [
+      "VBELN",
+      "POSNR",
+      "MATNR",
+      "FKIMG",
+      "NETWR",
+      "MWSBT",
+      "VGBEL",
+      "AUBEL"
+     ]
+    ]
    ]
   },
   "SMQ1": {
@@ -57604,6 +58593,550 @@
       "GJAHR",
       "LIFNR",
       "ZLSPR"
+     ]
+    ]
+   ]
+  },
+  "VA23": {
+   "t": "Display sales quotation",
+   "what": "Shows a sales quotation with its validity and items.",
+   "how": [
+    "Enter the quotation number.",
+    "Read items, prices and validity.",
+    "Check the document flow for orders."
+   ],
+   "why": "See what was offered.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "H_FAL",
+    "Q_VBAK",
+    "Q_VBAP"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "VBAK",
+     "Read: quotation header.",
+     [
+      "VBELN",
+      "AUART",
+      "VBTYP",
+      "VKORG",
+      "VTWEG",
+      "SPART",
+      "KUNNR",
+      "NETWR",
+      "WAERK",
+      "ANGDT",
+      "BNDDT"
+     ]
+    ],
+    [
+     "VBAP",
+     "Read: items.",
+     [
+      "VBELN",
+      "POSNR",
+      "MATNR",
+      "PSTYV",
+      "KWMENG",
+      "NETWR",
+      "WERKS"
+     ]
+    ]
+   ]
+  },
+  "VA25": {
+   "t": "List sales quotations",
+   "what": "Lists sales quotations, for example open ones near expiry.",
+   "how": [
+    "Enter customer or sales area.",
+    "Run the list.",
+    "Open a quotation."
+   ],
+   "why": "Follow up on open offers.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "H_FAL",
+    "Q_VBAK"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "VBAK",
+     "Read: quotations listed.",
+     [
+      "VBELN",
+      "AUART",
+      "VBTYP",
+      "VKORG",
+      "VTWEG",
+      "SPART",
+      "KUNNR",
+      "NETWR",
+      "WAERK",
+      "ANGDT",
+      "BNDDT",
+      "GBSTK"
+     ]
+    ]
+   ]
+  },
+  "VA43": {
+   "t": "Display sales contract",
+   "what": "Shows a sales contract with its items and validity.",
+   "how": [
+    "Enter the contract.",
+    "Read items and validity.",
+    "Check release orders in the document flow."
+   ],
+   "why": "See what a customer has agreed to buy.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "H_FAL",
+    "Q_VBAK",
+    "Q_VBAP"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "VBAK",
+     "Read: contract header.",
+     [
+      "VBELN",
+      "AUART",
+      "VBTYP",
+      "VKORG",
+      "VTWEG",
+      "SPART",
+      "KUNNR",
+      "NETWR",
+      "WAERK"
+     ]
+    ],
+    [
+     "VBAP",
+     "Read: items.",
+     [
+      "VBELN",
+      "POSNR",
+      "MATNR",
+      "PSTYV",
+      "KWMENG",
+      "NETWR",
+      "WERKS"
+     ]
+    ]
+   ]
+  },
+  "VA14L": {
+   "t": "Sales documents blocked for delivery",
+   "what": "Lists sales documents with a delivery block.",
+   "how": [
+    "Enter sales area or block reason.",
+    "Run the list.",
+    "Open a document to remove the block."
+   ],
+   "why": "Find orders that cannot ship.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "H_FAL",
+    "Q_VBAK"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "VBAK",
+     "Read: documents with a delivery block.",
+     [
+      "VBELN",
+      "AUART",
+      "VBTYP",
+      "VKORG",
+      "VTWEG",
+      "SPART",
+      "KUNNR",
+      "NETWR",
+      "WAERK",
+      "LIFSK"
+     ]
+    ]
+   ]
+  },
+  "V.02": {
+   "t": "List incomplete sales orders",
+   "what": "Lists sales orders with missing data.",
+   "how": [
+    "Enter sales area.",
+    "Run the list.",
+    "Complete the missing fields."
+   ],
+   "why": "Incomplete orders can block delivery or billing.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "H_FAL",
+    "Q_VBAK"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "VBAK",
+     "Read: incomplete documents.",
+     [
+      "VBELN",
+      "AUART",
+      "VBTYP",
+      "VKORG",
+      "VTWEG",
+      "SPART",
+      "KUNNR",
+      "NETWR",
+      "WAERK",
+      "GBSTK"
+     ]
+    ]
+   ]
+  },
+  "V23": {
+   "t": "Sales documents blocked for billing",
+   "what": "Lists sales documents with a billing block.",
+   "how": [
+    "Enter sales area or block reason.",
+    "Run the list.",
+    "Open a document to remove the block."
+   ],
+   "why": "Find what cannot be invoiced yet.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "H_FAL",
+    "Q_VBAK"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "VBAK",
+     "Read: documents with a billing block.",
+     [
+      "VBELN",
+      "AUART",
+      "VBTYP",
+      "VKORG",
+      "VTWEG",
+      "SPART",
+      "KUNNR",
+      "NETWR",
+      "WAERK",
+      "FAKSK"
+     ]
+    ]
+   ]
+  },
+  "VL06G": {
+   "t": "Outbound deliveries for goods issue",
+   "what": "Lists outbound deliveries that are ready for goods issue.",
+   "how": [
+    "Enter shipping point and dates.",
+    "Select deliveries.",
+    "Post goods issue."
+   ],
+   "why": "Work list for the shipping office.",
+   "changes": [
+    [
+     "Status",
+     "A list; goods issue is posted from it per delivery."
+    ]
+   ],
+   "s": [
+    "L_SHIP",
+    "H_FAL",
+    "Q_LIKP"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "LIKP",
+     "Read: deliveries ready for goods issue.",
+     [
+      "VBELN",
+      "LFART",
+      "VSTEL",
+      "KUNNR",
+      "WBSTK",
+      "WADAT_IST"
+     ]
+    ]
+   ]
+  },
+  "VL06P": {
+   "t": "Outbound deliveries for picking",
+   "what": "Lists outbound deliveries that are ready for picking.",
+   "how": [
+    "Enter shipping point and dates.",
+    "Select deliveries.",
+    "Start picking."
+   ],
+   "why": "Work list for the warehouse.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "L_SHIP",
+    "H_FAL",
+    "Q_LIKP"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "LIKP",
+     "Read: deliveries ready for picking.",
+     [
+      "VBELN",
+      "LFART",
+      "VSTEL",
+      "KUNNR",
+      "WBSTK",
+      "WADAT_IST",
+      "KOSTK"
+     ]
+    ]
+   ]
+  },
+  "VL22N": {
+   "t": "Display delivery change documents",
+   "what": "Shows who changed a delivery, what and when.",
+   "how": [
+    "Enter the delivery.",
+    "Read changes by field.",
+    "Check user and time."
+   ],
+   "why": "Audit trail for deliveries.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "H_FAL",
+    "Q_LIKP"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "LIKP",
+     "Read: delivery whose changes are shown.",
+     [
+      "VBELN",
+      "LFART",
+      "ERNAM",
+      "ERDAT"
+     ]
+    ]
+   ]
+  },
+  "VF05": {
+   "t": "List billing documents",
+   "what": "Lists billing documents by payer, date or type.",
+   "how": [
+    "Enter payer or sales organisation.",
+    "Run the list.",
+    "Open a billing document."
+   ],
+   "why": "Find invoices quickly.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "H_FAL",
+    "Q_VBRK"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "VBRK",
+     "Read: billing documents listed.",
+     [
+      "VBELN",
+      "FKART",
+      "FKDAT",
+      "KUNRG",
+      "NETWR",
+      "MWSBK",
+      "BUKRS",
+      "BELNR",
+      "RFBSK"
+     ]
+    ]
+   ]
+  },
+  "VF31": {
+   "t": "Output from billing documents",
+   "what": "Outputs billing documents (print, e-mail or electronic) that are waiting for output.",
+   "how": [
+    "Select billing documents.",
+    "Check the output.",
+    "Send it."
+   ],
+   "why": "Gets the invoice to the customer.",
+   "changes": [
+    [
+     "Status",
+     "Output status updated; nothing posts."
+    ]
+   ],
+   "s": [
+    "X_BIL2",
+    "H_FAL",
+    "Q_VBRK"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "VBRK",
+     "Read: billing documents to output.",
+     [
+      "VBELN",
+      "FKART",
+      "FKDAT",
+      "KUNRG"
+     ]
+    ]
+   ]
+  },
+  "VL09": {
+   "t": "Reverse goods issue for outbound delivery",
+   "what": "Reverses the goods issue of an outbound delivery, so the delivery can be changed or posted again.",
+   "how": [
+    "Select the delivery.",
+    "Check the goods issue date.",
+    "Reverse."
+   ],
+   "why": "Undoes a goods issue posted too early or with wrong quantities, before billing.",
+   "changes": [
+    [
+     "Stock",
+     "Stock comes back."
+    ],
+    [
+     "GL",
+     "The goods issue entry is reversed: stock debited, cost of goods sold credited."
+    ],
+    [
+     "Status",
+     "Delivery goods movement status is open again."
+    ]
+   ],
+   "s": [
+    "L_SHIP",
+    "H_FAL",
+    "Q_LIKP",
+    "Q_BKPF",
+    "Q_ACDOCA"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "LIKP",
+     "Goods movement status set back.",
+     [
+      "VBELN",
+      "WBSTK",
+      "WADAT_IST"
+     ]
+    ],
+    [
+     "BKPF",
+     "Reversal journal entry header.",
+     [
+      "BUKRS",
+      "BELNR",
+      "GJAHR",
+      "BLART",
+      "BUDAT",
+      "TCODE",
+      "AWTYP",
+      "AWKEY"
+     ]
+    ],
+    [
+     "ACDOCA",
+     "Cost of goods sold credited, stock debited.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "RACCT",
+      "HSL",
+      "KTOSL",
+      "MATNR",
+      "WERKS",
+      "MSL",
+      "RUNIT",
+      "PRCTR",
+      "AWTYP",
+      "AWREF"
      ]
     ]
    ]
@@ -65416,34 +66949,280 @@
      "t": "Sales order",
      "tc": "VA01",
      "node": "sd",
-     "what": "Pricing finds 25,000; credit check passes."
+     "what": "Pricing finds 25,000; credit check passes.",
+     "nje": "A sales order posts nothing.",
+     "tb": [
+      [
+       "VBAK",
+       [
+        "VBELN",
+        "AUART",
+        "VBTYP",
+        "VKORG",
+        "VTWEG",
+        "SPART",
+        "KUNNR",
+        "NETWR",
+        "WAERK",
+        "BSTNK",
+        "ZTERM",
+        "LIFSK",
+        "FAKSK",
+        "KNUMV"
+       ],
+       "Order header with sales area, customer and status."
+      ],
+      [
+       "VBAP",
+       [
+        "VBELN",
+        "POSNR",
+        "MATNR",
+        "PSTYV",
+        "KWMENG",
+        "NETWR",
+        "WERKS"
+       ],
+       "Order items."
+      ],
+      [
+       "VBEP",
+       [
+        "VBELN",
+        "POSNR",
+        "ETENR",
+        "ETTYP",
+        "EDATU",
+        "MBDAT",
+        "WADAT"
+       ],
+       "Schedule lines after the availability check."
+      ]
+     ]
     },
     {
      "t": "Outbound delivery",
      "tc": "VL01N",
      "node": "sd",
-     "what": "Shipping point and delivery type from the order."
+     "what": "Shipping point and delivery type from the order.",
+     "nje": "Creating the delivery posts nothing; goods issue does.",
+     "tb": [
+      [
+       "LIKP",
+       [
+        "VBELN",
+        "LFART",
+        "VSTEL",
+        "KUNNR",
+        "ROUTE",
+        "LFSTK"
+       ],
+       "Delivery header."
+      ],
+      [
+       "LIPS",
+       [
+        "VBELN",
+        "POSNR",
+        "MATNR",
+        "LFIMG",
+        "WERKS",
+        "LGORT",
+        "VGBEL",
+        "VGPOS"
+       ],
+       "Delivery items, each pointing to its order item."
+      ],
+      [
+       "VBFA",
+       [
+        "VBELV",
+        "POSNV",
+        "VBTYP_V",
+        "VBELN",
+        "POSNN",
+        "VBTYP_N",
+        "RFMNG"
+       ],
+       "Link from order item to delivery item."
+      ]
+     ]
     },
     {
      "t": "Pick and post goods issue",
      "tc": "VL06O",
      "node": "sd",
      "what": "Stock and cost of goods sold.",
-     "je": 0
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Goods issue journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KTOSL",
+        "MATNR",
+        "WERKS",
+        "MSL",
+        "RUNIT",
+        "PRCTR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Stock credited, cost of goods sold debited."
+      ]
+     ]
     },
     {
      "t": "Billing",
      "tc": "VF01",
      "node": "sd",
      "what": "Invoice; FI document posted.",
-     "je": 1
+     "je": 1,
+     "tb": [
+      [
+       "VBRK",
+       [
+        "VBELN",
+        "FKART",
+        "FKDAT",
+        "KUNRG",
+        "NETWR",
+        "MWSBK",
+        "BUKRS",
+        "BELNR",
+        "RFBSK"
+       ],
+       "Billing document header."
+      ],
+      [
+       "VBRP",
+       [
+        "VBELN",
+        "POSNR",
+        "MATNR",
+        "FKIMG",
+        "NETWR",
+        "MWSBT",
+        "VGBEL",
+        "AUBEL"
+       ],
+       "Billing items with delivery and order references."
+      ],
+      [
+       "VBFA",
+       [
+        "VBELV",
+        "POSNV",
+        "VBTYP_V",
+        "VBELN",
+        "POSNN",
+        "VBTYP_N",
+        "RFMNG"
+       ],
+       "Link from delivery (or order) to the billing document."
+      ],
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KOART",
+        "KUNNR",
+        "MATNR",
+        "PRCTR",
+        "SEGMENT",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Receivable, revenue and tax lines."
+      ]
+     ]
     },
     {
      "t": "Incoming payment",
      "tc": "F-28",
      "node": "ar",
      "what": "Customer open item cleared.",
-     "je": 2
+     "je": 2,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "KOART",
+        "KUNNR",
+        "AUGBL",
+        "AUGDT"
+       ],
+       "One row per entry line, in every ledger the posting reaches."
+      ]
+     ]
     }
    ],
    "je": [
@@ -65627,7 +67406,17 @@
     "L_SHIP",
     "LBILL",
     "USD",
-    "LSDPA"
+    "LSDPA",
+    "Q_ACDOCA",
+    "Q_BKPF",
+    "Q_LIKP",
+    "Q_LIPS",
+    "Q_VBAK",
+    "Q_VBAP",
+    "Q_VBEP",
+    "Q_VBFA",
+    "Q_VBRK",
+    "Q_VBRP"
    ],
    "v": [
     "S/4HANA (all)",
@@ -65649,30 +67438,196 @@
      "t": "Sales order",
      "tc": "VA01",
      "node": "sd",
-     "what": "Automatic credit check fails: the order gets a credit block."
+     "what": "Automatic credit check fails: the order gets a credit block.",
+     "nje": "A sales order posts nothing, blocked or not.",
+     "tb": [
+      [
+       "VBAK",
+       [
+        "VBELN",
+        "AUART",
+        "VBTYP",
+        "VKORG",
+        "VTWEG",
+        "SPART",
+        "KUNNR",
+        "NETWR",
+        "WAERK",
+        "BSTNK",
+        "ZTERM",
+        "LIFSK",
+        "FAKSK",
+        "KNUMV"
+       ],
+       "Order header with sales area, customer and status."
+      ],
+      [
+       "VBAP",
+       [
+        "VBELN",
+        "POSNR",
+        "MATNR",
+        "PSTYV",
+        "KWMENG",
+        "NETWR",
+        "WERKS"
+       ],
+       "Order items."
+      ],
+      [
+       "VBEP",
+       [
+        "VBELN",
+        "POSNR",
+        "ETENR",
+        "ETTYP",
+        "EDATU",
+        "MBDAT",
+        "WADAT"
+       ],
+       "Schedule lines after the availability check."
+      ]
+     ]
     },
     {
      "t": "Documented credit decision",
      "node": "ar",
-     "what": "Credit analyst releases, rechecks or rejects in Manage Documented Credit Decisions."
+     "what": "Credit analyst releases, rechecks or rejects in Manage Documented Credit Decisions.",
+     "nje": "A credit decision changes the block only."
     },
     {
      "t": "Or raise the limit",
      "node": "ar",
-     "what": "Credit limit request, approved in Manage Credit Limit Requests."
+     "what": "Credit limit request, approved in Manage Credit Limit Requests.",
+     "nje": "A credit limit request posts nothing."
     },
     {
      "t": "Delivery and goods issue",
      "node": "sd",
      "what": "Only once the order passes or is released: stock out, cost of goods sold in.",
-     "je": 0
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Goods issue journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KTOSL",
+        "MATNR",
+        "WERKS",
+        "MSL",
+        "RUNIT",
+        "PRCTR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Stock credited, cost of goods sold debited."
+      ]
+     ]
     },
     {
      "t": "Billing",
      "tc": "VF01",
      "node": "ar",
      "what": "Customer receivable and revenue.",
-     "je": 1
+     "je": 1,
+     "tb": [
+      [
+       "VBRK",
+       [
+        "VBELN",
+        "FKART",
+        "FKDAT",
+        "KUNRG",
+        "NETWR",
+        "MWSBK",
+        "BUKRS",
+        "BELNR",
+        "RFBSK"
+       ],
+       "Billing document header."
+      ],
+      [
+       "VBRP",
+       [
+        "VBELN",
+        "POSNR",
+        "MATNR",
+        "FKIMG",
+        "NETWR",
+        "MWSBT",
+        "VGBEL",
+        "AUBEL"
+       ],
+       "Billing items with delivery and order references."
+      ],
+      [
+       "VBFA",
+       [
+        "VBELV",
+        "POSNV",
+        "VBTYP_V",
+        "VBELN",
+        "POSNN",
+        "VBTYP_N",
+        "RFMNG"
+       ],
+       "Link from delivery (or order) to the billing document."
+      ],
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KOART",
+        "KUNNR",
+        "MATNR",
+        "PRCTR",
+        "SEGMENT",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Receivable, revenue and tax lines."
+      ]
+     ]
     }
    ],
    "je": [
@@ -65829,7 +67784,15 @@
     "L_CRMOPS",
     "X_CRM",
     "L_SHIP",
-    "LBILL"
+    "LBILL",
+    "Q_ACDOCA",
+    "Q_BKPF",
+    "Q_VBAK",
+    "Q_VBAP",
+    "Q_VBEP",
+    "Q_VBFA",
+    "Q_VBRK",
+    "Q_VBRP"
    ],
    "v": [
     "S/4HANA (all)",
@@ -65851,19 +67814,122 @@
     {
      "t": "Returns order",
      "node": "sd",
-     "what": "Manage Customer Returns: refund action Credit."
+     "what": "Manage Customer Returns: refund action Credit.",
+     "nje": "A returns order posts nothing."
     },
     {
      "t": "Returns delivery and goods receipt",
      "node": "sd",
      "what": "Goods come back; inspection decides stock or scrap.",
-     "je": 0
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Goods issue journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KTOSL",
+        "MATNR",
+        "WERKS",
+        "MSL",
+        "RUNIT",
+        "PRCTR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Stock credited, cost of goods sold debited."
+      ]
+     ]
     },
     {
      "t": "Credit memo",
      "node": "sd",
      "what": "Billing reduces the customer's open items.",
-     "je": 1
+     "je": 1,
+     "tb": [
+      [
+       "VBRK",
+       [
+        "VBELN",
+        "FKART",
+        "FKDAT",
+        "KUNRG",
+        "NETWR",
+        "MWSBK",
+        "BUKRS",
+        "BELNR",
+        "RFBSK"
+       ],
+       "Billing document header."
+      ],
+      [
+       "VBRP",
+       [
+        "VBELN",
+        "POSNR",
+        "MATNR",
+        "FKIMG",
+        "NETWR",
+        "MWSBT",
+        "VGBEL",
+        "AUBEL"
+       ],
+       "Billing items with delivery and order references."
+      ],
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KOART",
+        "KUNNR",
+        "MATNR",
+        "PRCTR",
+        "SEGMENT",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Receivable, revenue and tax lines."
+      ]
+     ]
     }
    ],
    "je": [
@@ -65984,7 +68050,11 @@
    "s": [
     "L_RET",
     "L_CMR",
-    "L_DLVC"
+    "L_DLVC",
+    "Q_ACDOCA",
+    "Q_BKPF",
+    "Q_VBRK",
+    "Q_VBRP"
    ],
    "v": [
     "S/4HANA (all)",
@@ -66007,19 +68077,144 @@
      "tc": "VF11",
      "node": "sd",
      "what": "Cancellation document reverses the FI entry.",
-     "je": 0
+     "je": 0,
+     "tb": [
+      [
+       "VBRK",
+       [
+        "VBELN",
+        "FKART",
+        "SFAKN",
+        "FKSTO"
+       ],
+       "Cancellation document pointing to the cancelled invoice; the original is flagged cancelled."
+      ],
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Reversal journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KOART",
+        "KUNNR",
+        "MATNR",
+        "PRCTR",
+        "SEGMENT",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Receivable, revenue and tax reversed."
+      ]
+     ]
     },
     {
      "t": "Correct the price on the order",
      "node": "sd",
-     "what": "New pricing."
+     "what": "New pricing.",
+     "nje": "Changing the order posts nothing."
     },
     {
      "t": "Bill again",
      "tc": "VF01",
      "node": "sd",
      "what": "New invoice.",
-     "je": 1
+     "je": 1,
+     "tb": [
+      [
+       "VBRK",
+       [
+        "VBELN",
+        "FKART",
+        "FKDAT",
+        "KUNRG",
+        "NETWR",
+        "MWSBK",
+        "BUKRS",
+        "BELNR",
+        "RFBSK"
+       ],
+       "Billing document header."
+      ],
+      [
+       "VBRP",
+       [
+        "VBELN",
+        "POSNR",
+        "MATNR",
+        "FKIMG",
+        "NETWR",
+        "MWSBT",
+        "VGBEL",
+        "AUBEL"
+       ],
+       "Billing items with delivery and order references."
+      ],
+      [
+       "VBFA",
+       [
+        "VBELV",
+        "POSNV",
+        "VBTYP_V",
+        "VBELN",
+        "POSNN",
+        "VBTYP_N",
+        "RFMNG"
+       ],
+       "Link from delivery (or order) to the billing document."
+      ],
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KOART",
+        "KUNNR",
+        "MATNR",
+        "PRCTR",
+        "SEGMENT",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Receivable, revenue and tax lines."
+      ]
+     ]
     }
    ],
    "je": [
@@ -66150,7 +68345,12 @@
    ],
    "s": [
     "X_BIL2",
-    "LBILL"
+    "LBILL",
+    "Q_ACDOCA",
+    "Q_BKPF",
+    "Q_VBFA",
+    "Q_VBRK",
+    "Q_VBRP"
    ],
    "v": [
     "S/4HANA (all)",
@@ -75247,6 +77447,1162 @@
         "Supplier (blocked)",
         "",
         "n*(1+t/100)"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "quoteord",
+   "node": "sd",
+   "level": "Core",
+   "cur": "INR",
+   "title": "From quotation to invoice, with the document flow",
+   "situation": "A customer accepts a quotation for goods worth 100,000 (cost 60,000). The order copies the quotation, then delivery and billing follow; output GST 18%.",
+   "steps": [
+    {
+     "t": "Create the quotation",
+     "tc": "VA21",
+     "what": "Validity dates and prices for the customer.",
+     "nje": "A quotation is an offer; nothing posts.",
+     "tb": [
+      [
+       "VBAK",
+       [
+        "VBELN",
+        "AUART",
+        "VBTYP",
+        "VKORG",
+        "VTWEG",
+        "SPART",
+        "KUNNR",
+        "NETWR",
+        "WAERK",
+        "ANGDT",
+        "BNDDT"
+       ],
+       "Quotation header with validity dates."
+      ],
+      [
+       "VBAP",
+       [
+        "VBELN",
+        "POSNR",
+        "MATNR",
+        "PSTYV",
+        "KWMENG",
+        "NETWR",
+        "WERKS"
+       ],
+       "Quotation items."
+      ]
+     ]
+    },
+    {
+     "t": "Create the order with reference",
+     "tc": "VA01",
+     "what": "Copy control brings items and prices from the quotation; the flow records the link.",
+     "nje": "A sales order posts nothing.",
+     "tb": [
+      [
+       "VBAK",
+       [
+        "VBELN",
+        "AUART",
+        "VBTYP",
+        "VKORG",
+        "VTWEG",
+        "SPART",
+        "KUNNR",
+        "NETWR",
+        "WAERK",
+        "BSTNK",
+        "ZTERM",
+        "LIFSK",
+        "FAKSK",
+        "KNUMV"
+       ],
+       "Order header with sales area, customer and status."
+      ],
+      [
+       "VBAP",
+       [
+        "VBELN",
+        "POSNR",
+        "MATNR",
+        "PSTYV",
+        "KWMENG",
+        "NETWR",
+        "WERKS"
+       ],
+       "Order items."
+      ],
+      [
+       "VBEP",
+       [
+        "VBELN",
+        "POSNR",
+        "ETENR",
+        "ETTYP",
+        "EDATU",
+        "MBDAT",
+        "WADAT"
+       ],
+       "Schedule lines after the availability check."
+      ]
+     ]
+    },
+    {
+     "t": "Create the delivery",
+     "tc": "VL01N",
+     "what": "Delivery items point to the order items.",
+     "nje": "Creating the delivery posts nothing; goods issue does.",
+     "tb": [
+      [
+       "LIKP",
+       [
+        "VBELN",
+        "LFART",
+        "VSTEL",
+        "KUNNR",
+        "ROUTE",
+        "LFSTK"
+       ],
+       "Delivery header."
+      ],
+      [
+       "LIPS",
+       [
+        "VBELN",
+        "POSNR",
+        "MATNR",
+        "LFIMG",
+        "WERKS",
+        "LGORT",
+        "VGBEL",
+        "VGPOS"
+       ],
+       "Delivery items, each pointing to its order item."
+      ],
+      [
+       "VBFA",
+       [
+        "VBELV",
+        "POSNV",
+        "VBTYP_V",
+        "VBELN",
+        "POSNN",
+        "VBTYP_N",
+        "RFMNG"
+       ],
+       "Link from order item to delivery item."
+      ]
+     ]
+    },
+    {
+     "t": "Pick and post goods issue",
+     "tc": "VL02N",
+     "what": "Goods leave the plant.",
+     "je": 0,
+     "tb": [
+      [
+       "LIKP",
+       [
+        "VBELN",
+        "LFART",
+        "VSTEL",
+        "KUNNR",
+        "WBSTK",
+        "WADAT_IST",
+        "KOSTK"
+       ],
+       "Status and goods issue date updated."
+      ],
+      [
+       "LIPS",
+       [
+        "VBELN",
+        "POSNR",
+        "MATNR",
+        "LFIMG",
+        "WERKS",
+        "LGORT",
+        "VGBEL",
+        "VGPOS"
+       ],
+       "Picked quantities."
+      ],
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Goods issue journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KTOSL",
+        "MATNR",
+        "WERKS",
+        "MSL",
+        "RUNIT",
+        "PRCTR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Stock credited, cost of goods sold debited."
+      ]
+     ]
+    },
+    {
+     "t": "Bill the delivery",
+     "tc": "VF01",
+     "what": "Invoice with output GST.",
+     "je": 1,
+     "tb": [
+      [
+       "VBRK",
+       [
+        "VBELN",
+        "FKART",
+        "FKDAT",
+        "KUNRG",
+        "NETWR",
+        "MWSBK",
+        "BUKRS",
+        "BELNR",
+        "RFBSK"
+       ],
+       "Billing document header."
+      ],
+      [
+       "VBRP",
+       [
+        "VBELN",
+        "POSNR",
+        "MATNR",
+        "FKIMG",
+        "NETWR",
+        "MWSBT",
+        "VGBEL",
+        "AUBEL"
+       ],
+       "Billing items with delivery and order references."
+      ],
+      [
+       "VBFA",
+       [
+        "VBELV",
+        "POSNV",
+        "VBTYP_V",
+        "VBELN",
+        "POSNN",
+        "VBTYP_N",
+        "RFMNG"
+       ],
+       "Link from delivery (or order) to the billing document."
+      ],
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KOART",
+        "KUNNR",
+        "MATNR",
+        "PRCTR",
+        "SEGMENT",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Receivable, revenue and tax lines."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Goods issue",
+     "lines": [
+      [
+       "Cost of goods sold",
+       60000,
+       0
+      ],
+      [
+       "Finished goods stock",
+       0,
+       60000
+      ]
+     ]
+    },
+    {
+     "when": "Billing (output GST 18%)",
+     "lines": [
+      [
+       "Customer",
+       118000,
+       0
+      ],
+      [
+       "Revenue",
+       0,
+       100000
+      ],
+      [
+       "Output GST",
+       0,
+       18000
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "Document",
+     "Quotation, order, delivery and invoice linked step by step in the document flow (VBFA)."
+    ],
+    [
+     "GL",
+     "Goods issue and billing each post a journal entry."
+    ]
+   ],
+   "errors": [
+    [
+     "Order cannot reference the quotation",
+     "The quotation has expired or copy control does not allow this order type from it."
+    ]
+   ],
+   "interview": [
+    [
+     "Where do you see that an invoice came from a particular quotation?",
+     "In the sales document flow (VBFA): each link records the preceding and subsequent document and item, from quotation to order, delivery and invoice."
+    ]
+   ],
+   "s": [
+    "X_PRES",
+    "X_CPYA",
+    "L_SHIP",
+    "LBILL",
+    "Q_ACDOCA",
+    "Q_BKPF",
+    "Q_LIKP",
+    "Q_LIPS",
+    "Q_VBAK",
+    "Q_VBAP",
+    "Q_VBEP",
+    "Q_VBFA",
+    "Q_VBRK",
+    "Q_VBRP"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "Tax on the net revenue.",
+    "inputs": [
+     {
+      "k": "r",
+      "l": "Net sales value",
+      "v": 100000
+     },
+     {
+      "k": "c",
+      "l": "Cost of the goods",
+      "v": 60000
+     },
+     {
+      "k": "t",
+      "l": "Output GST rate %",
+      "v": 18
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Goods issue",
+      "lines": [
+       [
+        "Cost of goods sold",
+        "c",
+        ""
+       ],
+       [
+        "Finished goods stock",
+        "",
+        "c"
+       ]
+      ]
+     },
+     {
+      "when": "Billing",
+      "lines": [
+       [
+        "Customer",
+        "r*(1+t/100)",
+        ""
+       ],
+       [
+        "Revenue",
+        "",
+        "r"
+       ],
+       [
+        "Output GST",
+        "",
+        "r*t/100"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "girev",
+   "node": "sd",
+   "level": "Core",
+   "cur": "INR",
+   "title": "Goods issue posted too early: reverse it before billing",
+   "situation": "Goods issue for a delivery (cost 40,000) was posted, but the truck never left. It is reversed and posted again the next day.",
+   "steps": [
+    {
+     "t": "Goods issue posted",
+     "tc": "VL02N",
+     "what": "Delivery status: goods issue complete.",
+     "je": 0,
+     "tb": [
+      [
+       "LIKP",
+       [
+        "VBELN",
+        "LFART",
+        "VSTEL",
+        "KUNNR",
+        "WBSTK",
+        "WADAT_IST",
+        "KOSTK"
+       ],
+       "Status and goods issue date updated."
+      ],
+      [
+       "LIPS",
+       [
+        "VBELN",
+        "POSNR",
+        "MATNR",
+        "LFIMG",
+        "WERKS",
+        "LGORT",
+        "VGBEL",
+        "VGPOS"
+       ],
+       "Picked quantities."
+      ],
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Goods issue journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KTOSL",
+        "MATNR",
+        "WERKS",
+        "MSL",
+        "RUNIT",
+        "PRCTR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Stock credited, cost of goods sold debited."
+      ]
+     ]
+    },
+    {
+     "t": "Reverse the goods issue",
+     "tc": "VL09",
+     "what": "Before the delivery is billed.",
+     "je": 1,
+     "tb": [
+      [
+       "LIKP",
+       [
+        "VBELN",
+        "WBSTK",
+        "WADAT_IST"
+       ],
+       "Goods movement status set back."
+      ],
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Reversal journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KTOSL",
+        "MATNR",
+        "WERKS",
+        "MSL",
+        "RUNIT",
+        "PRCTR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Cost of goods sold credited, stock debited."
+      ]
+     ]
+    },
+    {
+     "t": "Post goods issue again",
+     "tc": "VL02N",
+     "what": "When the goods really leave.",
+     "je": 0,
+     "tb": [
+      [
+       "LIKP",
+       [
+        "VBELN",
+        "LFART",
+        "VSTEL",
+        "KUNNR",
+        "WBSTK",
+        "WADAT_IST",
+        "KOSTK"
+       ],
+       "Status and goods issue date updated."
+      ],
+      [
+       "LIPS",
+       [
+        "VBELN",
+        "POSNR",
+        "MATNR",
+        "LFIMG",
+        "WERKS",
+        "LGORT",
+        "VGBEL",
+        "VGPOS"
+       ],
+       "Picked quantities."
+      ],
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Goods issue journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KTOSL",
+        "MATNR",
+        "WERKS",
+        "MSL",
+        "RUNIT",
+        "PRCTR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Stock credited, cost of goods sold debited."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Goods issue",
+     "lines": [
+      [
+       "Cost of goods sold",
+       40000,
+       0
+      ],
+      [
+       "Finished goods stock",
+       0,
+       40000
+      ]
+     ]
+    },
+    {
+     "when": "Reversal of goods issue",
+     "lines": [
+      [
+       "Finished goods stock",
+       40000,
+       0
+      ],
+      [
+       "Cost of goods sold",
+       0,
+       40000
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "Stock",
+     "Stock goes out, comes back, and goes out again."
+    ],
+    [
+     "Status",
+     "Delivery goods movement status open again after the reversal."
+    ]
+   ],
+   "errors": [
+    [
+     "Reversal refused",
+     "The delivery is already billed: cancel the invoice first."
+    ]
+   ],
+   "interview": [
+    [
+     "How do you undo a goods issue for an outbound delivery?",
+     "Reverse it with VL09 before billing; the reversal debits stock and credits cost of goods sold, and the delivery can then be changed or posted again."
+    ]
+   ],
+   "s": [
+    "L_SHIP",
+    "H_FAL",
+    "Q_ACDOCA",
+    "Q_BKPF",
+    "Q_LIKP",
+    "Q_LIPS"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "The reversal mirrors the goods issue.",
+    "inputs": [
+     {
+      "k": "c",
+      "l": "Cost of the goods",
+      "v": 40000
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Goods issue",
+      "lines": [
+       [
+        "Cost of goods sold",
+        "c",
+        ""
+       ],
+       [
+        "Finished goods stock",
+        "",
+        "c"
+       ]
+      ]
+     },
+     {
+      "when": "Reversal",
+      "lines": [
+       [
+        "Finished goods stock",
+        "c",
+        ""
+       ],
+       [
+        "Cost of goods sold",
+        "",
+        "c"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "bilblk",
+   "node": "sd",
+   "level": "Core",
+   "cur": "INR",
+   "title": "Order on billing block until the price is confirmed",
+   "situation": "An order is shipped while the final price is still being agreed, so it carries a billing block. Once the price is confirmed the block is removed and the delivery billed: 30,000 plus 18% GST (cost 20,000).",
+   "steps": [
+    {
+     "t": "Order with a billing block",
+     "tc": "VA01",
+     "what": "Billing block in the header.",
+     "nje": "A sales order posts nothing.",
+     "tb": [
+      [
+       "VBAK",
+       [
+        "VBELN",
+        "AUART",
+        "VBTYP",
+        "VKORG",
+        "VTWEG",
+        "SPART",
+        "KUNNR",
+        "NETWR",
+        "WAERK",
+        "BSTNK",
+        "ZTERM",
+        "LIFSK",
+        "FAKSK",
+        "KNUMV"
+       ],
+       "Order header with sales area, customer and status."
+      ],
+      [
+       "VBAP",
+       [
+        "VBELN",
+        "POSNR",
+        "MATNR",
+        "PSTYV",
+        "KWMENG",
+        "NETWR",
+        "WERKS"
+       ],
+       "Order items."
+      ],
+      [
+       "VBEP",
+       [
+        "VBELN",
+        "POSNR",
+        "ETENR",
+        "ETTYP",
+        "EDATU",
+        "MBDAT",
+        "WADAT"
+       ],
+       "Schedule lines after the availability check."
+      ]
+     ]
+    },
+    {
+     "t": "Deliver and post goods issue",
+     "tc": "VL02N",
+     "what": "Shipping is not affected by the billing block.",
+     "je": 0,
+     "tb": [
+      [
+       "LIKP",
+       [
+        "VBELN",
+        "LFART",
+        "VSTEL",
+        "KUNNR",
+        "WBSTK",
+        "WADAT_IST",
+        "KOSTK"
+       ],
+       "Status and goods issue date updated."
+      ],
+      [
+       "LIPS",
+       [
+        "VBELN",
+        "POSNR",
+        "MATNR",
+        "LFIMG",
+        "WERKS",
+        "LGORT",
+        "VGBEL",
+        "VGPOS"
+       ],
+       "Picked quantities."
+      ],
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Goods issue journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KTOSL",
+        "MATNR",
+        "WERKS",
+        "MSL",
+        "RUNIT",
+        "PRCTR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Stock credited, cost of goods sold debited."
+      ]
+     ]
+    },
+    {
+     "t": "Find blocked documents",
+     "tc": "V23",
+     "what": "The order shows with its block reason.",
+     "nje": "A list; nothing posts.",
+     "tb": [
+      [
+       "VBAK",
+       [
+        "VBELN",
+        "AUART",
+        "VBTYP",
+        "VKORG",
+        "VTWEG",
+        "SPART",
+        "KUNNR",
+        "NETWR",
+        "WAERK",
+        "FAKSK"
+       ],
+       "Read: documents with a billing block."
+      ]
+     ]
+    },
+    {
+     "t": "Remove the block",
+     "tc": "VA02",
+     "what": "Price confirmed; billing block cleared.",
+     "nje": "Changing the order posts nothing.",
+     "tb": [
+      [
+       "VBAK",
+       [
+        "VBELN",
+        "LIFSK",
+        "FAKSK",
+        "NETWR",
+        "GBSTK"
+       ],
+       "Changed header (for example blocks)."
+      ],
+      [
+       "VBAP",
+       [
+        "VBELN",
+        "POSNR",
+        "KWMENG",
+        "NETWR",
+        "ABGRU"
+       ],
+       "Changed items (for example rejection)."
+      ]
+     ]
+    },
+    {
+     "t": "Bill",
+     "tc": "VF01",
+     "what": "Delivery-related invoice.",
+     "je": 1,
+     "tb": [
+      [
+       "VBRK",
+       [
+        "VBELN",
+        "FKART",
+        "FKDAT",
+        "KUNRG",
+        "NETWR",
+        "MWSBK",
+        "BUKRS",
+        "BELNR",
+        "RFBSK"
+       ],
+       "Billing document header."
+      ],
+      [
+       "VBRP",
+       [
+        "VBELN",
+        "POSNR",
+        "MATNR",
+        "FKIMG",
+        "NETWR",
+        "MWSBT",
+        "VGBEL",
+        "AUBEL"
+       ],
+       "Billing items with delivery and order references."
+      ],
+      [
+       "VBFA",
+       [
+        "VBELV",
+        "POSNV",
+        "VBTYP_V",
+        "VBELN",
+        "POSNN",
+        "VBTYP_N",
+        "RFMNG"
+       ],
+       "Link from delivery (or order) to the billing document."
+      ],
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KOART",
+        "KUNNR",
+        "MATNR",
+        "PRCTR",
+        "SEGMENT",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Receivable, revenue and tax lines."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Goods issue",
+     "lines": [
+      [
+       "Cost of goods sold",
+       20000,
+       0
+      ],
+      [
+       "Finished goods stock",
+       0,
+       20000
+      ]
+     ]
+    },
+    {
+     "when": "Billing",
+     "lines": [
+      [
+       "Customer",
+       35400,
+       0
+      ],
+      [
+       "Revenue",
+       0,
+       30000
+      ],
+      [
+       "Output GST",
+       0,
+       5400
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "Status",
+     "Billing block (VBAK-FAKSK) set, then cleared."
+    ],
+    [
+     "GL",
+     "Revenue only after the block is removed and the invoice posted."
+    ]
+   ],
+   "errors": [
+    [
+     "Delivery not in the billing due list",
+     "The billing block is still set on the order."
+    ]
+   ],
+   "interview": [
+    [
+     "Does a billing block stop the delivery?",
+     "No. A billing block stops invoicing only; delivery and goods issue can go ahead. A delivery block is the one that stops shipping."
+    ]
+   ],
+   "s": [
+    "Q_VBAK",
+    "H_FAL",
+    "L_SHIP",
+    "LBILL",
+    "Q_ACDOCA",
+    "Q_BKPF",
+    "Q_LIKP",
+    "Q_LIPS",
+    "Q_VBAP",
+    "Q_VBEP",
+    "Q_VBFA",
+    "Q_VBRK",
+    "Q_VBRP"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "Tax on the net revenue.",
+    "inputs": [
+     {
+      "k": "r",
+      "l": "Net sales value",
+      "v": 30000
+     },
+     {
+      "k": "c",
+      "l": "Cost of the goods",
+      "v": 20000
+     },
+     {
+      "k": "t",
+      "l": "Output GST rate %",
+      "v": 18
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Goods issue",
+      "lines": [
+       [
+        "Cost of goods sold",
+        "c",
+        ""
+       ],
+       [
+        "Finished goods stock",
+        "",
+        "c"
+       ]
+      ]
+     },
+     {
+      "when": "Billing",
+      "lines": [
+       [
+        "Customer",
+        "r*(1+t/100)",
+        ""
+       ],
+       [
+        "Revenue",
+        "",
+        "r"
+       ],
+       [
+        "Output GST",
+        "",
+        "r*t/100"
        ]
       ]
      }
@@ -156933,6 +160289,797 @@
    ],
    "s": [
     "Q_EORD"
+   ]
+  },
+  "VBAK": {
+   "t": "Sales document header: one row per inquiry, quotation, order, contract or return, with sales area, customer and status.",
+   "key": [
+    "MANDT",
+    "VBELN"
+   ],
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "VBELN",
+     "Sales document number"
+    ],
+    [
+     "AUART",
+     "Sales document type"
+    ],
+    [
+     "VBTYP",
+     "Document category (for example quotation, order)"
+    ],
+    [
+     "AUDAT",
+     "Document date"
+    ],
+    [
+     "VKORG",
+     "Sales organization"
+    ],
+    [
+     "VTWEG",
+     "Distribution channel"
+    ],
+    [
+     "SPART",
+     "Division"
+    ],
+    [
+     "VKBUR",
+     "Sales office"
+    ],
+    [
+     "KUNNR",
+     "Sold-to party"
+    ],
+    [
+     "BSTNK",
+     "Customer PO number"
+    ],
+    [
+     "NETWR",
+     "Net value"
+    ],
+    [
+     "WAERK",
+     "Currency"
+    ],
+    [
+     "ZTERM",
+     "Payment terms"
+    ],
+    [
+     "INCO1",
+     "Incoterms"
+    ],
+    [
+     "LIFSK",
+     "Delivery block"
+    ],
+    [
+     "FAKSK",
+     "Billing block"
+    ],
+    [
+     "GBSTK",
+     "Overall processing status"
+    ],
+    [
+     "ABSTK",
+     "Rejection status"
+    ],
+    [
+     "ANGDT",
+     "Quotation valid from"
+    ],
+    [
+     "BNDDT",
+     "Quotation valid to"
+    ],
+    [
+     "KNUMV",
+     "Pricing document number"
+    ],
+    [
+     "ERNAM",
+     "Created by"
+    ],
+    [
+     "ERDAT",
+     "Created on"
+    ]
+   ],
+   "s": [
+    "Q_VBAK",
+    "L_SDDM"
+   ],
+   "note": "In S/4HANA the status fields of the old VBUK table sit in VBAK, and pricing results are stored in PRCD_ELEMENTS instead of KONV."
+  },
+  "VBAP": {
+   "t": "Sales document items: material, quantity, price, plant and item category.",
+   "key": [
+    "MANDT",
+    "VBELN",
+    "POSNR"
+   ],
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "VBELN",
+     "Sales document number"
+    ],
+    [
+     "POSNR",
+     "Item"
+    ],
+    [
+     "MATNR",
+     "Material"
+    ],
+    [
+     "ARKTX",
+     "Item text"
+    ],
+    [
+     "PSTYV",
+     "Item category"
+    ],
+    [
+     "KWMENG",
+     "Order quantity"
+    ],
+    [
+     "VRKME",
+     "Sales unit"
+    ],
+    [
+     "NETPR",
+     "Net price"
+    ],
+    [
+     "NETWR",
+     "Net value"
+    ],
+    [
+     "WAERK",
+     "Currency"
+    ],
+    [
+     "WERKS",
+     "Delivering plant"
+    ],
+    [
+     "LGORT",
+     "Storage location"
+    ],
+    [
+     "ROUTE",
+     "Route"
+    ],
+    [
+     "ABGRU",
+     "Reason for rejection"
+    ],
+    [
+     "UEPOS",
+     "Higher-level item"
+    ],
+    [
+     "MTVFP",
+     "Availability check group"
+    ],
+    [
+     "KDMAT",
+     "Customer material number"
+    ]
+   ],
+   "s": [
+    "Q_VBAP",
+    "L_SDDM"
+   ]
+  },
+  "VBEP": {
+   "t": "Sales order schedule lines: dates and quantities per item after the availability check.",
+   "key": [
+    "MANDT",
+    "VBELN",
+    "POSNR",
+    "ETENR"
+   ],
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "VBELN",
+     "Sales document number"
+    ],
+    [
+     "POSNR",
+     "Item"
+    ],
+    [
+     "ETENR",
+     "Schedule line"
+    ],
+    [
+     "ETTYP",
+     "Schedule line category"
+    ],
+    [
+     "EDATU",
+     "Delivery date"
+    ],
+    [
+     "MBDAT",
+     "Material availability date"
+    ],
+    [
+     "LDDAT",
+     "Loading date"
+    ],
+    [
+     "WADAT",
+     "Planned goods issue date"
+    ],
+    [
+     "VRKME",
+     "Sales unit"
+    ]
+   ],
+   "s": [
+    "Q_VBEP"
+   ]
+  },
+  "LIKP": {
+   "t": "Delivery header: one row per outbound (or returns) delivery, with shipping point, dates and status.",
+   "key": [
+    "MANDT",
+    "VBELN"
+   ],
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "VBELN",
+     "Delivery number"
+    ],
+    [
+     "LFART",
+     "Delivery type"
+    ],
+    [
+     "VSTEL",
+     "Shipping point"
+    ],
+    [
+     "KUNNR",
+     "Ship-to party"
+    ],
+    [
+     "KUNAG",
+     "Sold-to party"
+    ],
+    [
+     "ROUTE",
+     "Route"
+    ],
+    [
+     "WADAT_IST",
+     "Actual goods issue date"
+    ],
+    [
+     "KOSTK",
+     "Picking status"
+    ],
+    [
+     "WBSTK",
+     "Goods movement status"
+    ],
+    [
+     "FKSTK",
+     "Billing status"
+    ],
+    [
+     "LFSTK",
+     "Delivery status"
+    ],
+    [
+     "BTGEW",
+     "Gross weight"
+    ],
+    [
+     "NTGEW",
+     "Net weight"
+    ],
+    [
+     "GEWEI",
+     "Weight unit"
+    ],
+    [
+     "LGNUM",
+     "Warehouse number"
+    ],
+    [
+     "INCO1",
+     "Incoterms"
+    ],
+    [
+     "ERNAM",
+     "Created by"
+    ],
+    [
+     "ERDAT",
+     "Created on"
+    ]
+   ],
+   "s": [
+    "Q_LIKP",
+    "L_SDDM"
+   ]
+  },
+  "LIPS": {
+   "t": "Delivery items: material, quantity, plant and the sales order item it came from.",
+   "key": [
+    "MANDT",
+    "VBELN",
+    "POSNR"
+   ],
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "VBELN",
+     "Delivery number"
+    ],
+    [
+     "POSNR",
+     "Item"
+    ],
+    [
+     "MATNR",
+     "Material"
+    ],
+    [
+     "ARKTX",
+     "Item text"
+    ],
+    [
+     "PSTYV",
+     "Delivery item category"
+    ],
+    [
+     "LFIMG",
+     "Delivered quantity (sales unit)"
+    ],
+    [
+     "VRKME",
+     "Sales unit"
+    ],
+    [
+     "WERKS",
+     "Plant"
+    ],
+    [
+     "LGORT",
+     "Storage location"
+    ],
+    [
+     "CHARG",
+     "Batch"
+    ],
+    [
+     "VGBEL",
+     "Preceding document (sales order)"
+    ],
+    [
+     "VGPOS",
+     "Preceding item"
+    ]
+   ],
+   "s": [
+    "Q_LIPS"
+   ]
+  },
+  "VBRK": {
+   "t": "Billing document header: invoice, credit memo or cancellation, with payer, values and the accounting status.",
+   "key": [
+    "MANDT",
+    "VBELN"
+   ],
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "VBELN",
+     "Billing document number"
+    ],
+    [
+     "FKART",
+     "Billing type"
+    ],
+    [
+     "FKTYP",
+     "Billing category"
+    ],
+    [
+     "FKDAT",
+     "Billing date"
+    ],
+    [
+     "VKORG",
+     "Sales organization"
+    ],
+    [
+     "VTWEG",
+     "Distribution channel"
+    ],
+    [
+     "SPART",
+     "Division"
+    ],
+    [
+     "KUNAG",
+     "Sold-to party"
+    ],
+    [
+     "KUNRG",
+     "Payer"
+    ],
+    [
+     "NETWR",
+     "Net value"
+    ],
+    [
+     "MWSBK",
+     "Tax amount"
+    ],
+    [
+     "WAERK",
+     "Currency"
+    ],
+    [
+     "ZTERM",
+     "Payment terms"
+    ],
+    [
+     "BUKRS",
+     "Company code"
+    ],
+    [
+     "GJAHR",
+     "Fiscal year"
+    ],
+    [
+     "BELNR",
+     "Accounting document number"
+    ],
+    [
+     "RFBSK",
+     "Status of transfer to accounting"
+    ],
+    [
+     "FKSTO",
+     "Cancelled"
+    ],
+    [
+     "SFAKN",
+     "Cancelled billing document (on a cancellation)"
+    ],
+    [
+     "KNUMV",
+     "Pricing document number"
+    ]
+   ],
+   "s": [
+    "Q_VBRK",
+    "L_SDDM"
+   ]
+  },
+  "VBRP": {
+   "t": "Billing document items: billed quantity and value with references to the delivery and the sales order.",
+   "key": [
+    "MANDT",
+    "VBELN",
+    "POSNR"
+   ],
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "VBELN",
+     "Billing document number"
+    ],
+    [
+     "POSNR",
+     "Item"
+    ],
+    [
+     "MATNR",
+     "Material"
+    ],
+    [
+     "ARKTX",
+     "Item text"
+    ],
+    [
+     "FKIMG",
+     "Billed quantity"
+    ],
+    [
+     "VRKME",
+     "Sales unit"
+    ],
+    [
+     "NETWR",
+     "Net value"
+    ],
+    [
+     "MWSBT",
+     "Tax amount"
+    ],
+    [
+     "WAERK",
+     "Currency"
+    ],
+    [
+     "WERKS",
+     "Plant"
+    ],
+    [
+     "PSTYV",
+     "Item category"
+    ],
+    [
+     "VGBEL",
+     "Preceding document (delivery)"
+    ],
+    [
+     "VGPOS",
+     "Preceding item"
+    ],
+    [
+     "AUBEL",
+     "Sales order"
+    ],
+    [
+     "AUPOS",
+     "Sales order item"
+    ]
+   ],
+   "s": [
+    "Q_VBRP"
+   ]
+  },
+  "VBFA": {
+   "t": "Sales document flow: one row per link from a preceding document to a subsequent one (quotation to order, order to delivery, delivery to invoice).",
+   "key": [
+    "MANDT",
+    "VBELV",
+    "POSNV",
+    "VBELN",
+    "POSNN",
+    "VBTYP_N",
+    "VBTYP_V"
+   ],
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "VBELV",
+     "Preceding document"
+    ],
+    [
+     "POSNV",
+     "Preceding item"
+    ],
+    [
+     "VBTYP_V",
+     "Category of preceding document"
+    ],
+    [
+     "VBELN",
+     "Subsequent document"
+    ],
+    [
+     "POSNN",
+     "Subsequent item"
+    ],
+    [
+     "VBTYP_N",
+     "Category of subsequent document"
+    ],
+    [
+     "RFMNG",
+     "Quantity referenced"
+    ],
+    [
+     "RFWRT",
+     "Value referenced"
+    ],
+    [
+     "WAERS",
+     "Currency"
+    ],
+    [
+     "PLMIN",
+     "Plus/minus for quantities"
+    ],
+    [
+     "ERDAT",
+     "Created on"
+    ]
+   ],
+   "s": [
+    "Q_VBFA"
+   ]
+  },
+  "KNA1": {
+   "t": "Customer master, general data. In S/4HANA customers are business partners; KNA1 stays as the customer view linked to the partner.",
+   "key": [
+    "MANDT",
+    "KUNNR"
+   ],
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "KUNNR",
+     "Customer"
+    ],
+    [
+     "NAME1",
+     "Name"
+    ],
+    [
+     "LAND1",
+     "Country"
+    ],
+    [
+     "ORT01",
+     "City"
+    ],
+    [
+     "PSTLZ",
+     "Postal code"
+    ],
+    [
+     "STRAS",
+     "Street"
+    ],
+    [
+     "KTOKD",
+     "Account group"
+    ],
+    [
+     "STCD1",
+     "Tax number 1"
+    ],
+    [
+     "STCEG",
+     "VAT registration number"
+    ],
+    [
+     "AUFSD",
+     "Central order block"
+    ],
+    [
+     "SPERR",
+     "Central posting block"
+    ],
+    [
+     "LOEVM",
+     "Central deletion flag"
+    ]
+   ],
+   "s": [
+    "Q_KNA1",
+    "LBPM"
+   ]
+  },
+  "KNVV": {
+   "t": "Customer master, sales area data: pricing, shipping, billing and account assignment settings per sales area.",
+   "key": [
+    "MANDT",
+    "KUNNR",
+    "VKORG",
+    "VTWEG",
+    "SPART"
+   ],
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "KUNNR",
+     "Customer"
+    ],
+    [
+     "VKORG",
+     "Sales organization"
+    ],
+    [
+     "VTWEG",
+     "Distribution channel"
+    ],
+    [
+     "SPART",
+     "Division"
+    ],
+    [
+     "KALKS",
+     "Customer pricing procedure"
+    ],
+    [
+     "KONDA",
+     "Price group"
+    ],
+    [
+     "KDGRP",
+     "Customer group"
+    ],
+    [
+     "VSBED",
+     "Shipping conditions"
+    ],
+    [
+     "ZTERM",
+     "Payment terms"
+    ],
+    [
+     "INCO1",
+     "Incoterms"
+    ],
+    [
+     "KTGRD",
+     "Account assignment group"
+    ],
+    [
+     "WAERS",
+     "Currency"
+    ],
+    [
+     "AUFSD",
+     "Order block"
+    ],
+    [
+     "LIFSD",
+     "Delivery block"
+    ],
+    [
+     "FAKSD",
+     "Billing block"
+    ],
+    [
+     "VKBUR",
+     "Sales office"
+    ]
+   ],
+   "s": [
+    "Q_KNVV"
    ]
   }
  }
