@@ -2,6 +2,15 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 10.2.0 (2026-12-18)
+
+- Plan 10, Materials Management: new tables with field names (MARA, MARC, MARD, EBAN, EKBE, RBKP, RSEG, EINA, EINE, LFA1, EORD).
+- 46 MM T-code cards show where the data goes (MIRO now also shows the invoice document RBKP/RSEG and the PO history EKBE).
+- Every MM scenario step shows its entry or why there is none, plus tables (22 of 30 steps with tables).
+- 3 new scenarios: requisition to invoice table by table, physical inventory surplus, invoice blocked for payment and released.
+- 22 new cards: ME51N, ME53N, ME22N, ME2N, ME1L, ME1M, ME3M, ME3L, ME39, ME2K, ME9F, MEK3, MB5S, MR51, MM01, MM03, MSC3N, MI01, MI04, MI20, MI07, MRBR.
+- Build & extend tab on MM: RICEFW, ABAP (I_Supplier, MATDOC) and SAP BTP.
+
 ## 10.1.0 (2026-12-18)
 
 - Plan 10, Controlling: new tables with field names (CSKS, CEPC, AUFK, CSLA, KEKO, KEPH, MBEW) and Controlling fields on ACDOCA (KOKRS, RKCUR, PPRCTR, PSEGMENT, RASSC).

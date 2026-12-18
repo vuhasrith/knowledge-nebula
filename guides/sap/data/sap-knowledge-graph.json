@@ -1,8 +1,20 @@
 {
  "meta": {
-  "guideVersion": "10.1.0",
+  "guideVersion": "10.2.0",
   "lastUpdated": "2026-12-18",
   "changelog": [
+   {
+    "version": "10.2.0",
+    "date": "2026-12-18",
+    "changes": [
+     "Plan 10, Materials Management: new tables with field names (MARA, MARC, MARD, EBAN, EKBE, RBKP, RSEG, EINA, EINE, LFA1, EORD).",
+     "46 MM T-code cards show where the data goes (MIRO now also shows the invoice document RBKP/RSEG and the PO history EKBE).",
+     "Every MM scenario step shows its entry or why there is none, plus tables (22 of 30 steps with tables).",
+     "3 new scenarios: requisition to invoice table by table, physical inventory surplus, invoice blocked for payment and released.",
+     "22 new cards: ME51N, ME53N, ME22N, ME2N, ME1L, ME1M, ME3M, ME3L, ME39, ME2K, ME9F, MEK3, MB5S, MR51, MM01, MM03, MSC3N, MI01, MI04, MI20, MI07, MRBR.",
+     "Build & extend tab on MM: RICEFW, ABAP (I_Supplier, MATDOC) and SAP BTP."
+    ]
+   },
    {
     "version": "10.1.0",
     "date": "2026-12-18",
@@ -889,7 +901,7 @@
    "SAP changes quickly. Always check against SAP Help and the SAP Notes for your release before configuring a real system. Tax rates and legal rules (for example India GST) change by notification, so check the official government source too.",
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
-  "contentVersion": "8.1.0",
+  "contentVersion": "8.2.0",
   "appVersion": "10.0.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
@@ -4358,6 +4370,90 @@
    "label": "SAP Learning: Manage postings (reposting costs and line items)",
    "url": "https://learning.sap.com/courses/cost-center-and-internal-order-accounting-in-sap-s-4hana/manage-postings",
    "tier": 2,
+   "checked": "2026-12-18"
+  },
+  "Q_MARA": {
+   "label": "QueryViz table reference: MARA (material master, general data)",
+   "url": "https://queryviz.io/tables/MARA",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "Q_MARC": {
+   "label": "QueryViz table reference: MARC (material master, plant data)",
+   "url": "https://queryviz.io/tables/MARC",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "Q_MARD": {
+   "label": "QueryViz table reference: MARD (material master, storage location data)",
+   "url": "https://queryviz.io/tables/MARD",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "Q_EBAN": {
+   "label": "QueryViz table reference: EBAN (purchase requisition)",
+   "url": "https://queryviz.io/tables/EBAN",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "Q_EKBE": {
+   "label": "QueryViz table reference: EKBE (purchase order history)",
+   "url": "https://queryviz.io/tables/EKBE",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "Q_RBKP": {
+   "label": "QueryViz table reference: RBKP (incoming invoice header)",
+   "url": "https://queryviz.io/tables/RBKP",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "Q_RSEG": {
+   "label": "QueryViz table reference: RSEG (incoming invoice item)",
+   "url": "https://queryviz.io/tables/RSEG",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "Q_EINA": {
+   "label": "QueryViz table reference: EINA (purchasing info record, general data)",
+   "url": "https://queryviz.io/tables/EINA",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "Q_EINE": {
+   "label": "QueryViz table reference: EINE (purchasing info record, purchasing organization data)",
+   "url": "https://queryviz.io/tables/EINE",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "Q_LFA1": {
+   "label": "QueryViz table reference: LFA1 (supplier master, general data)",
+   "url": "https://queryviz.io/tables/LFA1",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "Q_EORD": {
+   "label": "QueryViz table reference: EORD (purchasing source list)",
+   "url": "https://queryviz.io/tables/EORD",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "Q_ISUP": {
+   "label": "QueryViz CDS reference: I_Supplier (released CDS view)",
+   "url": "https://queryviz.io/cds-views/I_Supplier",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "Q_IPOH": {
+   "label": "QueryViz CDS reference: I_PurchaseOrderHistory",
+   "url": "https://queryviz.io/cds-views/I_PurchaseOrderHistory",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "Q_IPR": {
+   "label": "QueryViz CDS reference: I_PurchaseRequisition",
+   "url": "https://queryviz.io/cds-views/I_PurchaseRequisition",
+   "tier": 4,
    "checked": "2026-12-18"
   }
  },
@@ -17158,6 +17254,263 @@
        "K_MATDOC",
        "H_FAL"
       ]
+     ],
+     [
+      "Create purchase requisition",
+      "ME51N",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "Q_EBAN",
+       "X_PRREL",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Display purchase requisition",
+      "ME53N",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "Q_EBAN",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Change purchase order",
+      "ME22N",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "LPOC",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Purchasing documents by number",
+      "ME2N",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "Info records by supplier",
+      "ME1L",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "L_INFO",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Info records by material",
+      "ME1M",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "L_INFO",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Outline agreements by material",
+      "ME3M",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "Outline agreements by supplier",
+      "ME3L",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "Display scheduling agreement schedule",
+      "ME39",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "Purchasing documents by account assignment",
+      "ME2K",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "Print purchase orders",
+      "ME9F",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "Display price conditions (purchasing)",
+      "MEK3",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "List of GR/IR balances",
+      "MB5S",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "X_GRIR",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Accounting documents for a material",
+      "MR51",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "Create material",
+      "MM01",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "X_MATS",
+       "Q_MARA",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Display material",
+      "MM03",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "Display batch",
+      "MSC3N",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "Create physical inventory document",
+      "MI01",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "L_PI",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Enter inventory count",
+      "MI04",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "L_PI",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Difference list (physical inventory)",
+      "MI20",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "L_PIDIFF",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Post physical inventory differences",
+      "MI07",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "L_PI",
+       "L_PIDIFF",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Release blocked invoices",
+      "MRBR",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "X_IVBLK",
+       "H_FAL"
+      ]
      ]
     ],
     "work": [
@@ -19406,7 +19759,94 @@
     ],
     "cat": [
      "MM"
-    ]
+    ],
+    "build": {
+     "r": [
+      [
+       "R",
+       "Purchasing and supplier reports (CDS)",
+       "I_Supplier is released and reads LFA1 with LFB1. I_PurchaseOrderHistory (on EKBE) and I_PurchaseRequisition (on EBAN) are not in SAP's released catalog per the source: check them in your system before building on them.",
+       [
+        "Q_ISUP",
+        "Q_IPOH",
+        "Q_IPR"
+       ]
+      ],
+      [
+       "I",
+       "Purchase order collaboration",
+       "Purchase orders go to suppliers through SAP Business Network, and order confirmations come back, instead of paper or e-mail.",
+       [
+        "L_BNPO"
+       ]
+      ],
+      [
+       "C",
+       "Migration of material and supplier data",
+       "New implementations load master data such as materials and suppliers with the Migration Cockpit.",
+       [
+        "M_DMC"
+       ]
+      ],
+      [
+       "F",
+       "Purchase order output",
+       "Purchase orders waiting for output are printed or sent with ME9F.",
+       [
+        "H_FAL"
+       ]
+      ],
+      [
+       "W",
+       "Requisition release",
+       "When a release code is linked to SAP Business Workflow, the approver gets a work item in the inbox; Fiori apps release individually or collectively.",
+       [
+        "X_PRREL"
+       ]
+      ]
+     ],
+     "abap": [
+      [
+       "Released supplier view",
+       "Read suppliers through I_Supplier instead of joining LFA1 and LFB1.",
+       [
+        "Q_ISUP"
+       ]
+      ],
+      [
+       "Material documents live in MATDOC",
+       "Goods movements are stored in MATDOC only, not in MKPF and MSEG; custom code must not expect the old tables to be filled.",
+       [
+        "K_MATDOC"
+       ]
+      ],
+      [
+       "Clean core",
+       "Stay on released APIs and extension points; modifications and direct table writes carry the highest upgrade risk.",
+       [
+        "NCC"
+       ]
+      ]
+     ],
+     "btp": [
+      [
+       "Integration Suite",
+       "Connects procurement with suppliers and non-SAP systems through integration flows and APIs.",
+       [
+        "LIS",
+        "LBTP"
+       ]
+      ],
+      [
+       "SAP Build",
+       "Low-code apps and automation on top of released procurement APIs, outside the core.",
+       [
+        "LBTP",
+        "NCC"
+       ]
+      ]
+     ]
+    }
    },
    "facts": [
     {
@@ -42158,9 +42598,10 @@
       "EBELN",
       "EBELP",
       "MATNR",
+      "MATKL",
       "KNTTP",
-      "KOSTL",
-      "EINDT"
+      "EINDT",
+      "KOSTL"
      ]
     ]
    ]
@@ -42205,7 +42646,8 @@
     "K_MATDOC",
     "L_IVVAR",
     "Q_BKPF",
-    "Q_ACDOCA"
+    "Q_ACDOCA",
+    "Q_EKBE"
    ],
    "ecc": {
     "k": "changed",
@@ -42221,17 +42663,13 @@
    "tb": [
     [
      "BKPF",
-     "Header of the journal entry.",
+     "Header of the journal entry (valuated movements only).",
      [
       "BUKRS",
       "BELNR",
       "GJAHR",
       "BLART",
-      "BLDAT",
       "BUDAT",
-      "MONAT",
-      "WAERS",
-      "XBLNR",
       "TCODE",
       "AWTYP",
       "AWKEY"
@@ -42247,9 +42685,6 @@
       "BELNR",
       "DOCLN",
       "RACCT",
-      "DRCRK",
-      "TSL",
-      "RTCUR",
       "HSL",
       "KTOSL",
       "MATNR",
@@ -42258,6 +42693,19 @@
       "RUNIT",
       "AWTYP",
       "AWREF"
+     ]
+    ],
+    [
+     "EKBE",
+     "Goods receipt event on the PO item (for PO receipts).",
+     [
+      "EBELN",
+      "EBELP",
+      "VGABE",
+      "BELNR",
+      "BUDAT",
+      "MENGE",
+      "DMBTR"
      ]
     ]
    ]
@@ -42300,7 +42748,10 @@
     "L_IVVAR",
     "BBP",
     "Q_BKPF",
-    "Q_ACDOCA"
+    "Q_ACDOCA",
+    "Q_RBKP",
+    "Q_RSEG",
+    "Q_EKBE"
    ],
    "ecc": {
     "k": "changed",
@@ -42312,6 +42763,36 @@
    },
    "tb": [
     [
+     "RBKP",
+     "Invoice header.",
+     [
+      "BELNR",
+      "GJAHR",
+      "BUKRS",
+      "LIFNR",
+      "XBLNR",
+      "RMWWR",
+      "WMWST",
+      "ZTERM",
+      "ZLSPR"
+     ]
+    ],
+    [
+     "RSEG",
+     "Invoice items per PO item.",
+     [
+      "BELNR",
+      "GJAHR",
+      "BUZEI",
+      "EBELN",
+      "EBELP",
+      "MENGE",
+      "WRBTR",
+      "MWSKZ",
+      "LFBNR"
+     ]
+    ],
+    [
      "BKPF",
      "Header of the journal entry.",
      [
@@ -42319,11 +42800,7 @@
       "BELNR",
       "GJAHR",
       "BLART",
-      "BLDAT",
       "BUDAT",
-      "MONAT",
-      "WAERS",
-      "XBLNR",
       "TCODE",
       "AWTYP",
       "AWKEY"
@@ -42331,7 +42808,7 @@
     ],
     [
      "ACDOCA",
-     "Invoice lines; the invoice document itself is the logistics invoice.",
+     "Invoice lines: GR/IR, tax, supplier.",
      [
       "RLDNR",
       "RBUKRS",
@@ -42339,9 +42816,6 @@
       "BELNR",
       "DOCLN",
       "RACCT",
-      "DRCRK",
-      "TSL",
-      "RTCUR",
       "HSL",
       "KOART",
       "LIFNR",
@@ -42349,6 +42823,19 @@
       "MATNR",
       "AWTYP",
       "AWREF"
+     ]
+    ],
+    [
+     "EKBE",
+     "Invoice receipt event on the PO item.",
+     [
+      "EBELN",
+      "EBELP",
+      "VGABE",
+      "BELNR",
+      "MENGE",
+      "WRBTR",
+      "LFBNR"
      ]
     ]
    ]
@@ -44014,10 +44501,37 @@
     ]
    ],
    "s": [
-    "BBP"
+    "BBP",
+    "Q_RBKP",
+    "Q_RSEG"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "RBKP",
+     "Read: invoice header.",
+     [
+      "BELNR",
+      "GJAHR",
+      "LIFNR",
+      "XBLNR",
+      "RMWWR",
+      "ZLSPR"
+     ]
+    ],
+    [
+     "RSEG",
+     "Read: items.",
+     [
+      "BELNR",
+      "BUZEI",
+      "EBELN",
+      "EBELP",
+      "WRBTR"
+     ]
+    ]
    ]
   },
   "MR8M": {
@@ -44048,7 +44562,8 @@
     "BBP",
     "LMIRO",
     "Q_BKPF",
-    "Q_ACDOCA"
+    "Q_ACDOCA",
+    "Q_RBKP"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
@@ -44063,18 +44578,24 @@
    },
    "tb": [
     [
+     "RBKP",
+     "Reversal invoice; the original gets the reversal reference.",
+     [
+      "BELNR",
+      "GJAHR",
+      "STBLG",
+      "STJAH"
+     ]
+    ],
+    [
      "BKPF",
-     "Header of the journal entry.",
+     "Reversal journal entry header.",
      [
       "BUKRS",
       "BELNR",
       "GJAHR",
       "BLART",
-      "BLDAT",
       "BUDAT",
-      "MONAT",
-      "WAERS",
-      "XBLNR",
       "TCODE",
       "AWTYP",
       "AWKEY"
@@ -44082,7 +44603,7 @@
     ],
     [
      "ACDOCA",
-     "Reversal lines mirror the cancelled invoice.",
+     "Reversal lines.",
      [
       "RLDNR",
       "RBUKRS",
@@ -44090,9 +44611,6 @@
       "BELNR",
       "DOCLN",
       "RACCT",
-      "DRCRK",
-      "TSL",
-      "RTCUR",
       "HSL",
       "KOART",
       "LIFNR",
@@ -47319,7 +47837,10 @@
     ]
    ],
    "s": [
-    "LMAT"
+    "LMAT",
+    "Q_MARA",
+    "Q_MARC",
+    "Q_MBEW"
    ],
    "v": [
     "S/4HANA (all)",
@@ -47334,7 +47855,43 @@
      "H_FAL"
     ],
     "by": []
-   }
+   },
+   "tb": [
+    [
+     "MARA",
+     "Changed views. General data.",
+     [
+      "MATNR",
+      "MTART",
+      "MATKL",
+      "MEINS"
+     ]
+    ],
+    [
+     "MARC",
+     "Plant data.",
+     [
+      "MATNR",
+      "WERKS",
+      "DISMM",
+      "BESKZ",
+      "EKGRP",
+      "PLIFZ"
+     ]
+    ],
+    [
+     "MBEW",
+     "Valuation data.",
+     [
+      "MATNR",
+      "BWKEY",
+      "VPRSV",
+      "STPRS",
+      "VERPR",
+      "BKLAS"
+     ]
+    ]
+   ]
   },
   "MM50": {
    "t": "Extend material views",
@@ -47450,11 +48007,56 @@
    "pre": "Requisitions released and assigned to a source of supply; automatic purchase order allowed for the material and supplier.",
    "undo": "Change or delete the purchase order.",
    "s": [
-    "LPOC"
+    "LPOC",
+    "Q_EBAN",
+    "Q_EKKO",
+    "Q_EKPO"
    ],
    "v": [
     "S/4HANA (all)",
     "ECC 6.0"
+   ],
+   "tb": [
+    [
+     "EBAN",
+     "Read: released requisitions; the PO number is written back.",
+     [
+      "BANFN",
+      "BNFPO",
+      "MATNR",
+      "MENGE",
+      "WERKS",
+      "EINDT",
+      "EKGRP",
+      "LIFNR",
+      "EBELN",
+      "EBELP"
+     ]
+    ],
+    [
+     "EKKO",
+     "PO headers created.",
+     [
+      "EBELN",
+      "BUKRS",
+      "BSART",
+      "BEDAT",
+      "EKORG",
+      "EKGRP"
+     ]
+    ],
+    [
+     "EKPO",
+     "PO items created.",
+     [
+      "EBELN",
+      "EBELP",
+      "MATNR",
+      "MATKL",
+      "KNTTP",
+      "EINDT"
+     ]
+    ]
    ]
   },
   "MMBE": {
@@ -47474,10 +48076,25 @@
    ],
    "s": [
     "X_GRM",
-    "L_CONS"
+    "L_CONS",
+    "Q_MARD"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "MARD",
+     "Read: stock by storage location and stock type.",
+     [
+      "MATNR",
+      "WERKS",
+      "LGORT",
+      "LABST",
+      "INSME",
+      "SPEME"
+     ]
+    ]
    ]
   },
   "ME23N": {
@@ -47496,10 +48113,50 @@
     ]
    ],
    "s": [
-    "X_GRM"
+    "X_GRM",
+    "Q_EKKO",
+    "Q_EKPO",
+    "Q_EKBE"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "EKKO",
+     "Read: PO header.",
+     [
+      "EBELN",
+      "BUKRS",
+      "BSART",
+      "BEDAT",
+      "EKORG",
+      "EKGRP"
+     ]
+    ],
+    [
+     "EKPO",
+     "Read: PO items.",
+     [
+      "EBELN",
+      "EBELP",
+      "MATNR",
+      "MATKL",
+      "KNTTP",
+      "EINDT"
+     ]
+    ],
+    [
+     "EKBE",
+     "Read: PO history tab.",
+     [
+      "EBELN",
+      "EBELP",
+      "VGABE",
+      "BELNR",
+      "MENGE"
+     ]
+    ]
    ]
   },
   "MB5T": {
@@ -47542,10 +48199,25 @@
    ],
    "s": [
     "BBP",
-    "X_STO"
+    "X_STO",
+    "Q_MARD"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "MARD",
+     "Read: stock by storage location and stock type.",
+     [
+      "MATNR",
+      "WERKS",
+      "LGORT",
+      "LABST",
+      "INSME",
+      "SPEME"
+     ]
+    ]
    ]
   },
   "MB5B": {
@@ -47588,10 +48260,38 @@
    "ed": "Info records can also be created or updated from a quotation, order or outline agreement (InfoUpdate indicator); conditions are never updated that way.",
    "s": [
     "L_INFO",
-    "L_CONS"
+    "L_CONS",
+    "Q_EINA",
+    "Q_EINE"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "EINA",
+     "Info record: supplier and material.",
+     [
+      "INFNR",
+      "MATNR",
+      "LIFNR",
+      "IDNLF"
+     ]
+    ],
+    [
+     "EINE",
+     "Price and delivery data per purchasing organization.",
+     [
+      "INFNR",
+      "EKORG",
+      "WERKS",
+      "NETPR",
+      "PEINH",
+      "APLFZ",
+      "UEBTO",
+      "UNTTO"
+     ]
+    ]
    ]
   },
   "ME12": {
@@ -47610,10 +48310,38 @@
     ]
    ],
    "s": [
-    "L_INFO"
+    "L_INFO",
+    "Q_EINA",
+    "Q_EINE"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "EINA",
+     "Changed. Info record: supplier and material.",
+     [
+      "INFNR",
+      "MATNR",
+      "LIFNR",
+      "IDNLF"
+     ]
+    ],
+    [
+     "EINE",
+     "Changed. Price and delivery data per purchasing organization.",
+     [
+      "INFNR",
+      "EKORG",
+      "WERKS",
+      "NETPR",
+      "PEINH",
+      "APLFZ",
+      "UEBTO",
+      "UNTTO"
+     ]
+    ]
    ]
   },
   "ME13": {
@@ -47631,10 +48359,38 @@
     ]
    ],
    "s": [
-    "L_INFO"
+    "L_INFO",
+    "Q_EINA",
+    "Q_EINE"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "EINA",
+     "Read. Info record: supplier and material.",
+     [
+      "INFNR",
+      "MATNR",
+      "LIFNR",
+      "IDNLF"
+     ]
+    ],
+    [
+     "EINE",
+     "Read. Price and delivery data per purchasing organization.",
+     [
+      "INFNR",
+      "EKORG",
+      "WERKS",
+      "NETPR",
+      "PEINH",
+      "APLFZ",
+      "UEBTO",
+      "UNTTO"
+     ]
+    ]
    ]
   },
   "ME01": {
@@ -47654,10 +48410,27 @@
     ]
    ],
    "s": [
-    "L_SL"
+    "L_SL",
+    "Q_EORD"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "EORD",
+     "Source list records for the material and plant.",
+     [
+      "MATNR",
+      "WERKS",
+      "ZEORD",
+      "LIFNR",
+      "EKORG",
+      "LIFAB",
+      "LIFBI",
+      "ISFIX"
+     ]
+    ]
    ]
   },
   "ME05": {
@@ -47676,10 +48449,25 @@
     ]
    ],
    "s": [
-    "L_SL"
+    "L_SL",
+    "Q_EORD"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "EORD",
+     "Source list records generated.",
+     [
+      "MATNR",
+      "WERKS",
+      "ZEORD",
+      "LIFNR",
+      "LIFAB",
+      "LIFBI"
+     ]
+    ]
    ]
   },
   "ME31K": {
@@ -47698,10 +48486,36 @@
     ]
    ],
    "s": [
-    "L_CONTR"
+    "L_CONTR",
+    "Q_EKKO",
+    "Q_EKPO"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "EKKO",
+     "Contract header.",
+     [
+      "EBELN",
+      "BUKRS",
+      "BSART",
+      "BEDAT",
+      "EKORG",
+      "EKGRP"
+     ]
+    ],
+    [
+     "EKPO",
+     "Contract items.",
+     [
+      "EBELN",
+      "EBELP",
+      "MATNR",
+      "MATKL"
+     ]
+    ]
    ]
   },
   "ME32K": {
@@ -47721,10 +48535,35 @@
    ],
    "s": [
     "L_CONTR",
-    "L_SL"
+    "L_SL",
+    "Q_EKKO",
+    "Q_EKPO"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "EKKO",
+     "Changed contract header.",
+     [
+      "EBELN",
+      "BUKRS",
+      "BSART",
+      "BEDAT",
+      "EKORG",
+      "EKGRP"
+     ]
+    ],
+    [
+     "EKPO",
+     "Changed contract items.",
+     [
+      "EBELN",
+      "EBELP",
+      "MATNR"
+     ]
+    ]
    ]
   },
   "ME33K": {
@@ -47742,10 +48581,35 @@
     ]
    ],
    "s": [
-    "L_CONTR"
+    "L_CONTR",
+    "Q_EKKO",
+    "Q_EKPO"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "EKKO",
+     "Read: contract.",
+     [
+      "EBELN",
+      "BUKRS",
+      "BSART",
+      "BEDAT",
+      "EKORG",
+      "EKGRP"
+     ]
+    ],
+    [
+     "EKPO",
+     "Read: items.",
+     [
+      "EBELN",
+      "EBELP",
+      "MATNR"
+     ]
+    ]
    ]
   },
   "ME31L": {
@@ -47764,10 +48628,35 @@
     ]
    ],
    "s": [
-    "L_CONTR"
+    "L_CONTR",
+    "Q_EKKO",
+    "Q_EKPO"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "EKKO",
+     "Scheduling agreement header.",
+     [
+      "EBELN",
+      "BUKRS",
+      "BSART",
+      "BEDAT",
+      "EKORG",
+      "EKGRP"
+     ]
+    ],
+    [
+     "EKPO",
+     "Scheduling agreement items.",
+     [
+      "EBELN",
+      "EBELP",
+      "MATNR"
+     ]
+    ]
    ]
   },
   "ME54N": {
@@ -47789,10 +48678,23 @@
    "undo": "Reset the release.",
    "ed": "Fiori: Release Purchase Requisition. Flexible workflow is the newer alternative.",
    "s": [
-    "X_PRREL"
+    "X_PRREL",
+    "Q_EBAN"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "EBAN",
+     "Release state updated.",
+     [
+      "BANFN",
+      "BNFPO",
+      "FRGKZ",
+      "FRGZU"
+     ]
+    ]
    ]
   },
   "ME55": {
@@ -47811,10 +48713,23 @@
     ]
    ],
    "s": [
-    "X_PRREL"
+    "X_PRREL",
+    "Q_EBAN"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "EBAN",
+     "Release state updated for many items.",
+     [
+      "BANFN",
+      "BNFPO",
+      "FRGKZ",
+      "FRGZU"
+     ]
+    ]
    ]
   },
   "ME2ON": {
@@ -47854,10 +48769,25 @@
     ]
    ],
    "s": [
-    "L_CONS"
+    "L_CONS",
+    "Q_MARD"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "MARD",
+     "Read: consignment stock fields.",
+     [
+      "MATNR",
+      "WERKS",
+      "LGORT",
+      "KLABS",
+      "KINSM",
+      "KSPEM"
+     ]
+    ]
    ]
   },
   "MRKO": {
@@ -47885,7 +48815,9 @@
    ],
    "pre": "Withdrawals posted; consignment info record prices valid on the withdrawal date.",
    "s": [
-    "L_CONS"
+    "L_CONS",
+    "Q_BKPF",
+    "Q_ACDOCA"
    ],
    "v": [
     "S/4HANA (all)"
@@ -47897,7 +48829,42 @@
     "s": [
      "LUJ"
     ]
-   }
+   },
+   "tb": [
+    [
+     "BKPF",
+     "Settlement journal entry header.",
+     [
+      "BUKRS",
+      "BELNR",
+      "GJAHR",
+      "BLART",
+      "BUDAT",
+      "TCODE",
+      "AWTYP",
+      "AWKEY"
+     ]
+    ],
+    [
+     "ACDOCA",
+     "Consignment liability cleared, supplier credited.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "RACCT",
+      "HSL",
+      "KOART",
+      "LIFNR",
+      "KTOSL",
+      "MATNR",
+      "AWTYP",
+      "AWREF"
+     ]
+    ]
+   ]
   },
   "MBSM": {
    "t": "Display cancelled material documents",
@@ -54417,13 +55384,77 @@
    ],
    "s": [
     "X_ERS",
-    "H_FAL"
+    "H_FAL",
+    "Q_RBKP",
+    "Q_RSEG",
+    "Q_BKPF",
+    "Q_ACDOCA"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
    ],
    "pre": "ERS agreed for the supplier and PO items; unsettled goods receipts.",
-   "ed": "Fiori: Create Evaluated Receipt Settlement; jobs in Schedule Supplier Invoice Jobs - Advanced."
+   "ed": "Fiori: Create Evaluated Receipt Settlement; jobs in Schedule Supplier Invoice Jobs - Advanced.",
+   "tb": [
+    [
+     "RBKP",
+     "Invoice created by the system.",
+     [
+      "BELNR",
+      "GJAHR",
+      "LIFNR",
+      "RMWWR",
+      "WMWST",
+      "ZTERM"
+     ]
+    ],
+    [
+     "RSEG",
+     "One item per settled goods receipt.",
+     [
+      "BELNR",
+      "BUZEI",
+      "EBELN",
+      "EBELP",
+      "MENGE",
+      "WRBTR",
+      "LFBNR"
+     ]
+    ],
+    [
+     "BKPF",
+     "Journal entry header.",
+     [
+      "BUKRS",
+      "BELNR",
+      "GJAHR",
+      "BLART",
+      "BUDAT",
+      "TCODE",
+      "AWTYP",
+      "AWKEY"
+     ]
+    ],
+    [
+     "ACDOCA",
+     "GR/IR, tax and supplier lines.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "RACCT",
+      "HSL",
+      "KOART",
+      "LIFNR",
+      "KTOSL",
+      "MATNR",
+      "AWTYP",
+      "AWREF"
+     ]
+    ]
+   ]
   },
   "ME57": {
    "t": "Assign and process purchase requisitions",
@@ -54442,10 +55473,28 @@
    ],
    "s": [
     "X_AUTOPO",
-    "H_FAL"
+    "H_FAL",
+    "Q_EBAN"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "EBAN",
+     "Read: open requisitions to assign a source.",
+     [
+      "BANFN",
+      "BNFPO",
+      "MATNR",
+      "MENGE",
+      "WERKS",
+      "EINDT",
+      "EKGRP",
+      "LIFNR",
+      "INFNR"
+     ]
+    ]
    ]
   },
   "ME5A": {
@@ -54464,10 +55513,28 @@
     ]
    ],
    "s": [
-    "H_FAL"
+    "H_FAL",
+    "Q_EBAN"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "EBAN",
+     "Read: requisition list.",
+     [
+      "BANFN",
+      "BNFPO",
+      "MATNR",
+      "MENGE",
+      "WERKS",
+      "EINDT",
+      "EKGRP",
+      "FRGZU",
+      "EBELN"
+     ]
+    ]
    ]
   },
   "ME28": {
@@ -54487,13 +55554,25 @@
    ],
    "s": [
     "BBP",
-    "H_FAL"
+    "H_FAL",
+    "Q_EKKO"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
    ],
    "pre": "Release strategy applies to the orders.",
-   "ed": "Single order: ME29N."
+   "ed": "Single order: ME29N.",
+   "tb": [
+    [
+     "EKKO",
+     "Release state updated.",
+     [
+      "EBELN",
+      "FRGZU",
+      "FRGSX"
+     ]
+    ]
+   ]
   },
   "ME2M": {
    "t": "Purchasing documents by material",
@@ -54511,10 +55590,25 @@
     ]
    ],
    "s": [
-    "H_FAL"
+    "H_FAL",
+    "Q_EKPO"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "EKPO",
+     "Read: items by material.",
+     [
+      "EBELN",
+      "EBELP",
+      "MATNR",
+      "MATKL",
+      "KNTTP",
+      "EINDT"
+     ]
+    ]
    ]
   },
   "ME2L": {
@@ -54533,10 +55627,38 @@
     ]
    ],
    "s": [
-    "H_FAL"
+    "H_FAL",
+    "Q_EKKO",
+    "Q_EKPO"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "EKKO",
+     "Read: documents by supplier.",
+     [
+      "EBELN",
+      "BUKRS",
+      "BSART",
+      "BEDAT",
+      "EKORG",
+      "EKGRP"
+     ]
+    ],
+    [
+     "EKPO",
+     "Read: items.",
+     [
+      "EBELN",
+      "EBELP",
+      "MATNR",
+      "MATKL",
+      "KNTTP",
+      "EINDT"
+     ]
+    ]
    ]
   },
   "MB51": {
@@ -55612,6 +56734,879 @@
      ]
     ]
    ]
+  },
+  "ME51N": {
+   "t": "Create purchase requisition",
+   "what": "Creates a purchase requisition: an internal request for materials or services that purchasing can turn into a purchase order.",
+   "how": [
+    "Enter material or short text, quantity, plant and delivery date.",
+    "Add account assignment for consumption items (for example a cost center).",
+    "Save; the requisition may need release."
+   ],
+   "why": "Starts procurement with a request that can be checked and released before money is committed.",
+   "changes": [
+    [
+     "Status",
+     "Requisition saved; nothing posts to the ledger."
+    ]
+   ],
+   "s": [
+    "Q_EBAN",
+    "X_PRREL",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "EBAN",
+     "The new requisition items.",
+     [
+      "BANFN",
+      "BNFPO",
+      "MATNR",
+      "MENGE",
+      "WERKS",
+      "EINDT",
+      "EKGRP",
+      "BSART",
+      "AFNAM",
+      "KOSTL",
+      "ESTKZ"
+     ]
+    ]
+   ]
+  },
+  "ME53N": {
+   "t": "Display purchase requisition",
+   "what": "Shows a purchase requisition with its release status and follow-on purchase order.",
+   "how": [
+    "Enter the requisition number.",
+    "Read items and release status.",
+    "Check whether a PO exists."
+   ],
+   "why": "Track a request.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "Q_EBAN",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "EBAN",
+     "Read: requisition items and status.",
+     [
+      "BANFN",
+      "BNFPO",
+      "MATNR",
+      "MENGE",
+      "WERKS",
+      "EINDT",
+      "EKGRP",
+      "FRGZU",
+      "EBELN"
+     ]
+    ]
+   ]
+  },
+  "ME22N": {
+   "t": "Change purchase order",
+   "what": "Changes a purchase order: quantities, prices, dates or items.",
+   "how": [
+    "Open the PO.",
+    "Change header or item data.",
+    "Save; a changed PO may need release again."
+   ],
+   "why": "Keeps the PO right before goods and invoices arrive.",
+   "changes": [
+    [
+     "Status",
+     "PO changed; nothing posts to the ledger."
+    ]
+   ],
+   "s": [
+    "LPOC",
+    "H_FAL",
+    "Q_EKKO",
+    "Q_EKPO"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "EKKO",
+     "Changed PO header.",
+     [
+      "EBELN",
+      "BUKRS",
+      "BSART",
+      "BEDAT",
+      "EKORG",
+      "EKGRP",
+      "FRGZU"
+     ]
+    ],
+    [
+     "EKPO",
+     "Changed PO items.",
+     [
+      "EBELN",
+      "EBELP",
+      "MATNR",
+      "MATKL",
+      "KNTTP",
+      "EINDT",
+      "ELIKZ"
+     ]
+    ]
+   ]
+  },
+  "ME2N": {
+   "t": "Purchasing documents by number",
+   "what": "Lists purchasing documents by document number.",
+   "how": [
+    "Enter document numbers or ranges.",
+    "Choose a scope (for example open items).",
+    "Drill down to the document."
+   ],
+   "why": "Find documents fast.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "H_FAL",
+    "Q_EKKO",
+    "Q_EKPO"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "EKKO",
+     "Read: purchasing documents.",
+     [
+      "EBELN",
+      "BUKRS",
+      "BSART",
+      "BEDAT",
+      "EKORG",
+      "EKGRP"
+     ]
+    ],
+    [
+     "EKPO",
+     "Read: items.",
+     [
+      "EBELN",
+      "EBELP",
+      "MATNR",
+      "MATKL",
+      "KNTTP",
+      "EINDT"
+     ]
+    ]
+   ]
+  },
+  "ME1L": {
+   "t": "Info records by supplier",
+   "what": "Lists purchasing info records for a supplier.",
+   "how": [
+    "Enter the supplier.",
+    "Run the list.",
+    "Open an info record."
+   ],
+   "why": "See what a supplier supplies and at what price.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "L_INFO",
+    "H_FAL",
+    "Q_EINA"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "EINA",
+     "Read: info records by supplier.",
+     [
+      "INFNR",
+      "LIFNR",
+      "MATNR"
+     ]
+    ]
+   ]
+  },
+  "ME1M": {
+   "t": "Info records by material",
+   "what": "Lists purchasing info records for a material.",
+   "how": [
+    "Enter the material.",
+    "Run the list.",
+    "Compare suppliers."
+   ],
+   "why": "Compare suppliers for one material.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "L_INFO",
+    "H_FAL",
+    "Q_EINA"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "EINA",
+     "Read: info records by material.",
+     [
+      "INFNR",
+      "MATNR",
+      "LIFNR"
+     ]
+    ]
+   ]
+  },
+  "ME3M": {
+   "t": "Outline agreements by material",
+   "what": "Lists contracts and scheduling agreements for a material.",
+   "how": [
+    "Enter the material.",
+    "Run the list.",
+    "Open an agreement."
+   ],
+   "why": "See which agreements cover a material.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "H_FAL",
+    "Q_EKKO",
+    "Q_EKPO"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "EKKO",
+     "Read: agreements.",
+     [
+      "EBELN",
+      "BUKRS",
+      "BSART",
+      "BEDAT",
+      "EKORG",
+      "EKGRP"
+     ]
+    ],
+    [
+     "EKPO",
+     "Read: agreement items by material.",
+     [
+      "EBELN",
+      "EBELP",
+      "MATNR"
+     ]
+    ]
+   ]
+  },
+  "ME3L": {
+   "t": "Outline agreements by supplier",
+   "what": "Lists contracts and scheduling agreements with a supplier.",
+   "how": [
+    "Enter the supplier.",
+    "Run the list.",
+    "Open an agreement."
+   ],
+   "why": "See all agreements with one supplier.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "H_FAL",
+    "Q_EKKO"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "EKKO",
+     "Read: agreements by supplier.",
+     [
+      "EBELN",
+      "BUKRS",
+      "BSART",
+      "BEDAT",
+      "EKORG",
+      "EKGRP"
+     ]
+    ]
+   ]
+  },
+  "ME39": {
+   "t": "Display scheduling agreement schedule",
+   "what": "Shows the delivery schedule lines of a scheduling agreement.",
+   "how": [
+    "Enter the agreement and item.",
+    "Read schedule lines.",
+    "Compare with goods receipts."
+   ],
+   "why": "Check what is due when.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "H_FAL",
+    "Q_EKKO",
+    "Q_EKPO"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "EKKO",
+     "Read: scheduling agreement.",
+     [
+      "EBELN",
+      "BUKRS",
+      "BSART",
+      "BEDAT",
+      "EKORG",
+      "EKGRP"
+     ]
+    ],
+    [
+     "EKPO",
+     "Read: items.",
+     [
+      "EBELN",
+      "EBELP",
+      "MATNR"
+     ]
+    ]
+   ]
+  },
+  "ME2K": {
+   "t": "Purchasing documents by account assignment",
+   "what": "Lists purchasing documents by account assignment, such as cost center.",
+   "how": [
+    "Enter account assignment data.",
+    "Run the list.",
+    "Drill down."
+   ],
+   "why": "See what a cost center has ordered.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "H_FAL",
+    "Q_EKPO"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "EKPO",
+     "Read: items by account assignment.",
+     [
+      "EBELN",
+      "EBELP",
+      "KNTTP",
+      "KOSTL"
+     ]
+    ]
+   ]
+  },
+  "ME9F": {
+   "t": "Print purchase orders",
+   "what": "Outputs purchase orders (print, e-mail or other output) that are waiting for output.",
+   "how": [
+    "Select POs waiting for output.",
+    "Check the messages.",
+    "Output them."
+   ],
+   "why": "Sends the order to the supplier.",
+   "changes": [
+    [
+     "Status",
+     "Output status updated; nothing posts."
+    ]
+   ],
+   "s": [
+    "H_FAL",
+    "Q_EKKO"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "EKKO",
+     "Read: purchase orders to output.",
+     [
+      "EBELN",
+      "BUKRS",
+      "BSART",
+      "BEDAT",
+      "EKORG",
+      "EKGRP"
+     ]
+    ]
+   ]
+  },
+  "MEK3": {
+   "t": "Display price conditions (purchasing)",
+   "what": "Shows purchasing price conditions, such as a supplier's price for a material.",
+   "how": [
+    "Enter condition type and key.",
+    "Read prices and validity.",
+    "Check scales."
+   ],
+   "why": "Check the price a PO will propose.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "MB5S": {
+   "t": "List of GR/IR balances",
+   "what": "Lists PO items where goods receipt and invoice quantities or values differ.",
+   "how": [
+    "Enter company code, supplier or PO.",
+    "Run the list.",
+    "Analyse each difference."
+   ],
+   "why": "Shows what sits on the GR/IR clearing account and why.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "X_GRIR",
+    "H_FAL",
+    "Q_EKBE"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "EKBE",
+     "Read: goods receipt and invoice quantities and values per PO item.",
+     [
+      "EBELN",
+      "EBELP",
+      "VGABE",
+      "MENGE",
+      "DMBTR"
+     ]
+    ]
+   ]
+  },
+  "MR51": {
+   "t": "Accounting documents for a material",
+   "what": "Lists the journal entries posted for a material.",
+   "how": [
+    "Enter material and plant.",
+    "Choose the period.",
+    "Drill down to each document."
+   ],
+   "why": "Explains value changes on a material.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "H_FAL",
+    "Q_ACDOCA"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "ACDOCA",
+     "Read: journal entry lines for a material.",
+     [
+      "RBUKRS",
+      "BELNR",
+      "BUDAT",
+      "RACCT",
+      "HSL",
+      "MATNR",
+      "WERKS",
+      "KTOSL"
+     ]
+    ]
+   ]
+  },
+  "MM01": {
+   "t": "Create material",
+   "what": "Creates a material master with the views needed: basic data, purchasing, MRP, accounting and others.",
+   "how": [
+    "Choose material type and industry sector.",
+    "Select views and organisational levels (plant, storage location).",
+    "Fill each view and save."
+   ],
+   "why": "Every purchase, stock movement and sale needs the material master.",
+   "changes": [
+    [
+     "Status",
+     "Master data only; no posting."
+    ]
+   ],
+   "s": [
+    "X_MATS",
+    "Q_MARA",
+    "H_FAL",
+    "Q_MARC",
+    "Q_MBEW"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "MARA",
+     "The new material. General data.",
+     [
+      "MATNR",
+      "MTART",
+      "MATKL",
+      "MEINS"
+     ]
+    ],
+    [
+     "MARC",
+     "Plant data.",
+     [
+      "MATNR",
+      "WERKS",
+      "DISMM",
+      "BESKZ",
+      "EKGRP",
+      "PLIFZ"
+     ]
+    ],
+    [
+     "MBEW",
+     "Valuation data.",
+     [
+      "MATNR",
+      "BWKEY",
+      "VPRSV",
+      "STPRS",
+      "VERPR",
+      "BKLAS"
+     ]
+    ]
+   ]
+  },
+  "MM03": {
+   "t": "Display material",
+   "what": "Shows a material master view by view.",
+   "how": [
+    "Enter the material.",
+    "Choose views and organisational levels.",
+    "Read the data."
+   ],
+   "why": "Check settings that drive purchasing and valuation.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "H_FAL",
+    "Q_MARA",
+    "Q_MARC",
+    "Q_MBEW"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "MARA",
+     "Read:  general data.",
+     [
+      "MATNR",
+      "MTART",
+      "MATKL",
+      "MEINS"
+     ]
+    ],
+    [
+     "MARC",
+     "Read: plant data.",
+     [
+      "MATNR",
+      "WERKS",
+      "DISMM",
+      "BESKZ",
+      "EKGRP",
+      "PLIFZ"
+     ]
+    ],
+    [
+     "MBEW",
+     "Read: valuation data.",
+     [
+      "MATNR",
+      "BWKEY",
+      "VPRSV",
+      "STPRS",
+      "VERPR",
+      "BKLAS"
+     ]
+    ]
+   ]
+  },
+  "MSC3N": {
+   "t": "Display batch",
+   "what": "Shows a batch: its characteristics, dates and status.",
+   "how": [
+    "Enter material and batch.",
+    "Read the batch data.",
+    "Check classification."
+   ],
+   "why": "Trace a specific lot.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "MI01": {
+   "t": "Create physical inventory document",
+   "what": "Creates a physical inventory document for a plant and storage location (or special stock), optionally with a posting block.",
+   "how": [
+    "Enter plant, storage location and materials.",
+    "Set a posting block or freeze book inventory if needed.",
+    "Save and print the count sheet."
+   ],
+   "why": "Starts the count.",
+   "changes": [
+    [
+     "Status",
+     "Inventory document created; nothing posts."
+    ]
+   ],
+   "s": [
+    "L_PI",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "MI04": {
+   "t": "Enter inventory count",
+   "what": "Enters the counted quantities on a physical inventory document; a zero count is entered with the zero-count flag.",
+   "how": [
+    "Enter the inventory document.",
+    "Enter counted quantities (zero-count flag for nothing found).",
+    "Save; a large variance gives a tolerance warning."
+   ],
+   "why": "Records what was actually found.",
+   "changes": [
+    [
+     "Status",
+     "Count recorded; nothing posts."
+    ]
+   ],
+   "s": [
+    "L_PI",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "MI20": {
+   "t": "Difference list (physical inventory)",
+   "what": "Lists count results against book quantities and their value.",
+   "how": [
+    "Select inventory documents.",
+    "Check quantity and value differences.",
+    "Recount or post."
+   ],
+   "why": "Decide what to post or recount.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "L_PIDIFF",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "MI07": {
+   "t": "Post physical inventory differences",
+   "what": "Posts the differences between count and book quantity for all items of an inventory document.",
+   "how": [
+    "Enter the inventory document.",
+    "Check the differences.",
+    "Post; user tolerances limit what can be posted."
+   ],
+   "why": "Brings book stock in line with the count.",
+   "changes": [
+    [
+     "Stock",
+     "Book quantity set to the count; the valuation price does not change."
+    ],
+    [
+     "GL",
+     "Shortage: stock credited against expense from physical inventory. Surplus: stock debited against revenue from physical inventory."
+    ]
+   ],
+   "s": [
+    "L_PI",
+    "L_PIDIFF",
+    "H_FAL",
+    "Q_BKPF",
+    "Q_ACDOCA"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "BKPF",
+     "Journal entry header for the differences.",
+     [
+      "BUKRS",
+      "BELNR",
+      "GJAHR",
+      "BLART",
+      "BUDAT",
+      "TCODE",
+      "AWTYP",
+      "AWKEY"
+     ]
+    ],
+    [
+     "ACDOCA",
+     "Stock against the inventory difference account.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "RACCT",
+      "HSL",
+      "KTOSL",
+      "MATNR",
+      "WERKS",
+      "MSL",
+      "RUNIT",
+      "AWTYP",
+      "AWREF"
+     ]
+    ]
+   ]
+  },
+  "MRBR": {
+   "t": "Release blocked invoices",
+   "what": "Releases supplier invoices that are blocked for payment so the payment run can pay them.",
+   "how": [
+    "Select invoices by company code, supplier or blocking reason.",
+    "Check why each is blocked.",
+    "Release."
+   ],
+   "why": "Blocked invoices are posted but not paid until released.",
+   "changes": [
+    [
+     "Status",
+     "Payment block removed; no new journal entry."
+    ]
+   ],
+   "s": [
+    "X_IVBLK",
+    "H_FAL",
+    "Q_RBKP"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "RBKP",
+     "Payment block removed from the invoice.",
+     [
+      "BELNR",
+      "GJAHR",
+      "LIFNR",
+      "ZLSPR"
+     ]
+    ]
+   ]
   }
  },
  "scenarios": [
@@ -55719,17 +57714,43 @@
      "je": 1,
      "tb": [
       [
+       "RBKP",
+       [
+        "BELNR",
+        "GJAHR",
+        "BUKRS",
+        "LIFNR",
+        "XBLNR",
+        "RMWWR",
+        "WMWST",
+        "ZTERM",
+        "ZLSPR"
+       ],
+       "Invoice header."
+      ],
+      [
+       "RSEG",
+       [
+        "BELNR",
+        "GJAHR",
+        "BUZEI",
+        "EBELN",
+        "EBELP",
+        "MENGE",
+        "WRBTR",
+        "MWSKZ",
+        "LFBNR"
+       ],
+       "Invoice items per PO item."
+      ],
+      [
        "BKPF",
        [
         "BUKRS",
         "BELNR",
         "GJAHR",
         "BLART",
-        "BLDAT",
         "BUDAT",
-        "MONAT",
-        "WAERS",
-        "XBLNR",
         "TCODE",
         "AWTYP",
         "AWKEY"
@@ -55745,9 +57766,6 @@
         "BELNR",
         "DOCLN",
         "RACCT",
-        "DRCRK",
-        "TSL",
-        "RTCUR",
         "HSL",
         "KOART",
         "LIFNR",
@@ -55756,7 +57774,20 @@
         "AWTYP",
         "AWREF"
        ],
-       "Invoice lines; the invoice document itself is the logistics invoice."
+       "Invoice lines: GR/IR, tax, supplier."
+      ],
+      [
+       "EKBE",
+       [
+        "EBELN",
+        "EBELP",
+        "VGABE",
+        "BELNR",
+        "MENGE",
+        "WRBTR",
+        "LFBNR"
+       ],
+       "Invoice receipt event on the PO item."
       ]
      ]
     },
@@ -56048,7 +58079,10 @@
     "Q_ACDOCA",
     "Q_BKPF",
     "Q_REGUH",
-    "Q_EKKO"
+    "Q_EKKO",
+    "Q_EKBE",
+    "Q_RSEG",
+    "Q_RBKP"
    ],
    "v": [
     "S/4HANA (all)",
@@ -58286,17 +60320,43 @@
      "je": 3,
      "tb": [
       [
+       "RBKP",
+       [
+        "BELNR",
+        "GJAHR",
+        "BUKRS",
+        "LIFNR",
+        "XBLNR",
+        "RMWWR",
+        "WMWST",
+        "ZTERM",
+        "ZLSPR"
+       ],
+       "Invoice header."
+      ],
+      [
+       "RSEG",
+       [
+        "BELNR",
+        "GJAHR",
+        "BUZEI",
+        "EBELN",
+        "EBELP",
+        "MENGE",
+        "WRBTR",
+        "MWSKZ",
+        "LFBNR"
+       ],
+       "Invoice items per PO item."
+      ],
+      [
        "BKPF",
        [
         "BUKRS",
         "BELNR",
         "GJAHR",
         "BLART",
-        "BLDAT",
         "BUDAT",
-        "MONAT",
-        "WAERS",
-        "XBLNR",
         "TCODE",
         "AWTYP",
         "AWKEY"
@@ -58312,9 +60372,6 @@
         "BELNR",
         "DOCLN",
         "RACCT",
-        "DRCRK",
-        "TSL",
-        "RTCUR",
         "HSL",
         "KOART",
         "LIFNR",
@@ -58323,7 +60380,20 @@
         "AWTYP",
         "AWREF"
        ],
-       "Invoice lines; the invoice document itself is the logistics invoice."
+       "Invoice lines: GR/IR, tax, supplier."
+      ],
+      [
+       "EKBE",
+       [
+        "EBELN",
+        "EBELP",
+        "VGABE",
+        "BELNR",
+        "MENGE",
+        "WRBTR",
+        "LFBNR"
+       ],
+       "Invoice receipt event on the PO item."
       ]
      ]
     }
@@ -58502,7 +60572,10 @@
     "L_P2PPOST",
     "LAAD2",
     "Q_ACDOCA",
-    "Q_BKPF"
+    "Q_BKPF",
+    "Q_EKBE",
+    "Q_RSEG",
+    "Q_RBKP"
    ],
    "v": [
     "S/4HANA (all)",
@@ -62065,14 +64138,86 @@
      "tc": "MIGO",
      "node": "mm",
      "what": "Goods Issue, reference Other; the cost center is required.",
-     "je": 0
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry (valuated movements only)."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KTOSL",
+        "MATNR",
+        "WERKS",
+        "MSL",
+        "RUNIT",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Journal entry of the goods movement; the material document itself is stored in MATDOC."
+      ]
+     ]
     },
     {
      "t": "Scrapping (movement type 551)",
      "tc": "MIGO",
      "node": "mm",
      "what": "Can come from unrestricted, quality or blocked stock; consumption statistics are not updated.",
-     "je": 1
+     "je": 1,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry (valuated movements only)."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KTOSL",
+        "MATNR",
+        "WERKS",
+        "MSL",
+        "RUNIT",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Journal entry of the goods movement; the material document itself is stored in MATDOC."
+      ]
+     ]
     }
    ],
    "je": [
@@ -62197,7 +64342,9 @@
    "s": [
     "X_UGI",
     "X_MVT",
-    "L_CANC"
+    "L_CANC",
+    "Q_ACDOCA",
+    "Q_BKPF"
    ],
    "v": [
     "S/4HANA (all)",
@@ -62413,39 +64560,194 @@
      "t": "Consignment info record",
      "tc": "ME11",
      "node": "mm",
-     "what": "Info category Consignment, price 8."
+     "what": "Info category Consignment, price 8.",
+     "nje": "An info record is master data; nothing posts.",
+     "tb": [
+      [
+       "EINA",
+       [
+        "INFNR",
+        "MATNR",
+        "LIFNR",
+        "IDNLF"
+       ],
+       "Info record: supplier and material."
+      ],
+      [
+       "EINE",
+       [
+        "INFNR",
+        "EKORG",
+        "WERKS",
+        "NETPR",
+        "PEINH",
+        "APLFZ",
+        "UEBTO",
+        "UNTTO"
+       ],
+       "Price and delivery data per purchasing organization."
+      ]
+     ]
     },
     {
      "t": "Purchase order with item category K",
      "tc": "ME21N",
      "node": "mm",
-     "what": "No price on the order."
+     "what": "No price on the order.",
+     "nje": "A purchase order posts nothing.",
+     "tb": [
+      [
+       "EKKO",
+       [
+        "EBELN",
+        "BUKRS",
+        "BSART",
+        "BEDAT",
+        "EKORG",
+        "EKGRP"
+       ],
+       "PO header."
+      ],
+      [
+       "EKPO",
+       [
+        "EBELN",
+        "EBELP",
+        "MATNR",
+        "MATKL",
+        "KNTTP",
+        "EINDT",
+        "KOSTL"
+       ],
+       "PO items."
+      ]
+     ]
     },
     {
      "t": "Goods receipt to consignment stock",
      "tc": "MIGO",
      "node": "mm",
-     "what": "Special stock K, not valuated: no accounting document."
+     "what": "Special stock K, not valuated: no accounting document.",
+     "nje": "Consignment stock is supplier-owned and not valuated: no accounting document."
     },
     {
      "t": "Withdraw for use",
      "tc": "MIGO",
      "node": "mm",
      "what": "A liability to the supplier arises.",
-     "je": 0
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry (valuated movements only)."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KTOSL",
+        "MATNR",
+        "WERKS",
+        "MSL",
+        "RUNIT",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Journal entry of the goods movement; the material document itself is stored in MATDOC."
+      ],
+      [
+       "EKBE",
+       [
+        "EBELN",
+        "EBELP",
+        "VGABE",
+        "BELNR",
+        "BUDAT",
+        "MENGE",
+        "DMBTR"
+       ],
+       "Goods receipt event on the PO item (for PO receipts)."
+      ]
+     ]
     },
     {
      "t": "Check stock",
      "tc": "MB54",
      "node": "mm",
-     "what": "700 left, still supplier-owned."
+     "what": "700 left, still supplier-owned.",
+     "nje": "A stock report; nothing posts.",
+     "tb": [
+      [
+       "MARD",
+       [
+        "MATNR",
+        "WERKS",
+        "LGORT",
+        "KLABS",
+        "KINSM",
+        "KSPEM"
+       ],
+       "Read: consignment stock fields."
+      ]
+     ]
     },
     {
      "t": "Monthly settlement",
      "tc": "MRKO",
      "node": "ap",
      "what": "No supplier invoice needed.",
-     "je": 1
+     "je": 1,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Settlement journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "KTOSL",
+        "MATNR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Consignment liability cleared, supplier credited."
+      ]
+     ]
     }
    ],
    "je": [
@@ -62563,7 +64865,15 @@
    ],
    "s": [
     "L_CONS",
-    "L_PI"
+    "L_PI",
+    "Q_ACDOCA",
+    "Q_BKPF",
+    "Q_EINA",
+    "Q_EINE",
+    "Q_EKBE",
+    "Q_EKKO",
+    "Q_EKPO",
+    "Q_MARD"
    ],
    "v": [
     "S/4HANA (all)",
@@ -62586,19 +64896,57 @@
      "tc": "MIGO",
      "node": "mm",
      "what": "Receiving plant entered; valuation happens here, at the issuing plant's price.",
-     "je": 0
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry (valuated movements only)."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KTOSL",
+        "MATNR",
+        "WERKS",
+        "MSL",
+        "RUNIT",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Journal entry of the goods movement; the material document itself is stored in MATDOC."
+      ]
+     ]
     },
     {
      "t": "Put away in plant B (305)",
      "tc": "MIGO",
      "node": "mm",
-     "what": "From stock in transfer to unrestricted stock."
+     "what": "From stock in transfer to unrestricted stock.",
+     "nje": "The value moved at removal (303); putting away only changes the stock type."
     },
     {
      "t": "Or: stock transport order",
      "tc": "MB5T",
      "node": "mm",
-     "what": "With an order the goods sit in stock in transit (351, then 101) and MB5T tracks them."
+     "what": "With an order the goods sit in stock in transit (351, then 101) and MB5T tracks them.",
+     "nje": "A tracking report; nothing posts."
     }
    ],
    "je": [
@@ -62682,7 +65030,9 @@
     ]
    ],
    "s": [
-    "X_STO"
+    "X_STO",
+    "Q_ACDOCA",
+    "Q_BKPF"
    ],
    "v": [
     "S/4HANA (all)",
@@ -62705,21 +65055,197 @@
      "tc": "MIGO",
      "node": "mm",
      "what": "Stock and GR/IR.",
-     "je": 0
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry (valuated movements only)."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KTOSL",
+        "MATNR",
+        "WERKS",
+        "MSL",
+        "RUNIT",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Journal entry of the goods movement; the material document itself is stored in MATDOC."
+      ],
+      [
+       "EKBE",
+       [
+        "EBELN",
+        "EBELP",
+        "VGABE",
+        "BELNR",
+        "BUDAT",
+        "MENGE",
+        "DMBTR"
+       ],
+       "Goods receipt event on the PO item (for PO receipts)."
+      ]
+     ]
     },
     {
      "t": "Return delivery (122)",
      "tc": "MIGO",
      "node": "mm",
      "what": "Reference the material document; a reason for movement can be required.",
-     "je": 1
+     "je": 1,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry (valuated movements only)."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KTOSL",
+        "MATNR",
+        "WERKS",
+        "MSL",
+        "RUNIT",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Journal entry of the goods movement; the material document itself is stored in MATDOC."
+      ],
+      [
+       "EKBE",
+       [
+        "EBELN",
+        "EBELP",
+        "VGABE",
+        "BELNR",
+        "BUDAT",
+        "MENGE",
+        "DMBTR"
+       ],
+       "Goods receipt event on the PO item (for PO receipts)."
+      ]
+     ]
     },
     {
      "t": "Invoice for 40",
      "tc": "MIRO",
      "node": "ap",
      "what": "GR-based quantities: 40 are due.",
-     "je": 2
+     "je": 2,
+     "tb": [
+      [
+       "RBKP",
+       [
+        "BELNR",
+        "GJAHR",
+        "BUKRS",
+        "LIFNR",
+        "XBLNR",
+        "RMWWR",
+        "WMWST",
+        "ZTERM",
+        "ZLSPR"
+       ],
+       "Invoice header."
+      ],
+      [
+       "RSEG",
+       [
+        "BELNR",
+        "GJAHR",
+        "BUZEI",
+        "EBELN",
+        "EBELP",
+        "MENGE",
+        "WRBTR",
+        "MWSKZ",
+        "LFBNR"
+       ],
+       "Invoice items per PO item."
+      ],
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "KTOSL",
+        "MATNR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Invoice lines: GR/IR, tax, supplier."
+      ],
+      [
+       "EKBE",
+       [
+        "EBELN",
+        "EBELP",
+        "VGABE",
+        "BELNR",
+        "MENGE",
+        "WRBTR",
+        "LFBNR"
+       ],
+       "Invoice receipt event on the PO item."
+      ]
+     ]
     }
    ],
    "je": [
@@ -62861,7 +65387,12 @@
    "s": [
     "L_CANC",
     "LAAD2",
-    "L_P2PPOST"
+    "L_P2PPOST",
+    "Q_ACDOCA",
+    "Q_BKPF",
+    "Q_EKBE",
+    "Q_RBKP",
+    "Q_RSEG"
    ],
    "v": [
     "S/4HANA (all)",
@@ -65267,25 +67798,125 @@
      "tc": "MIGO",
      "node": "mm",
      "what": "Stock in, GR/IR credited at the PO price.",
-     "je": 0
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry (valuated movements only)."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KTOSL",
+        "MATNR",
+        "WERKS",
+        "MSL",
+        "RUNIT",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Journal entry of the goods movement; the material document itself is stored in MATDOC."
+      ],
+      [
+       "EKBE",
+       [
+        "EBELN",
+        "EBELP",
+        "VGABE",
+        "BELNR",
+        "BUDAT",
+        "MENGE",
+        "DMBTR"
+       ],
+       "Goods receipt event on the PO item (for PO receipts)."
+      ]
+     ]
     },
     {
      "t": "Cancel it with reference to the material document",
      "tc": "MIGO",
      "node": "mm",
      "what": "MIGO › Cancellation › Material document; flag the items and post. The reversal movement type is the original plus one: 102.",
-     "je": 1
+     "je": 1,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry (valuated movements only)."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KTOSL",
+        "MATNR",
+        "WERKS",
+        "MSL",
+        "RUNIT",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Journal entry of the goods movement; the material document itself is stored in MATDOC."
+      ],
+      [
+       "EKBE",
+       [
+        "EBELN",
+        "EBELP",
+        "VGABE",
+        "BELNR",
+        "BUDAT",
+        "MENGE",
+        "DMBTR"
+       ],
+       "Goods receipt event on the PO item (for PO receipts)."
+      ]
+     ]
     },
     {
      "t": "If the invoice is already posted",
      "node": "mm",
-     "what": "Reversal is only possible if \"Allow Reversal of GR Despite Invoices\" (OMBZ) is set for the movement type; otherwise reverse the invoice first."
+     "what": "Reversal is only possible if \"Allow Reversal of GR Despite Invoices\" (OMBZ) is set for the movement type; otherwise reverse the invoice first.",
+     "nje": "A configuration check; nothing posts."
     },
     {
      "t": "Check GR/IR",
      "tc": "MIRO",
      "node": "ap",
-     "what": "With GR and reversal both posted, the PO has no open GR/IR quantity to invoice."
+     "what": "With GR and reversal both posted, the PO has no open GR/IR quantity to invoice.",
+     "nje": "Only a check of what is left to invoice; nothing posts."
     }
    ],
    "je": [
@@ -65426,7 +68057,10 @@
    "s": [
     "L_CANC",
     "LAAD",
-    "K_3094159"
+    "K_3094159",
+    "Q_ACDOCA",
+    "Q_BKPF",
+    "Q_EKBE"
    ],
    "v": [
     "S/4HANA (all)",
@@ -70552,22 +73186,43 @@
      "je": 1,
      "tb": [
       [
+       "RBKP",
+       [
+        "BELNR",
+        "GJAHR",
+        "LIFNR",
+        "RMWWR",
+        "WMWST",
+        "ZTERM"
+       ],
+       "Invoice created by the system."
+      ],
+      [
+       "RSEG",
+       [
+        "BELNR",
+        "BUZEI",
+        "EBELN",
+        "EBELP",
+        "MENGE",
+        "WRBTR",
+        "LFBNR"
+       ],
+       "One item per settled goods receipt."
+      ],
+      [
        "BKPF",
        [
         "BUKRS",
         "BELNR",
         "GJAHR",
         "BLART",
-        "BLDAT",
         "BUDAT",
-        "MONAT",
-        "WAERS",
-        "XBLNR",
         "TCODE",
         "AWTYP",
         "AWKEY"
        ],
-       "Header of the journal entry."
+       "Journal entry header."
       ],
       [
        "ACDOCA",
@@ -70578,16 +73233,15 @@
         "BELNR",
         "DOCLN",
         "RACCT",
-        "DRCRK",
-        "TSL",
-        "RTCUR",
         "HSL",
-        "RCNTR",
-        "PRCTR",
-        "SEGMENT",
-        "SGTXT"
+        "KOART",
+        "LIFNR",
+        "KTOSL",
+        "MATNR",
+        "AWTYP",
+        "AWREF"
        ],
-       "One row per entry line, in every ledger the posting reaches."
+       "GR/IR, tax and supplier lines."
       ]
      ]
     }
@@ -70655,7 +73309,9 @@
     "X_ERS",
     "L_P2PPOST",
     "Q_ACDOCA",
-    "Q_BKPF"
+    "Q_BKPF",
+    "Q_RSEG",
+    "Q_RBKP"
    ],
    "v": [
     "S/4HANA (all)"
@@ -70738,17 +73394,43 @@
      "je": 0,
      "tb": [
       [
+       "RBKP",
+       [
+        "BELNR",
+        "GJAHR",
+        "BUKRS",
+        "LIFNR",
+        "XBLNR",
+        "RMWWR",
+        "WMWST",
+        "ZTERM",
+        "ZLSPR"
+       ],
+       "Invoice header."
+      ],
+      [
+       "RSEG",
+       [
+        "BELNR",
+        "GJAHR",
+        "BUZEI",
+        "EBELN",
+        "EBELP",
+        "MENGE",
+        "WRBTR",
+        "MWSKZ",
+        "LFBNR"
+       ],
+       "Invoice items per PO item."
+      ],
+      [
        "BKPF",
        [
         "BUKRS",
         "BELNR",
         "GJAHR",
         "BLART",
-        "BLDAT",
         "BUDAT",
-        "MONAT",
-        "WAERS",
-        "XBLNR",
         "TCODE",
         "AWTYP",
         "AWKEY"
@@ -70764,9 +73446,6 @@
         "BELNR",
         "DOCLN",
         "RACCT",
-        "DRCRK",
-        "TSL",
-        "RTCUR",
         "HSL",
         "KOART",
         "LIFNR",
@@ -70775,7 +73454,20 @@
         "AWTYP",
         "AWREF"
        ],
-       "Invoice lines; the invoice document itself is the logistics invoice."
+       "Invoice lines: GR/IR, tax, supplier."
+      ],
+      [
+       "EKBE",
+       [
+        "EBELN",
+        "EBELP",
+        "VGABE",
+        "BELNR",
+        "MENGE",
+        "WRBTR",
+        "LFBNR"
+       ],
+       "Invoice receipt event on the PO item."
       ]
      ]
     },
@@ -70787,22 +73479,28 @@
      "je": 1,
      "tb": [
       [
+       "RBKP",
+       [
+        "BELNR",
+        "GJAHR",
+        "STBLG",
+        "STJAH"
+       ],
+       "Reversal invoice; the original gets the reversal reference."
+      ],
+      [
        "BKPF",
        [
         "BUKRS",
         "BELNR",
         "GJAHR",
         "BLART",
-        "BLDAT",
         "BUDAT",
-        "MONAT",
-        "WAERS",
-        "XBLNR",
         "TCODE",
         "AWTYP",
         "AWKEY"
        ],
-       "Header of the journal entry."
+       "Reversal journal entry header."
       ],
       [
        "ACDOCA",
@@ -70813,9 +73511,6 @@
         "BELNR",
         "DOCLN",
         "RACCT",
-        "DRCRK",
-        "TSL",
-        "RTCUR",
         "HSL",
         "KOART",
         "LIFNR",
@@ -70824,7 +73519,7 @@
         "AWTYP",
         "AWREF"
        ],
-       "Reversal lines mirror the cancelled invoice."
+       "Reversal lines."
       ]
      ]
     },
@@ -70836,17 +73531,43 @@
      "je": 0,
      "tb": [
       [
+       "RBKP",
+       [
+        "BELNR",
+        "GJAHR",
+        "BUKRS",
+        "LIFNR",
+        "XBLNR",
+        "RMWWR",
+        "WMWST",
+        "ZTERM",
+        "ZLSPR"
+       ],
+       "Invoice header."
+      ],
+      [
+       "RSEG",
+       [
+        "BELNR",
+        "GJAHR",
+        "BUZEI",
+        "EBELN",
+        "EBELP",
+        "MENGE",
+        "WRBTR",
+        "MWSKZ",
+        "LFBNR"
+       ],
+       "Invoice items per PO item."
+      ],
+      [
        "BKPF",
        [
         "BUKRS",
         "BELNR",
         "GJAHR",
         "BLART",
-        "BLDAT",
         "BUDAT",
-        "MONAT",
-        "WAERS",
-        "XBLNR",
         "TCODE",
         "AWTYP",
         "AWKEY"
@@ -70862,9 +73583,6 @@
         "BELNR",
         "DOCLN",
         "RACCT",
-        "DRCRK",
-        "TSL",
-        "RTCUR",
         "HSL",
         "KOART",
         "LIFNR",
@@ -70873,7 +73591,20 @@
         "AWTYP",
         "AWREF"
        ],
-       "Invoice lines; the invoice document itself is the logistics invoice."
+       "Invoice lines: GR/IR, tax, supplier."
+      ],
+      [
+       "EKBE",
+       [
+        "EBELN",
+        "EBELP",
+        "VGABE",
+        "BELNR",
+        "MENGE",
+        "WRBTR",
+        "LFBNR"
+       ],
+       "Invoice receipt event on the PO item."
       ]
      ]
     }
@@ -70946,7 +73677,10 @@
     "L_P2PPOST",
     "LMIRO",
     "Q_ACDOCA",
-    "Q_BKPF"
+    "Q_BKPF",
+    "Q_EKBE",
+    "Q_RSEG",
+    "Q_RBKP"
    ],
    "v": [
     "S/4HANA (all)"
@@ -71707,6 +74441,812 @@
         "Change in WIP (P&L)",
         "",
         "w"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "prpo",
+   "node": "mm",
+   "nodes": [
+    "ap"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "From purchase requisition to supplier invoice, table by table",
+   "situation": "Production needs 10 units at 500. A requisition is released, turned into a PO automatically, received and invoiced with 18% input tax.",
+   "steps": [
+    {
+     "t": "Create the requisition",
+     "tc": "ME51N",
+     "what": "10 units, plant, delivery date.",
+     "nje": "A requisition is an internal request; nothing posts.",
+     "tb": [
+      [
+       "EBAN",
+       [
+        "BANFN",
+        "BNFPO",
+        "MATNR",
+        "MENGE",
+        "WERKS",
+        "EINDT",
+        "EKGRP",
+        "BSART",
+        "AFNAM",
+        "KOSTL",
+        "ESTKZ"
+       ],
+       "The new requisition items."
+      ]
+     ]
+    },
+    {
+     "t": "Release it",
+     "tc": "ME54N",
+     "what": "Approver releases with their release code.",
+     "nje": "Release changes the requisition's status only.",
+     "tb": [
+      [
+       "EBAN",
+       [
+        "BANFN",
+        "BNFPO",
+        "FRGKZ",
+        "FRGZU"
+       ],
+       "Release state updated."
+      ]
+     ]
+    },
+    {
+     "t": "Create the PO automatically",
+     "tc": "ME59N",
+     "what": "Released requisition with an assigned source becomes a PO; the PO number is written back to the requisition.",
+     "nje": "A PO commits the spend but posts nothing.",
+     "tb": [
+      [
+       "EBAN",
+       [
+        "BANFN",
+        "BNFPO",
+        "MATNR",
+        "MENGE",
+        "WERKS",
+        "EINDT",
+        "EKGRP",
+        "LIFNR",
+        "EBELN",
+        "EBELP"
+       ],
+       "Read: released requisitions; the PO number is written back."
+      ],
+      [
+       "EKKO",
+       [
+        "EBELN",
+        "BUKRS",
+        "BSART",
+        "BEDAT",
+        "EKORG",
+        "EKGRP"
+       ],
+       "PO headers created."
+      ],
+      [
+       "EKPO",
+       [
+        "EBELN",
+        "EBELP",
+        "MATNR",
+        "MATKL",
+        "KNTTP",
+        "EINDT"
+       ],
+       "PO items created."
+      ]
+     ]
+    },
+    {
+     "t": "Goods receipt",
+     "tc": "MIGO",
+     "what": "10 units at the PO price.",
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry (valuated movements only)."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KTOSL",
+        "MATNR",
+        "WERKS",
+        "MSL",
+        "RUNIT",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Journal entry of the goods movement; the material document itself is stored in MATDOC."
+      ],
+      [
+       "EKBE",
+       [
+        "EBELN",
+        "EBELP",
+        "VGABE",
+        "BELNR",
+        "BUDAT",
+        "MENGE",
+        "DMBTR"
+       ],
+       "Goods receipt event on the PO item (for PO receipts)."
+      ]
+     ]
+    },
+    {
+     "t": "Supplier invoice",
+     "tc": "MIRO",
+     "node": "ap",
+     "what": "Matched to the PO and goods receipt.",
+     "je": 1,
+     "tb": [
+      [
+       "RBKP",
+       [
+        "BELNR",
+        "GJAHR",
+        "BUKRS",
+        "LIFNR",
+        "XBLNR",
+        "RMWWR",
+        "WMWST",
+        "ZTERM",
+        "ZLSPR"
+       ],
+       "Invoice header."
+      ],
+      [
+       "RSEG",
+       [
+        "BELNR",
+        "GJAHR",
+        "BUZEI",
+        "EBELN",
+        "EBELP",
+        "MENGE",
+        "WRBTR",
+        "MWSKZ",
+        "LFBNR"
+       ],
+       "Invoice items per PO item."
+      ],
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "KTOSL",
+        "MATNR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Invoice lines: GR/IR, tax, supplier."
+      ],
+      [
+       "EKBE",
+       [
+        "EBELN",
+        "EBELP",
+        "VGABE",
+        "BELNR",
+        "MENGE",
+        "WRBTR",
+        "LFBNR"
+       ],
+       "Invoice receipt event on the PO item."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Goods receipt",
+     "lines": [
+      [
+       "Stock (BSX)",
+       5000,
+       0
+      ],
+      [
+       "GR/IR clearing (WRX)",
+       0,
+       5000
+      ]
+     ]
+    },
+    {
+     "when": "Supplier invoice (18% input tax)",
+     "lines": [
+      [
+       "GR/IR clearing",
+       5000,
+       0
+      ],
+      [
+       "Input tax",
+       900,
+       0
+      ],
+      [
+       "Supplier",
+       0,
+       5900
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "Document",
+     "Requisition, PO, material document, invoice document and two journal entries, linked through the PO history."
+    ],
+    [
+     "GL",
+     "GR/IR clears when the invoice matches the receipt."
+    ]
+   ],
+   "errors": [
+    [
+     "No PO created",
+     "The requisition is not released or has no assigned source of supply."
+    ]
+   ],
+   "interview": [
+    [
+     "Which tables link a requisition, its purchase order and the later goods receipt and invoice?",
+     "EBAN holds the requisition with the PO number written back; EKKO/EKPO hold the PO; EKBE records each goods receipt and invoice receipt on the PO item; the journal entries are in BKPF and ACDOCA."
+    ]
+   ],
+   "s": [
+    "X_PRREL",
+    "X_AUTOPO",
+    "L_P2PPOST",
+    "LAAD",
+    "Q_ACDOCA",
+    "Q_BKPF",
+    "Q_EBAN",
+    "Q_EKBE",
+    "Q_EKKO",
+    "Q_EKPO",
+    "Q_RBKP",
+    "Q_RSEG"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "Tax comes from the tax code on the PO item.",
+    "inputs": [
+     {
+      "k": "q",
+      "l": "Quantity",
+      "v": 10
+     },
+     {
+      "k": "p",
+      "l": "PO price per unit",
+      "v": 500
+     },
+     {
+      "k": "t",
+      "l": "Input tax rate %",
+      "v": 18
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Goods receipt",
+      "lines": [
+       [
+        "Stock (BSX)",
+        "q*p",
+        ""
+       ],
+       [
+        "GR/IR clearing (WRX)",
+        "",
+        "q*p"
+       ]
+      ]
+     },
+     {
+      "when": "Supplier invoice",
+      "lines": [
+       [
+        "GR/IR clearing",
+        "q*p",
+        ""
+       ],
+       [
+        "Input tax",
+        "q*p*t/100",
+        ""
+       ],
+       [
+        "Supplier",
+        "",
+        "q*p*(1+t/100)"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "picount",
+   "node": "mm",
+   "level": "Core",
+   "cur": "INR",
+   "title": "Count finds more stock than the books",
+   "situation": "A storage location count finds 12 more units than the book quantity of a material valued at 100 per unit.",
+   "steps": [
+    {
+     "t": "Create the inventory document",
+     "tc": "MI01",
+     "what": "Plant, storage location, the material; posting block set.",
+     "nje": "Creating the document posts nothing."
+    },
+    {
+     "t": "Enter the count",
+     "tc": "MI04",
+     "what": "Counted quantity is 12 above book.",
+     "nje": "Entering the count posts nothing."
+    },
+    {
+     "t": "Check the difference list",
+     "tc": "MI20",
+     "what": "Difference 12 units, value 1,200.",
+     "nje": "A check; nothing posts."
+    },
+    {
+     "t": "Post the difference",
+     "tc": "MI07",
+     "what": "Within the user's tolerance.",
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Journal entry header for the differences."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KTOSL",
+        "MATNR",
+        "WERKS",
+        "MSL",
+        "RUNIT",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Stock against the inventory difference account."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Surplus posted",
+     "lines": [
+      [
+       "Stock",
+       1200,
+       0
+      ],
+      [
+       "Revenue from physical inventory",
+       0,
+       1200
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "Stock",
+     "Book quantity raised to the count; the price does not change."
+    ],
+    [
+     "GL",
+     "Stock against revenue from physical inventory."
+    ]
+   ],
+   "errors": [
+    [
+     "Posting refused",
+     "The difference exceeds the user group's tolerance (OMJ2)."
+    ]
+   ],
+   "interview": [
+    [
+     "What does posting a physical inventory surplus do to the material's price?",
+     "Nothing: the book quantity rises to the count and the stock account is debited against revenue from physical inventory at the current valuation price."
+    ]
+   ],
+   "s": [
+    "L_PI",
+    "L_PIDIFF",
+    "L_PITOL",
+    "Q_ACDOCA",
+    "Q_BKPF"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "Value = surplus quantity × valuation price.",
+    "inputs": [
+     {
+      "k": "q",
+      "l": "Quantity above book",
+      "v": 12
+     },
+     {
+      "k": "p",
+      "l": "Valuation price per unit",
+      "v": 100
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Surplus posted",
+      "lines": [
+       [
+        "Stock",
+        "q*p",
+        ""
+       ],
+       [
+        "Revenue from physical inventory",
+        "",
+        "q*p"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "ivblock",
+   "node": "mm",
+   "nodes": [
+    "ap"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "Invoice posted but blocked for payment, then released",
+   "situation": "An invoice of 20,000 plus 18% tax arrives for a delivery still under dispute. It is posted with a manual payment block and released once the dispute is settled.",
+   "steps": [
+    {
+     "t": "Post the invoice with a payment block",
+     "tc": "MIRO",
+     "node": "ap",
+     "what": "Payment block R in the header.",
+     "je": 0,
+     "tb": [
+      [
+       "RBKP",
+       [
+        "BELNR",
+        "GJAHR",
+        "BUKRS",
+        "LIFNR",
+        "XBLNR",
+        "RMWWR",
+        "WMWST",
+        "ZTERM",
+        "ZLSPR"
+       ],
+       "Invoice header."
+      ],
+      [
+       "RSEG",
+       [
+        "BELNR",
+        "GJAHR",
+        "BUZEI",
+        "EBELN",
+        "EBELP",
+        "MENGE",
+        "WRBTR",
+        "MWSKZ",
+        "LFBNR"
+       ],
+       "Invoice items per PO item."
+      ],
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "KTOSL",
+        "MATNR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Invoice lines: GR/IR, tax, supplier."
+      ],
+      [
+       "EKBE",
+       [
+        "EBELN",
+        "EBELP",
+        "VGABE",
+        "BELNR",
+        "MENGE",
+        "WRBTR",
+        "LFBNR"
+       ],
+       "Invoice receipt event on the PO item."
+      ]
+     ]
+    },
+    {
+     "t": "Payment run leaves it out",
+     "tc": "F110",
+     "node": "ap",
+     "what": "The supplier line carries the payment block.",
+     "nje": "Nothing is paid while the block is set.",
+     "tb": [
+      [
+       "REGUH",
+       [
+        "LAUFD",
+        "LAUFI",
+        "XVORL",
+        "ZBUKR",
+        "LIFNR",
+        "RZAWE",
+        "HBKID",
+        "RWBTR",
+        "WAERS",
+        "VBLNR",
+        "ZALDT"
+       ],
+       "One row per payment created by the run (proposal rows have the proposal flag)."
+      ],
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "AUGBL",
+        "AUGDT"
+       ],
+       "One row per entry line, in every ledger the posting reaches."
+      ]
+     ]
+    },
+    {
+     "t": "Release the invoice",
+     "tc": "MRBR",
+     "what": "Dispute settled; block removed.",
+     "nje": "Releasing removes the block; no new journal entry.",
+     "tb": [
+      [
+       "RBKP",
+       [
+        "BELNR",
+        "GJAHR",
+        "LIFNR",
+        "ZLSPR"
+       ],
+       "Payment block removed from the invoice."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Invoice posted (payment block on the supplier line)",
+     "lines": [
+      [
+       "GR/IR clearing",
+       20000,
+       0
+      ],
+      [
+       "Input tax",
+       3600,
+       0
+      ],
+      [
+       "Supplier (blocked for payment)",
+       0,
+       23600
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "GL",
+     "The invoice is fully posted; only payment waits."
+    ],
+    [
+     "Status",
+     "Payment block on the supplier line until release."
+    ]
+   ],
+   "errors": [
+    [
+     "Invoice still not paid after release",
+     "Check other blocks (amount, stochastic) and the due date."
+    ]
+   ],
+   "interview": [
+    [
+     "Is a blocked supplier invoice already in the general ledger?",
+     "Yes. It is posted, with the payment block on the supplier line; the block only keeps it out of payment until it is released."
+    ]
+   ],
+   "s": [
+    "X_IVBLK",
+    "LMIRO",
+    "L_P2PPOST",
+    "Q_ACDOCA",
+    "Q_BKPF",
+    "Q_EKBE",
+    "Q_RBKP",
+    "Q_REGUH",
+    "Q_RSEG"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "The block does not change the entry.",
+    "inputs": [
+     {
+      "k": "n",
+      "l": "Invoice net amount",
+      "v": 20000
+     },
+     {
+      "k": "t",
+      "l": "Input tax rate %",
+      "v": 18
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Invoice posted",
+      "lines": [
+       [
+        "GR/IR clearing",
+        "n",
+        ""
+       ],
+       [
+        "Input tax",
+        "n*t/100",
+        ""
+       ],
+       [
+        "Supplier (blocked)",
+        "",
+        "n*(1+t/100)"
        ]
       ]
      }
@@ -152546,6 +156086,853 @@
    ],
    "s": [
     "Q_MBEW"
+   ]
+  },
+  "MARA": {
+   "t": "Material master, general data: one row per material, valid for all plants.",
+   "key": [
+    "MANDT",
+    "MATNR"
+   ],
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "MATNR",
+     "Material (up to 40 characters in S/4HANA)"
+    ],
+    [
+     "MTART",
+     "Material type"
+    ],
+    [
+     "MBRSH",
+     "Industry sector"
+    ],
+    [
+     "MATKL",
+     "Material group"
+    ],
+    [
+     "MEINS",
+     "Base unit of measure"
+    ],
+    [
+     "BISMT",
+     "Old material number"
+    ],
+    [
+     "SPART",
+     "Division"
+    ],
+    [
+     "PRDHA",
+     "Product hierarchy"
+    ],
+    [
+     "BRGEW",
+     "Gross weight"
+    ],
+    [
+     "NTGEW",
+     "Net weight"
+    ],
+    [
+     "GEWEI",
+     "Weight unit"
+    ],
+    [
+     "EAN11",
+     "EAN/UPC"
+    ],
+    [
+     "ERSDA",
+     "Created on"
+    ],
+    [
+     "ERNAM",
+     "Created by"
+    ],
+    [
+     "LVORM",
+     "Deletion flag (client level)"
+    ],
+    [
+     "VPSTA",
+     "Maintenance status (which views exist)"
+    ]
+   ],
+   "s": [
+    "Q_MARA",
+    "X_MATS"
+   ]
+  },
+  "MARC": {
+   "t": "Material master, plant data: MRP and procurement settings per material and plant.",
+   "key": [
+    "MANDT",
+    "MATNR",
+    "WERKS"
+   ],
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "MATNR",
+     "Material"
+    ],
+    [
+     "WERKS",
+     "Plant"
+    ],
+    [
+     "DISMM",
+     "MRP type"
+    ],
+    [
+     "DISPO",
+     "MRP controller"
+    ],
+    [
+     "DISLS",
+     "Lot sizing procedure"
+    ],
+    [
+     "BESKZ",
+     "Procurement type"
+    ],
+    [
+     "SOBSL",
+     "Special procurement type"
+    ],
+    [
+     "EKGRP",
+     "Purchasing group"
+    ],
+    [
+     "PLIFZ",
+     "Planned delivery time (days)"
+    ],
+    [
+     "WEBAZ",
+     "Goods receipt processing time (days)"
+    ],
+    [
+     "EISBE",
+     "Safety stock"
+    ],
+    [
+     "MINBE",
+     "Reorder point"
+    ],
+    [
+     "PRCTR",
+     "Profit center"
+    ],
+    [
+     "MAABC",
+     "ABC indicator"
+    ],
+    [
+     "LVORM",
+     "Deletion flag (plant level)"
+    ]
+   ],
+   "s": [
+    "Q_MARC"
+   ]
+  },
+  "MARD": {
+   "t": "Material master, storage location data: stock quantities per material, plant and storage location by stock type.",
+   "key": [
+    "MANDT",
+    "MATNR",
+    "WERKS",
+    "LGORT"
+   ],
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "MATNR",
+     "Material"
+    ],
+    [
+     "WERKS",
+     "Plant"
+    ],
+    [
+     "LGORT",
+     "Storage location"
+    ],
+    [
+     "LABST",
+     "Unrestricted stock"
+    ],
+    [
+     "INSME",
+     "Quality inspection stock"
+    ],
+    [
+     "SPEME",
+     "Blocked stock"
+    ],
+    [
+     "UMLME",
+     "Stock in transfer"
+    ],
+    [
+     "RETME",
+     "Returns stock"
+    ],
+    [
+     "KLABS",
+     "Unrestricted consignment stock"
+    ],
+    [
+     "KINSM",
+     "Consignment stock in quality inspection"
+    ],
+    [
+     "KSPEM",
+     "Blocked consignment stock"
+    ],
+    [
+     "LVORM",
+     "Deletion flag (storage location level)"
+    ]
+   ],
+   "s": [
+    "Q_MARD",
+    "K_MATDOC"
+   ],
+   "note": "In S/4HANA every goods movement is stored in MATDOC; read stock through reports and released views, not by writing these fields."
+  },
+  "EBAN": {
+   "t": "Purchase requisition: one row per requisition item, an internal request that can become a purchase order.",
+   "key": [
+    "MANDT",
+    "BANFN",
+    "BNFPO"
+   ],
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "BANFN",
+     "Purchase requisition number"
+    ],
+    [
+     "BNFPO",
+     "Item"
+    ],
+    [
+     "BSART",
+     "Document type"
+    ],
+    [
+     "MATNR",
+     "Material"
+    ],
+    [
+     "TXZ01",
+     "Short text"
+    ],
+    [
+     "MENGE",
+     "Quantity"
+    ],
+    [
+     "MEINS",
+     "Unit"
+    ],
+    [
+     "WERKS",
+     "Plant"
+    ],
+    [
+     "LGORT",
+     "Storage location"
+    ],
+    [
+     "EINDT",
+     "Delivery date"
+    ],
+    [
+     "EKGRP",
+     "Purchasing group"
+    ],
+    [
+     "EKORG",
+     "Purchasing organization"
+    ],
+    [
+     "AFNAM",
+     "Requisitioner"
+    ],
+    [
+     "BADAT",
+     "Requisition date"
+    ],
+    [
+     "PREIS",
+     "Valuation price"
+    ],
+    [
+     "WAERS",
+     "Currency"
+    ],
+    [
+     "KOSTL",
+     "Cost center"
+    ],
+    [
+     "SAKTO",
+     "G/L account"
+    ],
+    [
+     "LIFNR",
+     "Desired supplier"
+    ],
+    [
+     "INFNR",
+     "Info record"
+    ],
+    [
+     "FRGKZ",
+     "Release indicator"
+    ],
+    [
+     "FRGZU",
+     "Release state"
+    ],
+    [
+     "EBELN",
+     "Purchase order created from it"
+    ],
+    [
+     "EBELP",
+     "PO item created from it"
+    ],
+    [
+     "ESTKZ",
+     "Creation indicator (manual, MRP and so on)"
+    ],
+    [
+     "LOEKZ",
+     "Deletion indicator"
+    ]
+   ],
+   "s": [
+    "Q_EBAN"
+   ]
+  },
+  "EKBE": {
+   "t": "Purchase order history: one row per event on a PO item, such as a goods receipt or an invoice receipt.",
+   "key": [
+    "MANDT",
+    "EBELN",
+    "EBELP",
+    "ZEKKN",
+    "VGABE",
+    "GJAHR",
+    "BELNR",
+    "BUZEI"
+   ],
+   "f": [
+    [
+     "EBELN",
+     "Purchase order"
+    ],
+    [
+     "EBELP",
+     "PO item"
+    ],
+    [
+     "ZEKKN",
+     "Account assignment number"
+    ],
+    [
+     "VGABE",
+     "Event type (goods receipt, invoice receipt and so on)"
+    ],
+    [
+     "GJAHR",
+     "Fiscal year of the document"
+    ],
+    [
+     "BELNR",
+     "Material or invoice document number"
+    ],
+    [
+     "BUZEI",
+     "Document item"
+    ],
+    [
+     "BEWTP",
+     "PO history category"
+    ],
+    [
+     "BUDAT",
+     "Posting date"
+    ],
+    [
+     "MENGE",
+     "Quantity"
+    ],
+    [
+     "DMBTR",
+     "Amount in local currency"
+    ],
+    [
+     "WRBTR",
+     "Amount in document currency"
+    ],
+    [
+     "WAERS",
+     "Currency"
+    ],
+    [
+     "SHKZG",
+     "Debit/credit indicator"
+    ],
+    [
+     "MATNR",
+     "Material"
+    ],
+    [
+     "WERKS",
+     "Plant"
+    ],
+    [
+     "LFBNR",
+     "Reference document (for example the goods receipt an invoice refers to)"
+    ],
+    [
+     "XBLNR",
+     "External reference"
+    ]
+   ],
+   "s": [
+    "Q_EKBE"
+   ]
+  },
+  "RBKP": {
+   "t": "Incoming invoice header (logistics invoice verification): one row per supplier invoice; its accounting document is in BKPF.",
+   "key": [
+    "MANDT",
+    "BELNR",
+    "GJAHR"
+   ],
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "BELNR",
+     "Invoice document number"
+    ],
+    [
+     "GJAHR",
+     "Fiscal year"
+    ],
+    [
+     "BUKRS",
+     "Company code"
+    ],
+    [
+     "LIFNR",
+     "Invoicing party"
+    ],
+    [
+     "BLDAT",
+     "Invoice date"
+    ],
+    [
+     "BUDAT",
+     "Posting date"
+    ],
+    [
+     "XBLNR",
+     "Supplier's invoice number"
+    ],
+    [
+     "RMWWR",
+     "Gross invoice amount"
+    ],
+    [
+     "WMWST",
+     "Tax amount"
+    ],
+    [
+     "WAERS",
+     "Currency"
+    ],
+    [
+     "ZTERM",
+     "Payment terms"
+    ],
+    [
+     "ZLSPR",
+     "Payment block"
+    ],
+    [
+     "ZLSCH",
+     "Payment method"
+    ],
+    [
+     "STBLG",
+     "Reversal document"
+    ],
+    [
+     "STJAH",
+     "Reversal fiscal year"
+    ],
+    [
+     "TCODE",
+     "Transaction code"
+    ],
+    [
+     "USNAM",
+     "User"
+    ]
+   ],
+   "s": [
+    "Q_RBKP"
+   ]
+  },
+  "RSEG": {
+   "t": "Incoming invoice items: one row per PO item invoiced.",
+   "key": [
+    "MANDT",
+    "BELNR",
+    "GJAHR",
+    "BUZEI"
+   ],
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "BELNR",
+     "Invoice document number"
+    ],
+    [
+     "GJAHR",
+     "Fiscal year"
+    ],
+    [
+     "BUZEI",
+     "Item"
+    ],
+    [
+     "EBELN",
+     "Purchase order"
+    ],
+    [
+     "EBELP",
+     "PO item"
+    ],
+    [
+     "MATNR",
+     "Material"
+    ],
+    [
+     "WERKS",
+     "Plant"
+    ],
+    [
+     "MENGE",
+     "Invoiced quantity"
+    ],
+    [
+     "WRBTR",
+     "Amount"
+    ],
+    [
+     "MWSKZ",
+     "Tax code"
+    ],
+    [
+     "SHKZG",
+     "Debit/credit indicator"
+    ],
+    [
+     "LFBNR",
+     "Goods receipt referenced"
+    ],
+    [
+     "WEBRE",
+     "Goods-receipt-based invoice verification"
+    ]
+   ],
+   "s": [
+    "Q_RSEG"
+   ]
+  },
+  "EINA": {
+   "t": "Purchasing info record, general data: which supplier supplies which material.",
+   "key": [
+    "MANDT",
+    "INFNR"
+   ],
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "INFNR",
+     "Info record number"
+    ],
+    [
+     "MATNR",
+     "Material"
+    ],
+    [
+     "MATKL",
+     "Material group"
+    ],
+    [
+     "LIFNR",
+     "Supplier"
+    ],
+    [
+     "IDNLF",
+     "Supplier's material number"
+    ],
+    [
+     "INFART",
+     "Info record category"
+    ],
+    [
+     "MEINS",
+     "Unit"
+    ],
+    [
+     "LOEKZ",
+     "Deletion indicator"
+    ]
+   ],
+   "s": [
+    "Q_EINA",
+    "L_INFO"
+   ]
+  },
+  "EINE": {
+   "t": "Purchasing info record, purchasing organization data: price, delivery time and tolerances.",
+   "key": [
+    "MANDT",
+    "INFNR",
+    "EKORG",
+    "WERKS"
+   ],
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "INFNR",
+     "Info record number"
+    ],
+    [
+     "EKORG",
+     "Purchasing organization"
+    ],
+    [
+     "WERKS",
+     "Plant"
+    ],
+    [
+     "NETPR",
+     "Net price"
+    ],
+    [
+     "PEINH",
+     "Price unit"
+    ],
+    [
+     "WAERS",
+     "Currency"
+    ],
+    [
+     "PRDAT",
+     "Price valid to"
+    ],
+    [
+     "APLFZ",
+     "Planned delivery time (days)"
+    ],
+    [
+     "EKGRP",
+     "Purchasing group"
+    ],
+    [
+     "MINBM",
+     "Minimum order quantity"
+    ],
+    [
+     "NORBM",
+     "Standard order quantity"
+    ],
+    [
+     "UEBTO",
+     "Overdelivery tolerance"
+    ],
+    [
+     "UNTTO",
+     "Underdelivery tolerance"
+    ],
+    [
+     "MWSKZ",
+     "Tax code"
+    ],
+    [
+     "WEBRE",
+     "Goods-receipt-based invoice verification"
+    ],
+    [
+     "INCO1",
+     "Incoterms"
+    ]
+   ],
+   "s": [
+    "Q_EINE",
+    "L_INFO"
+   ]
+  },
+  "LFA1": {
+   "t": "Supplier master, general data. In S/4HANA suppliers are business partners; LFA1 stays as the supplier view linked to the partner.",
+   "key": [
+    "MANDT",
+    "LIFNR"
+   ],
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "LIFNR",
+     "Supplier"
+    ],
+    [
+     "NAME1",
+     "Name"
+    ],
+    [
+     "LAND1",
+     "Country"
+    ],
+    [
+     "ORT01",
+     "City"
+    ],
+    [
+     "PSTLZ",
+     "Postal code"
+    ],
+    [
+     "STRAS",
+     "Street"
+    ],
+    [
+     "KTOKK",
+     "Account group"
+    ],
+    [
+     "STCD1",
+     "Tax number 1"
+    ],
+    [
+     "STCEG",
+     "VAT registration number"
+    ],
+    [
+     "SPERR",
+     "Central posting block"
+    ],
+    [
+     "LOEVM",
+     "Central deletion flag"
+    ]
+   ],
+   "s": [
+    "Q_LFA1",
+    "LBPM"
+   ]
+  },
+  "EORD": {
+   "t": "Purchasing source list: allowed and fixed suppliers (or agreements) per material and plant for a period.",
+   "key": [
+    "MANDT",
+    "MATNR",
+    "WERKS",
+    "ZEORD"
+   ],
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "MATNR",
+     "Material"
+    ],
+    [
+     "WERKS",
+     "Plant"
+    ],
+    [
+     "ZEORD",
+     "Source list record"
+    ],
+    [
+     "LIFNR",
+     "Supplier"
+    ],
+    [
+     "EKORG",
+     "Purchasing organization"
+    ],
+    [
+     "LIFAB",
+     "Valid from"
+    ],
+    [
+     "LIFBI",
+     "Valid to"
+    ],
+    [
+     "EBELN",
+     "Agreement"
+    ],
+    [
+     "KTPNR",
+     "Agreement item"
+    ],
+    [
+     "ISFIX",
+     "Fixed source"
+    ],
+    [
+     "FESTE",
+     "Source list usage in MRP"
+    ]
+   ],
+   "s": [
+    "Q_EORD"
    ]
   }
  }
