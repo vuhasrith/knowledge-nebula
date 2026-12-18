@@ -2,6 +2,12 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 10.21.0 (2026-12-18)
+
+- Table dictionary: MATDOC, PRCD_ELEMENTS, COBRB (settlement rules), BPGE and BPEJ (budgets), /SCWM/ORDIM_O and /SCWM/AQUA (EWM) with field names (third-party dictionary se80.co.uk, tier 4; MATDOC and PRCD_ELEMENTS also backed by SAP KBAs).
+- 22 card table rows and 64 scenario step rows added: goods movements now show MATDOC, sales and billing show PRCD_ELEMENTS, settlement shows COBRB, budgets show BPEJ/BPGE, EWM shows warehouse tasks and stock.
+- Build & extend: released CDS views for MM, PP, PM, QM, EWM and SD pricing, checked against SAP's own released-API list on GitHub.
+
 ## 10.20.0 (2026-12-18)
 
 - 18 new scenarios: revenue reposting (KB41N), collective conversion (CO41), budget return (KO26), collective requisition release (ME55), late receipt after MMPV, voided cheque (FCH9), changed assessment cycle (KSU2), scheduling agreement (ME31L), WBS settlement rules (CJB2), order overhead and revaluation (CO43, MFN2), frozen count with recount (MI33, MI11), new price record (VK31), background billing (VF06, VF31), cost center lock (KS01, KS02), payment block (FB02), TDS challan reversal (J1INREV), time-based maintenance plan (IP41), valuation delta reversal (MRN9DELTA).

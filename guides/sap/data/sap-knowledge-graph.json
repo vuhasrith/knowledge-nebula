@@ -1,8 +1,17 @@
 {
  "meta": {
-  "guideVersion": "10.20.0",
+  "guideVersion": "10.21.0",
   "lastUpdated": "2026-12-18",
   "changelog": [
+   {
+    "version": "10.21.0",
+    "date": "2026-12-18",
+    "changes": [
+     "Table dictionary: MATDOC, PRCD_ELEMENTS, COBRB (settlement rules), BPGE and BPEJ (budgets), /SCWM/ORDIM_O and /SCWM/AQUA (EWM) with field names (third-party dictionary se80.co.uk, tier 4; MATDOC and PRCD_ELEMENTS also backed by SAP KBAs).",
+     "22 card table rows and 64 scenario step rows added: goods movements now show MATDOC, sales and billing show PRCD_ELEMENTS, settlement shows COBRB, budgets show BPEJ/BPGE, EWM shows warehouse tasks and stock.",
+     "Build & extend: released CDS views for MM, PP, PM, QM, EWM and SD pricing, checked against SAP's own released-API list on GitHub."
+    ]
+   },
    {
     "version": "10.20.0",
     "date": "2026-12-18",
@@ -1059,7 +1068,7 @@
    "SAP changes quickly. Always check against SAP Help and the SAP Notes for your release before configuring a real system. Tax rates and legal rules (for example India GST) change by notification, so check the official government source too.",
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
-  "contentVersion": "8.20.0",
+  "contentVersion": "8.21.0",
   "appVersion": "10.0.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
@@ -4810,6 +4819,66 @@
    "label": "SAP Learning: Posting accruals and deferrals (accrual/deferral documents reversed later; recurring entry program for frequent accruals)",
    "url": "https://learning.sap.com/courses/configuring-the-financial-closing-in-sap-s-4hana/posting-accruals-and-deferrals",
    "tier": 2,
+   "checked": "2026-12-18"
+  },
+  "S_MATDOC": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table MATDOC (material documents, S/4HANA)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=matdoc",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "S_PRCD": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table PRCD_ELEMENTS (pricing elements, S/4HANA)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=prcd_elements",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "S_COBRB": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table COBRB (settlement rule distribution rules)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=cobrb",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "S_BPGE": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table BPGE (overall budget and plan totals)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=bpge",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "S_BPEJ": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table BPEJ (annual budget and plan values)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=bpej",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "S_ORDIMO": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table /SCWM/ORDIM_O (open warehouse tasks)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=/scwm/ordim_o",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "S_AQUA": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table /SCWM/AQUA (available quantities in EWM)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=/scwm/aqua",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "Q_MSEG": {
+   "label": "QueryViz table reference: MSEG (replaced by MATDOC in S/4HANA)",
+   "url": "https://queryviz.io/tables/MSEG",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "K_PRCD": {
+   "label": "SAP Knowledge Base Article 2261693: conditions are stored in KONV in SAP ERP and in PRCD_ELEMENTS in S/4HANA (condition value KWERT)",
+   "url": "https://userapps.support.sap.com/sap/support/knowledge/en/2261693",
+   "tier": 1,
+   "checked": "2026-12-18"
+  },
+  "G_REL": {
+   "label": "SAP on GitHub: released and classic API list for SAP Cloud ERP (Cloudification Repository, objectReleaseInfoLatest.json)",
+   "url": "https://github.com/SAP/abap-atc-cr-cv-s4hc",
+   "tier": 1,
    "checked": "2026-12-18"
   }
  },
@@ -20917,11 +20986,12 @@
       [
        "R",
        "Purchasing and supplier reports (CDS)",
-       "I_Supplier is released and reads LFA1 with LFB1. I_PurchaseOrderHistory (on EKBE) and I_PurchaseRequisition (on EBAN) are not in SAP's released catalog per the source: check them in your system before building on them.",
+       "I_Supplier is released and reads LFA1 with LFB1. I_PurchaseOrderHistory (on EKBE) and I_PurchaseRequisition (on EBAN) are not in SAP's released catalog per the source: check them in your system before building on them. SAP's released-API list has I_PURCHASEORDERHISTORYAPI01 and I_PURCHASEREQUISITIONITEMAPI01 released instead.",
        [
         "Q_ISUP",
         "Q_IPOH",
-        "Q_IPR"
+        "Q_IPR",
+        "G_REL"
        ]
       ],
       [
@@ -20970,6 +21040,15 @@
        "Goods movements are stored in MATDOC only, not in MKPF and MSEG; custom code must not expect the old tables to be filled.",
        [
         "K_MATDOC"
+       ]
+      ],
+      [
+       "Released material document and stock views",
+       "SAP's released-API list includes I_MATERIALDOCUMENTHEADER_2, I_MATERIALDOCUMENTITEM_2, I_MATERIALSTOCK_2 and I_PRODUCT: read through them instead of selecting from MATDOC or MARD.",
+       [
+        "G_REL",
+        "K_MATDOC",
+        "NCC"
        ]
       ],
       [
@@ -23509,6 +23588,15 @@
        ]
       ],
       [
+       "Released pricing views",
+       "Read pricing results through I_SALESORDERITEMPRICINGELEMENT or I_BILLINGDOCITEMPRCGELMNTBASIC (released per SAP's list) rather than PRCD_ELEMENTS directly.",
+       [
+        "G_REL",
+        "L_SDDM",
+        "NCC"
+       ]
+      ],
+      [
        "Simplified data model",
        "Status fields of VBUK/VBUP now sit in VBAK/VBAP, LIKP/LIPS and VBRK, and pricing results are in PRCD_ELEMENTS instead of KONV: old custom code reading VBUK or KONV must change.",
        [
@@ -25596,6 +25684,14 @@
      ],
      "abap": [
       [
+       "Released order views",
+       "SAP's released-API list includes I_MANUFACTURINGORDER, I_MANUFACTURINGORDERITEM, I_MANUFACTURINGORDEROPERATION, I_PLANNEDORDER, I_PRODUCTIONORDER and I_PRODUCTIONORDERCONFIRMATION.",
+       [
+        "G_REL",
+        "NCC"
+       ]
+      ],
+      [
        "Costs come from the universal journal",
        "Order costs from goods movements, confirmations and settlement are ACDOCA lines with the order number; read them through I_JournalEntryItem.",
        [
@@ -26626,6 +26722,14 @@
       ]
      ],
      "abap": [
+      [
+       "Released quality views",
+       "SAP's released-API list includes I_INSPECTIONLOT, I_INSPLOTUSAGEDECISION and I_QUALITYNOTIFICATIONITEM.",
+       [
+        "G_REL",
+        "NCC"
+       ]
+      ],
       [
        "Read status from the lot",
        "Check QALS status flags such as STAT35 (usage decision made) rather than inferring status from stock.",
@@ -28110,6 +28214,14 @@
      ],
      "abap": [
       [
+       "Released maintenance views",
+       "SAP's released-API list includes I_MAINTENANCEORDERBASIC, I_MAINTENANCENOTIFICATION, I_EQUIPMENT, I_FUNCTIONALLOCATION, I_MAINTENANCEPLANBASIC and I_MAINTENANCEITEM; a view named plainly I_MAINTENANCEORDER is not on the list.",
+       [
+        "G_REL",
+        "NCC"
+       ]
+      ],
+      [
        "Costs come from the universal journal",
        "Order costs from goods movements, confirmations and settlement are ACDOCA lines with the order number; read them through I_JournalEntryItem.",
        [
@@ -28762,9 +28874,26 @@
         "X_EWWAV",
         "H_FAL"
        ]
+      ],
+      [
+       "R",
+       "Warehouse task and stock tables",
+       "Open warehouse tasks are in /SCWM/ORDIM_O (product, quantity, source and destination bin); available stock per bin is in /SCWM/AQUA.",
+       [
+        "S_ORDIMO",
+        "S_AQUA"
+       ]
       ]
      ],
      "abap": [
+      [
+       "Released warehouse views",
+       "SAP's released-API list includes I_EWM_WAREHOUSETASK_2, I_EWM_STORAGEBIN_2 and I_EWM_AVAILABLESTOCK.",
+       [
+        "G_REL",
+        "NCC"
+       ]
+      ],
       [
        "Clean core",
        "Stay on released APIs and extension points; modifications and direct table writes carry the highest upgrade risk.",
@@ -45842,7 +45971,8 @@
     "L_IVVAR",
     "Q_BKPF",
     "Q_ACDOCA",
-    "Q_EKBE"
+    "Q_EKBE",
+    "S_MATDOC"
    ],
    "ecc": {
     "k": "changed",
@@ -45901,6 +46031,27 @@
       "BUDAT",
       "MENGE",
       "DMBTR"
+     ]
+    ],
+    [
+     "MATDOC",
+     "The material document of the movement (header and items in one table).",
+     [
+      "MBLNR",
+      "MJAHR",
+      "ZEILE",
+      "BWART",
+      "MATNR",
+      "WERKS",
+      "LGORT",
+      "MENGE",
+      "DMBTR",
+      "SHKZG",
+      "BUDAT",
+      "EBELN",
+      "EBELP",
+      "KOSTL",
+      "AUFNR"
      ]
     ]
    ]
@@ -50822,10 +50973,37 @@
    ],
    "pre": "A budget profile on the order type (OKOB) and tolerances for availability control.",
    "s": [
-    "L_IOBUD"
+    "L_IOBUD",
+    "S_BPEJ",
+    "S_BPGE"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "BPEJ",
+     "Budget line per year for the order.",
+     [
+      "BELNR",
+      "BUZEI",
+      "OBJNR",
+      "GJAHR",
+      "WRTTP",
+      "VORGA",
+      "WTJHR"
+     ]
+    ],
+    [
+     "BPGE",
+     "Overall budget total of the order.",
+     [
+      "OBJNR",
+      "WRTTP",
+      "VORGA",
+      "WTGES"
+     ]
+    ]
    ]
   },
   "KOB1N": {
@@ -50894,7 +51072,8 @@
     "LIO2",
     "NPA",
     "Q_ACDOCA",
-    "Q_AUFK"
+    "Q_AUFK",
+    "S_COBRB"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
@@ -50936,6 +51115,19 @@
       "AUFNR",
       "AUART",
       "KOKRS"
+     ]
+    ],
+    [
+     "COBRB",
+     "Read: the settlement rule (receiver and percentage).",
+     [
+      "OBJNR",
+      "LFDNR",
+      "KONTY",
+      "PROZS",
+      "KOSTL",
+      "AUFNR",
+      "HKONT"
      ]
     ]
    ]
@@ -52093,7 +52285,8 @@
     ]
    ],
    "s": [
-    "L_CANC"
+    "L_CANC",
+    "S_MATDOC"
    ],
    "v": [
     "S/4HANA (all)"
@@ -52106,7 +52299,22 @@
      "H_FAL"
     ],
     "by": []
-   }
+   },
+   "tb": [
+    [
+     "MATDOC",
+     "Read: lines flagged as cancelled, with the reversing link.",
+     [
+      "MBLNR",
+      "MJAHR",
+      "ZEILE",
+      "BWART",
+      "SMBLN",
+      "SMBLP",
+      "CANCELLED"
+     ]
+    ]
+   ]
   },
   "VA01": {
    "t": "Create sales order",
@@ -52138,7 +52346,8 @@
     "UFIO",
     "Q_VBAK",
     "Q_VBAP",
-    "Q_VBEP"
+    "Q_VBEP",
+    "S_PRCD"
    ],
    "v": [
     "S/4HANA (all)",
@@ -52198,6 +52407,20 @@
       "EDATU",
       "MBDAT",
       "WADAT"
+     ]
+    ],
+    [
+     "PRCD_ELEMENTS",
+     "Pricing result of the order: one row per condition, linked by VBAK-KNUMV.",
+     [
+      "KNUMV",
+      "KPOSN",
+      "STUNR",
+      "ZAEHK",
+      "KSCHL",
+      "KBETR",
+      "KAWRT",
+      "KWERT"
      ]
     ]
    ]
@@ -52440,7 +52663,8 @@
     "Q_VBRP",
     "Q_VBFA",
     "Q_BKPF",
-    "Q_ACDOCA"
+    "Q_ACDOCA",
+    "S_PRCD"
    ],
    "v": [
     "S/4HANA (all)",
@@ -52531,6 +52755,19 @@
       "AWTYP",
       "AWREF"
      ]
+    ],
+    [
+     "PRCD_ELEMENTS",
+     "Pricing result of the billing document, linked by VBRK-KNUMV.",
+     [
+      "KNUMV",
+      "KPOSN",
+      "STUNR",
+      "KSCHL",
+      "KBETR",
+      "KAWRT",
+      "KWERT"
+     ]
     ]
    ]
   },
@@ -52555,7 +52792,8 @@
     "Q_VBRP",
     "Q_VBFA",
     "Q_BKPF",
-    "Q_ACDOCA"
+    "Q_ACDOCA",
+    "S_PRCD"
    ],
    "v": [
     "S/4HANA (all)",
@@ -52645,6 +52883,16 @@
       "SEGMENT",
       "AWTYP",
       "AWREF"
+     ]
+    ],
+    [
+     "PRCD_ELEMENTS",
+     "Pricing results of the billing documents created.",
+     [
+      "KNUMV",
+      "KPOSN",
+      "KSCHL",
+      "KWERT"
      ]
     ]
    ]
@@ -53227,10 +53475,24 @@
    "pre": "Budget profile in the project profile.",
    "ed": "Later changes go through supplements, returns or transfers once the original budget is locked.",
    "s": [
-    "L_PSBUD"
+    "L_PSBUD",
+    "S_BPGE"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "BPGE",
+     "Overall budget of the WBS elements.",
+     [
+      "OBJNR",
+      "WRTTP",
+      "VERSN",
+      "VORGA",
+      "WTGES"
+     ]
+    ]
    ]
   },
   "CJB1": {
@@ -53249,10 +53511,25 @@
     ]
    ],
    "s": [
-    "L_PSPEC"
+    "L_PSPEC",
+    "S_COBRB"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "COBRB",
+     "Settlement rules generated for WBS elements.",
+     [
+      "OBJNR",
+      "LFDNR",
+      "KONTY",
+      "PROZS",
+      "KOSTL",
+      "PRCTR"
+     ]
+    ]
    ]
   },
   "CJB2": {
@@ -53270,10 +53547,25 @@
     ]
    ],
    "s": [
-    "L_PSPEC"
+    "L_PSPEC",
+    "S_COBRB"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "COBRB",
+     "Settlement rules regenerated or changed.",
+     [
+      "OBJNR",
+      "LFDNR",
+      "KONTY",
+      "PROZS",
+      "KOSTL",
+      "PRCTR"
+     ]
+    ]
    ]
   },
   "PCP0": {
@@ -59790,10 +60082,25 @@
    "s": [
     "L_EWMGR",
     "X_EWWAV",
-    "H_FAL"
+    "H_FAL",
+    "S_AQUA"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "/SCWM/AQUA",
+     "Read: stock per bin and product.",
+     [
+      "LGNUM",
+      "LGTYP",
+      "LGPLA",
+      "MATID",
+      "CAT",
+      "QUAN"
+     ]
+    ]
    ]
   },
   "/SCWM/PRDI": {
@@ -59864,10 +60171,26 @@
    "s": [
     "L_EWMGR",
     "X_EWGI",
-    "H_FAL"
+    "H_FAL",
+    "S_ORDIMO"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "/SCWM/ORDIM_O",
+     "The open warehouse task being confirmed.",
+     [
+      "LGNUM",
+      "TANUM",
+      "MATID",
+      "VSOLM",
+      "VLPLA",
+      "NLPLA",
+      "TOSTAT"
+     ]
+    ]
    ]
   },
   "/SCWM/WAVE": {
@@ -59887,10 +60210,24 @@
    ],
    "s": [
     "X_EWWAV",
-    "H_FAL"
+    "H_FAL",
+    "S_ORDIMO"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "/SCWM/ORDIM_O",
+     "Read: warehouse tasks of the wave's warehouse orders.",
+     [
+      "LGNUM",
+      "TANUM",
+      "WHO",
+      "MATID",
+      "VSOLM"
+     ]
+    ]
    ]
   },
   "/SCWM/LS01": {
@@ -59910,10 +60247,24 @@
    ],
    "s": [
     "X_EWBIN",
-    "H_FAL"
+    "H_FAL",
+    "S_AQUA"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "/SCWM/AQUA",
+     "Read: what each bin holds.",
+     [
+      "LGNUM",
+      "LGTYP",
+      "LGPLA",
+      "MATID",
+      "QUAN"
+     ]
+    ]
    ]
   },
   "MRRL": {
@@ -60231,10 +60582,30 @@
    ],
    "s": [
     "K_MATDOC",
-    "H_FAL"
+    "H_FAL",
+    "S_MATDOC"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "MATDOC",
+     "Read: material document lines selected by material, plant, movement type and date.",
+     [
+      "MBLNR",
+      "MJAHR",
+      "ZEILE",
+      "BWART",
+      "MATNR",
+      "WERKS",
+      "LGORT",
+      "MENGE",
+      "DMBTR",
+      "SHKZG",
+      "BUDAT"
+     ]
+    ]
    ]
   },
   "VA21": {
@@ -60314,7 +60685,8 @@
     "X_PRES",
     "H_FAL",
     "Q_VBAK",
-    "Q_VBAP"
+    "Q_VBAP",
+    "S_PRCD"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
@@ -60340,6 +60712,17 @@
       "KWMENG",
       "NETWR",
       "ABGRU"
+     ]
+    ],
+    [
+     "PRCD_ELEMENTS",
+     "Pricing result changes when conditions are changed or re-determined.",
+     [
+      "KNUMV",
+      "KPOSN",
+      "KSCHL",
+      "KBETR",
+      "KWERT"
      ]
     ]
    ]
@@ -60529,7 +60912,8 @@
     "Q_LIKP",
     "Q_LIPS",
     "Q_BKPF",
-    "Q_ACDOCA"
+    "Q_ACDOCA",
+    "S_MATDOC"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
@@ -60597,6 +60981,24 @@
       "PRCTR",
       "AWTYP",
       "AWREF"
+     ]
+    ],
+    [
+     "MATDOC",
+     "The goods issue material document.",
+     [
+      "MBLNR",
+      "MJAHR",
+      "ZEILE",
+      "BWART",
+      "MATNR",
+      "WERKS",
+      "LGORT",
+      "MENGE",
+      "DMBTR",
+      "SHKZG",
+      "BUDAT",
+      "KUNNR"
      ]
     ]
    ]
@@ -62353,7 +62755,8 @@
     "L_PIDIFF",
     "H_FAL",
     "Q_BKPF",
-    "Q_ACDOCA"
+    "Q_ACDOCA",
+    "S_MATDOC"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
@@ -62391,6 +62794,23 @@
       "RUNIT",
       "AWTYP",
       "AWREF"
+     ]
+    ],
+    [
+     "MATDOC",
+     "The material document posting the inventory difference.",
+     [
+      "MBLNR",
+      "MJAHR",
+      "ZEILE",
+      "BWART",
+      "MATNR",
+      "WERKS",
+      "LGORT",
+      "MENGE",
+      "DMBTR",
+      "SHKZG",
+      "BUDAT"
      ]
     ]
    ]
@@ -64374,10 +64794,25 @@
    ],
    "s": [
     "L_IOBUD",
-    "H_FAL"
+    "H_FAL",
+    "S_BPEJ"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "BPEJ",
+     "The supplement as a budget line.",
+     [
+      "BELNR",
+      "BUZEI",
+      "OBJNR",
+      "GJAHR",
+      "VORGA",
+      "WTJHR"
+     ]
+    ]
    ]
   },
   "KO26": {
@@ -64397,10 +64832,25 @@
    ],
    "s": [
     "L_IOBUD",
-    "H_FAL"
+    "H_FAL",
+    "S_BPEJ"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "BPEJ",
+     "The return as a budget line.",
+     [
+      "BELNR",
+      "BUZEI",
+      "OBJNR",
+      "GJAHR",
+      "VORGA",
+      "WTJHR"
+     ]
+    ]
    ]
   },
   "KO25": {
@@ -65668,7 +66118,8 @@
    "s": [
     "L_PI",
     "L_PIDIFF",
-    "H_FAL"
+    "H_FAL",
+    "S_MATDOC"
    ],
    "v": [
     "S/4HANA (all)"
@@ -65706,6 +66157,23 @@
       "PRCTR",
       "AWTYP",
       "AWREF"
+     ]
+    ],
+    [
+     "MATDOC",
+     "The material documents posting the inventory differences.",
+     [
+      "MBLNR",
+      "MJAHR",
+      "ZEILE",
+      "BWART",
+      "MATNR",
+      "WERKS",
+      "LGORT",
+      "MENGE",
+      "DMBTR",
+      "SHKZG",
+      "BUDAT"
      ]
     ]
    ]
@@ -67980,6 +68448,27 @@
         "AWREF"
        ],
        "Journal entry of the goods movement; the material document itself is stored in MATDOC."
+      ],
+      [
+       "MATDOC",
+       [
+        "MBLNR",
+        "MJAHR",
+        "ZEILE",
+        "BWART",
+        "MATNR",
+        "WERKS",
+        "LGORT",
+        "MENGE",
+        "DMBTR",
+        "SHKZG",
+        "BUDAT",
+        "EBELN",
+        "EBELP",
+        "KOSTL",
+        "AUFNR"
+       ],
+       "The material document of the movement (header and items in one table)."
       ]
      ]
     },
@@ -68359,7 +68848,8 @@
     "Q_EKKO",
     "Q_EKBE",
     "Q_RSEG",
-    "Q_RBKP"
+    "Q_RBKP",
+    "S_MATDOC"
    ],
    "v": [
     "S/4HANA (all)",
@@ -70494,6 +70984,27 @@
         "AWREF"
        ],
        "Journal entry of the goods movement; the material document itself is stored in MATDOC."
+      ],
+      [
+       "MATDOC",
+       [
+        "MBLNR",
+        "MJAHR",
+        "ZEILE",
+        "BWART",
+        "MATNR",
+        "WERKS",
+        "LGORT",
+        "MENGE",
+        "DMBTR",
+        "SHKZG",
+        "BUDAT",
+        "EBELN",
+        "EBELP",
+        "KOSTL",
+        "AUFNR"
+       ],
+       "The material document of the movement (header and items in one table)."
       ]
      ]
     },
@@ -70853,7 +71364,8 @@
     "Q_BKPF",
     "Q_EKBE",
     "Q_RSEG",
-    "Q_RBKP"
+    "Q_RBKP",
+    "S_MATDOC"
    ],
    "v": [
     "S/4HANA (all)",
@@ -72686,6 +73198,19 @@
         "PPRCTR"
        ],
        "CO lines in the universal journal: sender credited, receiver debited on a secondary cost element (a G/L account of type secondary costs)."
+      ],
+      [
+       "COBRB",
+       [
+        "OBJNR",
+        "LFDNR",
+        "KONTY",
+        "PROZS",
+        "KOSTL",
+        "AUFNR",
+        "HKONT"
+       ],
+       "Read: the settlement rule (receiver and percentage)."
       ]
      ]
     }
@@ -72837,7 +73362,8 @@
     "LUJ",
     "Q_ACDOCA",
     "Q_AUFK",
-    "Q_BKPF"
+    "Q_BKPF",
+    "S_COBRB"
    ],
    "v": [
     "S/4HANA (all)",
@@ -72984,6 +73510,19 @@
         "ANLN1"
        ],
        "Journal entry lines with their Controlling objects."
+      ],
+      [
+       "COBRB",
+       [
+        "OBJNR",
+        "LFDNR",
+        "KONTY",
+        "PROZS",
+        "KOSTL",
+        "AUFNR",
+        "HKONT"
+       ],
+       "Read: the settlement rule (receiver and percentage)."
       ]
      ]
     },
@@ -73068,6 +73607,19 @@
         "KTOSL"
        ],
        "Journal entry lines with their Controlling objects."
+      ],
+      [
+       "COBRB",
+       [
+        "OBJNR",
+        "LFDNR",
+        "KONTY",
+        "PROZS",
+        "KOSTL",
+        "AUFNR",
+        "HKONT"
+       ],
+       "Read: the settlement rule (receiver and percentage)."
       ]
      ]
     },
@@ -73237,7 +73789,8 @@
     "Q_ACDOCA",
     "Q_ANLA",
     "Q_AUFK",
-    "Q_BKPF"
+    "Q_BKPF",
+    "S_COBRB"
    ],
    "v": [
     "S/4HANA (all)",
@@ -74451,6 +75004,27 @@
         "AWREF"
        ],
        "Journal entry of the goods movement; the material document itself is stored in MATDOC."
+      ],
+      [
+       "MATDOC",
+       [
+        "MBLNR",
+        "MJAHR",
+        "ZEILE",
+        "BWART",
+        "MATNR",
+        "WERKS",
+        "LGORT",
+        "MENGE",
+        "DMBTR",
+        "SHKZG",
+        "BUDAT",
+        "EBELN",
+        "EBELP",
+        "KOSTL",
+        "AUFNR"
+       ],
+       "The material document of the movement (header and items in one table)."
       ]
      ]
     },
@@ -74494,6 +75068,27 @@
         "AWREF"
        ],
        "Journal entry of the goods movement; the material document itself is stored in MATDOC."
+      ],
+      [
+       "MATDOC",
+       [
+        "MBLNR",
+        "MJAHR",
+        "ZEILE",
+        "BWART",
+        "MATNR",
+        "WERKS",
+        "LGORT",
+        "MENGE",
+        "DMBTR",
+        "SHKZG",
+        "BUDAT",
+        "EBELN",
+        "EBELP",
+        "KOSTL",
+        "AUFNR"
+       ],
+       "The material document of the movement (header and items in one table)."
       ]
      ]
     }
@@ -74622,7 +75217,8 @@
     "X_MVT",
     "L_CANC",
     "Q_ACDOCA",
-    "Q_BKPF"
+    "Q_BKPF",
+    "S_MATDOC"
    ],
    "v": [
     "S/4HANA (all)",
@@ -74961,6 +75557,27 @@
         "DMBTR"
        ],
        "Goods receipt event on the PO item (for PO receipts)."
+      ],
+      [
+       "MATDOC",
+       [
+        "MBLNR",
+        "MJAHR",
+        "ZEILE",
+        "BWART",
+        "MATNR",
+        "WERKS",
+        "LGORT",
+        "MENGE",
+        "DMBTR",
+        "SHKZG",
+        "BUDAT",
+        "EBELN",
+        "EBELP",
+        "KOSTL",
+        "AUFNR"
+       ],
+       "The material document of the movement (header and items in one table)."
       ]
      ]
     },
@@ -75151,7 +75768,8 @@
     "Q_EKBE",
     "Q_EKKO",
     "Q_EKPO",
-    "Q_MARD"
+    "Q_MARD",
+    "S_MATDOC"
    ],
    "v": [
     "S/4HANA (all)",
@@ -75209,6 +75827,27 @@
         "AWREF"
        ],
        "Journal entry of the goods movement; the material document itself is stored in MATDOC."
+      ],
+      [
+       "MATDOC",
+       [
+        "MBLNR",
+        "MJAHR",
+        "ZEILE",
+        "BWART",
+        "MATNR",
+        "WERKS",
+        "LGORT",
+        "MENGE",
+        "DMBTR",
+        "SHKZG",
+        "BUDAT",
+        "EBELN",
+        "EBELP",
+        "KOSTL",
+        "AUFNR"
+       ],
+       "The material document of the movement (header and items in one table)."
       ]
      ]
     },
@@ -75310,7 +75949,8 @@
    "s": [
     "X_STO",
     "Q_ACDOCA",
-    "Q_BKPF"
+    "Q_BKPF",
+    "S_MATDOC"
    ],
    "v": [
     "S/4HANA (all)",
@@ -75381,6 +76021,27 @@
         "DMBTR"
        ],
        "Goods receipt event on the PO item (for PO receipts)."
+      ],
+      [
+       "MATDOC",
+       [
+        "MBLNR",
+        "MJAHR",
+        "ZEILE",
+        "BWART",
+        "MATNR",
+        "WERKS",
+        "LGORT",
+        "MENGE",
+        "DMBTR",
+        "SHKZG",
+        "BUDAT",
+        "EBELN",
+        "EBELP",
+        "KOSTL",
+        "AUFNR"
+       ],
+       "The material document of the movement (header and items in one table)."
       ]
      ]
     },
@@ -75437,6 +76098,27 @@
         "DMBTR"
        ],
        "Goods receipt event on the PO item (for PO receipts)."
+      ],
+      [
+       "MATDOC",
+       [
+        "MBLNR",
+        "MJAHR",
+        "ZEILE",
+        "BWART",
+        "MATNR",
+        "WERKS",
+        "LGORT",
+        "MENGE",
+        "DMBTR",
+        "SHKZG",
+        "BUDAT",
+        "EBELN",
+        "EBELP",
+        "KOSTL",
+        "AUFNR"
+       ],
+       "The material document of the movement (header and items in one table)."
       ]
      ]
     },
@@ -75670,7 +76352,8 @@
     "Q_BKPF",
     "Q_EKBE",
     "Q_RBKP",
-    "Q_RSEG"
+    "Q_RSEG",
+    "S_MATDOC"
    ],
    "v": [
     "S/4HANA (all)",
@@ -75742,6 +76425,20 @@
         "WADAT"
        ],
        "Schedule lines after the availability check."
+      ],
+      [
+       "PRCD_ELEMENTS",
+       [
+        "KNUMV",
+        "KPOSN",
+        "STUNR",
+        "ZAEHK",
+        "KSCHL",
+        "KBETR",
+        "KAWRT",
+        "KWERT"
+       ],
+       "Pricing result of the order: one row per condition, linked by VBAK-KNUMV."
       ]
      ]
     },
@@ -75919,6 +76616,19 @@
         "AWREF"
        ],
        "Receivable, revenue and tax lines."
+      ],
+      [
+       "PRCD_ELEMENTS",
+       [
+        "KNUMV",
+        "KPOSN",
+        "STUNR",
+        "KSCHL",
+        "KBETR",
+        "KAWRT",
+        "KWERT"
+       ],
+       "Pricing result of the billing document, linked by VBRK-KNUMV."
       ]
      ]
     },
@@ -76161,7 +76871,8 @@
     "Q_VBEP",
     "Q_VBFA",
     "Q_VBRK",
-    "Q_VBRP"
+    "Q_VBRP",
+    "S_PRCD"
    ],
    "v": [
     "S/4HANA (all)",
@@ -76231,6 +76942,20 @@
         "WADAT"
        ],
        "Schedule lines after the availability check."
+      ],
+      [
+       "PRCD_ELEMENTS",
+       [
+        "KNUMV",
+        "KPOSN",
+        "STUNR",
+        "ZAEHK",
+        "KSCHL",
+        "KBETR",
+        "KAWRT",
+        "KWERT"
+       ],
+       "Pricing result of the order: one row per condition, linked by VBAK-KNUMV."
       ]
      ]
     },
@@ -76371,6 +77096,19 @@
         "AWREF"
        ],
        "Receivable, revenue and tax lines."
+      ],
+      [
+       "PRCD_ELEMENTS",
+       [
+        "KNUMV",
+        "KPOSN",
+        "STUNR",
+        "KSCHL",
+        "KBETR",
+        "KAWRT",
+        "KWERT"
+       ],
+       "Pricing result of the billing document, linked by VBRK-KNUMV."
       ]
      ]
     }
@@ -76537,7 +77275,8 @@
     "Q_VBEP",
     "Q_VBFA",
     "Q_VBRK",
-    "Q_VBRP"
+    "Q_VBRP",
+    "S_PRCD"
    ],
    "v": [
     "S/4HANA (all)",
@@ -76958,6 +77697,19 @@
         "AWREF"
        ],
        "Receivable, revenue and tax lines."
+      ],
+      [
+       "PRCD_ELEMENTS",
+       [
+        "KNUMV",
+        "KPOSN",
+        "STUNR",
+        "KSCHL",
+        "KBETR",
+        "KAWRT",
+        "KWERT"
+       ],
+       "Pricing result of the billing document, linked by VBRK-KNUMV."
       ]
      ]
     }
@@ -77095,7 +77847,8 @@
     "Q_BKPF",
     "Q_VBFA",
     "Q_VBRK",
-    "Q_VBRP"
+    "Q_VBRP",
+    "S_PRCD"
    ],
    "v": [
     "S/4HANA (all)",
@@ -77430,6 +78183,27 @@
         "CHARG"
        ],
        "Inspection lot created for the receipt."
+      ],
+      [
+       "MATDOC",
+       [
+        "MBLNR",
+        "MJAHR",
+        "ZEILE",
+        "BWART",
+        "MATNR",
+        "WERKS",
+        "LGORT",
+        "MENGE",
+        "DMBTR",
+        "SHKZG",
+        "BUDAT",
+        "EBELN",
+        "EBELP",
+        "KOSTL",
+        "AUFNR"
+       ],
+       "The material document of the movement (header and items in one table)."
       ]
      ]
     },
@@ -77601,7 +78375,8 @@
     "Q_ACDOCA",
     "Q_BKPF",
     "S_QALS",
-    "S_QAVE"
+    "S_QAVE",
+    "S_MATDOC"
    ],
    "v": [
     "S/4HANA (all)",
@@ -79601,6 +80376,27 @@
         "DMBTR"
        ],
        "Goods receipt event on the PO item (for PO receipts)."
+      ],
+      [
+       "MATDOC",
+       [
+        "MBLNR",
+        "MJAHR",
+        "ZEILE",
+        "BWART",
+        "MATNR",
+        "WERKS",
+        "LGORT",
+        "MENGE",
+        "DMBTR",
+        "SHKZG",
+        "BUDAT",
+        "EBELN",
+        "EBELP",
+        "KOSTL",
+        "AUFNR"
+       ],
+       "The material document of the movement (header and items in one table)."
       ]
      ]
     },
@@ -79657,6 +80453,27 @@
         "DMBTR"
        ],
        "Goods receipt event on the PO item (for PO receipts)."
+      ],
+      [
+       "MATDOC",
+       [
+        "MBLNR",
+        "MJAHR",
+        "ZEILE",
+        "BWART",
+        "MATNR",
+        "WERKS",
+        "LGORT",
+        "MENGE",
+        "DMBTR",
+        "SHKZG",
+        "BUDAT",
+        "EBELN",
+        "EBELP",
+        "KOSTL",
+        "AUFNR"
+       ],
+       "The material document of the movement (header and items in one table)."
       ]
      ]
     },
@@ -79815,7 +80632,8 @@
     "K_3094159",
     "Q_ACDOCA",
     "Q_BKPF",
-    "Q_EKBE"
+    "Q_EKBE",
+    "S_MATDOC"
    ],
    "v": [
     "S/4HANA (all)",
@@ -81286,6 +82104,20 @@
         "WADAT"
        ],
        "Schedule lines after the availability check."
+      ],
+      [
+       "PRCD_ELEMENTS",
+       [
+        "KNUMV",
+        "KPOSN",
+        "STUNR",
+        "ZAEHK",
+        "KSCHL",
+        "KBETR",
+        "KAWRT",
+        "KWERT"
+       ],
+       "Pricing result of the order: one row per condition, linked by VBAK-KNUMV."
       ]
      ]
     },
@@ -81419,6 +82251,19 @@
         "AWREF"
        ],
        "Receivable, revenue and tax lines."
+      ],
+      [
+       "PRCD_ELEMENTS",
+       [
+        "KNUMV",
+        "KPOSN",
+        "STUNR",
+        "KSCHL",
+        "KBETR",
+        "KAWRT",
+        "KWERT"
+       ],
+       "Pricing result of the billing document, linked by VBRK-KNUMV."
       ]
      ]
     }
@@ -81592,7 +82437,8 @@
     "Q_VBEP",
     "Q_VBFA",
     "Q_VBRK",
-    "Q_VBRP"
+    "Q_VBRP",
+    "S_PRCD"
    ],
    "v": [
     "Cloud (SaaS)",
@@ -82704,6 +83550,27 @@
         "AWREF"
        ],
        "Journal entry lines."
+      ],
+      [
+       "MATDOC",
+       [
+        "MBLNR",
+        "MJAHR",
+        "ZEILE",
+        "BWART",
+        "MATNR",
+        "WERKS",
+        "LGORT",
+        "MENGE",
+        "DMBTR",
+        "SHKZG",
+        "BUDAT",
+        "EBELN",
+        "EBELP",
+        "KOSTL",
+        "AUFNR"
+       ],
+       "The material document of the movement (header and items in one table)."
       ]
      ]
     }
@@ -82814,7 +83681,8 @@
     "Q_BKPF",
     "Q_MARA",
     "Q_MARC",
-    "Q_MBEW"
+    "Q_MBEW",
+    "S_MATDOC"
    ],
    "v": [
     "S/4HANA (all)",
@@ -84443,6 +85311,27 @@
         "AWREF"
        ],
        "Journal entry lines."
+      ],
+      [
+       "MATDOC",
+       [
+        "MBLNR",
+        "MJAHR",
+        "ZEILE",
+        "BWART",
+        "MATNR",
+        "WERKS",
+        "LGORT",
+        "MENGE",
+        "DMBTR",
+        "SHKZG",
+        "BUDAT",
+        "EBELN",
+        "EBELP",
+        "KOSTL",
+        "AUFNR"
+       ],
+       "The material document of the movement (header and items in one table)."
       ]
      ]
     },
@@ -84707,7 +85596,8 @@
     "L_P2PPOST",
     "Q_ACDOCA",
     "Q_BKPF",
-    "Q_REGUH"
+    "Q_REGUH",
+    "S_MATDOC"
    ],
    "v": [
     "Cloud (SaaS)",
@@ -85883,6 +86773,27 @@
         "AWREF"
        ],
        "Journal entry of the goods movement; the material document itself is stored in MATDOC."
+      ],
+      [
+       "MATDOC",
+       [
+        "MBLNR",
+        "MJAHR",
+        "ZEILE",
+        "BWART",
+        "MATNR",
+        "WERKS",
+        "LGORT",
+        "MENGE",
+        "DMBTR",
+        "SHKZG",
+        "BUDAT",
+        "EBELN",
+        "EBELP",
+        "KOSTL",
+        "AUFNR"
+       ],
+       "The material document of the movement (header and items in one table)."
       ]
      ]
     },
@@ -86019,7 +86930,8 @@
     "Q_ACDOCA",
     "Q_BKPF",
     "Q_RSEG",
-    "Q_RBKP"
+    "Q_RBKP",
+    "S_MATDOC"
    ],
    "v": [
     "S/4HANA (all)"
@@ -86849,6 +87761,27 @@
         "KTOSL"
        ],
        "Journal entry lines with their Controlling objects."
+      ],
+      [
+       "MATDOC",
+       [
+        "MBLNR",
+        "MJAHR",
+        "ZEILE",
+        "BWART",
+        "MATNR",
+        "WERKS",
+        "LGORT",
+        "MENGE",
+        "DMBTR",
+        "SHKZG",
+        "BUDAT",
+        "EBELN",
+        "EBELP",
+        "KOSTL",
+        "AUFNR"
+       ],
+       "The material document of the movement (header and items in one table)."
       ]
      ]
     },
@@ -86956,7 +87889,8 @@
     "LCCPEC",
     "Q_ACDOCA",
     "Q_AUFK",
-    "Q_BKPF"
+    "Q_BKPF",
+    "S_MATDOC"
    ],
    "v": [
     "S/4HANA (all)"
@@ -87309,6 +88243,27 @@
         "DMBTR"
        ],
        "Goods receipt event on the PO item (for PO receipts)."
+      ],
+      [
+       "MATDOC",
+       [
+        "MBLNR",
+        "MJAHR",
+        "ZEILE",
+        "BWART",
+        "MATNR",
+        "WERKS",
+        "LGORT",
+        "MENGE",
+        "DMBTR",
+        "SHKZG",
+        "BUDAT",
+        "EBELN",
+        "EBELP",
+        "KOSTL",
+        "AUFNR"
+       ],
+       "The material document of the movement (header and items in one table)."
       ]
      ]
     },
@@ -87469,7 +88424,8 @@
     "Q_EKKO",
     "Q_EKPO",
     "Q_RBKP",
-    "Q_RSEG"
+    "Q_RSEG",
+    "S_MATDOC"
    ],
    "v": [
     "S/4HANA (all)"
@@ -87598,6 +88554,23 @@
         "AWREF"
        ],
        "Stock against the inventory difference account."
+      ],
+      [
+       "MATDOC",
+       [
+        "MBLNR",
+        "MJAHR",
+        "ZEILE",
+        "BWART",
+        "MATNR",
+        "WERKS",
+        "LGORT",
+        "MENGE",
+        "DMBTR",
+        "SHKZG",
+        "BUDAT"
+       ],
+       "The material document posting the inventory difference."
       ]
      ]
     }
@@ -87646,7 +88619,8 @@
     "L_PIDIFF",
     "L_PITOL",
     "Q_ACDOCA",
-    "Q_BKPF"
+    "Q_BKPF",
+    "S_MATDOC"
    ],
    "v": [
     "S/4HANA (all)"
@@ -88058,6 +89032,20 @@
         "WADAT"
        ],
        "Schedule lines after the availability check."
+      ],
+      [
+       "PRCD_ELEMENTS",
+       [
+        "KNUMV",
+        "KPOSN",
+        "STUNR",
+        "ZAEHK",
+        "KSCHL",
+        "KBETR",
+        "KAWRT",
+        "KWERT"
+       ],
+       "Pricing result of the order: one row per condition, linked by VBAK-KNUMV."
       ]
      ]
     },
@@ -88175,6 +89163,24 @@
         "AWREF"
        ],
        "Stock credited, cost of goods sold debited."
+      ],
+      [
+       "MATDOC",
+       [
+        "MBLNR",
+        "MJAHR",
+        "ZEILE",
+        "BWART",
+        "MATNR",
+        "WERKS",
+        "LGORT",
+        "MENGE",
+        "DMBTR",
+        "SHKZG",
+        "BUDAT",
+        "KUNNR"
+       ],
+       "The goods issue material document."
       ]
      ]
     },
@@ -88259,6 +89265,19 @@
         "AWREF"
        ],
        "Receivable, revenue and tax lines."
+      ],
+      [
+       "PRCD_ELEMENTS",
+       [
+        "KNUMV",
+        "KPOSN",
+        "STUNR",
+        "KSCHL",
+        "KBETR",
+        "KAWRT",
+        "KWERT"
+       ],
+       "Pricing result of the billing document, linked by VBRK-KNUMV."
       ]
      ]
     }
@@ -88336,7 +89355,9 @@
     "Q_VBEP",
     "Q_VBFA",
     "Q_VBRK",
-    "Q_VBRP"
+    "Q_VBRP",
+    "S_PRCD",
+    "S_MATDOC"
    ],
    "v": [
     "S/4HANA (all)"
@@ -88475,6 +89496,24 @@
         "AWREF"
        ],
        "Stock credited, cost of goods sold debited."
+      ],
+      [
+       "MATDOC",
+       [
+        "MBLNR",
+        "MJAHR",
+        "ZEILE",
+        "BWART",
+        "MATNR",
+        "WERKS",
+        "LGORT",
+        "MENGE",
+        "DMBTR",
+        "SHKZG",
+        "BUDAT",
+        "KUNNR"
+       ],
+       "The goods issue material document."
       ]
      ]
     },
@@ -88597,6 +89636,24 @@
         "AWREF"
        ],
        "Stock credited, cost of goods sold debited."
+      ],
+      [
+       "MATDOC",
+       [
+        "MBLNR",
+        "MJAHR",
+        "ZEILE",
+        "BWART",
+        "MATNR",
+        "WERKS",
+        "LGORT",
+        "MENGE",
+        "DMBTR",
+        "SHKZG",
+        "BUDAT",
+        "KUNNR"
+       ],
+       "The goods issue material document."
       ]
      ]
     }
@@ -88661,7 +89718,8 @@
     "Q_ACDOCA",
     "Q_BKPF",
     "Q_LIKP",
-    "Q_LIPS"
+    "Q_LIPS",
+    "S_MATDOC"
    ],
    "v": [
     "S/4HANA (all)"
@@ -88769,6 +89827,20 @@
         "WADAT"
        ],
        "Schedule lines after the availability check."
+      ],
+      [
+       "PRCD_ELEMENTS",
+       [
+        "KNUMV",
+        "KPOSN",
+        "STUNR",
+        "ZAEHK",
+        "KSCHL",
+        "KBETR",
+        "KAWRT",
+        "KWERT"
+       ],
+       "Pricing result of the order: one row per condition, linked by VBAK-KNUMV."
       ]
      ]
     },
@@ -88839,6 +89911,24 @@
         "AWREF"
        ],
        "Stock credited, cost of goods sold debited."
+      ],
+      [
+       "MATDOC",
+       [
+        "MBLNR",
+        "MJAHR",
+        "ZEILE",
+        "BWART",
+        "MATNR",
+        "WERKS",
+        "LGORT",
+        "MENGE",
+        "DMBTR",
+        "SHKZG",
+        "BUDAT",
+        "KUNNR"
+       ],
+       "The goods issue material document."
       ]
      ]
     },
@@ -88893,6 +89983,17 @@
         "ABGRU"
        ],
        "Changed items (for example rejection)."
+      ],
+      [
+       "PRCD_ELEMENTS",
+       [
+        "KNUMV",
+        "KPOSN",
+        "KSCHL",
+        "KBETR",
+        "KWERT"
+       ],
+       "Pricing result changes when conditions are changed or re-determined."
       ]
      ]
     },
@@ -88977,6 +90078,19 @@
         "AWREF"
        ],
        "Receivable, revenue and tax lines."
+      ],
+      [
+       "PRCD_ELEMENTS",
+       [
+        "KNUMV",
+        "KPOSN",
+        "STUNR",
+        "KSCHL",
+        "KBETR",
+        "KAWRT",
+        "KWERT"
+       ],
+       "Pricing result of the billing document, linked by VBRK-KNUMV."
       ]
      ]
     }
@@ -89053,7 +90167,9 @@
     "Q_VBEP",
     "Q_VBFA",
     "Q_VBRK",
-    "Q_VBRP"
+    "Q_VBRP",
+    "S_PRCD",
+    "S_MATDOC"
    ],
    "v": [
     "S/4HANA (all)"
@@ -89271,6 +90387,27 @@
         "KZEAR"
        ],
        "Withdrawn quantity updated."
+      ],
+      [
+       "MATDOC",
+       [
+        "MBLNR",
+        "MJAHR",
+        "ZEILE",
+        "BWART",
+        "MATNR",
+        "WERKS",
+        "LGORT",
+        "MENGE",
+        "DMBTR",
+        "SHKZG",
+        "BUDAT",
+        "EBELN",
+        "EBELP",
+        "KOSTL",
+        "AUFNR"
+       ],
+       "The material document of the movement (header and items in one table)."
       ]
      ]
     },
@@ -89363,6 +90500,27 @@
         "GASMG"
        ],
        "Delivered quantity updated."
+      ],
+      [
+       "MATDOC",
+       [
+        "MBLNR",
+        "MJAHR",
+        "ZEILE",
+        "BWART",
+        "MATNR",
+        "WERKS",
+        "LGORT",
+        "MENGE",
+        "DMBTR",
+        "SHKZG",
+        "BUDAT",
+        "EBELN",
+        "EBELP",
+        "KOSTL",
+        "AUFNR"
+       ],
+       "The material document of the movement (header and items in one table)."
       ]
      ]
     }
@@ -89448,7 +90606,8 @@
     "Q_AUFK",
     "Q_BKPF",
     "S_PLAF",
-    "Q_RESB"
+    "Q_RESB",
+    "S_MATDOC"
    ],
    "v": [
     "S/4HANA (all)"
@@ -89588,6 +90747,27 @@
         "MATNR"
        ],
        "Inspection lot created for the receipt."
+      ],
+      [
+       "MATDOC",
+       [
+        "MBLNR",
+        "MJAHR",
+        "ZEILE",
+        "BWART",
+        "MATNR",
+        "WERKS",
+        "LGORT",
+        "MENGE",
+        "DMBTR",
+        "SHKZG",
+        "BUDAT",
+        "EBELN",
+        "EBELP",
+        "KOSTL",
+        "AUFNR"
+       ],
+       "The material document of the movement (header and items in one table)."
       ]
      ]
     },
@@ -89680,6 +90860,27 @@
         "AWREF"
        ],
        "Journal entry of the goods movement; the material document itself is stored in MATDOC."
+      ],
+      [
+       "MATDOC",
+       [
+        "MBLNR",
+        "MJAHR",
+        "ZEILE",
+        "BWART",
+        "MATNR",
+        "WERKS",
+        "LGORT",
+        "MENGE",
+        "DMBTR",
+        "SHKZG",
+        "BUDAT",
+        "EBELN",
+        "EBELP",
+        "KOSTL",
+        "AUFNR"
+       ],
+       "The material document of the movement (header and items in one table)."
       ]
      ]
     }
@@ -89746,7 +90947,8 @@
     "Q_ACDOCA",
     "Q_BKPF",
     "S_QALS",
-    "S_QAVE"
+    "S_QAVE",
+    "S_MATDOC"
    ],
    "v": [
     "S/4HANA (all)"
@@ -89914,6 +91116,19 @@
         "AUFNR"
        ],
        "Order credited, cost center debited on the settlement cost element."
+      ],
+      [
+       "COBRB",
+       [
+        "OBJNR",
+        "LFDNR",
+        "KONTY",
+        "PROZS",
+        "KOSTL",
+        "AUFNR",
+        "HKONT"
+       ],
+       "Read: the settlement rule (receiver and percentage)."
       ]
      ]
     }
@@ -89976,7 +91191,8 @@
     "Q_ACDOCA",
     "S_AFIH",
     "Q_AFRU",
-    "S_MPLA"
+    "S_MPLA",
+    "S_COBRB"
    ],
    "v": [
     "S/4HANA (all)"
@@ -94082,6 +95298,19 @@
         "RFBSK"
        ],
        "Saved with transfer status not posted."
+      ],
+      [
+       "PRCD_ELEMENTS",
+       [
+        "KNUMV",
+        "KPOSN",
+        "STUNR",
+        "KSCHL",
+        "KBETR",
+        "KAWRT",
+        "KWERT"
+       ],
+       "Pricing result of the billing document, linked by VBRK-KNUMV."
       ]
      ]
     },
@@ -94210,7 +95439,8 @@
     "H_FAL",
     "Q_ACDOCA",
     "Q_BKPF",
-    "Q_VBRK"
+    "Q_VBRK",
+    "S_PRCD"
    ],
    "v": [
     "S/4HANA (all)"
@@ -95912,6 +97142,27 @@
         "DMBTR"
        ],
        "Goods receipt event on the PO item (for PO receipts)."
+      ],
+      [
+       "MATDOC",
+       [
+        "MBLNR",
+        "MJAHR",
+        "ZEILE",
+        "BWART",
+        "MATNR",
+        "WERKS",
+        "LGORT",
+        "MENGE",
+        "DMBTR",
+        "SHKZG",
+        "BUDAT",
+        "EBELN",
+        "EBELP",
+        "KOSTL",
+        "AUFNR"
+       ],
+       "The material document of the movement (header and items in one table)."
       ]
      ]
     },
@@ -96021,7 +97272,8 @@
     "L_CONS",
     "Q_ACDOCA",
     "Q_BKPF",
-    "Q_EKBE"
+    "Q_EKBE",
+    "S_MATDOC"
    ],
    "v": [
     "S/4HANA (all)"
@@ -96272,6 +97524,27 @@
         "DMBTR"
        ],
        "Goods receipt event on the PO item (for PO receipts)."
+      ],
+      [
+       "MATDOC",
+       [
+        "MBLNR",
+        "MJAHR",
+        "ZEILE",
+        "BWART",
+        "MATNR",
+        "WERKS",
+        "LGORT",
+        "MENGE",
+        "DMBTR",
+        "SHKZG",
+        "BUDAT",
+        "EBELN",
+        "EBELP",
+        "KOSTL",
+        "AUFNR"
+       ],
+       "The material document of the movement (header and items in one table)."
       ]
      ]
     },
@@ -96359,7 +97632,8 @@
     "Q_BKPF",
     "Q_EKBE",
     "S_QALS",
-    "S_QAVE"
+    "S_QAVE",
+    "S_MATDOC"
    ],
    "v": [
     "S/4HANA (all)"
@@ -97800,6 +99074,23 @@
         "AWREF"
        ],
        "Stock against the inventory difference account."
+      ],
+      [
+       "MATDOC",
+       [
+        "MBLNR",
+        "MJAHR",
+        "ZEILE",
+        "BWART",
+        "MATNR",
+        "WERKS",
+        "LGORT",
+        "MENGE",
+        "DMBTR",
+        "SHKZG",
+        "BUDAT"
+       ],
+       "The material document posting the inventory difference."
       ]
      ]
     }
@@ -97848,7 +99139,8 @@
     "L_PIDIFF",
     "H_FAL",
     "Q_ACDOCA",
-    "Q_BKPF"
+    "Q_BKPF",
+    "S_MATDOC"
    ],
    "v": [
     "S/4HANA (all)"
@@ -98767,6 +100059,24 @@
         "AWREF"
        ],
        "Stock credited, cost of goods sold debited."
+      ],
+      [
+       "MATDOC",
+       [
+        "MBLNR",
+        "MJAHR",
+        "ZEILE",
+        "BWART",
+        "MATNR",
+        "WERKS",
+        "LGORT",
+        "MENGE",
+        "DMBTR",
+        "SHKZG",
+        "BUDAT",
+        "KUNNR"
+       ],
+       "The goods issue material document."
       ]
      ]
     },
@@ -98889,6 +100199,24 @@
         "AWREF"
        ],
        "Stock credited, cost of goods sold debited."
+      ],
+      [
+       "MATDOC",
+       [
+        "MBLNR",
+        "MJAHR",
+        "ZEILE",
+        "BWART",
+        "MATNR",
+        "WERKS",
+        "LGORT",
+        "MENGE",
+        "DMBTR",
+        "SHKZG",
+        "BUDAT",
+        "KUNNR"
+       ],
+       "The goods issue material document."
       ]
      ]
     }
@@ -98968,7 +100296,8 @@
     "Q_ACDOCA",
     "Q_BKPF",
     "Q_LIKP",
-    "Q_LIPS"
+    "Q_LIPS",
+    "S_MATDOC"
    ],
    "v": [
     "S/4HANA (all)"
@@ -99413,6 +100742,27 @@
         "DMBTR"
        ],
        "Goods receipt event on the PO item (for PO receipts)."
+      ],
+      [
+       "MATDOC",
+       [
+        "MBLNR",
+        "MJAHR",
+        "ZEILE",
+        "BWART",
+        "MATNR",
+        "WERKS",
+        "LGORT",
+        "MENGE",
+        "DMBTR",
+        "SHKZG",
+        "BUDAT",
+        "EBELN",
+        "EBELP",
+        "KOSTL",
+        "AUFNR"
+       ],
+       "The material document of the movement (header and items in one table)."
       ]
      ]
     },
@@ -99468,6 +100818,27 @@
         "DMBTR"
        ],
        "Goods receipt event on the PO item (for PO receipts)."
+      ],
+      [
+       "MATDOC",
+       [
+        "MBLNR",
+        "MJAHR",
+        "ZEILE",
+        "BWART",
+        "MATNR",
+        "WERKS",
+        "LGORT",
+        "MENGE",
+        "DMBTR",
+        "SHKZG",
+        "BUDAT",
+        "EBELN",
+        "EBELP",
+        "KOSTL",
+        "AUFNR"
+       ],
+       "The material document of the movement (header and items in one table)."
       ]
      ]
     },
@@ -99616,7 +100987,8 @@
     "Q_BKPF",
     "Q_EKBE",
     "Q_RBKP",
-    "Q_RSEG"
+    "Q_RSEG",
+    "S_MATDOC"
    ],
    "v": [
     "S/4HANA (all)"
@@ -100447,6 +101819,27 @@
         "DMBTR"
        ],
        "Goods receipt event on the PO item (for PO receipts)."
+      ],
+      [
+       "MATDOC",
+       [
+        "MBLNR",
+        "MJAHR",
+        "ZEILE",
+        "BWART",
+        "MATNR",
+        "WERKS",
+        "LGORT",
+        "MENGE",
+        "DMBTR",
+        "SHKZG",
+        "BUDAT",
+        "EBELN",
+        "EBELP",
+        "KOSTL",
+        "AUFNR"
+       ],
+       "The material document of the movement (header and items in one table)."
       ]
      ]
     }
@@ -100543,7 +101936,8 @@
     "Q_BKPF",
     "Q_EKBE",
     "Q_RBKP",
-    "Q_RSEG"
+    "Q_RSEG",
+    "S_MATDOC"
    ],
    "v": [
     "S/4HANA (all)"
@@ -103965,6 +105359,27 @@
         "DMBTR"
        ],
        "Goods receipt event on the PO item (for PO receipts)."
+      ],
+      [
+       "MATDOC",
+       [
+        "MBLNR",
+        "MJAHR",
+        "ZEILE",
+        "BWART",
+        "MATNR",
+        "WERKS",
+        "LGORT",
+        "MENGE",
+        "DMBTR",
+        "SHKZG",
+        "BUDAT",
+        "EBELN",
+        "EBELP",
+        "KOSTL",
+        "AUFNR"
+       ],
+       "The material document of the movement (header and items in one table)."
       ]
      ]
     }
@@ -104015,7 +105430,8 @@
     "H_FAL",
     "Q_ACDOCA",
     "Q_BKPF",
-    "Q_EKBE"
+    "Q_EKBE",
+    "S_MATDOC"
    ],
    "v": [
     "S/4HANA (all)"
@@ -104135,6 +105551,27 @@
         "DMBTR"
        ],
        "Goods receipt event on the PO item (for PO receipts)."
+      ],
+      [
+       "MATDOC",
+       [
+        "MBLNR",
+        "MJAHR",
+        "ZEILE",
+        "BWART",
+        "MATNR",
+        "WERKS",
+        "LGORT",
+        "MENGE",
+        "DMBTR",
+        "SHKZG",
+        "BUDAT",
+        "EBELN",
+        "EBELP",
+        "KOSTL",
+        "AUFNR"
+       ],
+       "The material document of the movement (header and items in one table)."
       ]
      ]
     }
@@ -104184,7 +105621,8 @@
     "H_FAL",
     "Q_ACDOCA",
     "Q_BKPF",
-    "Q_EKBE"
+    "Q_EKBE",
+    "S_MATDOC"
    ],
    "v": [
     "S/4HANA (all)"
@@ -104291,6 +105729,23 @@
         "AWREF"
        ],
        "Journal entry lines."
+      ],
+      [
+       "MATDOC",
+       [
+        "MBLNR",
+        "MJAHR",
+        "ZEILE",
+        "BWART",
+        "MATNR",
+        "WERKS",
+        "LGORT",
+        "MENGE",
+        "DMBTR",
+        "SHKZG",
+        "BUDAT"
+       ],
+       "The material documents posting the inventory differences."
       ]
      ]
     }
@@ -104349,7 +105804,8 @@
     "L_PIDIFF",
     "H_FAL",
     "Q_ACDOCA",
-    "Q_BKPF"
+    "Q_BKPF",
+    "S_MATDOC"
    ],
    "v": [
     "S/4HANA (all)"
@@ -105049,6 +106505,27 @@
         "DMBTR"
        ],
        "Goods receipt event on the PO item (for PO receipts)."
+      ],
+      [
+       "MATDOC",
+       [
+        "MBLNR",
+        "MJAHR",
+        "ZEILE",
+        "BWART",
+        "MATNR",
+        "WERKS",
+        "LGORT",
+        "MENGE",
+        "DMBTR",
+        "SHKZG",
+        "BUDAT",
+        "EBELN",
+        "EBELP",
+        "KOSTL",
+        "AUFNR"
+       ],
+       "The material document of the movement (header and items in one table)."
       ]
      ]
     },
@@ -105222,7 +106699,8 @@
     "Q_BKPF",
     "Q_EKBE",
     "Q_RBKP",
-    "Q_RSEG"
+    "Q_RSEG",
+    "S_MATDOC"
    ],
    "v": [
     "S/4HANA (all)"
@@ -105353,6 +106831,27 @@
         "DMBTR"
        ],
        "Goods receipt event on the PO item (for PO receipts)."
+      ],
+      [
+       "MATDOC",
+       [
+        "MBLNR",
+        "MJAHR",
+        "ZEILE",
+        "BWART",
+        "MATNR",
+        "WERKS",
+        "LGORT",
+        "MENGE",
+        "DMBTR",
+        "SHKZG",
+        "BUDAT",
+        "EBELN",
+        "EBELP",
+        "KOSTL",
+        "AUFNR"
+       ],
+       "The material document of the movement (header and items in one table)."
       ]
      ]
     }
@@ -105402,7 +106901,8 @@
     "L_P2PPOST",
     "Q_ACDOCA",
     "Q_BKPF",
-    "Q_EKBE"
+    "Q_EKBE",
+    "S_MATDOC"
    ],
    "v": [
     "S/4HANA (all)"
@@ -105513,6 +107013,27 @@
         "DMBTR"
        ],
        "Goods receipt event on the PO item (for PO receipts)."
+      ],
+      [
+       "MATDOC",
+       [
+        "MBLNR",
+        "MJAHR",
+        "ZEILE",
+        "BWART",
+        "MATNR",
+        "WERKS",
+        "LGORT",
+        "MENGE",
+        "DMBTR",
+        "SHKZG",
+        "BUDAT",
+        "EBELN",
+        "EBELP",
+        "KOSTL",
+        "AUFNR"
+       ],
+       "The material document of the movement (header and items in one table)."
       ]
      ]
     },
@@ -105662,7 +107183,8 @@
     "Q_BKPF",
     "Q_EKBE",
     "Q_RBKP",
-    "Q_RSEG"
+    "Q_RSEG",
+    "S_MATDOC"
    ],
    "v": [
     "S/4HANA (all)"
@@ -105797,6 +107319,24 @@
         "AWREF"
        ],
        "Stock credited, cost of goods sold debited."
+      ],
+      [
+       "MATDOC",
+       [
+        "MBLNR",
+        "MJAHR",
+        "ZEILE",
+        "BWART",
+        "MATNR",
+        "WERKS",
+        "LGORT",
+        "MENGE",
+        "DMBTR",
+        "SHKZG",
+        "BUDAT",
+        "KUNNR"
+       ],
+       "The goods issue material document."
       ]
      ]
     },
@@ -105881,6 +107421,16 @@
         "AWREF"
        ],
        "Receivable, revenue and tax lines."
+      ],
+      [
+       "PRCD_ELEMENTS",
+       [
+        "KNUMV",
+        "KPOSN",
+        "KSCHL",
+        "KWERT"
+       ],
+       "Pricing results of the billing documents created."
       ]
      ]
     }
@@ -105945,7 +107495,9 @@
     "Q_LIPS",
     "Q_VBFA",
     "Q_VBRK",
-    "Q_VBRP"
+    "Q_VBRP",
+    "S_MATDOC",
+    "S_PRCD"
    ],
    "v": [
     "S/4HANA (all)"
@@ -107358,6 +108910,27 @@
         "DMBTR"
        ],
        "Goods receipt event on the PO item (for PO receipts)."
+      ],
+      [
+       "MATDOC",
+       [
+        "MBLNR",
+        "MJAHR",
+        "ZEILE",
+        "BWART",
+        "MATNR",
+        "WERKS",
+        "LGORT",
+        "MENGE",
+        "DMBTR",
+        "SHKZG",
+        "BUDAT",
+        "EBELN",
+        "EBELP",
+        "KOSTL",
+        "AUFNR"
+       ],
+       "The material document of the movement (header and items in one table)."
       ]
      ]
     }
@@ -107407,7 +108980,8 @@
     "L_P2PPOST",
     "Q_ACDOCA",
     "Q_BKPF",
-    "Q_EKBE"
+    "Q_EKBE",
+    "S_MATDOC"
    ],
    "v": [
     "S/4HANA (all)"
@@ -107518,6 +109092,27 @@
         "DMBTR"
        ],
        "Goods receipt event on the PO item (for PO receipts)."
+      ],
+      [
+       "MATDOC",
+       [
+        "MBLNR",
+        "MJAHR",
+        "ZEILE",
+        "BWART",
+        "MATNR",
+        "WERKS",
+        "LGORT",
+        "MENGE",
+        "DMBTR",
+        "SHKZG",
+        "BUDAT",
+        "EBELN",
+        "EBELP",
+        "KOSTL",
+        "AUFNR"
+       ],
+       "The material document of the movement (header and items in one table)."
       ]
      ]
     }
@@ -107565,7 +109160,8 @@
     "L_P2PPOST",
     "Q_ACDOCA",
     "Q_BKPF",
-    "Q_EKBE"
+    "Q_EKBE",
+    "S_MATDOC"
    ],
    "v": [
     "S/4HANA (all)"
@@ -107957,6 +109553,27 @@
         "DMBTR"
        ],
        "Goods receipt event on the PO item (for PO receipts)."
+      ],
+      [
+       "MATDOC",
+       [
+        "MBLNR",
+        "MJAHR",
+        "ZEILE",
+        "BWART",
+        "MATNR",
+        "WERKS",
+        "LGORT",
+        "MENGE",
+        "DMBTR",
+        "SHKZG",
+        "BUDAT",
+        "EBELN",
+        "EBELP",
+        "KOSTL",
+        "AUFNR"
+       ],
+       "The material document of the movement (header and items in one table)."
       ]
      ]
     },
@@ -108102,7 +109719,8 @@
     "Q_BKPF",
     "Q_EKBE",
     "Q_RBKP",
-    "Q_RSEG"
+    "Q_RSEG",
+    "S_MATDOC"
    ],
    "v": [
     "S/4HANA (all)"
@@ -108457,6 +110075,23 @@
         "AWREF"
        ],
        "Stock against the inventory difference account."
+      ],
+      [
+       "MATDOC",
+       [
+        "MBLNR",
+        "MJAHR",
+        "ZEILE",
+        "BWART",
+        "MATNR",
+        "WERKS",
+        "LGORT",
+        "MENGE",
+        "DMBTR",
+        "SHKZG",
+        "BUDAT"
+       ],
+       "The material document posting the inventory difference."
       ]
      ]
     }
@@ -108504,7 +110139,8 @@
     "L_PIDIFF",
     "H_FAL",
     "Q_ACDOCA",
-    "Q_BKPF"
+    "Q_BKPF",
+    "S_MATDOC"
    ],
    "v": [
     "S/4HANA (all)"
@@ -108630,6 +110266,24 @@
         "AWREF"
        ],
        "Stock credited, cost of goods sold debited."
+      ],
+      [
+       "MATDOC",
+       [
+        "MBLNR",
+        "MJAHR",
+        "ZEILE",
+        "BWART",
+        "MATNR",
+        "WERKS",
+        "LGORT",
+        "MENGE",
+        "DMBTR",
+        "SHKZG",
+        "BUDAT",
+        "KUNNR"
+       ],
+       "The goods issue material document."
       ]
      ]
     },
@@ -108714,6 +110368,19 @@
         "AWREF"
        ],
        "Receivable, revenue and tax lines."
+      ],
+      [
+       "PRCD_ELEMENTS",
+       [
+        "KNUMV",
+        "KPOSN",
+        "STUNR",
+        "KSCHL",
+        "KBETR",
+        "KAWRT",
+        "KWERT"
+       ],
+       "Pricing result of the billing document, linked by VBRK-KNUMV."
       ]
      ]
     }
@@ -108780,7 +110447,9 @@
     "Q_LIPS",
     "Q_VBFA",
     "Q_VBRK",
-    "Q_VBRP"
+    "Q_VBRP",
+    "S_MATDOC",
+    "S_PRCD"
    ],
    "v": [
     "S/4HANA (all)"
@@ -193498,6 +195167,530 @@
    ],
    "s": [
     "S_PA0008"
+   ]
+  },
+  "MATDOC": {
+   "t": "Material documents in S/4HANA: header and item data of every goods movement in one table (MKPF and MSEG no longer hold the data). Its primary key is technical (KEY1 to KEY6); document number, year and item are ordinary fields.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "RECORD_TYPE",
+     "Record type"
+    ],
+    [
+     "MBLNR",
+     "Material document number"
+    ],
+    [
+     "MJAHR",
+     "Material document year"
+    ],
+    [
+     "ZEILE",
+     "Item in the material document"
+    ],
+    [
+     "LINE_ID",
+     "Unique ID of the document line"
+    ],
+    [
+     "BWART",
+     "Movement type"
+    ],
+    [
+     "MATNR",
+     "Material"
+    ],
+    [
+     "WERKS",
+     "Plant"
+    ],
+    [
+     "LGORT",
+     "Storage location"
+    ],
+    [
+     "CHARG",
+     "Batch"
+    ],
+    [
+     "SOBKZ",
+     "Special stock indicator"
+    ],
+    [
+     "MENGE",
+     "Quantity"
+    ],
+    [
+     "MEINS",
+     "Base unit of measure"
+    ],
+    [
+     "DMBTR",
+     "Amount in local currency"
+    ],
+    [
+     "SHKZG",
+     "Debit/credit indicator"
+    ],
+    [
+     "BUDAT",
+     "Posting date"
+    ],
+    [
+     "CPUDT",
+     "Entry date"
+    ],
+    [
+     "USNAM",
+     "User name"
+    ],
+    [
+     "BLART",
+     "Document type"
+    ],
+    [
+     "XBLNR",
+     "Reference document number"
+    ],
+    [
+     "VGART",
+     "Transaction/event type"
+    ],
+    [
+     "EBELN",
+     "Purchase order"
+    ],
+    [
+     "EBELP",
+     "Purchase order item"
+    ],
+    [
+     "KOSTL",
+     "Cost center"
+    ],
+    [
+     "AUFNR",
+     "Order"
+    ],
+    [
+     "LIFNR",
+     "Supplier"
+    ],
+    [
+     "KUNNR",
+     "Customer"
+    ],
+    [
+     "SMBLN",
+     "Original material document (for a reversal)"
+    ],
+    [
+     "SMBLP",
+     "Item of the original material document"
+    ],
+    [
+     "CANCELLED",
+     "Item has been cancelled"
+    ],
+    [
+     "FRBNR",
+     "Bill of lading at goods receipt"
+    ],
+    [
+     "XABLN",
+     "Goods receipt/issue slip number"
+    ]
+   ],
+   "s": [
+    "S_MATDOC",
+    "K_MATDOC",
+    "Q_MSEG"
+   ]
+  },
+  "PRCD_ELEMENTS": {
+   "t": "Pricing results in S/4HANA (replaces KONV): one row per condition of a document, found through the document condition number held on the sales order or billing header.",
+   "f": [
+    [
+     "CLIENT",
+     "Client"
+    ],
+    [
+     "KNUMV",
+     "Document condition number (also on VBAK and VBRK)"
+    ],
+    [
+     "KPOSN",
+     "Condition item number"
+    ],
+    [
+     "STUNR",
+     "Step number in the pricing procedure"
+    ],
+    [
+     "ZAEHK",
+     "Condition counter"
+    ],
+    [
+     "KSCHL",
+     "Condition type"
+    ],
+    [
+     "KAWRT",
+     "Condition base value"
+    ],
+    [
+     "KBETR",
+     "Rate (amount or percentage)"
+    ],
+    [
+     "WAERS",
+     "Currency"
+    ],
+    [
+     "KWERT",
+     "Condition value"
+    ],
+    [
+     "KSTAT",
+     "Statistical condition"
+    ],
+    [
+     "KINAK",
+     "Condition inactive"
+    ]
+   ],
+   "s": [
+    "S_PRCD",
+    "K_PRCD",
+    "L_SDDM"
+   ]
+  },
+  "COBRB": {
+   "t": "Settlement rules: one row per distribution rule of a sender object (order, WBS element), with the receiver, percentage or amount and validity.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "OBJNR",
+     "Object number of the sender"
+    ],
+    [
+     "BUREG",
+     "Distribution rule group"
+    ],
+    [
+     "LFDNR",
+     "Sequence number of the rule"
+    ],
+    [
+     "PERBZ",
+     "Settlement type"
+    ],
+    [
+     "GABJA",
+     "Valid-from year"
+    ],
+    [
+     "GABPE",
+     "Valid-from period"
+    ],
+    [
+     "GBISJ",
+     "Valid-to year"
+    ],
+    [
+     "GBISP",
+     "Valid-to period"
+    ],
+    [
+     "PROZS",
+     "Settlement percentage"
+    ],
+    [
+     "BETRR",
+     "Amount for an amount rule"
+    ],
+    [
+     "KONTY",
+     "Account assignment category of the receiver"
+    ],
+    [
+     "BUKRS",
+     "Company code"
+    ],
+    [
+     "HKONT",
+     "G/L account (receiver)"
+    ],
+    [
+     "PRCTR",
+     "Profit center (receiver)"
+    ],
+    [
+     "KOSTL",
+     "Cost center (receiver)"
+    ],
+    [
+     "AUFNR",
+     "Order (receiver)"
+    ]
+   ],
+   "s": [
+    "S_COBRB"
+   ]
+  },
+  "BPGE": {
+   "t": "Budget and plan totals for an object (internal order, WBS element) over all years, per value type, version and budget type.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "LEDNR",
+     "Budget/planning ledger"
+    ],
+    [
+     "OBJNR",
+     "Object number"
+    ],
+    [
+     "WRTTP",
+     "Value type"
+    ],
+    [
+     "VERSN",
+     "Version"
+    ],
+    [
+     "VORGA",
+     "Budget type"
+    ],
+    [
+     "TWAER",
+     "Transaction currency"
+    ],
+    [
+     "WTGES",
+     "Overall value in transaction currency"
+    ],
+    [
+     "WLGES",
+     "Overall value in ledger currency"
+    ]
+   ],
+   "s": [
+    "S_BPGE"
+   ]
+  },
+  "BPEJ": {
+   "t": "Budget and plan line items per year for an object: each budget entry, supplement or return is a document line.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "BELNR",
+     "Budget document number"
+    ],
+    [
+     "BUZEI",
+     "Posting row"
+    ],
+    [
+     "LEDNR",
+     "Budget/planning ledger"
+    ],
+    [
+     "OBJNR",
+     "Object number"
+    ],
+    [
+     "GJAHR",
+     "Fiscal year"
+    ],
+    [
+     "WRTTP",
+     "Value type"
+    ],
+    [
+     "VERSN",
+     "Version"
+    ],
+    [
+     "VORGA",
+     "Budget type"
+    ],
+    [
+     "TWAER",
+     "Transaction currency"
+    ],
+    [
+     "WTJHR",
+     "Annual value in transaction currency"
+    ],
+    [
+     "WLJHR",
+     "Annual value in ledger currency"
+    ]
+   ],
+   "s": [
+    "S_BPEJ"
+   ]
+  },
+  "/SCWM/ORDIM_O": {
+   "t": "Open warehouse tasks in EWM: product, quantity, and source and destination bins of each task.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "LGNUM",
+     "Warehouse number"
+    ],
+    [
+     "TANUM",
+     "Warehouse task"
+    ],
+    [
+     "PROCTY",
+     "Warehouse process type"
+    ],
+    [
+     "TOSTAT",
+     "Warehouse task status"
+    ],
+    [
+     "MATID",
+     "Product"
+    ],
+    [
+     "BATCHID",
+     "Batch"
+    ],
+    [
+     "CAT",
+     "Stock type"
+    ],
+    [
+     "VSOLM",
+     "Target quantity in base unit"
+    ],
+    [
+     "MEINS",
+     "Base unit of measure"
+    ],
+    [
+     "VLTYP",
+     "Source storage type"
+    ],
+    [
+     "VLPLA",
+     "Source storage bin"
+    ],
+    [
+     "NLTYP",
+     "Destination storage type"
+    ],
+    [
+     "NLPLA",
+     "Destination storage bin"
+    ],
+    [
+     "WHO",
+     "Warehouse order"
+    ],
+    [
+     "RDOCCAT",
+     "Reference document category"
+    ],
+    [
+     "RDOCID",
+     "Reference document ID"
+    ],
+    [
+     "CREATED_BY",
+     "Created by"
+    ],
+    [
+     "CREATED_AT",
+     "Created at"
+    ]
+   ],
+   "s": [
+    "S_ORDIMO"
+   ]
+  },
+  "/SCWM/AQUA": {
+   "t": "Available quantities in EWM: stock per bin, handling unit, product, batch, stock type and owner.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "LGNUM",
+     "Warehouse number"
+    ],
+    [
+     "LGTYP",
+     "Storage type"
+    ],
+    [
+     "LGPLA",
+     "Storage bin"
+    ],
+    [
+     "HUIDENT",
+     "Handling unit"
+    ],
+    [
+     "MATID",
+     "Product"
+    ],
+    [
+     "BATCHID",
+     "Batch"
+    ],
+    [
+     "CAT",
+     "Stock type"
+    ],
+    [
+     "OWNER",
+     "Owner"
+    ],
+    [
+     "ENTITLED",
+     "Party entitled to dispose"
+    ],
+    [
+     "QUAN",
+     "Available quantity"
+    ],
+    [
+     "UNIT",
+     "Base unit of measure"
+    ],
+    [
+     "VFDAT",
+     "Shelf life expiration date"
+    ],
+    [
+     "WDATU",
+     "Goods receipt date and time"
+    ]
+   ],
+   "s": [
+    "S_AQUA"
    ]
   }
  }
