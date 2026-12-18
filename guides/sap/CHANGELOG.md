@@ -2,6 +2,11 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 10.13.0 (2026-12-18)
+
+- 6 second scenarios: F-92 asset sold at a loss, IW41 partial and final confirmation, F-44 invoice against two credit memos, F-03 clearing with a small difference, KO8G settlement to assets under construction, FV60 parked supplier invoice posted with FBV0.
+- Each step shows its entry or why there is none, plus tables; each scenario has a simulator.
+
 ## 10.12.0 (2026-12-18)
 
 - 9 second scenarios: F.19 invoiced not delivered, J1INCHLN one challan for two suppliers, KB11N cost center to order, CO11N partial and final confirmation, FAGLF101 customer credit balance, F.52 interest income, TBB1 fixed-term deposit, VL06O goods issue for two deliveries, KB31N headcount then assessment.

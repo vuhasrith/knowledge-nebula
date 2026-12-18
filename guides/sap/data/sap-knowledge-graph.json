@@ -1,8 +1,16 @@
 {
  "meta": {
-  "guideVersion": "10.12.0",
+  "guideVersion": "10.13.0",
   "lastUpdated": "2026-12-18",
   "changelog": [
+   {
+    "version": "10.13.0",
+    "date": "2026-12-18",
+    "changes": [
+     "6 second scenarios: F-92 asset sold at a loss, IW41 partial and final confirmation, F-44 invoice against two credit memos, F-03 clearing with a small difference, KO8G settlement to assets under construction, FV60 parked supplier invoice posted with FBV0.",
+     "Each step shows its entry or why there is none, plus tables; each scenario has a simulator."
+    ]
+   },
    {
     "version": "10.12.0",
     "date": "2026-12-18",
@@ -994,7 +1002,7 @@
    "SAP changes quickly. Always check against SAP Help and the SAP Notes for your release before configuring a real system. Tax rates and legal rules (for example India GST) change by notification, so check the official government source too.",
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
-  "contentVersion": "8.12.0",
+  "contentVersion": "8.13.0",
   "appVersion": "10.0.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
@@ -96004,6 +96012,1215 @@
        ],
        [
         "IT cost center",
+        "",
+        "a"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "f92loss",
+   "node": "aa",
+   "nodes": [
+    "ac-disposal"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "Asset sold below its book value: loss on sale",
+   "situation": "A vehicle cost 100,000 and has accumulated depreciation of 70,000 (book value 30,000). It is sold to a customer for 20,000 (no tax in this example).",
+   "steps": [
+    {
+     "t": "Sale with retirement",
+     "tc": "F-92",
+     "what": "Customer, revenue 20,000, asset and complete retirement.",
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KOART",
+        "ANLN1",
+        "ANLN2",
+        "KUNNR",
+        "LIFNR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Journal entry lines with the asset number."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Sale and retirement (net effect)",
+     "lines": [
+      [
+       "Customer",
+       20000,
+       0
+      ],
+      [
+       "Accumulated depreciation",
+       70000,
+       0
+      ],
+      [
+       "Loss on asset sale",
+       10000,
+       0
+      ],
+      [
+       "Vehicles (acquisition value)",
+       0,
+       100000
+      ]
+     ],
+     "note": "SAP routes the revenue and retirement through clearing accounts; the net effect is shown."
+    }
+   ],
+   "changes": [
+    [
+     "Asset",
+     "APC and accumulated depreciation removed."
+    ],
+    [
+     "GL",
+     "Loss = book value − revenue."
+    ],
+    [
+     "Subledger",
+     "Customer open item."
+    ]
+   ],
+   "errors": [
+    [
+     "Gain instead of loss",
+     "Depreciation up to the retirement date was not taken into account."
+    ]
+   ],
+   "interview": [
+    [
+     "How does SAP get the gain or loss when an asset is sold with F-92?",
+     "From APC, value adjustments and the revenue: book value above revenue gives a loss, below gives a gain."
+    ]
+   ],
+   "s": [
+    "NPA",
+    "L_AARET",
+    "Q_ACDOCA",
+    "Q_BKPF"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "Loss = (acquisition value − accumulated depreciation) − revenue; a negative value is a gain.",
+    "inputs": [
+     {
+      "k": "a",
+      "l": "Acquisition value",
+      "v": 100000
+     },
+     {
+      "k": "d",
+      "l": "Accumulated depreciation",
+      "v": 70000
+     },
+     {
+      "k": "r",
+      "l": "Sale revenue",
+      "v": 20000
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Sale",
+      "lines": [
+       [
+        "Customer",
+        "r",
+        ""
+       ],
+       [
+        "Accumulated depreciation",
+        "d",
+        ""
+       ],
+       [
+        "Loss on asset sale",
+        "a-d-r",
+        ""
+       ],
+       [
+        "Vehicles (acquisition value)",
+        "",
+        "a"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "iw41part",
+   "node": "pm",
+   "level": "Core",
+   "cur": "INR",
+   "title": "Maintenance time confirmed in two parts",
+   "situation": "A repair needs 8 hours at 750 per hour. A technician confirms 5 hours as a partial confirmation, then 3 hours as the final confirmation.",
+   "steps": [
+    {
+     "t": "Partial confirmation",
+     "tc": "IW41",
+     "what": "5 hours; operation partly confirmed.",
+     "je": 0,
+     "tb": [
+      [
+       "AFRU",
+       [
+        "RUECK",
+        "RMZHL",
+        "AUFNR",
+        "VORNR",
+        "ARBPL",
+        "BUDAT",
+        "ISM01",
+        "ISE01"
+       ],
+       "The confirmation."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "KOKRS",
+        "RACCT",
+        "KSL",
+        "RCNTR",
+        "AUFNR",
+        "MSL",
+        "RUNIT"
+       ],
+       "Activity costs: order debited, work center cost center credited."
+      ]
+     ]
+    },
+    {
+     "t": "Final confirmation",
+     "tc": "IW41",
+     "what": "3 hours with final confirmation.",
+     "je": 1,
+     "tb": [
+      [
+       "AFRU",
+       [
+        "RUECK",
+        "RMZHL",
+        "AUFNR",
+        "VORNR",
+        "ARBPL",
+        "BUDAT",
+        "ISM01",
+        "ISE01"
+       ],
+       "The confirmation."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "KOKRS",
+        "RACCT",
+        "KSL",
+        "RCNTR",
+        "AUFNR",
+        "MSL",
+        "RUNIT"
+       ],
+       "Activity costs: order debited, work center cost center credited."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Partial (CO only)",
+     "lines": [
+      [
+       "Maintenance order (activity)",
+       3750,
+       0
+      ],
+      [
+       "Maintenance cost center (credit)",
+       0,
+       3750
+      ]
+     ]
+    },
+    {
+     "when": "Final (CO only)",
+     "lines": [
+      [
+       "Maintenance order (activity)",
+       2250,
+       0
+      ],
+      [
+       "Maintenance cost center (credit)",
+       0,
+       2250
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "CO",
+     "Order debited and work center cost center credited each time."
+    ],
+    [
+     "Status",
+     "Operation PCNF, then CNF."
+    ]
+   ],
+   "errors": [
+    [
+     "Status stays PCNF",
+     "Final confirmation was not set."
+    ]
+   ],
+   "interview": [
+    [
+     "What operation status does IW41 set after a partial and after a final confirmation?",
+     "PCNF (partly confirmed) after a partial one and CNF (confirmed) after the final one; both post activity costs."
+    ]
+   ],
+   "s": [
+    "X_PMCNF",
+    "H_FAL",
+    "Q_ACDOCA",
+    "Q_AFRU"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "Each confirmation at hours × rate.",
+    "inputs": [
+     {
+      "k": "r",
+      "l": "Rate per hour",
+      "v": 750
+     },
+     {
+      "k": "p",
+      "l": "Partial hours",
+      "v": 5
+     },
+     {
+      "k": "f",
+      "l": "Final hours",
+      "v": 3
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Partial",
+      "lines": [
+       [
+        "Maintenance order",
+        "p*r",
+        ""
+       ],
+       [
+        "Maintenance cost center",
+        "",
+        "p*r"
+       ]
+      ]
+     },
+     {
+      "when": "Final",
+      "lines": [
+       [
+        "Maintenance order",
+        "f*r",
+        ""
+       ],
+       [
+        "Maintenance cost center",
+        "",
+        "f*r"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "f44three",
+   "node": "ap",
+   "level": "Core",
+   "cur": "INR",
+   "title": "Supplier invoice cleared against two credit memos",
+   "situation": "A supplier invoice of 9,000 is fully offset by two credit memos of 4,000 and 5,000 for returned services. The three items are cleared with F-44.",
+   "steps": [
+    {
+     "t": "Supplier invoice",
+     "tc": "FB60",
+     "what": "Expense 9,000.",
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "PRCTR",
+        "ZUONR"
+       ],
+       "One row per entry line, in every ledger the posting reaches."
+      ]
+     ]
+    },
+    {
+     "t": "Credit memos",
+     "tc": "FB65",
+     "what": "4,000 and 5,000.",
+     "je": 1,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "PRCTR",
+        "ZUONR"
+       ],
+       "One row per entry line, in every ledger the posting reaches."
+      ]
+     ]
+    },
+    {
+     "t": "Clear the items",
+     "tc": "F-44",
+     "what": "Invoice and both credit memos selected.",
+     "nje": "The three items net to zero, so the clearing document moves no balance.",
+     "tb": [
+      [
+       "ACDOCA",
+       [
+        "RBUKRS",
+        "BELNR",
+        "GJAHR",
+        "DOCLN",
+        "RACCT",
+        "KUNNR",
+        "LIFNR",
+        "AUGBL",
+        "AUGDT"
+       ],
+       "The cleared items get the clearing document and date."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Invoice",
+     "lines": [
+      [
+       "Expense",
+       9000,
+       0
+      ],
+      [
+       "Supplier",
+       0,
+       9000
+      ]
+     ]
+    },
+    {
+     "when": "Credit memos",
+     "lines": [
+      [
+       "Supplier",
+       9000,
+       0
+      ],
+      [
+       "Expense",
+       0,
+       9000
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "Subledger",
+     "All three items cleared."
+    ]
+   ],
+   "errors": [
+    [
+     "Cannot post",
+     "The selected items do not net to zero and the difference is above tolerance."
+    ]
+   ],
+   "interview": [
+    [
+     "Can F-44 clear more than two supplier items at once?",
+     "Yes: any selection that nets to zero or within tolerance, such as one invoice and two credit memos."
+    ]
+   ],
+   "s": [
+    "U_CLS",
+    "LOIC",
+    "Q_ACDOCA",
+    "Q_BKPF"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "The invoice equals the two credit memos.",
+    "inputs": [
+     {
+      "k": "a",
+      "l": "Credit memo 1",
+      "v": 4000
+     },
+     {
+      "k": "b",
+      "l": "Credit memo 2",
+      "v": 5000
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Invoice",
+      "lines": [
+       [
+        "Expense",
+        "a+b",
+        ""
+       ],
+       [
+        "Supplier",
+        "",
+        "a+b"
+       ]
+      ]
+     },
+     {
+      "when": "Credit memos",
+      "lines": [
+       [
+        "Supplier",
+        "a+b",
+        ""
+       ],
+       [
+        "Expense",
+        "",
+        "a+b"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "f03diff",
+   "node": "gl",
+   "level": "Core",
+   "cur": "INR",
+   "title": "Clearing account with a small difference within tolerance",
+   "situation": "Cash of 10,000 is sent to the bank through a bank clearing account; the bank credits 9,995. The two items are cleared with F-03 and the 5 difference posts automatically.",
+   "steps": [
+    {
+     "t": "Cash sent",
+     "tc": "FB50",
+     "what": "Bank clearing debited.",
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "RCNTR",
+        "PRCTR",
+        "SEGMENT",
+        "SGTXT"
+       ],
+       "One row per entry line, in every ledger the posting reaches."
+      ]
+     ]
+    },
+    {
+     "t": "Bank credit",
+     "tc": "FB50",
+     "what": "Bank debited 9,995.",
+     "je": 1,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "RCNTR",
+        "PRCTR",
+        "SEGMENT",
+        "SGTXT"
+       ],
+       "One row per entry line, in every ledger the posting reaches."
+      ]
+     ]
+    },
+    {
+     "t": "Clear with the difference",
+     "tc": "F-03",
+     "what": "Both items selected; the 5 is within tolerance.",
+     "je": 2,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "KUNNR",
+        "RCNTR",
+        "PRCTR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Journal entry lines."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RBUKRS",
+        "BELNR",
+        "GJAHR",
+        "DOCLN",
+        "RACCT",
+        "KUNNR",
+        "LIFNR",
+        "AUGBL",
+        "AUGDT"
+       ],
+       "The cleared items get the clearing document and date."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Cash sent",
+     "lines": [
+      [
+       "Bank clearing",
+       10000,
+       0
+      ],
+      [
+       "Cash",
+       0,
+       10000
+      ]
+     ]
+    },
+    {
+     "when": "Bank credit",
+     "lines": [
+      [
+       "Bank",
+       9995,
+       0
+      ],
+      [
+       "Bank clearing",
+       0,
+       9995
+      ]
+     ]
+    },
+    {
+     "when": "Clearing difference",
+     "lines": [
+      [
+       "Clearing difference account (from Customising)",
+       5,
+       0
+      ],
+      [
+       "Bank clearing",
+       0,
+       5
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "GL",
+     "Bank clearing back to zero; the difference on the account set in Customising."
+    ],
+    [
+     "Status",
+     "Items cleared with clearing date and document."
+    ]
+   ],
+   "errors": [
+    [
+     "Cannot clear",
+     "The difference is above tolerance."
+    ]
+   ],
+   "interview": [
+    [
+     "What happens to a small difference when clearing a G/L account with F-03?",
+     "Within tolerance it posts to the account set in Customising; above tolerance the items cannot be cleared."
+    ]
+   ],
+   "s": [
+    "L_GLCLR",
+    "LOIC",
+    "UREV",
+    "Q_ACDOCA",
+    "Q_BKPF"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "Difference = cash sent − bank credit.",
+    "inputs": [
+     {
+      "k": "a",
+      "l": "Cash sent",
+      "v": 10000
+     },
+     {
+      "k": "b",
+      "l": "Bank credit",
+      "v": 9995
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Cash sent",
+      "lines": [
+       [
+        "Bank clearing",
+        "a",
+        ""
+       ],
+       [
+        "Cash",
+        "",
+        "a"
+       ]
+      ]
+     },
+     {
+      "when": "Bank credit",
+      "lines": [
+       [
+        "Bank",
+        "b",
+        ""
+       ],
+       [
+        "Bank clearing",
+        "",
+        "b"
+       ]
+      ]
+     },
+     {
+      "when": "Difference",
+      "lines": [
+       [
+        "Clearing difference account",
+        "a-b",
+        ""
+       ],
+       [
+        "Bank clearing",
+        "",
+        "a-b"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "ko8gauc",
+   "node": "io",
+   "nodes": [
+    "aa",
+    "ac-capex"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "Month-end settlement of investment orders to assets under construction",
+   "situation": "Two investment orders collected 120,000 and 80,000 of construction costs. KO8G settles both to their assets under construction.",
+   "steps": [
+    {
+     "t": "Test run",
+     "tc": "KO8G",
+     "what": "Selection variant with both orders.",
+     "nje": "A test run posts nothing.",
+     "tb": [
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "KOKRS",
+        "RACCT",
+        "KSL",
+        "RKCUR",
+        "RCNTR",
+        "AUFNR",
+        "PRCTR",
+        "PPRCTR",
+        "ANLN1",
+        "HSL"
+       ],
+       "Same lines as single settlement, for each order selected."
+      ]
+     ]
+    },
+    {
+     "t": "Settle",
+     "tc": "KO8G",
+     "what": "Real run; asset receivers.",
+     "je": 0,
+     "tb": [
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "KOKRS",
+        "RACCT",
+        "KSL",
+        "RKCUR",
+        "RCNTR",
+        "AUFNR",
+        "PRCTR",
+        "PPRCTR",
+        "ANLN1",
+        "HSL"
+       ],
+       "Same lines as single settlement, for each order selected."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Settlement to AuCs (external, FI document)",
+     "lines": [
+      [
+       "Asset under construction 1",
+       120000,
+       0
+      ],
+      [
+       "Asset under construction 2",
+       80000,
+       0
+      ],
+      [
+       "Construction costs (settlement credit)",
+       0,
+       200000
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "CO",
+     "Orders credited."
+    ],
+    [
+     "GL",
+     "External receivers get a financial accounting document."
+    ],
+    [
+     "Asset",
+     "AuC values rise."
+    ]
+   ],
+   "errors": [
+    [
+     "Order skipped",
+     "No settlement rule to the AuC."
+    ]
+   ],
+   "interview": [
+    [
+     "When does order settlement create a financial accounting document?",
+     "When the receiver is external, such as an asset or G/L account; settlement to a cost center stays in Controlling."
+    ]
+   ],
+   "s": [
+    "LIO2",
+    "H_FAL",
+    "H_KO88",
+    "L_AUC",
+    "Q_ACDOCA"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "Each AuC gets its order's costs.",
+    "inputs": [
+     {
+      "k": "a",
+      "l": "Order 1 costs",
+      "v": 120000
+     },
+     {
+      "k": "b",
+      "l": "Order 2 costs",
+      "v": 80000
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Settlement",
+      "lines": [
+       [
+        "Asset under construction 1",
+        "a",
+        ""
+       ],
+       [
+        "Asset under construction 2",
+        "b",
+        ""
+       ],
+       [
+        "Construction costs (settlement credit)",
+        "",
+        "a+b"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "fv60post",
+   "node": "ap",
+   "level": "Core",
+   "cur": "INR",
+   "title": "Supplier invoice parked for approval, then posted",
+   "situation": "A clerk enters a supplier invoice of 18,000 for repairs but parks it until the manager approves. After approval it is completed and posted.",
+   "steps": [
+    {
+     "t": "Park the invoice",
+     "tc": "FV60",
+     "what": "Saved as parked with its number.",
+     "nje": "A parked document updates no balances, control totals or automatic postings."
+    },
+    {
+     "t": "Post after approval",
+     "tc": "FBV0",
+     "what": "Same number; posted.",
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "KUNNR",
+        "RCNTR",
+        "PRCTR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Journal entry lines."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Posted",
+     "lines": [
+      [
+       "Repair expense",
+       18000,
+       0
+      ],
+      [
+       "Supplier",
+       0,
+       18000
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "Document",
+     "Parked, then posted with the same number."
+    ],
+    [
+     "Subledger",
+     "Supplier open item only after posting."
+    ]
+   ],
+   "errors": [
+    [
+     "Not in the payment run",
+     "It is still parked: only posted items can be paid."
+    ]
+   ],
+   "interview": [
+    [
+     "Why is a parked supplier invoice not picked up by the payment run?",
+     "Parking updates no balances or open items; only when it is posted (FBV0) does the supplier item exist."
+    ]
+   ],
+   "s": [
+    "L_PARK",
+    "BBP",
+    "L_PARK",
+    "BBP",
+    "Q_ACDOCA",
+    "Q_BKPF"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "Parking posts nothing.",
+    "inputs": [
+     {
+      "k": "a",
+      "l": "Invoice amount",
+      "v": 18000
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Posted",
+      "lines": [
+       [
+        "Repair expense",
+        "a",
+        ""
+       ],
+       [
+        "Supplier",
         "",
         "a"
        ]
