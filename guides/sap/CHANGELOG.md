@@ -2,6 +2,14 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 10.5.0 (2026-12-18)
+
+- Plan 10 complete: every scenario step in the guide now shows its accounting entry or why there is none (142 steps added in this batch), and 197 of 364 steps list their tables.
+- New tables with field names: BUT000 (business partner), EDIDC (IDoc control record), PA0001 and PA0008 (HR master data).
+- The BP card shows the partner table; WE02 and PCP0 show theirs.
+- Build & extend tabs on SuccessFactors, Ariba, Customer Experience and Integration.
+- PDF: each scenario step shows its entry or no-entry reason and tables, cards show where the data goes, plus new appendices Table dictionary and Build & extend.
+
 ## 10.4.0 (2026-12-18)
 
 - Plan 10, Production, Quality, Maintenance, Warehouse: 16 new tables with field names (AFKO, AFPO, RESB, AFRU, STKO, STPO, CRHD, PLAF, PLKO, QALS, QAVE, QMEL, EQUI, IFLOT, AFIH, MPLA).

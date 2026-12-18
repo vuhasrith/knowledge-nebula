@@ -1,8 +1,19 @@
 {
  "meta": {
-  "guideVersion": "10.4.0",
+  "guideVersion": "10.5.0",
   "lastUpdated": "2026-12-18",
   "changelog": [
+   {
+    "version": "10.5.0",
+    "date": "2026-12-18",
+    "changes": [
+     "Plan 10 complete: every scenario step in the guide now shows its accounting entry or why there is none (142 steps added in this batch), and 197 of 364 steps list their tables.",
+     "New tables with field names: BUT000 (business partner), EDIDC (IDoc control record), PA0001 and PA0008 (HR master data).",
+     "The BP card shows the partner table; WE02 and PCP0 show theirs.",
+     "Build & extend tabs on SuccessFactors, Ariba, Customer Experience and Integration.",
+     "PDF: each scenario step shows its entry or no-entry reason and tables, cards show where the data goes, plus new appendices Table dictionary and Build & extend."
+    ]
+   },
    {
     "version": "10.4.0",
     "date": "2026-12-18",
@@ -925,7 +936,7 @@
    "SAP changes quickly. Always check against SAP Help and the SAP Notes for your release before configuring a real system. Tax rates and legal rules (for example India GST) change by notification, so check the official government source too.",
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
-  "contentVersion": "8.4.0",
+  "contentVersion": "8.5.0",
   "appVersion": "10.0.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
@@ -4645,6 +4656,30 @@
   "S_MPLA": {
    "label": "sapdatasheet.org (third-party data dictionary mirror): table MPLA (maintenance plan)",
    "url": "https://www.sapdatasheet.org/abap/tabl/mpla.html",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "S_BUT000": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table BUT000 (business partner general data)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/but000.html",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "S_EDIDC": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table EDIDC (IDoc control record)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/edidc.html",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "S_PA0001": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table PA0001 (HR infotype 0001, organizational assignment)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/pa0001.html",
+   "tier": 4,
+   "checked": "2026-12-18"
+  },
+  "S_PA0008": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table PA0008 (HR infotype 0008, basic pay)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/pa0008.html",
    "tier": 4,
    "checked": "2026-12-18"
   }
@@ -27082,7 +27117,63 @@
        "L_SFADM"
       ]
      ]
-    ]
+    ],
+    "build": {
+     "r": [
+      [
+       "I",
+       "Employee Central to S/4HANA replication",
+       "Integration flows send employee master data and organizational assignments to S/4HANA and return confirmations such as the S/4HANA personnel number.",
+       [
+        "L_ECHIRE",
+        "L_ECFLOW",
+        "L_ECHYB",
+        "L_ECQ",
+        "L_ECS4",
+        "Q_ACDOCA",
+        "Q_BKPF",
+        "S_PA0001"
+       ]
+      ],
+      [
+       "W",
+       "Hiring and review workflows",
+       "New hire requests go to approvers before the record becomes active; review forms move through the stages of a route map.",
+       [
+        "L_ECHIRE",
+        "LSF",
+        "L_PMADM"
+       ]
+      ]
+     ],
+     "abap": [
+      [
+       "Where replicated data lands",
+       "On the S/4HANA side, replicated employees appear in HR master data infotypes such as 0001 (PA0001, organizational assignment), which payroll and cost assignment read.",
+       [
+        "S_PA0001",
+        "L_ECHIRE",
+        "L_ECFLOW",
+        "L_ECHYB",
+        "L_ECQ",
+        "L_ECS4",
+        "Q_ACDOCA",
+        "Q_BKPF",
+        "S_PA0001"
+       ]
+      ]
+     ],
+     "btp": [
+      [
+       "Integration Suite",
+       "Runs the integration flows between the cloud solution and S/4HANA, with monitoring of each message.",
+       [
+        "LIS",
+        "LBTP"
+       ]
+      ]
+     ]
+    }
    },
    "facts": [],
    "archive": [],
@@ -28636,7 +28727,58 @@
        "L_ARINT"
       ]
      ]
-    ]
+    ],
+    "build": {
+     "r": [
+      [
+       "I",
+       "Ariba to S/4HANA purchasing",
+       "After full approval Ariba sends the purchase order, S/4HANA creates it and returns the number; master data is replicated to Ariba.",
+       [
+        "L_ARITX",
+        "L_ARIMD",
+        "LAAD",
+        "LARI",
+        "Q_ACDOCA",
+        "Q_BKPF",
+        "Q_REGUH"
+       ]
+      ],
+      [
+       "W",
+       "Requisition approval in Ariba",
+       "Requisitions are approved in Ariba, with an optional real-time budget check in S/4HANA.",
+       [
+        "L_ARITX",
+        "L_ARIMD",
+        "LAAD",
+        "LARI",
+        "Q_ACDOCA",
+        "Q_BKPF",
+        "Q_REGUH"
+       ]
+      ]
+     ],
+     "abap": [
+      [
+       "Clean core",
+       "Stay on released APIs and extension points; modifications and direct table writes carry the highest upgrade risk.",
+       [
+        "NCC"
+       ]
+      ]
+     ],
+     "btp": [
+      [
+       "Integration Suite",
+       "Runs the integration flows between the cloud solution and S/4HANA, with monitoring of each message.",
+       [
+        "LIS",
+        "LBTP"
+       ]
+      ]
+     ]
+    }
    },
    "facts": [],
    "archive": [],
@@ -29312,6 +29454,63 @@
      ],
      "run": 1,
      "cfg": 1
+    },
+    "build": {
+     "r": [
+      [
+       "I",
+       "Sales and service with S/4HANA",
+       "Quotes are priced in S/4HANA in real time, sales orders sync both ways, and cases create service orders in S/4HANA.",
+       [
+        "L_CXINT",
+        "L_SCV2",
+        "LBILL",
+        "K_3653105",
+        "Q_ACDOCA",
+        "Q_BKPF",
+        "Q_LIKP",
+        "Q_LIPS",
+        "Q_VBAK",
+        "Q_VBAP",
+        "Q_VBEP",
+        "Q_VBFA",
+        "Q_VBRK",
+        "Q_VBRP",
+        "LCX",
+        "L_SCCASE",
+        "L_CXINT"
+       ]
+      ],
+      [
+       "I",
+       "Commerce and marketing",
+       "Commerce Cloud and Engagement Cloud exchange contacts, products and real-time behaviour events.",
+       [
+        "L_EMS",
+        "L_EMSTPL",
+        "N_ENGC"
+       ]
+      ]
+     ],
+     "abap": [
+      [
+       "Clean core",
+       "Stay on released APIs and extension points; modifications and direct table writes carry the highest upgrade risk.",
+       [
+        "NCC"
+       ]
+      ]
+     ],
+     "btp": [
+      [
+       "Integration Suite",
+       "Runs the integration flows between the cloud solution and S/4HANA, with monitoring of each message.",
+       [
+        "LIS",
+        "LBTP"
+       ]
+      ]
+     ]
     }
    },
    "facts": [],
@@ -32616,7 +32815,59 @@
        "J45"
       ]
      ]
-    ]
+    ],
+    "build": {
+     "r": [
+      [
+       "I",
+       "IDocs through middleware",
+       "An RFC destination, a tRFC port and the partner profile point IDocs at the middleware; both ends are monitored (WE02 and the integration monitor).",
+       [
+        "H_IDOC",
+        "L_CPIMON",
+        "L_CPI",
+        "S_EDIDC",
+        "S_EDIDC"
+       ]
+      ],
+      [
+       "I",
+       "APIs through API Management",
+       "API proxies add policies such as OAuth or rate limits, are deployed and bundled into products that partners subscribe to.",
+       [
+        "LIS",
+        "L_APIM",
+        "L_APIP"
+       ]
+      ]
+     ],
+     "abap": [
+      [
+       "IDoc control records",
+       "Each IDoc has a control record in EDIDC with direction, status, message type, basic type, ports and partners.",
+       [
+        "S_EDIDC"
+       ]
+      ],
+      [
+       "Clean core",
+       "Stay on released APIs and extension points; modifications and direct table writes carry the highest upgrade risk.",
+       [
+        "NCC"
+       ]
+      ]
+     ],
+     "btp": [
+      [
+       "Integration Suite",
+       "Runs the integration flows between the cloud solution and S/4HANA, with monitoring of each message.",
+       [
+        "LIS",
+        "LBTP"
+       ]
+      ]
+     ]
+    }
    },
    "facts": [],
    "archive": [],
@@ -50959,7 +51210,9 @@
    ],
    "pre": "Payroll run finished; live posting run created.",
    "s": [
-    "L_PYPOST"
+    "L_PYPOST",
+    "Q_BKPF",
+    "Q_ACDOCA"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
@@ -50971,7 +51224,44 @@
     "s": [
      "LUJ"
     ]
-   }
+   },
+   "tb": [
+    [
+     "BKPF",
+     "Journal entry header of the payroll posting.",
+     [
+      "BUKRS",
+      "BELNR",
+      "GJAHR",
+      "BLART",
+      "BUDAT",
+      "TCODE",
+      "AWTYP",
+      "AWKEY"
+     ]
+    ],
+    [
+     "ACDOCA",
+     "Wages expense by cost center against payables to employees and authorities.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "RACCT",
+      "HSL",
+      "KOART",
+      "LIFNR",
+      "RCNTR",
+      "PRCTR",
+      "PS_PSP_PNR",
+      "AUFNR",
+      "AWTYP",
+      "AWREF"
+     ]
+    ]
+   ]
   },
   "SE11": {
    "t": "ABAP Dictionary",
@@ -51326,7 +51616,8 @@
     "UAR2",
     "Q_KNA1",
     "Q_KNVV",
-    "Q_LFA1"
+    "Q_LFA1",
+    "S_BUT000"
    ],
    "pre": "BP groupings, number ranges and customer/vendor integration set up.",
    "v": [
@@ -51342,6 +51633,18 @@
     ]
    },
    "tb": [
+    [
+     "BUT000",
+     "Business partner general data.",
+     [
+      "PARTNER",
+      "TYPE",
+      "BU_GROUP",
+      "NAME_ORG1",
+      "NAME_LAST",
+      "XBLCK"
+     ]
+    ],
     [
      "KNA1",
      "Customer general data (customer role).",
@@ -51800,11 +52103,28 @@
     ]
    ],
    "s": [
-    "H_IDOC"
+    "H_IDOC",
+    "S_EDIDC"
    ],
    "v": [
     "S/4HANA (all)",
     "ECC 6.0"
+   ],
+   "tb": [
+    [
+     "EDIDC",
+     "Read: IDocs with status, direction and partners.",
+     [
+      "DOCNUM",
+      "STATUS",
+      "DIRECT",
+      "MESTYP",
+      "IDOCTP",
+      "RCVPOR",
+      "RCVPRN",
+      "CREDAT"
+     ]
+    ]
    ]
   },
   "/SDF/RC_START_CHECK": {
@@ -71403,32 +71723,112 @@
     {
      "t": "Build the project",
      "node": "ps",
-     "what": "Project Builder: two account assignment WBS elements."
+     "what": "Project Builder: two account assignment WBS elements.",
+     "nje": "Project structure, budget and settlement rules are planning data; nothing posts."
     },
     {
      "t": "Budget",
      "tc": "CJ30",
      "node": "ps",
-     "what": "Original budget."
+     "what": "Original budget.",
+     "nje": "Project structure, budget and settlement rules are planning data; nothing posts."
     },
     {
      "t": "Post costs",
      "tc": "FB60",
      "node": "ap",
      "what": "Supplier invoices on the WBS elements.",
-     "je": 0
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "PRCTR",
+        "ZUONR"
+       ],
+       "One row per entry line, in every ledger the posting reaches."
+      ]
+     ]
     },
     {
      "t": "Settlement rules",
      "tc": "CJB1",
      "node": "ps",
-     "what": "Hardware → AuC, training → cost center."
+     "what": "Hardware → AuC, training → cost center.",
+     "nje": "Project structure, budget and settlement rules are planning data; nothing posts."
     },
     {
      "t": "Period-end settlement",
      "node": "ps",
      "what": "Capital part to the AuC (FI document), training to the cost center.",
-     "je": 1
+     "je": 1,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "RCNTR",
+        "PRCTR",
+        "PS_PSP_PNR",
+        "AUFNR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Journal entry lines."
+      ]
+     ]
     }
    ],
    "je": [
@@ -71565,7 +71965,9 @@
     "L_PSSET",
     "L_PSSTR",
     "L_PSBUD",
-    "L_PSPEC"
+    "L_PSPEC",
+    "Q_ACDOCA",
+    "Q_BKPF"
    ],
    "v": [
     "S/4HANA (all)",
@@ -71749,20 +72151,136 @@
     {
      "t": "Freight order executed",
      "node": "tm",
-     "what": "Charges calculated from the freight agreement."
+     "what": "Charges calculated from the freight agreement.",
+     "nje": "Charge calculation in the freight order posts nothing; settlement does."
     },
     {
      "t": "Freight settlement document",
      "node": "tm",
      "what": "Posted to MM: purchase order and service entry sheet; accrual posted.",
-     "je": 0
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "RCNTR",
+        "PRCTR",
+        "PS_PSP_PNR",
+        "AUFNR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Journal entry lines."
+      ]
+     ]
     },
     {
      "t": "Carrier invoice",
      "tc": "MIRO",
      "node": "ap",
      "what": "Manual or evaluated receipt settlement.",
-     "je": 1
+     "je": 1,
+     "tb": [
+      [
+       "RBKP",
+       [
+        "BELNR",
+        "GJAHR",
+        "BUKRS",
+        "LIFNR",
+        "XBLNR",
+        "RMWWR",
+        "WMWST",
+        "ZTERM",
+        "ZLSPR"
+       ],
+       "Invoice header."
+      ],
+      [
+       "RSEG",
+       [
+        "BELNR",
+        "GJAHR",
+        "BUZEI",
+        "EBELN",
+        "EBELP",
+        "MENGE",
+        "WRBTR",
+        "MWSKZ",
+        "LFBNR"
+       ],
+       "Invoice items per PO item."
+      ],
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "KTOSL",
+        "MATNR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Invoice lines: GR/IR, tax, supplier."
+      ],
+      [
+       "EKBE",
+       [
+        "EBELN",
+        "EBELP",
+        "VGABE",
+        "BELNR",
+        "MENGE",
+        "WRBTR",
+        "LFBNR"
+       ],
+       "Invoice receipt event on the PO item."
+      ]
+     ]
     }
    ],
    "je": [
@@ -71867,7 +72385,12 @@
    ],
    "s": [
     "L_TMSET",
-    "L_TMFF"
+    "L_TMFF",
+    "Q_ACDOCA",
+    "Q_BKPF",
+    "Q_EKBE",
+    "Q_RBKP",
+    "Q_RSEG"
    ],
    "v": [
     "S/4HANA (all)",
@@ -72296,20 +72819,116 @@
     {
      "t": "Payroll run",
      "node": "hcm4",
-     "what": "Results per employee."
+     "what": "Results per employee.",
+     "nje": "The payroll run calculates results; posting to accounting is a separate step.",
+     "tb": [
+      [
+       "PA0001",
+       [
+        "PERNR",
+        "KOSTL",
+        "ABKRS"
+       ],
+       "Read: cost center and payroll area per employee."
+      ],
+      [
+       "PA0008",
+       [
+        "PERNR",
+        "LGA01",
+        "BET01",
+        "WAERS"
+       ],
+       "Read: basic pay."
+      ]
+     ]
     },
     {
      "t": "Posting run, check and release",
      "tc": "PCP0",
      "node": "hcm4",
      "what": "Simulation first, then live.",
-     "je": 0
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Journal entry header of the payroll posting."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "RCNTR",
+        "PRCTR",
+        "PS_PSP_PNR",
+        "AUFNR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Wages expense by cost center against payables to employees and authorities."
+      ]
+     ]
     },
     {
      "t": "Pay net salaries",
      "node": "bank",
      "what": "Bank transfer.",
-     "je": 1
+     "je": 1,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "RCNTR",
+        "PRCTR",
+        "PS_PSP_PNR",
+        "AUFNR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Journal entry lines."
+      ]
+     ]
     }
    ],
    "je": [
@@ -72428,7 +73047,11 @@
     ]
    ],
    "s": [
-    "L_PYPOST"
+    "L_PYPOST",
+    "Q_ACDOCA",
+    "Q_BKPF",
+    "S_PA0001",
+    "S_PA0008"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)",
@@ -72450,19 +73073,94 @@
     {
      "t": "Submit and approve the report",
      "node": "concur",
-     "what": "Expense Processor is the last workflow step."
+     "what": "Expense Processor is the last workflow step.",
+     "nje": "Approval in Concur posts nothing in S/4HANA."
     },
     {
      "t": "Financial posting to SAP",
      "node": "concur",
      "what": "Accounts from direct or symbolic codes.",
-     "je": 0
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "RCNTR",
+        "PRCTR",
+        "PS_PSP_PNR",
+        "AUFNR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Journal entry lines."
+      ]
+     ]
     },
     {
      "t": "Reimburse the employee",
      "node": "bank",
      "what": "Payment.",
-     "je": 1
+     "je": 1,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "RCNTR",
+        "PRCTR",
+        "PS_PSP_PNR",
+        "AUFNR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Journal entry lines."
+      ]
+     ]
     }
    ],
    "je": [
@@ -72575,7 +73273,9 @@
     ]
    ],
    "s": [
-    "L_CONFI"
+    "L_CONFI",
+    "Q_ACDOCA",
+    "Q_BKPF"
    ],
    "v": [
     "Cloud (SaaS)",
@@ -73502,31 +74202,164 @@
     {
      "t": "Requisition and approval in Ariba",
      "node": "ariba",
-     "what": "With real-time budget check, the amount is pre-committed in S/4HANA."
+     "what": "With real-time budget check, the amount is pre-committed in S/4HANA.",
+     "nje": "A requisition with a budget check commits the amount; a commitment is not a journal entry."
     },
     {
      "t": "Purchase order created in S/4HANA",
      "node": "mm",
-     "what": "After full approval Ariba sends the PO; S/4HANA creates it and returns the PO number. The amount is now committed."
+     "what": "After full approval Ariba sends the PO; S/4HANA creates it and returns the PO number. The amount is now committed.",
+     "nje": "Steps in Ariba and PO creation post no journal entry."
     },
     {
      "t": "Goods receipt",
      "node": "mm",
      "what": "Entered in Ariba and sent to S/4HANA, or posted in S/4HANA and exported to Ariba: one or the other, never both.",
-     "je": 0
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "RCNTR",
+        "PRCTR",
+        "PS_PSP_PNR",
+        "AUFNR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Journal entry lines."
+      ]
+     ]
     },
     {
      "t": "Invoice",
      "node": "ap",
      "what": "Reconciled in Ariba and sent to S/4HANA, which returns the invoice ID.",
-     "je": 1
+     "je": 1,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "RCNTR",
+        "PRCTR",
+        "PS_PSP_PNR",
+        "AUFNR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Journal entry lines."
+      ]
+     ]
     },
     {
      "t": "Payment",
      "tc": "F110",
      "node": "bank",
      "what": "Paid in S/4HANA; payment remittance can go back to Ariba.",
-     "je": 2
+     "je": 2,
+     "tb": [
+      [
+       "REGUH",
+       [
+        "LAUFD",
+        "LAUFI",
+        "XVORL",
+        "ZBUKR",
+        "LIFNR",
+        "RZAWE",
+        "HBKID",
+        "RWBTR",
+        "WAERS",
+        "VBLNR",
+        "ZALDT"
+       ],
+       "One row per payment created by the run (proposal rows have the proposal flag)."
+      ],
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "AUGBL",
+        "AUGDT"
+       ],
+       "One row per entry line, in every ledger the posting reaches."
+      ]
+     ]
     }
    ],
    "je": [
@@ -73673,7 +74506,10 @@
     "L_ARITX",
     "L_ARIMD",
     "LAAD",
-    "LARI"
+    "LARI",
+    "Q_ACDOCA",
+    "Q_BKPF",
+    "Q_REGUH"
    ],
    "v": [
     "S/4HANA (all)",
@@ -73696,28 +74532,85 @@
     {
      "t": "Hire the employee",
      "node": "ec",
-     "what": "Add New Employee: identity, personal, job and compensation data. If the person matches an existing or former employee, choose Accept Match, Rehire or Ignore."
+     "what": "Add New Employee: identity, personal, job and compensation data. If the person matches an existing or former employee, choose Accept Match, Rehire or Ignore.",
+     "nje": "HR master data in SuccessFactors and its replication post nothing to the ledger."
     },
     {
      "t": "Approve the new hire request",
      "node": "ec",
-     "what": "The request goes to its approvers; on approval the record becomes active."
+     "what": "The request goes to its approvers; on approval the record becomes active.",
+     "nje": "HR master data in SuccessFactors and its replication post nothing to the ledger."
     },
     {
      "t": "Replicate to S/4HANA",
      "node": "ec",
-     "what": "Integration flow 1 sends employee master data and organizational assignments through SAP Cloud Integration; S/4HANA writes the infotypes."
+     "what": "Integration flow 1 sends employee master data and organizational assignments through SAP Cloud Integration; S/4HANA writes the infotypes.",
+     "nje": "HR master data in SuccessFactors and its replication post nothing to the ledger.",
+     "tb": [
+      [
+       "PA0001",
+       [
+        "PERNR",
+        "BEGDA",
+        "BUKRS",
+        "WERKS",
+        "KOSTL",
+        "ORGEH",
+        "PLANS"
+       ],
+       "Organizational assignment received from Employee Central."
+      ]
+     ]
     },
     {
      "t": "Confirm back",
      "node": "ec",
-     "what": "Integration flow 2 sends confirmations (for example the S/4HANA personnel number) back to Employee Central."
+     "what": "Integration flow 2 sends confirmations (for example the S/4HANA personnel number) back to Employee Central.",
+     "nje": "HR master data in SuccessFactors and its replication post nothing to the ledger."
     },
     {
      "t": "Pay the employee",
      "tc": "PCP0",
      "node": "hcm4",
-     "what": "Payroll runs in S/4HANA; the posting run sends the results to accounting."
+     "what": "Payroll runs in S/4HANA; the posting run sends the results to accounting.",
+     "nje": "Payroll results post through the posting run; this scenario stops before the posting.",
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Journal entry header of the payroll posting."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "RCNTR",
+        "PRCTR",
+        "PS_PSP_PNR",
+        "AUFNR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Wages expense by cost center against payables to employees and authorities."
+      ]
+     ]
     }
    ],
    "je": [],
@@ -73790,7 +74683,10 @@
     "L_ECFLOW",
     "L_ECHYB",
     "L_ECQ",
-    "L_ECS4"
+    "L_ECS4",
+    "Q_ACDOCA",
+    "Q_BKPF",
+    "S_PA0001"
    ],
    "v": [
     "S/4HANA (all)",
@@ -73812,30 +74708,127 @@
     {
      "t": "Job posting to suppliers",
      "node": "fg",
-     "what": "Suppliers submit candidates; one is selected."
+     "what": "Suppliers submit candidates; one is selected.",
+     "nje": "Recruiting, work orders and time sheets in Fieldglass post nothing; the invoice does."
     },
     {
      "t": "Work order and onboarding",
      "node": "fg",
-     "what": "The work order fixes rate, dates and cost assignment (cost center, replicated from S/4HANA)."
+     "what": "The work order fixes rate, dates and cost assignment (cost center, replicated from S/4HANA).",
+     "nje": "Recruiting, work orders and time sheets in Fieldglass post nothing; the invoice does."
     },
     {
      "t": "Time sheet approved",
      "node": "fg",
-     "what": "Hours are approved by the manager in Fieldglass."
+     "what": "Hours are approved by the manager in Fieldglass.",
+     "nje": "Recruiting, work orders and time sheets in Fieldglass post nothing; the invoice does."
     },
     {
      "t": "Invoice generated and sent to S/4HANA",
      "node": "ap",
      "what": "Fieldglass generates the invoice from approved time; it reaches S/4HANA through the integration.",
-     "je": 0
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "RCNTR",
+        "PRCTR",
+        "PS_PSP_PNR",
+        "AUFNR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Journal entry lines."
+      ]
+     ]
     },
     {
      "t": "Pay the supplier",
      "tc": "F110",
      "node": "bank",
      "what": "Payment run in S/4HANA.",
-     "je": 1
+     "je": 1,
+     "tb": [
+      [
+       "REGUH",
+       [
+        "LAUFD",
+        "LAUFI",
+        "XVORL",
+        "ZBUKR",
+        "LIFNR",
+        "RZAWE",
+        "HBKID",
+        "RWBTR",
+        "WAERS",
+        "VBLNR",
+        "ZALDT"
+       ],
+       "One row per payment created by the run (proposal rows have the proposal flag)."
+      ],
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "AUGBL",
+        "AUGDT"
+       ],
+       "One row per entry line, in every ledger the posting reaches."
+      ]
+     ]
     }
    ],
    "je": [
@@ -73952,7 +74945,10 @@
     "L_FGWF",
     "L_FGDC",
     "L_FGINT",
-    "H_22K"
+    "H_22K",
+    "Q_ACDOCA",
+    "Q_BKPF",
+    "Q_REGUH"
    ],
    "v": [
     "Cloud (SaaS)",
@@ -73975,32 +74971,202 @@
     {
      "t": "Opportunity in Sales Cloud",
      "node": "salesc",
-     "what": "Lead qualified and converted; the opportunity moves through its phases."
+     "what": "Lead qualified and converted; the opportunity moves through its phases.",
+     "nje": "Opportunities, quotes and orders post nothing."
     },
     {
      "t": "Quote created in S/4HANA from the CRM",
      "node": "salesc",
-     "what": "Price, tax, availability and credit come from S/4HANA in real time."
+     "what": "Price, tax, availability and credit come from S/4HANA in real time.",
+     "nje": "Opportunities, quotes and orders post nothing."
     },
     {
      "t": "Sales order",
      "tc": "VA01",
      "node": "sd",
-     "what": "Created in S/4HANA from the quote; sales orders sync both ways."
+     "what": "Created in S/4HANA from the quote; sales orders sync both ways.",
+     "nje": "A sales order posts nothing.",
+     "tb": [
+      [
+       "VBAK",
+       [
+        "VBELN",
+        "AUART",
+        "VBTYP",
+        "VKORG",
+        "VTWEG",
+        "SPART",
+        "KUNNR",
+        "NETWR",
+        "WAERK",
+        "BSTNK",
+        "ZTERM",
+        "LIFSK",
+        "FAKSK",
+        "KNUMV"
+       ],
+       "Order header with sales area, customer and status."
+      ],
+      [
+       "VBAP",
+       [
+        "VBELN",
+        "POSNR",
+        "MATNR",
+        "PSTYV",
+        "KWMENG",
+        "NETWR",
+        "WERKS"
+       ],
+       "Order items."
+      ],
+      [
+       "VBEP",
+       [
+        "VBELN",
+        "POSNR",
+        "ETENR",
+        "ETTYP",
+        "EDATU",
+        "MBDAT",
+        "WADAT"
+       ],
+       "Schedule lines after the availability check."
+      ]
+     ]
     },
     {
      "t": "Delivery and goods issue",
      "tc": "VL01N",
      "node": "sd",
      "what": "Stock leaves; cost of goods sold is posted.",
-     "je": 0
+     "je": 0,
+     "tb": [
+      [
+       "LIKP",
+       [
+        "VBELN",
+        "LFART",
+        "VSTEL",
+        "KUNNR",
+        "ROUTE",
+        "LFSTK"
+       ],
+       "Delivery header."
+      ],
+      [
+       "LIPS",
+       [
+        "VBELN",
+        "POSNR",
+        "MATNR",
+        "LFIMG",
+        "WERKS",
+        "LGORT",
+        "VGBEL",
+        "VGPOS"
+       ],
+       "Delivery items, each pointing to its order item."
+      ],
+      [
+       "VBFA",
+       [
+        "VBELV",
+        "POSNV",
+        "VBTYP_V",
+        "VBELN",
+        "POSNN",
+        "VBTYP_N",
+        "RFMNG"
+       ],
+       "Link from order item to delivery item."
+      ]
+     ]
     },
     {
      "t": "Billing",
      "tc": "VF01",
      "node": "sd",
      "what": "Revenue accounts from SD account determination, tax accounts from FI.",
-     "je": 1
+     "je": 1,
+     "tb": [
+      [
+       "VBRK",
+       [
+        "VBELN",
+        "FKART",
+        "FKDAT",
+        "KUNRG",
+        "NETWR",
+        "MWSBK",
+        "BUKRS",
+        "BELNR",
+        "RFBSK"
+       ],
+       "Billing document header."
+      ],
+      [
+       "VBRP",
+       [
+        "VBELN",
+        "POSNR",
+        "MATNR",
+        "FKIMG",
+        "NETWR",
+        "MWSBT",
+        "VGBEL",
+        "AUBEL"
+       ],
+       "Billing items with delivery and order references."
+      ],
+      [
+       "VBFA",
+       [
+        "VBELV",
+        "POSNV",
+        "VBTYP_V",
+        "VBELN",
+        "POSNN",
+        "VBTYP_N",
+        "RFMNG"
+       ],
+       "Link from delivery (or order) to the billing document."
+      ],
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KOART",
+        "KUNNR",
+        "MATNR",
+        "PRCTR",
+        "SEGMENT",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Receivable, revenue and tax lines."
+      ]
+     ]
     }
    ],
    "je": [
@@ -74162,7 +75328,17 @@
     "L_CXINT",
     "L_SCV2",
     "LBILL",
-    "K_3653105"
+    "K_3653105",
+    "Q_ACDOCA",
+    "Q_BKPF",
+    "Q_LIKP",
+    "Q_LIPS",
+    "Q_VBAK",
+    "Q_VBAP",
+    "Q_VBEP",
+    "Q_VBFA",
+    "Q_VBRK",
+    "Q_VBRP"
    ],
    "v": [
     "Cloud (SaaS)",
@@ -74185,18 +75361,21 @@
      "t": "Change in development",
      "tc": "FTXP",
      "node": "tax",
-     "what": "The change is recorded on a customizing transport request."
+     "what": "The change is recorded on a customizing transport request.",
+     "nje": "Transports move configuration and code between systems; no business posting."
     },
     {
      "t": "Release the request",
      "node": "landscape",
-     "what": "Releasing exports it for import into the next systems."
+     "what": "Releasing exports it for import into the next systems.",
+     "nje": "Transports move configuration and code between systems; no business posting."
     },
     {
      "t": "Import into test, then production",
      "tc": "STMS",
      "node": "landscape",
-     "what": "The import queue of each target system lists released requests; import, then test."
+     "what": "The import queue of each target system lists released requests; import, then test.",
+     "nje": "Transports move configuration and code between systems; no business posting."
     }
    ],
    "je": [],
@@ -74278,22 +75457,26 @@
     {
      "t": "Create a space",
      "node": "dsp",
-     "what": "Space Management: space ID up to 20 characters (A–Z, 0–9, underscore; cannot change later), storage type and priority."
+     "what": "Space Management: space ID up to 20 characters (A–Z, 0–9, underscore; cannot change later), storage type and priority.",
+     "nje": "Data modelling in SAP Datasphere reads data; it posts nothing."
     },
     {
      "t": "Create the connection",
      "node": "dsp",
-     "what": "Use an SAP ABAP connection to S/4HANA. An SAP BW connection does not support replication flows."
+     "what": "Use an SAP ABAP connection to S/4HANA. An SAP BW connection does not support replication flows.",
+     "nje": "Data modelling in SAP Datasphere reads data; it posts nothing."
     },
     {
      "t": "Build the replication flow",
      "node": "dsp",
-     "what": "Data Builder › New Replication Flow; source container CDS_EXTRACTION or SQL_SERVICE (CDS views)."
+     "what": "Data Builder › New Replication Flow; source container CDS_EXTRACTION or SQL_SERVICE (CDS views).",
+     "nje": "Data modelling in SAP Datasphere reads data; it posts nothing."
     },
     {
      "t": "Reshape and check",
      "node": "dsp",
-     "what": "Transformation flow for the reshaping (ELT), then look at the result in the Data Viewer."
+     "what": "Transformation flow for the reshaping (ELT), then look at the result in the Data Viewer.",
+     "nje": "Data modelling in SAP Datasphere reads data; it posts nothing."
     }
    ],
    "je": [],
@@ -74382,17 +75565,20 @@
     {
      "t": "Create the model",
      "node": "sac",
-     "what": "Modeler: choose a live connection or an import model."
+     "what": "Modeler: choose a live connection or an import model.",
+     "nje": "Analytics and planning models read or store plan data; nothing posts to the ledger."
     },
     {
      "t": "Build the story",
      "node": "sac",
-     "what": "Stories on the model: charts, tables and filters."
+     "what": "Stories on the model: charts, tables and filters.",
+     "nje": "Analytics and planning models read or store plan data; nothing posts to the ledger."
     },
     {
      "t": "Plan",
      "node": "sac",
-     "what": "Planning needs an import model; with seamless planning the plan data is stored in a SAP Datasphere space."
+     "what": "Planning needs an import model; with seamless planning the plan data is stored in a SAP Datasphere space.",
+     "nje": "Analytics and planning models read or store plan data; nothing posts to the ledger."
     }
    ],
    "je": [],
@@ -74474,24 +75660,28 @@
     {
      "t": "Find the failed run",
      "node": "bw",
-     "what": "Process Chain Runs (BW/4HANA Cockpit) shows the run and the failed step."
+     "what": "Process Chain Runs (BW/4HANA Cockpit) shows the run and the failed step.",
+     "nje": "Data warehouse loads read data; nothing posts to the ledger."
     },
     {
      "t": "Open the chain",
      "tc": "RSPC",
      "node": "bw",
-     "what": "Check the step's log and fix the cause (for example master data loaded after the transaction data)."
+     "what": "Check the step's log and fix the cause (for example master data loaded after the transaction data).",
+     "nje": "Data warehouse loads read data; nothing posts to the ledger."
     },
     {
      "t": "Restart the step",
      "node": "bw",
-     "what": "Repair or repeat, depending on the process type."
+     "what": "Repair or repeat, depending on the process type.",
+     "nje": "Data warehouse loads read data; nothing posts to the ledger."
     },
     {
      "t": "Other admin tasks",
      "tc": "RSMON",
      "node": "bw",
-     "what": "Administration area of the Data Warehousing Workbench for tasks not yet in the cockpit."
+     "what": "Administration area of the Data Warehousing Workbench for tasks not yet in the cockpit.",
+     "nje": "Data warehouse loads read data; nothing posts to the ledger."
     }
    ],
    "je": [],
@@ -74577,25 +75767,45 @@
      "t": "New RFC destination to the middleware",
      "tc": "SM59",
      "node": "idoc",
-     "what": "Connection to the middleware with a service user."
+     "what": "Connection to the middleware with a service user.",
+     "nje": "Connection and partner profile settings; no business posting."
     },
     {
      "t": "New tRFC port",
      "tc": "WE21",
      "node": "idoc",
-     "what": "Transactional RFC port that uses the new destination."
+     "what": "Transactional RFC port that uses the new destination.",
+     "nje": "Connection and partner profile settings; no business posting."
     },
     {
      "t": "Point the partner profile at the new port",
      "tc": "WE20",
      "node": "idoc",
-     "what": "Change only the receiver port; message type and basic type stay."
+     "what": "Change only the receiver port; message type and basic type stay.",
+     "nje": "Connection and partner profile settings; no business posting."
     },
     {
      "t": "Monitor both ends",
      "tc": "WE02",
      "node": "idoc",
-     "what": "IDoc status in S/4HANA; in Cloud Integration, Monitor › Integrations and APIs › Message Processing."
+     "what": "IDoc status in S/4HANA; in Cloud Integration, Monitor › Integrations and APIs › Message Processing.",
+     "nje": "Connection and partner profile settings; no business posting.",
+     "tb": [
+      [
+       "EDIDC",
+       [
+        "DOCNUM",
+        "STATUS",
+        "DIRECT",
+        "MESTYP",
+        "IDOCTP",
+        "RCVPOR",
+        "RCVPRN",
+        "CREDAT"
+       ],
+       "Read: IDocs with status, direction and partners."
+      ]
+     ]
     }
    ],
    "je": [],
@@ -74662,7 +75872,8 @@
    "s": [
     "H_IDOC",
     "L_CPIMON",
-    "L_CPI"
+    "L_CPI",
+    "S_EDIDC"
    ],
    "v": [
     "S/4HANA (all)",
@@ -74899,24 +76110,111 @@
      "t": "Create the business partner",
      "tc": "BP",
      "node": "bp",
-     "what": "Category organization; the grouping chosen here fixes the number range and cannot be changed later."
+     "what": "Category organization; the grouping chosen here fixes the number range and cannot be changed later.",
+     "nje": "Business partner master data; no posting.",
+     "tb": [
+      [
+       "BUT000",
+       [
+        "PARTNER",
+        "TYPE",
+        "BU_GROUP",
+        "NAME_ORG1"
+       ],
+       "The business partner."
+      ]
+     ]
     },
     {
      "t": "Add the customer roles",
      "tc": "BP",
      "node": "ar",
-     "what": "FLCU01 (Customer) for sales data and the FI-AR role for company code data: reconciliation account, payment terms, dunning."
+     "what": "FLCU01 (Customer) for sales data and the FI-AR role for company code data: reconciliation account, payment terms, dunning.",
+     "nje": "Business partner master data; no posting.",
+     "tb": [
+      [
+       "KNA1",
+       [
+        "KUNNR",
+        "NAME1",
+        "KTOKD"
+       ],
+       "Customer general data."
+      ],
+      [
+       "KNVV",
+       [
+        "KUNNR",
+        "VKORG",
+        "VTWEG",
+        "SPART",
+        "ZTERM"
+       ],
+       "Customer sales area data."
+      ],
+      [
+       "KNB1",
+       [
+        "KUNNR",
+        "BUKRS",
+        "AKONT",
+        "ZTERM"
+       ],
+       "Customer company code data."
+      ]
+     ]
     },
     {
      "t": "Add the supplier roles",
      "tc": "BP",
      "node": "ap",
-     "what": "FLVN01 (Supplier) for purchasing data and the FI-AP role for company code data and payment methods."
+     "what": "FLVN01 (Supplier) for purchasing data and the FI-AP role for company code data and payment methods.",
+     "nje": "Business partner master data; no posting.",
+     "tb": [
+      [
+       "LFA1",
+       [
+        "LIFNR",
+        "NAME1",
+        "KTOKK"
+       ],
+       "Supplier general data."
+      ],
+      [
+       "LFB1",
+       [
+        "LIFNR",
+        "BUKRS",
+        "AKONT",
+        "ZTERM"
+       ],
+       "Supplier company code data."
+      ]
+     ]
     },
     {
      "t": "CVI creates the classic records",
      "node": "bp",
-     "what": "Customer Vendor Integration keeps a customer and a vendor record in step with the BP in the background."
+     "what": "Customer Vendor Integration keeps a customer and a vendor record in step with the BP in the background.",
+     "nje": "Business partner master data; no posting.",
+     "tb": [
+      [
+       "KNA1",
+       [
+        "KUNNR",
+        "NAME1"
+       ],
+       "Customer record kept in step with the partner."
+      ],
+      [
+       "LFA1",
+       [
+        "LIFNR",
+        "NAME1"
+       ],
+       "Supplier record kept in step with the partner."
+      ]
+     ]
     }
    ],
    "je": [],
@@ -74994,7 +76292,13 @@
     "LBP",
     "LBPM",
     "LPT",
-    "UAP2"
+    "UAP2",
+    "S_BUT000",
+    "Q_KNA1",
+    "Q_KNB1",
+    "Q_KNVV",
+    "Q_LFA1",
+    "Q_LFB1"
    ],
    "v": [
     "S/4HANA (all)"
@@ -75016,26 +76320,138 @@
      "t": "Find the missing views",
      "tc": "MM50",
      "node": "mat",
-     "what": "Lists materials that still need views for an organisational level."
+     "what": "Lists materials that still need views for an organisational level.",
+     "nje": "Material master data; no posting."
     },
     {
      "t": "Add the plant views",
      "tc": "MM02",
      "node": "mat",
-     "what": "Purchasing and MRP data for plant B; the views a material can have depend on its material type."
+     "what": "Purchasing and MRP data for plant B; the views a material can have depend on its material type.",
+     "nje": "Material master data; no posting.",
+     "tb": [
+      [
+       "MARA",
+       [
+        "MATNR",
+        "MTART",
+        "MATKL",
+        "MEINS"
+       ],
+       "Changed views. General data."
+      ],
+      [
+       "MARC",
+       [
+        "MATNR",
+        "WERKS",
+        "DISMM",
+        "BESKZ",
+        "EKGRP",
+        "PLIFZ"
+       ],
+       "Plant data."
+      ],
+      [
+       "MBEW",
+       [
+        "MATNR",
+        "BWKEY",
+        "VPRSV",
+        "STPRS",
+        "VERPR",
+        "BKLAS"
+       ],
+       "Valuation data."
+      ]
+     ]
     },
     {
      "t": "Add the accounting view",
      "tc": "MM02",
      "node": "inv",
-     "what": "Valuation class and price for plant B's valuation area; the valuation class drives automatic G/L account determination."
+     "what": "Valuation class and price for plant B's valuation area; the valuation class drives automatic G/L account determination.",
+     "nje": "Adding the accounting view sets the valuation class and price; stock is valued only when goods are received.",
+     "tb": [
+      [
+       "MARA",
+       [
+        "MATNR",
+        "MTART",
+        "MATKL",
+        "MEINS"
+       ],
+       "Changed views. General data."
+      ],
+      [
+       "MARC",
+       [
+        "MATNR",
+        "WERKS",
+        "DISMM",
+        "BESKZ",
+        "EKGRP",
+        "PLIFZ"
+       ],
+       "Plant data."
+      ],
+      [
+       "MBEW",
+       [
+        "MATNR",
+        "BWKEY",
+        "VPRSV",
+        "STPRS",
+        "VERPR",
+        "BKLAS"
+       ],
+       "Valuation data."
+      ]
+     ]
     },
     {
      "t": "First goods receipt in plant B",
      "tc": "MIGO",
      "node": "mm",
      "what": "With the accounting view in place, stock is valued and the accounts are found from the valuation class.",
-     "je": 0
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "RCNTR",
+        "PRCTR",
+        "PS_PSP_PNR",
+        "AUFNR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Journal entry lines."
+      ]
+     ]
     }
    ],
    "je": [
@@ -75139,7 +76555,12 @@
     "LMAT",
     "LAAD",
     "LORG",
-    "L_P2PPOST"
+    "L_P2PPOST",
+    "Q_ACDOCA",
+    "Q_BKPF",
+    "Q_MARA",
+    "Q_MARC",
+    "Q_MBEW"
    ],
    "v": [
     "S/4HANA (all)",
@@ -75161,27 +76582,32 @@
     {
      "t": "Create the job requisition",
      "node": "rec",
-     "what": "Copy one, start from job families and roles, or start blank; it follows its route map for approval."
+     "what": "Copy one, start from job families and roles, or start blank; it follows its route map for approval.",
+     "nje": "Recruiting and onboarding data; no posting."
     },
     {
      "t": "Post the job",
      "node": "rec",
-     "what": "Job distribution and the career site, with separate texts for internal and external postings."
+     "what": "Job distribution and the career site, with separate texts for internal and external postings.",
+     "nje": "Recruiting and onboarding data; no posting."
     },
     {
      "t": "Track candidates and make the offer",
      "node": "rec",
-     "what": "Applicant tracking moves applications through the hiring steps; the chosen one is marked hirable."
+     "what": "Applicant tracking moves applications through the hiring steps; the chosen one is marked hirable.",
+     "nje": "Recruiting and onboarding data; no posting."
     },
     {
      "t": "Start onboarding",
      "node": "ec",
-     "what": "The recruiter starts onboarding; candidate data carries over into the Employee Central data model."
+     "what": "The recruiter starts onboarding; candidate data carries over into the Employee Central data model.",
+     "nje": "Recruiting and onboarding data; no posting."
     },
     {
      "t": "Courses before day one",
      "node": "talent",
-     "what": "Onboarding data is exported to Learning, so courses can be assigned to the new hire."
+     "what": "Onboarding data is exported to Learning, so courses can be assigned to the new hire.",
+     "nje": "Recruiting and onboarding data; no posting."
     }
    ],
    "je": [],
@@ -75278,22 +76704,26 @@
     {
      "t": "Build the review form template",
      "node": "talent",
-     "what": "Layout, sections (such as goals), what is collected (ratings, comments) and who gives feedback."
+     "what": "Layout, sections (such as goals), what is collected (ratings, comments) and who gives feedback.",
+     "nje": "Performance review data; no posting."
     },
     {
      "t": "Set the route map and rating scale",
      "node": "talent",
-     "what": "The route map sets the stages each form passes through; the rating scale is used on the form."
+     "what": "The route map sets the stages each form passes through; the rating scale is used on the form.",
+     "nje": "Performance review data; no posting."
     },
     {
      "t": "Launch the forms",
      "node": "talent",
-     "what": "Launch now or schedule for later."
+     "what": "Launch now or schedule for later.",
+     "nje": "Performance review data; no posting."
     },
     {
      "t": "Managers follow progress and compare",
      "node": "talent",
-     "what": "Team Overview shows where each review is; Stack Ranker rates a team on the same dimensions."
+     "what": "Team Overview shows where each review is; Stack Ranker rates a team on the same dimensions.",
+     "nje": "Performance review data; no posting."
     }
    ],
    "je": [],
@@ -75372,17 +76802,20 @@
     {
      "t": "Case comes in",
      "node": "servc",
-     "what": "Cases arrive from email, chat, phone and other channels; the case type sets its phases, steps and approvals."
+     "what": "Cases arrive from email, chat, phone and other channels; the case type sets its phases, steps and approvals.",
+     "nje": "Cases, service orders and quotations post nothing at this stage."
     },
     {
      "t": "Create a service order from the case",
      "node": "servc",
-     "what": "The case creates a service order in S/4HANA; it can be updated from either side."
+     "what": "The case creates a service order in S/4HANA; it can be updated from either side.",
+     "nje": "Cases, service orders and quotations post nothing at this stage."
     },
     {
      "t": "Quotation for the repair",
      "node": "sd",
-     "what": "The service quotation is created in S/4HANA and accepted or rejected in the cloud."
+     "what": "The service quotation is created in S/4HANA and accepted or rejected in the cloud.",
+     "nje": "Cases, service orders and quotations post nothing at this stage."
     }
    ],
    "je": [],
@@ -75467,22 +76900,26 @@
     {
      "t": "Activate the integration in Commerce Cloud",
      "node": "comm",
-     "what": "Activate the integration extensions."
+     "what": "Activate the integration extensions.",
+     "nje": "Marketing and commerce settings; no posting."
     },
     {
      "t": "Turn on Web Extend in Engagement Cloud",
      "node": "emarsys",
-     "what": "Collects behaviour on the shop."
+     "what": "Collects behaviour on the shop.",
+     "nje": "Marketing and commerce settings; no posting."
     },
     {
      "t": "Enable contact sync, then real-time events",
      "node": "comm",
-     "what": "In Backoffice; product sync replaces local product data."
+     "what": "In Backoffice; product sync replaces local product data.",
+     "nje": "Marketing and commerce settings; no posting."
     },
     {
      "t": "Build the email",
      "node": "emarsys",
-     "what": "Content › Block-Based Templates."
+     "what": "Content › Block-Based Templates.",
+     "nje": "Marketing and commerce settings; no posting."
     }
    ],
    "je": [],
@@ -75562,22 +76999,26 @@
     {
      "t": "Create the API proxy",
      "node": "apim",
-     "what": "Integration Suite › Design › APIs › Create: from an API provider, a URL or a copy; or write OpenAPI or import a file."
+     "what": "Integration Suite › Design › APIs › Create: from an API provider, a URL or a copy; or write OpenAPI or import a file.",
+     "nje": "API management configuration; no business posting."
     },
     {
      "t": "Add policies",
      "node": "apim",
-     "what": "For example OAuth 2.0 or API key checks, rate limits and spike arrest."
+     "what": "For example OAuth 2.0 or API key checks, rate limits and spike arrest.",
+     "nje": "API management configuration; no business posting."
     },
     {
      "t": "Deploy the proxy",
      "node": "apim",
-     "what": "A proxy can be used and tested only after it is deployed."
+     "what": "A proxy can be used and tested only after it is deployed.",
+     "nje": "API management configuration; no business posting."
     },
     {
      "t": "Bundle it in a product",
      "node": "apim",
-     "what": "The partner finds the product in the developer portal and subscribes."
+     "what": "The partner finds the product in the developer portal and subscribes.",
+     "nje": "API management configuration; no business posting."
     }
    ],
    "je": [],
@@ -75657,35 +77098,41 @@
     {
      "t": "Readiness Check and Maintenance Planner",
      "node": "rc",
-     "what": "Add-ons, custom code, data volume and sizing; incompatible add-ons block the path."
+     "what": "Add-ons, custom code, data volume and sizing; incompatible add-ons block the path.",
+     "nje": "Technical conversion steps; no business posting (the finance data migration converts existing data, it creates no new business entries)."
     },
     {
      "t": "Load the check framework",
      "tc": "SNOTE",
      "node": "rc",
-     "what": "SAP Note 2502552 loads the simplification item check framework."
+     "what": "SAP Note 2502552 loads the simplification item check framework.",
+     "nje": "Technical conversion steps; no business posting (the finance data migration converts existing data, it creates no new business entries)."
     },
     {
      "t": "Run the simplification item check",
      "tc": "/SDF/RC_START_CHECK",
      "node": "rc",
-     "what": "Relevance and consistency; fix red messages or log an exemption where allowed."
+     "what": "Relevance and consistency; fix red messages or log an exemption where allowed.",
+     "nje": "Technical conversion steps; no business posting (the finance data migration converts existing data, it creates no new business entries)."
     },
     {
      "t": "Convert with SUM and DMO",
      "node": "conv",
-     "what": "Database migration, update and data conversion in one step; SUM runs the same check in Prepare."
+     "what": "Database migration, update and data conversion in one step; SUM runs the same check in Prepare.",
+     "nje": "Technical conversion steps; no business posting (the finance data migration converts existing data, it creates no new business entries)."
     },
     {
      "t": "Adjust modifications",
      "tc": "SPDD",
      "node": "conv",
-     "what": "SPDD during the update, SPAU after it."
+     "what": "SPDD during the update, SPAU after it.",
+     "nje": "Technical conversion steps; no business posting (the finance data migration converts existing data, it creates no new business entries)."
     },
     {
      "t": "Migrate finance data",
      "node": "conv",
-     "what": "Customizing and G/L, Asset Accounting, Controlling and Material Ledger data move into the universal journal."
+     "what": "Customizing and G/L, Asset Accounting, Controlling and Material Ledger data move into the universal journal.",
+     "nje": "Technical conversion steps; no business posting (the finance data migration converts existing data, it creates no new business entries)."
     }
    ],
    "je": [],
@@ -75776,18 +77223,21 @@
     {
      "t": "Create the space",
      "node": "fiori",
-     "what": "Manage Launchpad Spaces; customer IDs start with Z or Y and saving asks for a customizing transport."
+     "what": "Manage Launchpad Spaces; customer IDs start with Z or Y and saving asks for a customizing transport.",
+     "nje": "Launchpad and role configuration; no posting."
     },
     {
      "t": "Create pages and place tiles",
      "node": "fiori",
-     "what": "Manage Launchpad Pages; SAP's guideline is 1 to 5 pages per space, 3 to 7 tiles per section, at most 25 tiles on a page."
+     "what": "Manage Launchpad Pages; SAP's guideline is 1 to 5 pages per space, 3 to 7 tiles per section, at most 25 tiles on a page.",
+     "nje": "Launchpad and role configuration; no posting."
     },
     {
      "t": "Add the space to the role",
      "tc": "PFCG",
      "node": "fiori",
-     "what": "The space and the catalog with its apps go into the role menu."
+     "what": "The space and the catalog with its apps go into the role menu.",
+     "nje": "Launchpad and role configuration; no posting."
     }
    ],
    "je": [],
@@ -75869,25 +77319,29 @@
      "t": "See which check failed",
      "tc": "SU53",
      "node": "auth",
-     "what": "Shows the last failed authorization check: the object (for example F_LFA1_APP) and the field values asked for."
+     "what": "Shows the last failed authorization check: the object (for example F_LFA1_APP) and the field values asked for.",
+     "nje": "Authorization checks and role fixes; no posting."
     },
     {
      "t": "Check the role",
      "tc": "PFCG",
      "node": "auth",
-     "what": "Are the values maintained (traffic lights) and is the profile generated?"
+     "what": "Are the values maintained (traffic lights) and is the profile generated?",
+     "nje": "Authorization checks and role fixes; no posting."
     },
     {
      "t": "Run the user comparison",
      "tc": "PFUD",
      "node": "auth",
-     "what": "Adds the generated profile to the user master; schedule it daily."
+     "what": "Adds the generated profile to the user master; schedule it daily.",
+     "nje": "Authorization checks and role fixes; no posting."
     },
     {
      "t": "Check the user master",
      "tc": "SU01",
      "node": "auth",
-     "what": "The role and its profile are on the user."
+     "what": "The role and its profile are on the user.",
+     "nje": "Authorization checks and role fixes; no posting."
     }
    ],
    "je": [],
@@ -75978,24 +77432,28 @@
      "t": "Is the service active?",
      "tc": "/IWFND/MAINT_SERVICE",
      "node": "odata",
-     "what": "The service must be in the service catalog (and, in a hub setup, point to the back end through a system alias)."
+     "what": "The service must be in the service catalog (and, in a hub setup, point to the back end through a system alias).",
+     "nje": "Technical troubleshooting; no posting."
     },
     {
      "t": "Reproduce the call",
      "tc": "/IWFND/GW_CLIENT",
      "node": "odata",
-     "what": "Send the same request and see the response."
+     "what": "Send the same request and see the response.",
+     "nje": "Technical troubleshooting; no posting."
     },
     {
      "t": "Front-end error log",
      "tc": "/IWFND/ERROR_LOG",
      "node": "odata",
-     "what": "Errors caught before your code runs, such as a bad key format."
+     "what": "Errors caught before your code runs, such as a bad key format.",
+     "nje": "Technical troubleshooting; no posting."
     },
     {
      "t": "Back-end error log",
      "node": "odata",
-     "what": "/IWBEP/ERROR_LOG for errors inside the implementation; in hub setups check both logs."
+     "what": "/IWBEP/ERROR_LOG for errors inside the implementation; in hub setups check both logs.",
+     "nje": "Technical troubleshooting; no posting."
     }
    ],
    "je": [],
@@ -76076,27 +77534,32 @@
     {
      "t": "Data model",
      "node": "cds",
-     "what": "CDS view entities (DEFINE VIEW ENTITY) for the business object, a root entity with its composition tree."
+     "what": "CDS view entities (DEFINE VIEW ENTITY) for the business object, a root entity with its composition tree.",
+     "nje": "Development objects; no posting."
     },
     {
      "t": "Behavior",
      "node": "rap",
-     "what": "A behavior definition (managed or unmanaged) declares create, update and actions; the behavior pool class (prefix BP_) holds the logic."
+     "what": "A behavior definition (managed or unmanaged) declares create, update and actions; the behavior pool class (prefix BP_) holds the logic.",
+     "nje": "Development objects; no posting."
     },
     {
      "t": "Projection and service definition",
      "node": "rap",
-     "what": "The projection shapes the object for this app; the service definition picks the entities to expose."
+     "what": "The projection shapes the object for this app; the service definition picks the entities to expose.",
+     "nje": "Development objects; no posting."
     },
     {
      "t": "Service binding and preview",
      "node": "odata",
-     "what": "Bind as OData V2 or V4, UI service or Web API; preview the Fiori elements app."
+     "what": "Bind as OData V2 or V4, UI service or Web API; preview the Fiori elements app.",
+     "nje": "Development objects; no posting."
     },
     {
      "t": "Protect the rows",
      "node": "cds",
-     "what": "A CDS role with pfcg_auth ties rows to the user's authorization objects."
+     "what": "A CDS role with pfcg_auth ties rows to the user's authorization objects.",
+     "nje": "Development objects; no posting."
     }
    ],
    "je": [],
@@ -76178,22 +77641,26 @@
     {
      "t": "Request the role",
      "node": "grc",
-     "what": "In Access Request the requester sees the risks before submitting."
+     "what": "In Access Request the requester sees the risks before submitting.",
+     "nje": "Access requests and risk analysis; no posting."
     },
     {
      "t": "Risk analysis",
      "node": "grc",
-     "what": "Real-time check against the rule set: functions combined into access risks (segregation of duties, critical action, critical permission)."
+     "what": "Real-time check against the rule set: functions combined into access risks (segregation of duties, critical action, critical permission).",
+     "nje": "Access requests and risk analysis; no posting."
     },
     {
      "t": "Approval workflow",
      "node": "grc",
-     "what": "Multistage, multipath approval; after the last approval access is provisioned automatically."
+     "what": "Multistage, multipath approval; after the last approval access is provisioned automatically.",
+     "nje": "Access requests and risk analysis; no posting."
     },
     {
      "t": "Review later",
      "node": "grc",
-     "what": "Periodic review confirms users' access and SoD risks."
+     "what": "Periodic review confirms users' access and SoD risks.",
+     "nje": "Access requests and risk analysis; no posting."
     }
    ],
    "je": [],
@@ -76279,25 +77746,29 @@
     {
      "t": "Delete unused code",
      "node": "ccm",
-     "what": "Deletion transports during scoping shrink the work."
+     "what": "Deletion transports during scoping shrink the work.",
+     "nje": "Custom code checks and adjustments; no posting."
     },
     {
      "t": "Import the simplification database",
      "tc": "SYCM",
      "node": "ccm",
-     "what": "ZIP file from SAP Note 2241080."
+     "what": "ZIP file from SAP Note 2241080.",
+     "nje": "Custom code checks and adjustments; no posting."
     },
     {
      "t": "Run the remote ATC check",
      "tc": "ATC",
      "node": "ccm",
-     "what": "Variant S4HANA_READINESS_REMOTE, filtered by package such as Z*; findings link to SAP Notes."
+     "what": "Variant S4HANA_READINESS_REMOTE, filtered by package such as Z*; findings link to SAP Notes.",
+     "nje": "Custom code checks and adjustments; no posting."
     },
     {
      "t": "Adjust modifications after the update",
      "tc": "SPAU",
      "node": "conv",
-     "what": "SPDD during the update, SPAU after it; tune expensive SQL for HANA."
+     "what": "SPDD during the update, SPAU after it; tune expensive SQL for HANA.",
+     "nje": "Custom code checks and adjustments; no posting."
     }
    ],
    "je": [],
@@ -76376,22 +77847,26 @@
     {
      "t": "Create the migration project",
      "node": "dmc",
-     "what": "Migrate Your Data: choose staging tables (XML or CSV templates, or a remote HANA schema) or direct transfer over RFC."
+     "what": "Migrate Your Data: choose staging tables (XML or CSV templates, or a remote HANA schema) or direct transfer over RFC.",
+     "nje": "Loading master data and opening balances is a migration step: the Migration Cockpit creates the records, not new business transactions."
     },
     {
      "t": "Fill and map",
      "node": "dmc",
-     "what": "Fill the templates and map source values to target values."
+     "what": "Fill the templates and map source values to target values.",
+     "nje": "Loading master data and opening balances is a migration step: the Migration Cockpit creates the records, not new business transactions."
     },
     {
      "t": "Validate and load",
      "node": "dmc",
-     "what": "Background checks, then migration."
+     "what": "Background checks, then migration.",
+     "nje": "Loading master data and opening balances is a migration step: the Migration Cockpit creates the records, not new business transactions."
     },
     {
      "t": "Check the result",
      "node": "dmc",
-     "what": "Each object's post-processing section names the app to verify the data."
+     "what": "Each object's post-processing section names the app to verify the data.",
+     "nje": "Loading master data and opening balances is a migration step: the Migration Cockpit creates the records, not new business transactions."
     }
    ],
    "je": [],
@@ -76469,17 +77944,20 @@
     {
      "t": "Create the field",
      "node": "clean",
-     "what": "Custom Fields: choose where it is used (apps, reports, email and form templates, APIs), then Save and Publish, which can take up to 30 minutes."
+     "what": "Custom Fields: choose where it is used (apps, reports, email and form templates, APIs), then Save and Publish, which can take up to 30 minutes.",
+     "nje": "Extensibility settings; no posting."
     },
     {
      "t": "Put it on the screen",
      "node": "clean",
-     "what": "Adapt UI from the user menu, with the Administrator or Extensibility Specialist role; activate a new app version and publish it to the transport log."
+     "what": "Adapt UI from the user menu, with the Administrator or Extensibility Specialist role; activate a new app version and publish it to the transport log.",
+     "nje": "Extensibility settings; no posting."
     },
     {
      "t": "Keep track",
      "node": "clean",
-     "what": "Extensibility Inventory lists all extensions and exports them."
+     "what": "Extensibility Inventory lists all extensions and exports them.",
+     "nje": "Extensibility settings; no posting."
     }
    ],
    "je": [],
@@ -76557,22 +78035,26 @@
     {
      "t": "Structure the accounts",
      "node": "btp",
-     "what": "Global account, optional directory, subaccount; services run in subaccounts."
+     "what": "Global account, optional directory, subaccount; services run in subaccounts.",
+     "nje": "BTP account and subscription setup; no posting."
     },
     {
      "t": "Assign the entitlement",
      "node": "btp",
-     "what": "A service plan with a quota, defined for the global account, then added to the subaccount."
+     "what": "A service plan with a quota, defined for the global account, then added to the subaccount.",
+     "nje": "BTP account and subscription setup; no posting."
     },
     {
      "t": "Create the instance or subscribe",
      "node": "btp",
-     "what": "Service Marketplace in the subaccount."
+     "what": "Service Marketplace in the subaccount.",
+     "nje": "BTP account and subscription setup; no posting."
     },
     {
      "t": "Check",
      "node": "btp",
-     "what": "Instances and Subscriptions shows what is subscribed and running."
+     "what": "Instances and Subscriptions shows what is subscribed and running.",
+     "nje": "BTP account and subscription setup; no posting."
     }
    ],
    "je": [],
@@ -76651,37 +78133,171 @@
     {
      "t": "Purchase order sent",
      "node": "mm",
-     "what": "Created in the buyer's ERP and received on the network."
+     "what": "Created in the buyer's ERP and received on the network.",
+     "nje": "A purchase order posts nothing."
     },
     {
      "t": "Order confirmation",
      "node": "bn",
-     "what": "The supplier confirms the order."
+     "what": "The supplier confirms the order.",
+     "nje": "An order confirmation posts nothing."
     },
     {
      "t": "Advance ship notice",
      "node": "bn",
-     "what": "The supplier announces the shipment."
+     "what": "The supplier announces the shipment.",
+     "nje": "An advance ship notice posts nothing; the goods receipt does."
     },
     {
      "t": "Goods receipt",
      "node": "mm",
      "tc": "MIGO",
      "what": "The goods receipt follows the ship notice: stock in, GR/IR credited.",
-     "je": 0
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "RCNTR",
+        "PRCTR",
+        "PS_PSP_PNR",
+        "AUFNR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Journal entry lines."
+      ]
+     ]
     },
     {
      "t": "Invoice on the network",
      "node": "ap",
      "what": "The supplier submits the invoice on the network; it is matched in the buyer's ERP and clears GR/IR.",
-     "je": 1
+     "je": 1,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "RCNTR",
+        "PRCTR",
+        "PS_PSP_PNR",
+        "AUFNR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Journal entry lines."
+      ]
+     ]
     },
     {
      "t": "Pay the supplier",
      "node": "bank",
      "tc": "F110",
      "what": "After matching, the buyer's ERP pays.",
-     "je": 2
+     "je": 2,
+     "tb": [
+      [
+       "REGUH",
+       [
+        "LAUFD",
+        "LAUFI",
+        "XVORL",
+        "ZBUKR",
+        "LIFNR",
+        "RZAWE",
+        "HBKID",
+        "RWBTR",
+        "WAERS",
+        "VBLNR",
+        "ZALDT"
+       ],
+       "One row per payment created by the run (proposal rows have the proposal flag)."
+      ],
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "AUGBL",
+        "AUGDT"
+       ],
+       "One row per entry line, in every ledger the posting reaches."
+      ]
+     ]
     }
    ],
    "je": [
@@ -76834,7 +78450,10 @@
     "LBN",
     "L_BNPO",
     "LAAD",
-    "L_P2PPOST"
+    "L_P2PPOST",
+    "Q_ACDOCA",
+    "Q_BKPF",
+    "Q_REGUH"
    ],
    "v": [
     "Cloud (SaaS)",
@@ -76858,22 +78477,26 @@
     {
      "t": "Know the clock",
      "node": "ecc",
-     "what": "Mainstream maintenance ends 31 Dec 2027; optional extended maintenance runs 2028 to the end of 2030; a paid Transition Option bridges 2031 to 2033 for large customers mid-transformation."
+     "what": "Mainstream maintenance ends 31 Dec 2027; optional extended maintenance runs 2028 to the end of 2030; a paid Transition Option bridges 2031 to 2033 for large customers mid-transformation.",
+     "nje": "A decision about the transition path; no posting."
     },
     {
      "t": "System conversion",
      "node": "conv",
-     "what": "Keeps business data, configuration and custom code; usually needs new hardware sized at the start."
+     "what": "Keeps business data, configuration and custom code; usually needs new hardware sized at the start.",
+     "nje": "A decision about the transition path; no posting."
     },
     {
      "t": "New implementation",
      "node": "greenf",
-     "what": "Fit-to-standard and Best Practices scope items; master data and open items come over, legacy stays for history."
+     "what": "Fit-to-standard and Best Practices scope items; master data and open items come over, legacy stays for history.",
+     "nje": "A decision about the transition path; no posting."
     },
     {
      "t": "Selective data transition",
      "node": "sdt",
-     "what": "Chosen configuration, code and data (for example open items plus a two-year slice); fits consolidation and phased rollouts."
+     "what": "Chosen configuration, code and data (for example open items plus a two-year slice); fits consolidation and phased rollouts.",
+     "nje": "A decision about the transition path; no posting."
     }
    ],
    "je": [],
@@ -76971,12 +78594,14 @@
     {
      "t": "Existing SAP customer",
      "node": "cloud",
-     "what": "RISE with SAP: private edition, greenfield or brownfield; upgrade every 2 years, at least once in 7 years."
+     "what": "RISE with SAP: private edition, greenfield or brownfield; upgrade every 2 years, at least once in 7 years.",
+     "nje": "A decision about the edition; no posting."
     },
     {
      "t": "New customer",
      "node": "cloud",
-     "what": "SAP GROW: public edition, always greenfield; upgrades every 6 months."
+     "what": "SAP GROW: public edition, always greenfield; upgrades every 6 months.",
+     "nje": "A decision about the edition; no posting."
     }
    ],
    "je": [],
@@ -77054,27 +78679,32 @@
     {
      "t": "Prepare",
      "node": "activate",
-     "what": "Scope document, work breakdown structure and project plans."
+     "what": "Scope document, work breakdown structure and project plans.",
+     "nje": "A project phase; no posting."
     },
     {
      "t": "Explore",
      "node": "activate",
-     "what": "Fit-to-standard workshops: show SAP standard first, log only real gaps in a backlog."
+     "what": "Fit-to-standard workshops: show SAP standard first, log only real gaps in a backlog.",
+     "nje": "A project phase; no posting."
     },
     {
      "t": "Realize",
      "node": "activate",
-     "what": "Waves of 1 to 3 months made of 2 to 4 week sprints; integration and user acceptance tests."
+     "what": "Waves of 1 to 3 months made of 2 to 4 week sprints; integration and user acceptance tests.",
+     "nje": "A project phase; no posting."
     },
     {
      "t": "Deploy",
      "node": "activate",
-     "what": "Cutover on the last weekend before go-live (template in the Roadmap Viewer), then hypercare."
+     "what": "Cutover on the last weekend before go-live (template in the Roadmap Viewer), then hypercare.",
+     "nje": "A project phase; no posting."
     },
     {
      "t": "Run",
      "node": "activate",
-     "what": "Operate with SAP's sixteen standards for operations."
+     "what": "Operate with SAP's sixteen standards for operations.",
+     "nje": "A project phase; no posting."
     }
    ],
    "je": [],
@@ -77151,17 +78781,20 @@
     {
      "t": "Open SAP HANA cockpit",
      "node": "hana",
-     "what": "The main web tool to monitor the database; SAP HANA studio is deprecated (SAP Note 2396214)."
+     "what": "The main web tool to monitor the database; SAP HANA studio is deprecated (SAP Note 2396214).",
+     "nje": "Database monitoring; no posting."
     },
     {
      "t": "Run the statement",
      "node": "hana",
-     "what": "Database explorer runs SQL and browses database objects."
+     "what": "Database explorer runs SQL and browses database objects.",
+     "nje": "Database monitoring; no posting."
     },
     {
      "t": "Analyse the statement",
      "node": "hana",
-     "what": "SQL analyzer shows why a statement is slow."
+     "what": "SQL analyzer shows why a statement is slow.",
+     "nje": "Database monitoring; no posting."
     }
    ],
    "je": [],
@@ -77249,17 +78882,20 @@
     {
      "t": "Activate",
      "node": "joule",
-     "what": "SAP for Me › Portfolio and Products dashboard: a short guided activation."
+     "what": "SAP for Me › Portfolio and Products dashboard: a short guided activation.",
+     "nje": "Activation and setup; no posting."
     },
     {
      "t": "SAP sets it up",
      "node": "btp",
-     "what": "SAP BTP, the application integrations, and identity and roles."
+     "what": "SAP BTP, the application integrations, and identity and roles.",
+     "nje": "Activation and setup; no posting."
     },
     {
      "t": "Users open Joule",
      "node": "fiori",
-     "what": "Diamond icon, top right of the SAP Fiori launchpad."
+     "what": "Diamond icon, top right of the SAP Fiori launchpad.",
+     "nje": "Activation and setup; no posting."
     }
    ],
    "je": [],
@@ -77348,22 +78984,26 @@
     {
      "t": "Pick the role path",
      "node": "career",
-     "what": "Use the cluster's learning path and Check yourself questions first (the guide's suggestion, not an SAP rule)."
+     "what": "Use the cluster's learning path and Check yourself questions first (the guide's suggestion, not an SAP rule).",
+     "nje": "Certification planning; no posting."
     },
     {
      "t": "Create the account",
      "node": "career",
-     "what": "SAP Universal ID with two email addresses."
+     "what": "SAP Universal ID with two email addresses.",
+     "nje": "Certification planning; no posting."
     },
     {
      "t": "Choose how to buy",
      "node": "career",
-     "what": "Learning Hub: four exam attempts, practice systems and stay-certified assessments. Single exam: two attempts and 10 hours of practice system access."
+     "what": "Learning Hub: four exam attempts, practice systems and stay-certified assessments. Single exam: two attempts and 10 hours of practice system access.",
+     "nje": "Certification planning; no posting."
     },
     {
      "t": "Stay certified",
      "node": "career",
-     "what": "Valid 12 months; renew through a stay-certified assessment (90-day window)."
+     "what": "Valid 12 months; renew through a stay-certified assessment (90-day window).",
+     "nje": "Certification planning; no posting."
     }
    ],
    "je": [],
@@ -77444,28 +79084,33 @@
      "t": "Company code",
      "tc": "OX02",
      "node": "ent",
-     "what": "The legal entity with its own balance sheet; assign it to the company (OX16)."
+     "what": "The legal entity with its own balance sheet; assign it to the company (OX16).",
+     "nje": "Organizational structure is configuration; nothing posts (posting periods only allow postings)."
     },
     {
      "t": "Controlling area",
      "node": "co",
-     "what": "Join the group's controlling area only if the company code shares its operational chart of accounts and fiscal year variant."
+     "what": "Join the group's controlling area only if the company code shares its operational chart of accounts and fiscal year variant.",
+     "nje": "Organizational structure is configuration; nothing posts (posting periods only allow postings)."
     },
     {
      "t": "Plant and storage location",
      "node": "mm",
-     "what": "The plant belongs to exactly one company code; every plant needs at least one storage location."
+     "what": "The plant belongs to exactly one company code; every plant needs at least one storage location.",
+     "nje": "Organizational structure is configuration; nothing posts (posting periods only allow postings)."
     },
     {
      "t": "Sales and purchasing",
      "node": "sd",
-     "what": "Sales organisation assigned to the company code (this decides which company code gets the revenue); sales area is mandatory; purchasing organisation central, per company code or per plant."
+     "what": "Sales organisation assigned to the company code (this decides which company code gets the revenue); sales area is mandatory; purchasing organisation central, per company code or per plant.",
+     "nje": "Organizational structure is configuration; nothing posts (posting periods only allow postings)."
     },
     {
      "t": "Open posting periods",
      "tc": "OB52",
      "node": "fi",
-     "what": "Before the first posting."
+     "what": "Before the first posting.",
+     "nje": "Opening a period only allows postings; it posts nothing."
     }
    ],
    "je": [],
@@ -77553,22 +79198,26 @@
     {
      "t": "Connect",
      "node": "ibp",
-     "what": "SAP IBP tab › Log On Connection › Connection Manager: server URL, user and planning area; user settings (currency, unit, time zone) are per connection."
+     "what": "SAP IBP tab › Log On Connection › Connection Manager: server URL, user and planning area; user settings (currency, unit, time zone) are per connection.",
+     "nje": "Planning data in SAP IBP; no posting."
     },
     {
      "t": "Open a planning view",
      "node": "ibp",
-     "what": "New View › From Template; reusable Planning Filters narrow the data."
+     "what": "New View › From Template; reusable Planning Filters narrow the data.",
+     "nje": "Planning data in SAP IBP; no posting."
     },
     {
      "t": "Change and simulate",
      "node": "ibp",
-     "what": "Simulate shows the effect without saving; Refresh reloads."
+     "what": "Simulate shows the effect without saving; Refresh reloads.",
+     "nje": "Planning data in SAP IBP; no posting."
     },
     {
      "t": "Save and run the algorithms",
      "node": "ibp",
-     "what": "Save Data, then run or schedule planning algorithms in Application Jobs."
+     "what": "Save Data, then run or schedule planning algorithms in Application Jobs.",
+     "nje": "Planning data in SAP IBP; no posting."
     }
    ],
    "je": [],
@@ -77648,22 +79297,26 @@
     {
      "t": "Create the environment and a service key",
      "node": "btp",
-     "what": "SAP BTP cockpit › Instances and Subscriptions; the service key (JSON) is what ADT logs on with."
+     "what": "SAP BTP cockpit › Instances and Subscriptions; the service key (JSON) is what ADT logs on with.",
+     "nje": "Development setup; no posting."
     },
     {
      "t": "Connect Eclipse",
      "node": "abapc",
-     "what": "ADT › File › New › ABAP Cloud Project with the service key."
+     "what": "ADT › File › New › ABAP Cloud Project with the service key.",
+     "nje": "Development setup; no posting."
     },
     {
      "t": "Follow the ABAP Cloud rules",
      "node": "abapc",
-     "what": "Released APIs only, no modifications, no Dynpros, no direct SELECTs on SAP tables; compiler, runtime and ATC enforce them."
+     "what": "Released APIs only, no modifications, no Dynpros, no direct SELECTs on SAP tables; compiler, runtime and ATC enforce them.",
+     "nje": "Development setup; no posting."
     },
     {
      "t": "Build with CDS and RAP",
      "node": "rap",
-     "what": "Use released CDS views or APIs and build the app with RAP and Fiori."
+     "what": "Use released CDS views or APIs and build the app with RAP and Fiori.",
+     "nje": "Development setup; no posting."
     }
    ],
    "je": [],
@@ -165550,6 +167203,249 @@
    ],
    "s": [
     "S_MPLA"
+   ]
+  },
+  "BUT000": {
+   "t": "Business partner general data: one row per business partner (person, organization or group).",
+   "key": [
+    "CLIENT",
+    "PARTNER"
+   ],
+   "f": [
+    [
+     "CLIENT",
+     "Client"
+    ],
+    [
+     "PARTNER",
+     "Business partner number"
+    ],
+    [
+     "TYPE",
+     "Category (person, organization, group)"
+    ],
+    [
+     "BU_GROUP",
+     "Grouping (decides the number range)"
+    ],
+    [
+     "BPKIND",
+     "Business partner type"
+    ],
+    [
+     "NAME_ORG1",
+     "Organization name"
+    ],
+    [
+     "NAME_FIRST",
+     "First name"
+    ],
+    [
+     "NAME_LAST",
+     "Last name"
+    ],
+    [
+     "PARTNER_GUID",
+     "Partner GUID"
+    ],
+    [
+     "CRDAT",
+     "Created on"
+    ],
+    [
+     "XBLCK",
+     "Central block"
+    ]
+   ],
+   "s": [
+    "S_BUT000",
+    "LBPM"
+   ],
+   "note": "Customer and supplier roles add the customer (KNA1, KNVV, KNB1) and supplier (LFA1, LFB1) records through Customer Vendor Integration."
+  },
+  "EDIDC": {
+   "t": "IDoc control record: one row per IDoc, with direction, status, message type, basic type, ports and partners.",
+   "key": [
+    "MANDT",
+    "DOCNUM"
+   ],
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "DOCNUM",
+     "IDoc number"
+    ],
+    [
+     "STATUS",
+     "Status"
+    ],
+    [
+     "DIRECT",
+     "Direction (outbound or inbound)"
+    ],
+    [
+     "MESTYP",
+     "Message type"
+    ],
+    [
+     "IDOCTP",
+     "Basic type"
+    ],
+    [
+     "RCVPOR",
+     "Receiver port"
+    ],
+    [
+     "RCVPRN",
+     "Receiver partner"
+    ],
+    [
+     "RCVPRT",
+     "Receiver partner type"
+    ],
+    [
+     "SNDPOR",
+     "Sender port"
+    ],
+    [
+     "SNDPRN",
+     "Sender partner"
+    ],
+    [
+     "CREDAT",
+     "Created on"
+    ],
+    [
+     "CRETIM",
+     "Created at"
+    ]
+   ],
+   "s": [
+    "S_EDIDC",
+    "H_IDOC"
+   ]
+  },
+  "PA0001": {
+   "t": "HR master record, infotype 0001 (organizational assignment): company code, personnel area, cost center, organizational unit, position, job and payroll area per period.",
+   "key": [
+    "MANDT",
+    "PERNR",
+    "ENDDA",
+    "BEGDA"
+   ],
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "PERNR",
+     "Personnel number"
+    ],
+    [
+     "BEGDA",
+     "Start date"
+    ],
+    [
+     "ENDDA",
+     "End date"
+    ],
+    [
+     "BUKRS",
+     "Company code"
+    ],
+    [
+     "WERKS",
+     "Personnel area"
+    ],
+    [
+     "PERSG",
+     "Employee group"
+    ],
+    [
+     "PERSK",
+     "Employee subgroup"
+    ],
+    [
+     "KOSTL",
+     "Cost center"
+    ],
+    [
+     "ORGEH",
+     "Organizational unit"
+    ],
+    [
+     "PLANS",
+     "Position"
+    ],
+    [
+     "STELL",
+     "Job"
+    ],
+    [
+     "ABKRS",
+     "Payroll area"
+    ]
+   ],
+   "s": [
+    "S_PA0001"
+   ]
+  },
+  "PA0008": {
+   "t": "HR master record, infotype 0008 (basic pay): pay scale and wage types with amounts per period.",
+   "key": [
+    "MANDT",
+    "PERNR",
+    "ENDDA",
+    "BEGDA"
+   ],
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "PERNR",
+     "Personnel number"
+    ],
+    [
+     "BEGDA",
+     "Start date"
+    ],
+    [
+     "ENDDA",
+     "End date"
+    ],
+    [
+     "TRFAR",
+     "Pay scale type"
+    ],
+    [
+     "TRFGB",
+     "Pay scale area"
+    ],
+    [
+     "TRFGR",
+     "Pay scale group"
+    ],
+    [
+     "LGA01",
+     "Wage type"
+    ],
+    [
+     "BET01",
+     "Wage type amount"
+    ],
+    [
+     "WAERS",
+     "Currency"
+    ]
+   ],
+   "s": [
+    "S_PA0008"
    ]
   }
  }
