@@ -1,8 +1,16 @@
 {
  "meta": {
-  "guideVersion": "10.7.0",
+  "guideVersion": "10.8.0",
   "lastUpdated": "2026-12-18",
   "changelog": [
+   {
+    "version": "10.8.0",
+    "date": "2026-12-18",
+    "changes": [
+     "8 second scenarios for T-codes that had only one: KSU5 (fixed percentages), KSV5 (electricity), CO88 (variance), CK24 (price down), MR21 (moving average), MRKO (monthly settlement), KB21N (to an order), QA11 (lot accepted).",
+     "Each step shows its entry or why there is none, plus tables; each scenario has a simulator."
+    ]
+   },
    {
     "version": "10.7.0",
     "date": "2026-12-18",
@@ -953,7 +961,7 @@
    "SAP changes quickly. Always check against SAP Help and the SAP Notes for your release before configuring a real system. Tax rates and legal rules (for example India GST) change by notification, so check the official government source too.",
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
-  "contentVersion": "8.7.0",
+  "contentVersion": "8.8.0",
   "appVersion": "10.0.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
@@ -88682,6 +88690,1472 @@
        ],
        [
         "Raw material stock",
+        "",
+        "a"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "ksu5pct",
+   "node": "cca",
+   "nodes": [
+    "ac-costalloc"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "Canteen costs shared by fixed percentages: assessment",
+   "situation": "The canteen cost center collected 50,000 this month. An assessment cycle shares it 60% to production and 40% to sales by fixed percentages.",
+   "steps": [
+    {
+     "t": "Define the cycle",
+     "tc": "KSU1",
+     "what": "Segment: canteen as sender, assessment cost element, receivers with fixed percentages.",
+     "nje": "A cycle is a set of rules; nothing posts until it runs."
+    },
+    {
+     "t": "Test run",
+     "tc": "KSU5",
+     "what": "Sender and receiver list checked.",
+     "nje": "A test run posts nothing.",
+     "tb": [
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "KOKRS",
+        "RACCT",
+        "KSL",
+        "RKCUR",
+        "RCNTR",
+        "AUFNR",
+        "PRCTR",
+        "PPRCTR"
+       ],
+       "Assessment lines: sender cost center credited, receivers debited on the assessment cost element."
+      ]
+     ]
+    },
+    {
+     "t": "Run the assessment",
+     "tc": "KSU5",
+     "what": "Test flag removed.",
+     "je": 0,
+     "tb": [
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "KOKRS",
+        "RACCT",
+        "KSL",
+        "RKCUR",
+        "RCNTR",
+        "AUFNR",
+        "PRCTR",
+        "PPRCTR"
+       ],
+       "Assessment lines: sender cost center credited, receivers debited on the assessment cost element."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Assessment (CO only)",
+     "lines": [
+      [
+       "Production cost center (assessment element)",
+       30000,
+       0
+      ],
+      [
+       "Sales cost center (assessment element)",
+       20000,
+       0
+      ],
+      [
+       "Canteen cost center (credit)",
+       0,
+       50000
+      ]
+     ],
+     "note": "One secondary cost element (category 42) summarises the canteen's original cost elements."
+    }
+   ],
+   "changes": [
+    [
+     "CO",
+     "Canteen credited, receivers debited on the assessment cost element."
+    ],
+    [
+     "GL",
+     "Balance sheet total unchanged."
+    ]
+   ],
+   "errors": [
+    [
+     "Receiver missing",
+     "The receiver is not in the segment, or its percentage is zero."
+    ]
+   ],
+   "interview": [
+    [
+     "With an assessment, can the receiver still see which original cost elements the costs came from?",
+     "No: assessment posts on one secondary assessment cost element (category 42), so the original cost elements are summarised. Distribution keeps them."
+    ]
+   ],
+   "s": [
+    "LALLOC",
+    "LCCPEC",
+    "CTC",
+    "UFIO",
+    "Q_ACDOCA"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "Sales gets what production does not.",
+    "inputs": [
+     {
+      "k": "a",
+      "l": "Canteen costs",
+      "v": 50000
+     },
+     {
+      "k": "p",
+      "l": "Production share %",
+      "v": 60
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Assessment",
+      "lines": [
+       [
+        "Production cost center",
+        "a*p/100",
+        ""
+       ],
+       [
+        "Sales cost center",
+        "a*(100-p)/100",
+        ""
+       ],
+       [
+        "Canteen cost center",
+        "",
+        "a"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "ksv5elec",
+   "node": "cca",
+   "nodes": [
+    "ac-costalloc"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "Electricity bill distributed to two cost centers",
+   "situation": "An electricity bill of 40,000 is posted to the utilities cost center, then distributed 75% to production and 25% to the warehouse on the same electricity account.",
+   "steps": [
+    {
+     "t": "Post the bill",
+     "tc": "FB60",
+     "what": "Electricity expense on the utilities cost center.",
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "PRCTR",
+        "ZUONR"
+       ],
+       "One row per entry line, in every ledger the posting reaches."
+      ]
+     ]
+    },
+    {
+     "t": "Define the cycle",
+     "tc": "KSV1",
+     "what": "Segment: utilities sender, the electricity cost element, receivers and percentages.",
+     "nje": "A cycle is a set of rules; nothing posts until it runs."
+    },
+    {
+     "t": "Run the distribution",
+     "tc": "KSV5",
+     "what": "Test run, then real run.",
+     "je": 1,
+     "tb": [
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "KOKRS",
+        "RACCT",
+        "KSL",
+        "RKCUR",
+        "RCNTR",
+        "AUFNR",
+        "PRCTR",
+        "PPRCTR"
+       ],
+       "Distribution lines on the original primary cost elements: sender credited, receivers debited."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Supplier invoice (FI)",
+     "lines": [
+      [
+       "Electricity expense (utilities cost center)",
+       40000,
+       0
+      ],
+      [
+       "Supplier",
+       0,
+       40000
+      ]
+     ]
+    },
+    {
+     "when": "Distribution (CO only, electricity account kept)",
+     "lines": [
+      [
+       "Production cost center (electricity account)",
+       30000,
+       0
+      ],
+      [
+       "Warehouse cost center (electricity account)",
+       10000,
+       0
+      ],
+      [
+       "Utilities cost center (electricity account, credit)",
+       0,
+       40000
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "CO",
+     "Receivers see the cost on the original electricity cost element."
+    ],
+    [
+     "GL",
+     "Only the invoice changes G/L balances."
+    ]
+   ],
+   "errors": [
+    [
+     "Nothing distributed",
+     "The electricity cost element is not in the segment's sender values."
+    ]
+   ],
+   "interview": [
+    [
+     "After a distribution run (KSV5), which cost element do the receivers see?",
+     "The original primary cost element, for example the electricity account; distribution keeps it, unlike assessment."
+    ]
+   ],
+   "s": [
+    "LALLOC",
+    "LCCPEC",
+    "CTC",
+    "UFIO",
+    "LOIC",
+    "Q_ACDOCA",
+    "Q_BKPF"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "The invoice is FI; the distribution is CO only.",
+    "inputs": [
+     {
+      "k": "a",
+      "l": "Electricity bill",
+      "v": 40000
+     },
+     {
+      "k": "p",
+      "l": "Production share %",
+      "v": 75
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Invoice",
+      "lines": [
+       [
+        "Electricity expense",
+        "a",
+        ""
+       ],
+       [
+        "Supplier",
+        "",
+        "a"
+       ]
+      ]
+     },
+     {
+      "when": "Distribution",
+      "lines": [
+       [
+        "Production cost center",
+        "a*p/100",
+        ""
+       ],
+       [
+        "Warehouse cost center",
+        "a*(100-p)/100",
+        ""
+       ],
+       [
+        "Utilities cost center",
+        "",
+        "a"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "co88var",
+   "node": "pc",
+   "level": "Core",
+   "cur": "INR",
+   "title": "Finished production order settled with a variance",
+   "situation": "A production order is delivered completely. Actual costs were 52,000 against 50,000 of goods receipt at standard; month-end settlement posts the 2,000 variance.",
+   "steps": [
+    {
+     "t": "Test run",
+     "tc": "CO88",
+     "what": "Plant, period and fiscal year; log read.",
+     "nje": "A test run posts nothing.",
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Journal entry header for WIP and variances."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KSL",
+        "RCNTR",
+        "AUFNR",
+        "PRCTR",
+        "SEGMENT",
+        "KTOSL"
+       ],
+       "WIP or variance lines; the order is credited."
+      ]
+     ]
+    },
+    {
+     "t": "Settle the order",
+     "tc": "CO88",
+     "what": "The variance goes to Financial Accounting; the order is credited.",
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Journal entry header for WIP and variances."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KSL",
+        "RCNTR",
+        "AUFNR",
+        "PRCTR",
+        "SEGMENT",
+        "KTOSL"
+       ],
+       "WIP or variance lines; the order is credited."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Variance settled (FI document)",
+     "lines": [
+      [
+       "Production variance (P&L)",
+       2000,
+       0
+      ],
+      [
+       "Production order (credit)",
+       0,
+       2000
+      ]
+     ],
+     "note": "With price control S the variance also updates the Material Ledger."
+    }
+   ],
+   "changes": [
+    [
+     "CO",
+     "Order credited to zero."
+    ],
+    [
+     "GL",
+     "Variance in the P&L."
+    ],
+    [
+     "Stock",
+     "With price control S, the Material Ledger gets the variance."
+    ]
+   ],
+   "errors": [
+    [
+     "Order not settled",
+     "Variances were not calculated for the period, or the order is not delivered or technically completed."
+    ]
+   ],
+   "interview": [
+    [
+     "What does CO88 settle for an order that is finished, compared with one still in process?",
+     "For a finished order the variances; for an order still in process its work in process. In both cases the order is credited."
+    ]
+   ],
+   "s": [
+    "LSETL",
+    "X_PERCO",
+    "LWIP",
+    "H_FAL",
+    "Q_ACDOCA",
+    "Q_BKPF"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "Variance = actual costs − goods receipt at standard (a negative value swaps the sides).",
+    "inputs": [
+     {
+      "k": "c",
+      "l": "Actual costs",
+      "v": 52000
+     },
+     {
+      "k": "s",
+      "l": "Goods receipt at standard",
+      "v": 50000
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Variance",
+      "lines": [
+       [
+        "Production variance",
+        "c-s",
+        ""
+       ],
+       [
+        "Production order",
+        "",
+        "c-s"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "ck24down",
+   "node": "pc",
+   "nodes": [
+    "inv",
+    "ac-stdcost"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "Lower standard cost released: stock written down",
+   "situation": "A new cost estimate brings a product down from 250 to 240 per unit. 1,500 units are in stock when the new price is released.",
+   "steps": [
+    {
+     "t": "Cost the product",
+     "tc": "CK11N",
+     "what": "New estimate from the bill of material and routing.",
+     "nje": "Costing saves a cost estimate; the price does not change yet.",
+     "tb": [
+      [
+       "KEKO",
+       [
+        "KALNR",
+        "MATNR",
+        "WERKS",
+        "KLVAR",
+        "LOSGR",
+        "GESAMT",
+        "KADKY"
+       ],
+       "The cost estimate header."
+      ],
+      [
+       "KEPH",
+       [
+        "KALNR",
+        "ELEHK",
+        "KST001",
+        "KST002",
+        "KST003"
+       ],
+       "Its cost component split."
+      ]
+     ]
+    },
+    {
+     "t": "Mark",
+     "tc": "CK24",
+     "what": "The estimate becomes the future price.",
+     "nje": "Marking sets the future price only; stock is not revalued.",
+     "tb": [
+      [
+       "KEKO",
+       [
+        "KALNR",
+        "MATNR",
+        "MKFLAG",
+        "FRGKZ"
+       ],
+       "Mark and release flags on the estimate."
+      ],
+      [
+       "MBEW",
+       [
+        "MATNR",
+        "BWKEY",
+        "VPRSV",
+        "STPRS",
+        "ZPLPR",
+        "ZPLD1",
+        "LAEPR"
+       ],
+       "Mark: future price; release: standard price."
+      ]
+     ]
+    },
+    {
+     "t": "Release",
+     "tc": "CK24",
+     "what": "The future price becomes the standard price; stock is revalued down.",
+     "je": 0,
+     "tb": [
+      [
+       "KEKO",
+       [
+        "KALNR",
+        "MATNR",
+        "MKFLAG",
+        "FRGKZ"
+       ],
+       "Mark and release flags on the estimate."
+      ],
+      [
+       "MBEW",
+       [
+        "MATNR",
+        "BWKEY",
+        "VPRSV",
+        "STPRS",
+        "ZPLPR",
+        "ZPLD1",
+        "LAEPR"
+       ],
+       "Mark: future price; release: standard price."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RBUKRS",
+        "BELNR",
+        "RACCT",
+        "HSL",
+        "MATNR",
+        "WERKS",
+        "KTOSL"
+       ],
+       "Release with stock on hand: revaluation lines."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Release (price down)",
+     "lines": [
+      [
+       "Revaluation (price change)",
+       15000,
+       0
+      ],
+      [
+       "Finished goods stock",
+       0,
+       15000
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "Stock",
+     "Revalued down at release."
+    ],
+    [
+     "Status",
+     "Future price, then standard price, in the material master."
+    ]
+   ],
+   "errors": [
+    [
+     "Release refused",
+     "The estimate was not marked in the same period."
+    ]
+   ],
+   "interview": [
+    [
+     "What does releasing a lower standard price post?",
+     "The revaluation account is debited and the stock account credited for quantity on hand × price drop."
+    ]
+   ],
+   "s": [
+    "L_MARK",
+    "LMMCL",
+    "LCV",
+    "LPCP",
+    "Q_ACDOCA",
+    "Q_KEKO",
+    "Q_KEPH",
+    "Q_MBEW"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "Write-down = quantity × (old − new price).",
+    "inputs": [
+     {
+      "k": "q",
+      "l": "Units in stock",
+      "v": 1500
+     },
+     {
+      "k": "o",
+      "l": "Old standard price",
+      "v": 250
+     },
+     {
+      "k": "p",
+      "l": "New standard price",
+      "v": 240
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Release",
+      "lines": [
+       [
+        "Revaluation (price change)",
+        "q*(o-p)",
+        ""
+       ],
+       [
+        "Finished goods stock",
+        "",
+        "q*(o-p)"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mr21mav",
+   "node": "inv",
+   "nodes": [
+    "mm",
+    "ac-inv"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "Moving average price corrected downwards",
+   "situation": "A purchased part has a moving average price of 52 that should be 50. 300 units are in stock; the price is changed with MR21.",
+   "steps": [
+    {
+     "t": "Change the price",
+     "tc": "MR21",
+     "what": "Plant, posting date, material and new price.",
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "KTOSL",
+        "MATNR",
+        "WERKS",
+        "MSL",
+        "RUNIT",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Revaluation lines for the stock and the price difference."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Price change (price down)",
+     "lines": [
+      [
+       "Revaluation (price change)",
+       600,
+       0
+      ],
+      [
+       "Stock",
+       0,
+       600
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "Stock",
+     "Value down by 600; quantity unchanged."
+    ],
+    [
+     "GL",
+     "Stock account against the revaluation account."
+    ]
+   ],
+   "errors": [
+    [
+     "No accounting document",
+     "No stock on hand: only the price changes."
+    ]
+   ],
+   "interview": [
+    [
+     "Does MR21 change the quantity in stock?",
+     "No: it changes the price and revalues the stock on hand; the quantity stays the same."
+    ]
+   ],
+   "s": [
+    "LAAD2",
+    "LMMCL",
+    "Q_ACDOCA",
+    "Q_BKPF"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "A price rise swaps the sides.",
+    "inputs": [
+     {
+      "k": "q",
+      "l": "Units in stock",
+      "v": 300
+     },
+     {
+      "k": "o",
+      "l": "Old price",
+      "v": 52
+     },
+     {
+      "k": "p",
+      "l": "New price",
+      "v": 50
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Price change",
+      "lines": [
+       [
+        "Revaluation (price change)",
+        "q*(o-p)",
+        ""
+       ],
+       [
+        "Stock",
+        "",
+        "q*(o-p)"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mrkomon",
+   "node": "mm",
+   "nodes": [
+    "ap"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "Monthly consignment settlement of several withdrawals",
+   "situation": "Production withdrew supplier consignment stock three times this month: 1,200, 1,800 and 1,000. At month end all withdrawals are settled with the supplier in one run.",
+   "steps": [
+    {
+     "t": "Withdrawals during the month",
+     "tc": "MIGO",
+     "what": "Each withdrawal from consignment becomes a liability to the supplier.",
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry (valuated movements only)."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KTOSL",
+        "MATNR",
+        "WERKS",
+        "MSL",
+        "RUNIT",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Journal entry of the goods movement; the material document itself is stored in MATDOC."
+      ],
+      [
+       "EKBE",
+       [
+        "EBELN",
+        "EBELP",
+        "VGABE",
+        "BELNR",
+        "BUDAT",
+        "MENGE",
+        "DMBTR"
+       ],
+       "Goods receipt event on the PO item (for PO receipts)."
+      ]
+     ]
+    },
+    {
+     "t": "Show the withdrawals",
+     "tc": "MRKO",
+     "what": "Company code, plant, supplier and dates.",
+     "nje": "Displaying the withdrawals posts nothing."
+    },
+    {
+     "t": "Settle",
+     "tc": "MRKO",
+     "what": "One settlement document; a KONS message can tell the supplier.",
+     "je": 1,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Settlement journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "KTOSL",
+        "MATNR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Consignment liability cleared, supplier credited."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Withdrawals (total for the month)",
+     "lines": [
+      [
+       "Consumption expense",
+       4000,
+       0
+      ],
+      [
+       "Liabilities from consignment stores",
+       0,
+       4000
+      ]
+     ]
+    },
+    {
+     "when": "Settlement (MRKO)",
+     "lines": [
+      [
+       "Liabilities from consignment stores",
+       4000,
+       0
+      ],
+      [
+       "Supplier",
+       0,
+       4000
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "Subledger",
+     "Supplier credited with what was used."
+    ],
+    [
+     "GL",
+     "Consignment liability cleared."
+    ]
+   ],
+   "errors": [
+    [
+     "Withdrawal missing",
+     "It is outside the posting dates selected."
+    ]
+   ],
+   "interview": [
+    [
+     "Why does the supplier send no invoice for consignment stock?",
+     "The company settles its withdrawals itself with MRKO, which posts the settlement and can send the supplier a KONS message."
+    ]
+   ],
+   "s": [
+    "L_CONS",
+    "Q_ACDOCA",
+    "Q_BKPF",
+    "Q_EKBE"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "One settlement for the month's total.",
+    "inputs": [
+     {
+      "k": "a",
+      "l": "Withdrawal 1",
+      "v": 1200
+     },
+     {
+      "k": "b",
+      "l": "Withdrawal 2",
+      "v": 1800
+     },
+     {
+      "k": "c",
+      "l": "Withdrawal 3",
+      "v": 1000
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Withdrawals",
+      "lines": [
+       [
+        "Consumption expense",
+        "a+b+c",
+        ""
+       ],
+       [
+        "Liabilities from consignment stores",
+        "",
+        "a+b+c"
+       ]
+      ]
+     },
+     {
+      "when": "Settlement",
+      "lines": [
+       [
+        "Liabilities from consignment stores",
+        "a+b+c",
+        ""
+       ],
+       [
+        "Supplier",
+        "",
+        "a+b+c"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "kb21nord",
+   "node": "cca",
+   "nodes": [
+    "ac-costalloc"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "IT hours charged to an internal order",
+   "situation": "The IT department spends 25 hours on an implementation order. With an activity rate of 1,200 per hour, the order is charged 30,000.",
+   "steps": [
+    {
+     "t": "Direct activity allocation",
+     "tc": "KB21N",
+     "what": "Sender IT cost center and activity type; receiver the order; 25 hours.",
+     "je": 0,
+     "tb": [
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "KOKRS",
+        "RACCT",
+        "KSL",
+        "RKCUR",
+        "RCNTR",
+        "AUFNR",
+        "PRCTR",
+        "PPRCTR",
+        "MSL",
+        "RUNIT"
+       ],
+       "Sender cost center credited, receiver debited on the activity's cost element (category 43), with the quantity."
+      ],
+      [
+       "CSLA",
+       [
+        "LSTAR",
+        "LEINH",
+        "KSTAR"
+       ],
+       "Read: activity type, its unit and allocation cost element."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Activity allocation (CO only)",
+     "lines": [
+      [
+       "Internal order (activity cost element)",
+       30000,
+       0
+      ],
+      [
+       "IT cost center (credit)",
+       0,
+       30000
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "CO",
+     "Order debited and IT cost center credited on the activity's cost element (category 43), with the hours."
+    ]
+   ],
+   "errors": [
+    [
+     "No value",
+     "No activity rate for the period: the hours post without a value."
+    ]
+   ],
+   "interview": [
+    [
+     "How is the value of a direct activity allocation (KB21N) calculated?",
+     "Quantity × activity rate, for example 25 hours × 1,200; posted on the activity type's allocation cost element (category 43)."
+    ]
+   ],
+   "s": [
+    "LOKKP",
+    "CTC",
+    "UAPL",
+    "Q_ACDOCA",
+    "Q_CSLA"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "Value = hours × rate.",
+    "inputs": [
+     {
+      "k": "h",
+      "l": "Hours",
+      "v": 25
+     },
+     {
+      "k": "r",
+      "l": "Rate per hour",
+      "v": 1200
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Allocation",
+      "lines": [
+       [
+        "Internal order",
+        "h*r",
+        ""
+       ],
+       [
+        "IT cost center",
+        "",
+        "h*r"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "qmacc",
+   "node": "qm",
+   "nodes": [
+    "mm"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "Inspection lot accepted: stock released for use",
+   "situation": "Goods worth 15,000 arrive into quality inspection stock. The results are fine, and the usage decision moves the stock to unrestricted use.",
+   "steps": [
+    {
+     "t": "Goods receipt into inspection",
+     "tc": "MIGO",
+     "what": "The receipt creates an inspection lot.",
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry (valuated movements only)."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KTOSL",
+        "MATNR",
+        "WERKS",
+        "MSL",
+        "RUNIT",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Journal entry of the goods movement; the material document itself is stored in MATDOC."
+      ],
+      [
+       "EKBE",
+       [
+        "EBELN",
+        "EBELP",
+        "VGABE",
+        "BELNR",
+        "BUDAT",
+        "MENGE",
+        "DMBTR"
+       ],
+       "Goods receipt event on the PO item (for PO receipts)."
+      ]
+     ]
+    },
+    {
+     "t": "Record results",
+     "tc": "QA32",
+     "what": "Results entered on the lot.",
+     "nje": "Results are recorded on the lot; nothing posts."
+    },
+    {
+     "t": "Usage decision: accept",
+     "tc": "QA11",
+     "what": "Accept code; stock posting to unrestricted use.",
+     "nje": "Moving stock from quality inspection to unrestricted use changes the stock type, not the value; no journal entry.",
+     "tb": [
+      [
+       "QAVE",
+       [
+        "PRUEFLOS",
+        "VCODEGRP",
+        "VCODE",
+        "VBEWERTUNG",
+        "VNAME",
+        "VDATUM"
+       ],
+       "The usage decision."
+      ],
+      [
+       "QALS",
+       [
+        "PRUEFLOS",
+        "STAT35",
+        "STAT34"
+       ],
+       "Lot status: decision made, stock postings done."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Goods receipt (quality inspection stock is valuated)",
+     "lines": [
+      [
+       "Stock",
+       15000,
+       0
+      ],
+      [
+       "GR/IR clearing",
+       0,
+       15000
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "Stock",
+     "Quality inspection stock → unrestricted use."
+    ],
+    [
+     "Status",
+     "Usage decision saved; results locked."
+    ]
+   ],
+   "errors": [
+    [
+     "Stock still in inspection",
+     "The usage decision was saved without the stock posting."
+    ]
+   ],
+   "interview": [
+    [
+     "Does accepting an inspection lot with QA11 post a journal entry?",
+     "No: it moves stock from quality inspection to unrestricted use, a change of stock type, not value; the value was posted at goods receipt."
+    ]
+   ],
+   "s": [
+    "X_QM4",
+    "X_QM5",
+    "L_QMGR",
+    "H_FAL",
+    "Q_ACDOCA",
+    "Q_BKPF",
+    "Q_EKBE",
+    "S_QALS",
+    "S_QAVE"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "The usage decision posts no value.",
+    "inputs": [
+     {
+      "k": "a",
+      "l": "Goods receipt value",
+      "v": 15000
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Goods receipt",
+      "lines": [
+       [
+        "Stock",
+        "a",
+        ""
+       ],
+       [
+        "GR/IR clearing",
         "",
         "a"
        ]

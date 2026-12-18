@@ -2,6 +2,11 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 10.8.0 (2026-12-18)
+
+- 8 second scenarios for T-codes that had only one: KSU5 (fixed percentages), KSV5 (electricity), CO88 (variance), CK24 (price down), MR21 (moving average), MRKO (monthly settlement), KB21N (to an order), QA11 (lot accepted).
+- Each step shows its entry or why there is none, plus tables; each scenario has a simulator.
+
 ## 10.7.0 (2026-12-18)
 
 - 10 new scenarios for posting T-codes that had none: KO8G, KK87, CK40N, IW31/IW32/IW42, IW44, VF02, MRN9, /SCWM/PRDI and /SCWM/TO_CONF, FLB2 and FLB1, MF60 and CO27.
