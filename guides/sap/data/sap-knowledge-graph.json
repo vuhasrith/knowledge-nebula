@@ -1,8 +1,16 @@
 {
  "meta": {
-  "guideVersion": "10.17.0",
+  "guideVersion": "10.18.0",
   "lastUpdated": "2026-12-18",
   "changelog": [
+   {
+    "version": "10.18.0",
+    "date": "2026-12-18",
+    "changes": [
+     "6 new scenarios that use the new cards: manual inspection lot (QA01, QE01, QF01, QA11), counter-based maintenance (IK01, IP43, IK11, IP10, IW41), reservation then goods issue (MB21, MIGO), planned order to purchase (MD11, MD14, ME21N, MIGO), year-end batch count (MI31, MI32, MI34, MI37), order budget supplement (KO22, KO24, FB60).",
+     "Each step shows its entry or why there is none; each scenario has a simulator."
+    ]
+   },
    {
     "version": "10.17.0",
     "date": "2026-12-18",
@@ -1035,7 +1043,7 @@
    "SAP changes quickly. Always check against SAP Help and the SAP Notes for your release before configuring a real system. Tax rates and legal rules (for example India GST) change by notification, so check the official government source too.",
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
-  "contentVersion": "8.17.0",
+  "contentVersion": "8.18.0",
   "appVersion": "10.0.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
@@ -103608,6 +103616,916 @@
         "Accrued rent",
         "",
         "a"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "qminsp",
+   "node": "qm",
+   "level": "Core",
+   "cur": "INR",
+   "title": "Manual inspection lot with results, defects and a decision",
+   "situation": "A customer complaint makes quality check 200 units already in stock. A lot is created by hand, results and defects are recorded, and the usage decision is taken.",
+   "steps": [
+    {
+     "t": "Create the inspection lot",
+     "tc": "QA01",
+     "what": "Material, plant, origin and quantity.",
+     "nje": "Creating an inspection lot posts nothing."
+    },
+    {
+     "t": "Record results",
+     "tc": "QE01",
+     "what": "Results per characteristic.",
+     "nje": "Results are recorded on the lot; nothing posts."
+    },
+    {
+     "t": "Record defects",
+     "tc": "QF01",
+     "what": "Defect codes and quantities.",
+     "nje": "Defects are recorded on the lot; nothing posts."
+    },
+    {
+     "t": "Usage decision",
+     "tc": "QA11",
+     "what": "Accept or reject; stock posting if the lot is stock-relevant.",
+     "nje": "Moving stock between stock types changes the type, not the value; no journal entry."
+    }
+   ],
+   "je": [],
+   "changes": [
+    [
+     "Status",
+     "Lot created, results and defects recorded, decision saved."
+    ],
+    [
+     "Stock",
+     "For a stock-relevant lot, stock moves to unrestricted or blocked as decided."
+    ]
+   ],
+   "errors": [
+    [
+     "Cannot take the decision",
+     "Required characteristics have no results yet."
+    ]
+   ],
+   "interview": [
+    [
+     "Which steps of an inspection lot post a journal entry?",
+     "None of creating the lot, recording results or defects, or the usage decision: the decision only changes the stock type; values were posted when the stock was received."
+    ]
+   ],
+   "s": [
+    "X_QM4",
+    "X_QM5",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "Inspection steps post nothing; pick the decision.",
+    "inputs": [
+     {
+      "k": "d",
+      "l": "Decision",
+      "v": 1,
+      "opts": [
+       [
+        1,
+        "Accept"
+       ],
+       [
+        0,
+        "Reject"
+       ]
+      ]
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Accepted: stock to unrestricted use",
+      "if": "d==1",
+      "msg": 1,
+      "lines": []
+     },
+     {
+      "when": "Rejected: stock to blocked stock",
+      "if": "d==0",
+      "msg": 1,
+      "lines": []
+     }
+    ]
+   }
+  },
+  {
+   "id": "pmcounter",
+   "node": "pm",
+   "level": "Core",
+   "cur": "INR",
+   "title": "Counter reading triggers maintenance on a compressor",
+   "situation": "A compressor must be serviced every 500 operating hours. A counter is set up, readings are entered, the plan calls an order, and 2 hours at 900 per hour are confirmed.",
+   "steps": [
+    {
+     "t": "Create the counter",
+     "tc": "IK01",
+     "what": "Measuring point of type counter on the equipment.",
+     "nje": "A measuring point is master data; nothing posts."
+    },
+    {
+     "t": "Create the plan",
+     "tc": "IP43",
+     "what": "Cycle of 500 hours on the counter, task list and order type.",
+     "nje": "A maintenance plan is master data; nothing posts."
+    },
+    {
+     "t": "Enter readings",
+     "tc": "IK11",
+     "what": "Operating hours reach 500.",
+     "nje": "A reading is a measurement document; nothing posts."
+    },
+    {
+     "t": "Schedule the plan",
+     "tc": "IP10",
+     "what": "The call creates the maintenance order.",
+     "nje": "Scheduling creates the order; nothing posts."
+    },
+    {
+     "t": "Confirm the work",
+     "tc": "IW41",
+     "what": "2 hours.",
+     "je": 0,
+     "tb": [
+      [
+       "AFRU",
+       [
+        "RUECK",
+        "RMZHL",
+        "AUFNR",
+        "VORNR",
+        "ARBPL",
+        "BUDAT",
+        "ISM01",
+        "ISE01"
+       ],
+       "The confirmation."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "KOKRS",
+        "RACCT",
+        "KSL",
+        "RCNTR",
+        "AUFNR",
+        "MSL",
+        "RUNIT"
+       ],
+       "Activity costs: order debited, work center cost center credited."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Time confirmed (CO only)",
+     "lines": [
+      [
+       "Maintenance order (activity)",
+       1800,
+       0
+      ],
+      [
+       "Maintenance cost center (credit)",
+       0,
+       1800
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "Status",
+     "Counter, plan, reading, then a called order."
+    ],
+    [
+     "CO",
+     "Order debited at confirmation."
+    ]
+   ],
+   "errors": [
+    [
+     "No call",
+     "The reading was not entered, or the plan was not scheduled after it."
+    ]
+   ],
+   "interview": [
+    [
+     "How does a counter reading lead to a maintenance order?",
+     "Readings are entered as measurement documents on the counter; when the plan's cycle is reached, scheduling the plan creates the call and the order."
+    ]
+   ],
+   "s": [
+    "X_PMTAS",
+    "X_PMPLN",
+    "X_PMSCH",
+    "X_PMCNF",
+    "H_FAL",
+    "Q_ACDOCA",
+    "Q_AFRU"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "Only the confirmation posts.",
+    "inputs": [
+     {
+      "k": "h",
+      "l": "Hours",
+      "v": 2
+     },
+     {
+      "k": "r",
+      "l": "Rate per hour",
+      "v": 900
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Confirmation",
+      "lines": [
+       [
+        "Maintenance order",
+        "h*r",
+        ""
+       ],
+       [
+        "Maintenance cost center",
+        "",
+        "h*r"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "resgi",
+   "node": "mm",
+   "nodes": [
+    "inv"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "Reserved material issued to a cost center",
+   "situation": "The workshop reserves 30 units of lubricant for next week. On the day, the reserved quantity is issued to the workshop cost center at 120 per unit.",
+   "steps": [
+    {
+     "t": "Create the reservation",
+     "tc": "MB21",
+     "what": "Movement type for issue to cost center, material, quantity, date, cost center.",
+     "nje": "A reservation only keeps the stock for the requirement; nothing posts."
+    },
+    {
+     "t": "Goods issue with reference to the reservation",
+     "tc": "MIGO",
+     "what": "Reservation number entered; quantities copied.",
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry (valuated movements only)."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KTOSL",
+        "MATNR",
+        "WERKS",
+        "MSL",
+        "RUNIT",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Journal entry of the goods movement; the material document itself is stored in MATDOC."
+      ],
+      [
+       "EKBE",
+       [
+        "EBELN",
+        "EBELP",
+        "VGABE",
+        "BELNR",
+        "BUDAT",
+        "MENGE",
+        "DMBTR"
+       ],
+       "Goods receipt event on the PO item (for PO receipts)."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Goods issue to cost center",
+     "lines": [
+      [
+       "Consumption expense (cost center)",
+       3600,
+       0
+      ],
+      [
+       "Stock",
+       0,
+       3600
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "Stock",
+     "Reserved, then issued."
+    ],
+    [
+     "CO",
+     "Consumption on the cost center."
+    ]
+   ],
+   "errors": [
+    [
+     "Reservation not found",
+     "It was deleted or is already fully withdrawn."
+    ]
+   ],
+   "interview": [
+    [
+     "Does creating a reservation with MB21 post anything?",
+     "No: it keeps stock for a future goods issue; the issue that refers to it posts consumption against stock."
+    ]
+   ],
+   "s": [
+    "X_UGI",
+    "X_MVT",
+    "L_CANC",
+    "H_FAL",
+    "Q_ACDOCA",
+    "Q_BKPF",
+    "Q_EKBE"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "Value = units × valuation price.",
+    "inputs": [
+     {
+      "k": "q",
+      "l": "Units",
+      "v": 30
+     },
+     {
+      "k": "p",
+      "l": "Price",
+      "v": 120
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Goods issue",
+      "lines": [
+       [
+        "Consumption expense (cost center)",
+        "q*p",
+        ""
+       ],
+       [
+        "Stock",
+        "",
+        "q*p"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "md14buy",
+   "node": "pp",
+   "nodes": [
+    "mm"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "Planned order converted to a purchase and received",
+   "situation": "Planning shows a need for 100 units of a bought-in part. The planned order is converted to a purchase requisition, ordered and received at 60 per unit.",
+   "steps": [
+    {
+     "t": "Planned order",
+     "tc": "MD11",
+     "what": "Created by hand for 100 units (normally MRP creates it).",
+     "nje": "A planned order posts nothing."
+    },
+    {
+     "t": "Convert to purchase requisition",
+     "tc": "MD14",
+     "what": "Planned order replaced by a requisition.",
+     "nje": "Converting creates a requisition; nothing posts."
+    },
+    {
+     "t": "Purchase order",
+     "tc": "ME21N",
+     "what": "From the requisition.",
+     "nje": "A purchase order posts nothing."
+    },
+    {
+     "t": "Goods receipt",
+     "tc": "MIGO",
+     "what": "100 units against the PO.",
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry (valuated movements only)."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KTOSL",
+        "MATNR",
+        "WERKS",
+        "MSL",
+        "RUNIT",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Journal entry of the goods movement; the material document itself is stored in MATDOC."
+      ],
+      [
+       "EKBE",
+       [
+        "EBELN",
+        "EBELP",
+        "VGABE",
+        "BELNR",
+        "BUDAT",
+        "MENGE",
+        "DMBTR"
+       ],
+       "Goods receipt event on the PO item (for PO receipts)."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Goods receipt",
+     "lines": [
+      [
+       "Stock",
+       6000,
+       0
+      ],
+      [
+       "GR/IR clearing",
+       0,
+       6000
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "Status",
+     "Planned order → requisition → PO."
+    ],
+    [
+     "Stock",
+     "Received and valued."
+    ]
+   ],
+   "errors": [
+    [
+     "No purchase order proposed",
+     "The requisition has no source of supply."
+    ]
+   ],
+   "interview": [
+    [
+     "What happens to a planned order when it is converted with MD14?",
+     "It is replaced by a purchase requisition, which purchasing turns into a purchase order; nothing posts until the goods receipt."
+    ]
+   ],
+   "s": [
+    "X_POCONV",
+    "L_P2PPOST",
+    "H_FAL",
+    "Q_ACDOCA",
+    "Q_BKPF",
+    "Q_EKBE"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "Value = units × PO price.",
+    "inputs": [
+     {
+      "k": "q",
+      "l": "Units",
+      "v": 100
+     },
+     {
+      "k": "p",
+      "l": "PO price",
+      "v": 60
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Goods receipt",
+      "lines": [
+       [
+        "Stock",
+        "q*p",
+        ""
+       ],
+       [
+        "GR/IR clearing",
+        "",
+        "q*p"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "pibatch",
+   "node": "mm",
+   "nodes": [
+    "inv"
+   ],
+   "level": "Core",
+   "cur": "INR",
+   "title": "Year-end count for a whole storage location in batch",
+   "situation": "At year end every material in a storage location is counted. Documents are created in batch, movements are blocked, counts are entered, and differences posted: two shortages of 400 and 250 and one surplus of 150.",
+   "steps": [
+    {
+     "t": "Create PI documents",
+     "tc": "MI31",
+     "what": "All materials of the storage location.",
+     "nje": "Creating PI documents posts nothing."
+    },
+    {
+     "t": "Block movements",
+     "tc": "MI32",
+     "what": "Posting block on the PI items.",
+     "nje": "A block posts nothing."
+    },
+    {
+     "t": "Enter counts",
+     "tc": "MI34",
+     "what": "Counts entered in batch.",
+     "nje": "Entering counts posts nothing."
+    },
+    {
+     "t": "Post differences",
+     "tc": "MI37",
+     "what": "Within tolerances.",
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BUDAT",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Journal entry header."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "KUNNR",
+        "RCNTR",
+        "PRCTR",
+        "AWTYP",
+        "AWREF"
+       ],
+       "Journal entry lines."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Differences posted",
+     "lines": [
+      [
+       "Expense from physical inventory",
+       650,
+       0
+      ],
+      [
+       "Stock",
+       150,
+       0
+      ],
+      [
+       "Stock",
+       0,
+       650
+      ],
+      [
+       "Revenue from physical inventory",
+       0,
+       150
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "Stock",
+     "Book quantities set to the counts."
+    ],
+    [
+     "GL",
+     "Shortages against expense, surplus against revenue."
+    ]
+   ],
+   "errors": [
+    [
+     "Item not posted",
+     "Its difference is above the user's tolerance."
+    ]
+   ],
+   "interview": [
+    [
+     "In a batch count, how do shortages and surpluses post?",
+     "Shortages credit stock against expense from physical inventory; surpluses debit stock against revenue from physical inventory, at the valuation price."
+    ]
+   ],
+   "s": [
+    "L_PI",
+    "L_PIDIFF",
+    "H_FAL",
+    "Q_ACDOCA",
+    "Q_BKPF"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "Net stock change = surplus − shortages.",
+    "inputs": [
+     {
+      "k": "a",
+      "l": "Shortages",
+      "v": 650
+     },
+     {
+      "k": "b",
+      "l": "Surplus",
+      "v": 150
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Differences",
+      "lines": [
+       [
+        "Expense from physical inventory",
+        "a",
+        ""
+       ],
+       [
+        "Stock",
+        "b",
+        ""
+       ],
+       [
+        "Stock",
+        "",
+        "a"
+       ],
+       [
+        "Revenue from physical inventory",
+        "",
+        "b"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "iobudget",
+   "node": "io",
+   "level": "Core",
+   "cur": "INR",
+   "title": "Order budget exceeded, supplement added, invoice posted",
+   "situation": "An event order has a budget of 50,000 with availability control. An invoice of 60,000 is refused because it would go past the error tolerance. A supplement of 15,000 is added and the invoice posts.",
+   "steps": [
+    {
+     "t": "Enter the budget",
+     "tc": "KO22",
+     "what": "Original budget 50,000.",
+     "nje": "The budget is a control figure on the order; it posts nothing to the ledger."
+    },
+    {
+     "t": "Try to post the invoice",
+     "tc": "FB60",
+     "what": "60,000 to the order.",
+     "nje": "Availability control stops the posting with an error: nothing posts."
+    },
+    {
+     "t": "Budget supplement",
+     "tc": "KO24",
+     "what": "15,000 added; budget now 65,000.",
+     "nje": "A supplement changes the budget, documented in a budget line item; nothing posts to the ledger."
+    },
+    {
+     "t": "Post the invoice",
+     "tc": "FB60",
+     "what": "60,000 is now within tolerance.",
+     "je": 0,
+     "tb": [
+      [
+       "BKPF",
+       [
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BLART",
+        "BLDAT",
+        "BUDAT",
+        "MONAT",
+        "WAERS",
+        "XBLNR",
+        "TCODE",
+        "AWTYP",
+        "AWKEY"
+       ],
+       "Header of the journal entry."
+      ],
+      [
+       "ACDOCA",
+       [
+        "RLDNR",
+        "RBUKRS",
+        "GJAHR",
+        "BELNR",
+        "DOCLN",
+        "RACCT",
+        "DRCRK",
+        "TSL",
+        "RTCUR",
+        "HSL",
+        "KOART",
+        "LIFNR",
+        "PRCTR",
+        "ZUONR"
+       ],
+       "One row per entry line, in every ledger the posting reaches."
+      ]
+     ]
+    }
+   ],
+   "je": [
+    {
+     "when": "Supplier invoice to the order",
+     "lines": [
+      [
+       "Event expense (on the order)",
+       60000,
+       0
+      ],
+      [
+       "Supplier",
+       0,
+       60000
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    [
+     "Status",
+     "Budget 50,000, supplement 15,000."
+    ],
+    [
+     "GL",
+     "Invoice posted once the budget allows it."
+    ]
+   ],
+   "errors": [
+    [
+     "Still refused",
+     "Commitments such as open purchase orders also use the budget."
+    ]
+   ],
+   "interview": [
+    [
+     "What can you do when availability control refuses a posting on an internal order?",
+     "Add a budget supplement (KO24) if the extra cost is approved, or reduce the cost; the original budget stays as allocated."
+    ]
+   ],
+   "s": [
+    "L_IOBUD",
+    "H_FAL",
+    "Q_ACDOCA",
+    "Q_BKPF"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "sim": {
+    "note": "The tolerance rule (sample: error above 115% of budget) is set in the budget profile.",
+    "inputs": [
+     {
+      "k": "c",
+      "l": "Invoice",
+      "v": 60000
+     }
+    ],
+    "vars": [],
+    "entries": [
+     {
+      "when": "Invoice",
+      "lines": [
+       [
+        "Event expense (on the order)",
+        "c",
+        ""
+       ],
+       [
+        "Supplier",
+        "",
+        "c"
        ]
       ]
      }

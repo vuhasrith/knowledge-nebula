@@ -2,6 +2,11 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 10.18.0 (2026-12-18)
+
+- 6 new scenarios that use the new cards: manual inspection lot (QA01, QE01, QF01, QA11), counter-based maintenance (IK01, IP43, IK11, IP10, IW41), reservation then goods issue (MB21, MIGO), planned order to purchase (MD11, MD14, ME21N, MIGO), year-end batch count (MI31, MI32, MI34, MI37), order budget supplement (KO22, KO24, FB60).
+- Each step shows its entry or why there is none; each scenario has a simulator.
+
 ## 10.17.0 (2026-12-18)
 
 - 62 new Production, Quality and Maintenance T-code cards: CS12, CS13, CS14, CS20, CA11, CA13, CR11, CR13, CO14, CO15, CO12, CO16N, CO07, CO08, MD11, MD12, MD14, MD62, MD63, MD09, MD45, QA01, QA02, QA12, QA13, QA16, QE01, QE03, QF01, QF03, QM02, QM10, QM11, QS24, QS41, QS42, IA01, IA03, IA05, IA07, IB01, IB03, IK01, IK03, IK11, IK13, IP02, IP12, IP19, IP24, IP41, IP42, IP43, IW28, IW34, IW43, IW45, IW49, IE05, IH08, IH06, IQ09.
