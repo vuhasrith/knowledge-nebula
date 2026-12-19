@@ -1,8 +1,18 @@
 {
  "meta": {
-  "guideVersion": "10.39.0",
+  "guideVersion": "10.40.0",
   "lastUpdated": "2026-12-19",
   "changelog": [
+   {
+    "version": "10.40.0",
+    "date": "2026-12-19",
+    "changes": [
+     "New My progress (header button): a mastery heatmap of every topic, built from your interview recall, ledger challenges, mock exams and design cases on this device. Weakest topics come with a one-tap practice session, and the heatmap can colour the map itself.",
+     "Role paths in Learn mode: FI consultant (19 topics), MM/SD consultant (14) and Solution architect (22), each with the design cases and process twins that fit, ending in a mock exam on the path's topics.",
+     "Timed mock exams: choose the scope (all, an area or a role path), the number of questions, the time and the pass mark. Multiple choice with no feedback until you submit, flag questions for review, then see your score by area, every answer with its sources, and send the ones you missed to interview practice. Questions come only from the guide's own sourced question bank (no exam questions are copied).",
+     "Role paths are reading orders over existing topics; every topic, case and twin keeps its own sources."
+    ]
+   },
    {
     "version": "10.39.0",
     "date": "2026-12-19",
@@ -1216,7 +1226,7 @@
    "SAP changes quickly. Always check against SAP Help and the SAP Notes for your release before configuring a real system. Tax rates and legal rules (for example India GST) change by notification, so check the official government source too.",
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
-  "contentVersion": "8.39.0",
+  "contentVersion": "8.40.0",
   "appVersion": "10.0.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
@@ -213697,6 +213707,114 @@
    ],
    "v": [
     "SAP BTP (cloud)"
+   ]
+  }
+ ],
+ "roles": [
+  {
+   "id": "fi",
+   "title": "FI consultant",
+   "intro": "Organizational structure and the Universal Journal first, then the accounting ideas behind the ledgers, then each finance area, then how Controlling uses the same postings.",
+   "nodes": [
+    "ent",
+    "uj",
+    "bp",
+    "ac-double",
+    "ac-recon",
+    "fi",
+    "gl",
+    "ap",
+    "ar",
+    "bank",
+    "tax",
+    "ac-gst",
+    "ac-tds",
+    "aa",
+    "close",
+    "co",
+    "cca",
+    "pca",
+    "grp"
+   ],
+   "cases": [
+    "coarea"
+   ],
+   "twins": [
+    "buysell"
+   ]
+  },
+  {
+   "id": "log",
+   "title": "MM/SD consultant",
+   "intro": "Structure and master data first, then purchasing and inventory with the accounting they trigger, then sales, billing and production.",
+   "nodes": [
+    "ent",
+    "mat",
+    "bp",
+    "mm",
+    "ac-grir",
+    "ac-inv",
+    "ac-pricevar",
+    "inv",
+    "sd",
+    "ac-rev",
+    "ac-cogs",
+    "pp",
+    "qm",
+    "ewm"
+   ],
+   "cases": [
+    "coarea"
+   ],
+   "twins": [
+    "buysell",
+    "makesell"
+   ]
+  },
+  {
+   "id": "arch",
+   "title": "Solution architect",
+   "intro": "Editions and clean core, the transition paths and project method, then structure and data, integration, extension and analytics, ending with the design cases.",
+   "nodes": [
+    "s4hana",
+    "cloud",
+    "clean",
+    "btp",
+    "mig",
+    "activate",
+    "conv",
+    "greenf",
+    "sdt",
+    "ccm",
+    "dmc",
+    "ent",
+    "uj",
+    "is",
+    "idoc",
+    "apim",
+    "abapc",
+    "rap",
+    "landscape",
+    "auth",
+    "dsp",
+    "sac"
+   ],
+   "cases": [
+    "path",
+    "edition",
+    "field",
+    "abapread",
+    "idocroute",
+    "sacpick",
+    "loadsrc",
+    "codescope",
+    "coarea",
+    "fitstd",
+    "partnerapi"
+   ],
+   "twins": [
+    "buysell",
+    "makesell"
    ]
   }
  ]

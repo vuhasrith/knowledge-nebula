@@ -1179,6 +1179,50 @@
      }
     }
    }
+  },
+  "roles": {
+   "type": "array",
+   "description": "Role paths: ordered topics plus fitting cases and process twins (a reading order; items keep their own sources).",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "title",
+     "intro",
+     "nodes"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "title": {
+      "type": "string"
+     },
+     "intro": {
+      "type": "string"
+     },
+     "nodes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+       "type": "string"
+      }
+     },
+     "cases": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "twins": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   }
   }
  },
  "$defs": {

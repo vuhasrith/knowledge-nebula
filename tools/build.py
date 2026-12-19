@@ -254,6 +254,18 @@ def content_checks(data):
             errors.append(f"case {cs['id']}: unknown topic {cs.get('node')}")
         if sum(1 for o in cs.get("options", []) if o.get("fit") == 2) != 1:
             errors.append(f"case {cs['id']}: needs exactly one best option (fit 2)")
+    case_ids = {c.get("id") for c in data.get("cases") or []}
+    twin_ids = {t.get("id") for t in data.get("twins") or []}
+    for ro in data.get("roles") or []:
+        for x in ro.get("nodes", []):
+            if x not in node_ids:
+                errors.append(f"role path {ro['id']}: unknown topic {x}")
+        for x in ro.get("cases", []):
+            if x not in case_ids:
+                errors.append(f"role path {ro['id']}: unknown case {x}")
+        for x in ro.get("twins", []):
+            if x not in twin_ids:
+                errors.append(f"role path {ro['id']}: unknown process twin {x}")
     def tbl_ok(name, rows, fi):
         for r in rows or []:
             if r[0] not in tables:

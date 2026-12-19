@@ -2,6 +2,13 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 10.40.0 (2026-12-19)
+
+- New My progress (header button): a mastery heatmap of every topic, built from your interview recall, ledger challenges, mock exams and design cases on this device. Weakest topics come with a one-tap practice session, and the heatmap can colour the map itself.
+- Role paths in Learn mode: FI consultant (19 topics), MM/SD consultant (14) and Solution architect (22), each with the design cases and process twins that fit, ending in a mock exam on the path's topics.
+- Timed mock exams: choose the scope (all, an area or a role path), the number of questions, the time and the pass mark. Multiple choice with no feedback until you submit, flag questions for review, then see your score by area, every answer with its sources, and send the ones you missed to interview practice. Questions come only from the guide's own sourced question bank (no exam questions are copied).
+- Role paths are reading orders over existing topics; every topic, case and twin keeps its own sources.
+
 ## 10.39.0 (2026-12-19)
 
 - New Case lab (header button): 11 architect design cases (transition path for several ECC systems, cloud package, a custom field under clean core, reading data in ABAP Cloud, routing IDocs through middleware, SAC model types, migration approach, custom code scoping, controlling area for a new company code, fit-to-standard change requests, exposing an API to a partner). Read the situation, pick an option, write your reasoning, then see how each option plays out, which decision drivers your reasoning covered and the sourced model answer with the risks to watch.
