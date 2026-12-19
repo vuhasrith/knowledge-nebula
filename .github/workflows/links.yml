@@ -1,0 +1,19 @@
+name: source links
+on:
+  schedule:
+    - cron: '30 3 * * 1'   # every Monday 03:30 UTC
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Check every source URL
+        run: python tools/linkcheck.py --strict
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: link-report, path: build/links.*, retention-days: 30 }
