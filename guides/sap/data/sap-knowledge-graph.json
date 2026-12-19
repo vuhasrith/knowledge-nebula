@@ -1,8 +1,15 @@
 {
  "meta": {
-  "guideVersion": "10.29.0",
+  "guideVersion": "10.30.0",
   "lastUpdated": "2026-12-19",
   "changelog": [
+   {
+    "version": "10.30.0",
+    "date": "2026-12-19",
+    "changes": [
+     "Interview practice: new question type Tables and fields, built from the guide's sourced tables. Which table a scenario step writes (from the values it stores), and which technical field holds a value in a table."
+    ]
+   },
    {
     "version": "10.29.0",
     "date": "2026-12-19",
@@ -1137,7 +1144,7 @@
    "SAP changes quickly. Always check against SAP Help and the SAP Notes for your release before configuring a real system. Tax rates and legal rules (for example India GST) change by notification, so check the official government source too.",
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
-  "contentVersion": "8.29.0",
+  "contentVersion": "8.30.0",
   "appVersion": "10.0.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",

@@ -45,3 +45,12 @@ test('FSRS: interview date shows a recall forecast', async ({ page }) => {
   await expect(page.locator('.ivfc')).toContainText(/recall about \d+%/);
   expect(await page.evaluate(() => localStorage.getItem('sapkg-ivday'))).toBe(d);
 });
+
+test('10.30: Tables and fields questions offer 4 options and check the answer', async ({ page }) => {
+  await page.goto(url(G, '#mode-interview')); await page.waitForSelector('#ivgo');
+  await page.selectOption('#ivkind', 'table'); await page.click('#ivgo');
+  await expect(page.locator('.ivcard h3')).toContainText(/which (table stores|field holds)/);
+  const opts = page.locator('.ivopts button'); await expect(opts).toHaveCount(4);
+  await opts.first().click();
+  await expect(page.locator('.ivcard .ans')).toContainText(/Right|Not quite/);
+});

@@ -2,6 +2,10 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 10.30.0 (2026-12-19)
+
+- Interview practice: new question type Tables and fields, built from the guide's sourced tables. Which table a scenario step writes (from the values it stores), and which technical field holds a value in a table.
+
 ## 10.29.0 (2026-12-19)
 
 - Follow-ups from the user's research check of the 10.28 audit. New tables (sapdatasheet.org, tier 4) where the removed fields really sit: EKKN (PO account assignment), EBKN (requisition account assignment), ANLZ (time-dependent asset assignments), EKET (PO schedule lines), VBKD (payment terms, Incoterms), MAST (material-BOM link), CRTX (work center texts).
