@@ -1,8 +1,15 @@
 {
  "meta": {
-  "guideVersion": "10.32.0",
+  "guideVersion": "10.33.0",
   "lastUpdated": "2026-12-19",
   "changelog": [
+   {
+    "version": "10.33.0",
+    "date": "2026-12-19",
+    "changes": [
+     "11 new HCM T-code cards from SAP Learning HCM for S/4HANA lessons (organizational management, time recording, data maintenance, payroll reports, correction run): PPOME, PA60, PA61, PTMW, PT50, PA20, PA70, PA03, PC00_M99_CALC, PU01, PC_PAYRESULT."
+    ]
+   },
    {
     "version": "10.32.0",
     "date": "2026-12-19",
@@ -1159,7 +1166,7 @@
    "SAP changes quickly. Always check against SAP Help and the SAP Notes for your release before configuring a real system. Tax rates and legal rules (for example India GST) change by notification, so check the official government source too.",
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
-  "contentVersion": "8.32.0",
+  "contentVersion": "8.33.0",
   "appVersion": "10.0.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
@@ -5719,6 +5726,42 @@
   "L_CLCOPY": {
    "label": "SAP Learning: Client copy and client transport tools (Technical Implementation and Operation II)",
    "url": "https://learning.sap.com/courses/technical-implementation-and-operation-ii-of-sap-s-4hana-and-sap-business-suite/client-copy-and-client-transport-tools-1",
+   "tier": 2,
+   "checked": "2026-12-19"
+  },
+  "L_OMUPD": {
+   "label": "SAP Learning: Updating the organizational structure (Organizational Management in SAP HCM for SAP S/4HANA)",
+   "url": "https://learning.sap.com/courses/organizational-management-in-sap-hcm-for-s-4hana/updating-the-organizational-structure",
+   "tier": 2,
+   "checked": "2026-12-19"
+  },
+  "L_TMREC": {
+   "label": "SAP Learning: Recording time data (Business Processes in SAP HCM on SAP S/4HANA)",
+   "url": "https://learning.sap.com/courses/business-processes-in-sap-hcm-on-s-4hana/recording-time-data",
+   "tier": 2,
+   "checked": "2026-12-19"
+  },
+  "L_TMBAS": {
+   "label": "SAP Learning: Outlining time management basics (Business Processes in SAP HCM on SAP S/4HANA)",
+   "url": "https://learning.sap.com/courses/business-processes-in-sap-hcm-on-s-4hana/outlining-time-management-basics",
+   "tier": 2,
+   "checked": "2026-12-19"
+  },
+  "L_HRDM": {
+   "label": "SAP Learning: Overviewing data maintenance (Business Processes in SAP HCM on SAP S/4HANA)",
+   "url": "https://learning.sap.com/courses/business-processes-in-sap-hcm-on-s-4hana/overviewing-data-maintenance",
+   "tier": 2,
+   "checked": "2026-12-19"
+  },
+  "L_PYREP": {
+   "label": "SAP Learning: Displaying and managing payroll reports (Business Processes in HCM Payroll for SAP S/4HANA)",
+   "url": "https://learning.sap.com/courses/business-processes-in-hcm-payroll-for-s-4-hana/displaying-and-managing-payroll-reports",
+   "tier": 2,
+   "checked": "2026-12-19"
+  },
+  "L_PYCORR": {
+   "label": "SAP Learning: Processing payroll with a correction run (Business Processes in SAP HCM on SAP S/4HANA)",
+   "url": "https://learning.sap.com/courses/business-processes-in-sap-hcm-on-s-4hana/processing-payroll-with-correction-run_bcc9fb93-c3ce-4eb4-ae3d-7e3158cd9293",
    "tier": 2,
    "checked": "2026-12-19"
   }
@@ -31169,6 +31212,137 @@
       [
        "L_PYRUN",
        "L_PACT"
+      ]
+     ],
+     [
+      "Change organization and staffing",
+      "PPOME",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "L_OMUPD",
+       "L_PYPOST"
+      ]
+     ],
+     [
+      "Maintain time data",
+      "PA60",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "L_TMBAS",
+       "L_PYPOST"
+      ]
+     ],
+     [
+      "Maintain time data (calendar and time pair views)",
+      "PA61",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "L_TMREC",
+       "L_PYPOST"
+      ]
+     ],
+     [
+      "Time Manager's Workplace",
+      "PTMW",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "L_TMREC",
+       "L_PYPOST"
+      ]
+     ],
+     [
+      "Quota overview",
+      "PT50",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "L_TMREC"
+      ]
+     ],
+     [
+      "Display HR master data",
+      "PA20",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "L_HRDM",
+       "L_TMBAS"
+      ]
+     ],
+     [
+      "Fast entry",
+      "PA70",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "L_HRDM",
+       "L_PYPOST"
+      ]
+     ],
+     [
+      "Maintain payroll control record",
+      "PA03",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "L_PYREP",
+       "L_PYCORR",
+       "L_PYPOST"
+      ]
+     ],
+     [
+      "Payroll driver (international)",
+      "PC00_M99_CALC",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "L_PYCORR",
+       "L_PYPOST"
+      ]
+     ],
+     [
+      "Delete payroll result",
+      "PU01",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "L_PYREP",
+       "L_PYPOST"
+      ]
+     ],
+     [
+      "Display payroll results",
+      "PC_PAYRESULT",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "L_PYREP"
       ]
      ]
     ],
@@ -77071,6 +77245,290 @@
    ],
    "s": [
     "L_CLCOPY"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "PPOME": {
+   "t": "Change organization and staffing",
+   "what": "Maintains the organizational plan: organizational units, positions and their relationships.",
+   "how": [
+    "Open the organizational structure.",
+    "Select the unit or position.",
+    "Create, change or delimit objects and save."
+   ],
+   "why": "The org plan decides where each employee sits; HR and reporting read it.",
+   "changes": [
+    [
+     "Status",
+     "Org objects and relationships saved."
+    ],
+    [
+     "GL",
+     "Nothing posts here; payroll results reach accounting later through the posting run (PCP0)."
+    ]
+   ],
+   "s": [
+    "L_OMUPD",
+    "L_PYPOST"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "PA60": {
+   "t": "Maintain time data",
+   "what": "Records and changes an employee's time data in the time infotypes.",
+   "how": [
+    "Enter the personnel number.",
+    "Choose the time infotype and period.",
+    "Enter the data and save."
+   ],
+   "why": "Time data feeds time evaluation and payroll.",
+   "changes": [
+    [
+     "Status",
+     "Time infotype records saved."
+    ],
+    [
+     "GL",
+     "Nothing posts here; payroll results reach accounting later through the posting run (PCP0)."
+    ]
+   ],
+   "s": [
+    "L_TMBAS",
+    "L_PYPOST"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "PA61": {
+   "t": "Maintain time data (calendar and time pair views)",
+   "what": "Records time infotypes, with views such as a calendar view and time pairs.",
+   "how": [
+    "Enter the personnel number.",
+    "Choose the infotype and view.",
+    "Enter the data and save."
+   ],
+   "why": "Lets a time administrator see an employee's time in context while entering it.",
+   "changes": [
+    [
+     "Status",
+     "Time infotype records saved."
+    ],
+    [
+     "GL",
+     "Nothing posts here; payroll results reach accounting later through the posting run (PCP0)."
+    ]
+   ],
+   "s": [
+    "L_TMREC",
+    "L_PYPOST"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "PTMW": {
+   "t": "Time Manager's Workplace",
+   "what": "One screen where time administrators record time data, for positive or negative time recording.",
+   "how": [
+    "Choose the employees you look after.",
+    "Enter or correct their time data.",
+    "Save."
+   ],
+   "why": "Built for administrators who handle time for many employees.",
+   "changes": [
+    [
+     "Status",
+     "Time records saved."
+    ],
+    [
+     "GL",
+     "Nothing posts here; payroll results reach accounting later through the posting run (PCP0)."
+    ]
+   ],
+   "s": [
+    "L_TMREC",
+    "L_PYPOST"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "PT50": {
+   "t": "Quota overview",
+   "what": "Shows an employee's time quotas, such as leave entitlements.",
+   "how": [
+    "Enter the personnel number.",
+    "Choose the period.",
+    "Read the quotas."
+   ],
+   "why": "Check what an employee is entitled to before recording an absence.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "L_TMREC"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "PA20": {
+   "t": "Display HR master data",
+   "what": "Displays an employee's HR master data, one infotype at a time.",
+   "how": [
+    "Enter the personnel number.",
+    "Choose the infotype.",
+    "Display."
+   ],
+   "why": "Read-only counterpart of PA30.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "L_HRDM",
+    "L_TMBAS"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "PA70": {
+   "t": "Fast entry",
+   "what": "Enters one infotype for many personnel numbers at once, for example a bonus for a group.",
+   "how": [
+    "Choose the infotype.",
+    "Select or list the personnel numbers.",
+    "Enter the data and save."
+   ],
+   "why": "Saves time when the same kind of record goes to many employees.",
+   "changes": [
+    [
+     "Status",
+     "Infotype records saved for each personnel number."
+    ],
+    [
+     "GL",
+     "Nothing posts here; payroll results reach accounting later through the posting run (PCP0)."
+    ]
+   ],
+   "s": [
+    "L_HRDM",
+    "L_PYPOST"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "PA03": {
+   "t": "Maintain payroll control record",
+   "what": "Holds the payroll area's period and run status: released for payroll, released for correction, exit payroll.",
+   "how": [
+    "Choose the payroll area.",
+    "Set the status the next step needs.",
+    "Save."
+   ],
+   "why": "The status steers each payroll step: release, correction, exit.",
+   "changes": [
+    [
+     "Status",
+     "Control record status saved."
+    ],
+    [
+     "GL",
+     "Nothing posts here; payroll results reach accounting later through the posting run (PCP0)."
+    ]
+   ],
+   "s": [
+    "L_PYREP",
+    "L_PYCORR",
+    "L_PYPOST"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "PC00_M99_CALC": {
+   "t": "Payroll driver (international)",
+   "what": "Runs payroll for a payroll area, as a simulation or a live run.",
+   "how": [
+    "Enter payroll area and period.",
+    "Choose simulation or live run.",
+    "Run and check the log."
+   ],
+   "why": "Live results are saved and are what posting to accounting later uses.",
+   "changes": [
+    [
+     "Status",
+     "Payroll results saved (live run only)."
+    ],
+    [
+     "GL",
+     "Nothing posts here; payroll results reach accounting later through the posting run (PCP0)."
+    ]
+   ],
+   "s": [
+    "L_PYCORR",
+    "L_PYPOST"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "PU01": {
+   "t": "Delete payroll result",
+   "what": "Deletes a payroll result of a personnel number.",
+   "how": [
+    "Enter the personnel number.",
+    "Choose the result.",
+    "Delete."
+   ],
+   "why": "Used to clean up results that must not stand.",
+   "changes": [
+    [
+     "Status",
+     "Payroll result removed."
+    ],
+    [
+     "GL",
+     "Nothing posts here; payroll results reach accounting later through the posting run (PCP0)."
+    ]
+   ],
+   "s": [
+    "L_PYREP",
+    "L_PYPOST"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "PC_PAYRESULT": {
+   "t": "Display payroll results",
+   "what": "Used to check payroll results, including the RT (results) and BT (bank transfer) tables.",
+   "how": [
+    "Enter the personnel number.",
+    "Choose the payroll period.",
+    "Open the RT or BT table."
+   ],
+   "why": "Shows what payroll calculated before or after posting.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "L_PYREP"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"

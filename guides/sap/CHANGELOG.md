@@ -2,6 +2,10 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 10.33.0 (2026-12-19)
+
+- 11 new HCM T-code cards from SAP Learning HCM for S/4HANA lessons (organizational management, time recording, data maintenance, payroll reports, correction run): PPOME, PA60, PA61, PTMW, PT50, PA20, PA70, PA03, PC00_M99_CALC, PU01, PC_PAYRESULT.
+
 ## 10.32.0 (2026-12-19)
 
 - 46 new Basis T-code cards from SAP Learning system administration lessons that name them (tracing and logging, AS ABAP, profile parameters, printing, output devices, client copy): ST22, ST01, STAUTHTRACE, ST05, ST11, SM50, SM66, SM51, SM04, AL08, SM12, SMENQ, SM13, SM02, SMGW, SMICM, SMMS, ST06, ST02, RZ20, SMLG, DBACOCKPIT, SMX, SLG1, RZ10, RZ11, TU02, SP01, SP02, SPAD, SP11, SP12, SCC1N, SCCLN, SCC9N, SCC8N, SCC7N, SCC5N, SCC3, SCC_CLIENT_SIZE, STC01, STC02, RZ12, BD54, SE01, SE09.
