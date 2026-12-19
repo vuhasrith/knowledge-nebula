@@ -1,8 +1,16 @@
 {
  "meta": {
-  "guideVersion": "10.26.0",
+  "guideVersion": "10.27.0",
   "lastUpdated": "2026-12-19",
   "changelog": [
+   {
+    "version": "10.27.0",
+    "date": "2026-12-19",
+    "changes": [
+     "Tables suggested by the user, each checked against a data dictionary mirror before use: T090NP (period control), T090NS/T090NSG (multilevel methods), T042/T042A/T042B/T042E/T042Z (payment program), FINSC_LEDGER (ledgers), T030H (exchange rate difference accounts), T683 (procedures), T399X (order type parameters), TCJED (project coding mask) from se80.co.uk; TVAP (item categories) from sapdatasheet.org (tier 4). T030 on OB53, T683S on OBYZ, T001K on OMWM.",
+     "17 card table rows on configuration cards."
+    ]
+   },
    {
     "version": "10.26.0",
     "date": "2026-12-19",
@@ -1108,7 +1116,7 @@
    "SAP changes quickly. Always check against SAP Help and the SAP Notes for your release before configuring a real system. Tax rates and legal rules (for example India GST) change by notification, so check the official government source too.",
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
-  "contentVersion": "8.26.0",
+  "contentVersion": "8.27.0",
   "appVersion": "10.0.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
@@ -5464,6 +5472,90 @@
   "S_T049L": {
    "label": "se80.co.uk (third-party data dictionary mirror): table T049L (lockboxes)",
    "url": "https://www.se80.co.uk/sap-tables/?name=t049l",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_T090NP": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table T090NP (period control methods)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=t090np",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_T090NS": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table T090NS (multilevel methods)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=t090ns",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_T090NSG": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table T090NSG (multilevel method start of validity)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=t090nsg",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_T042": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table T042 (payment program company code data)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=t042",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_T042A": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table T042A (bank selection for payment program)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=t042a",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_T042B": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table T042B (paying company codes)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=t042b",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_T042E": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table T042E (payment methods per company code)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=t042e",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_T042Z": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table T042Z (payment methods per country)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=t042z",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_FINSCLEDGER": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table FINSC_LEDGER (universal journal entry ledger)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=finsc_ledger",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_T030H": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table T030H (open item exchange rate difference accounts)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=t030h",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_T683": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table T683 (pricing procedures)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=t683",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_T399X": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table T399X (parameters dependent on order type)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=t399x",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_TCJED": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table TCJED (project number editing)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=tcjed",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_TVAP": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table TVAP (sales document item categories)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/tvap.html",
    "tier": 4,
    "checked": "2026-12-19"
   }
@@ -47838,10 +47930,25 @@
    ],
    "s": [
     "LLED2",
-    "LUJ"
+    "LUJ",
+    "S_FINSCLEDGER"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "FINSC_LEDGER",
+     "Ledger definition.",
+     [
+      "RLDNR",
+      "LEDGER_TYPE",
+      "EXT_LEDGER_TYPE",
+      "XLEADING",
+      "CORE",
+      "ACC_PRINCIPLE"
+     ]
+    ]
    ]
   },
   "F.13": {
@@ -48334,11 +48441,72 @@
     "UHB",
     "LAPP1",
     "LAPP2",
-    "LAPP3"
+    "LAPP3",
+    "S_T042",
+    "S_T042B",
+    "S_T042Z",
+    "S_T042E",
+    "S_T042A"
    ],
    "v": [
     "S/4HANA (all)",
     "ECC 6.0"
+   ],
+   "tb": [
+    [
+     "T042",
+     "All company codes.",
+     [
+      "BUKRS",
+      "ZBUKR",
+      "ULSK1",
+      "TOLTG",
+      "SKTUG"
+     ]
+    ],
+    [
+     "T042B",
+     "Paying company codes.",
+     [
+      "ZBUKR",
+      "MINDS",
+      "MINDH",
+      "AFORN"
+     ]
+    ],
+    [
+     "T042Z",
+     "Payment methods in country.",
+     [
+      "LAND1",
+      "ZLSCH",
+      "XEINZ",
+      "XSCHK",
+      "PROGN"
+     ]
+    ],
+    [
+     "T042E",
+     "Payment methods in company code.",
+     [
+      "ZBUKR",
+      "ZLSCH",
+      "VONBT",
+      "BISBT",
+      "XFWAE"
+     ]
+    ],
+    [
+     "T042A",
+     "Bank determination ranking.",
+     [
+      "ZBUKR",
+      "ZLSCH",
+      "WAERS",
+      "RANGF",
+      "HBKID"
+     ]
+    ]
    ]
   },
   "FBL1N": {
@@ -57156,10 +57324,25 @@
    "ed": "Set up under: Asset Accounting › Valuation.",
    "s": [
     "BBPC",
-    "L_TRP"
+    "L_TRP",
+    "S_T090NP"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "T090NP",
+     "Period control method.",
+     [
+      "AFAPL",
+      "METPER",
+      "PERBZU",
+      "PERBNA",
+      "PERBAB",
+      "PERBUM"
+     ]
+    ]
    ]
   },
   "AFAMS": {
@@ -57180,10 +57363,35 @@
    "ed": "Set up under: Asset Accounting › Valuation.",
    "s": [
     "BBPC",
-    "L_TRP"
+    "L_TRP",
+    "S_T090NS",
+    "S_T090NSG"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "T090NS",
+     "Levels of the multilevel method.",
+     [
+      "AFAPL",
+      "METSTU",
+      "ZGJAHR",
+      "DAUJAR",
+      "BEZWKZ",
+      "AFPROZ"
+     ]
+    ],
+    [
+     "T090NSG",
+     "Start of validity.",
+     [
+      "AFAPL",
+      "METSTU",
+      "GBEGIN"
+     ]
+    ]
    ]
   },
   "AS08": {
@@ -58174,10 +58382,23 @@
     "NGL",
     "LTECH",
     "BBPC",
-    "L_TRP"
+    "L_TRP",
+    "S_T030"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "T030",
+     "Retained earnings account (transaction key BIL) per P&L statement account type.",
+     [
+      "KTOPL",
+      "KTOSL",
+      "KOMOK",
+      "KONTS"
+     ]
+    ]
    ]
   },
   "OB58": {
@@ -59266,10 +59487,34 @@
    "s": [
     "NTAX",
     "LTAXC",
-    "L_TRP"
+    "L_TRP",
+    "S_T683",
+    "S_T683S"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "T683",
+     "Tax procedure (usage A, application TX).",
+     [
+      "KVEWE",
+      "KAPPL",
+      "KALSM"
+     ]
+    ],
+    [
+     "T683S",
+     "Steps of the tax procedure.",
+     [
+      "KALSM",
+      "STUNR",
+      "KSCHL",
+      "STUNB",
+      "KZWIW"
+     ]
+    ]
    ]
   },
   "OKB9": {
@@ -60023,10 +60268,22 @@
    "ed": "Set up under: MM · Procurement & inventory › Valuation and account determination (MM → FI).",
    "s": [
     "NMM",
-    "L_TRP"
+    "L_TRP",
+    "S_T001K"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "T001K",
+     "Valuation grouping code per valuation area (used once valuation control is on).",
+     [
+      "BWKEY",
+      "BUKRS",
+      "BWMOD"
+     ]
+    ]
    ]
   },
   "OMX1": {
@@ -60932,10 +61189,25 @@
    "s": [
     "X_ITC",
     "H_ITC",
-    "X_SDS"
+    "X_SDS",
+    "S_TVAP"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "TVAP",
+     "Item category settings.",
+     [
+      "PSTYV",
+      "FKREL",
+      "PRSFD",
+      "PARGR",
+      "EVRWR",
+      "KOWRR"
+     ]
+    ]
    ]
   },
   "VOV6": {
@@ -60999,10 +61271,25 @@
    "s": [
     "X_POT",
     "L_OTDP",
-    "X_SDS"
+    "X_SDS",
+    "S_T399X"
    ],
    "v": [
     "Cloud (configured in Central Business Configuration)"
+   ],
+   "tb": [
+    [
+     "T399X",
+     "Order type parameters per plant.",
+     [
+      "WERKS",
+      "AUART",
+      "PLNTY",
+      "ARBPA",
+      "KLVARP",
+      "KLVARI"
+     ]
+    ]
    ]
   },
   "OBA1": {
@@ -61024,10 +61311,27 @@
    "s": [
     "LFCV",
     "X_SDS",
-    "R_RPT2"
+    "R_RPT2",
+    "S_T030H"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "T030H",
+     "Exchange rate difference accounts.",
+     [
+      "KTOPL",
+      "HKONT",
+      "WAERS",
+      "LKORR",
+      "LSREA",
+      "LHREA",
+      "LSBEW",
+      "LHBEW"
+     ]
+    ]
    ]
   },
   "OPSA": {
@@ -61089,10 +61393,21 @@
    "s": [
     "L_PSWBSC",
     "X_SDS",
-    "R_RPT2"
+    "R_RPT2",
+    "S_TCJED"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "TCJED",
+     "Project coding mask.",
+     [
+      "PROID",
+      "POSID"
+     ]
+    ]
    ]
   },
   "OK02": {
@@ -204759,6 +205074,574 @@
    ],
    "s": [
     "S_T049L"
+   ]
+  },
+  "T090NP": {
+   "t": "Period control methods: which period control applies to acquisitions, retirements, transfers and revaluations.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "AFAPL",
+     "Chart of depreciation"
+    ],
+    [
+     "METPER",
+     "Period control method"
+    ],
+    [
+     "PERBZU",
+     "Period control: acquisition"
+    ],
+    [
+     "PERBNA",
+     "Period control: acquisition in following year"
+    ],
+    [
+     "PERBAB",
+     "Period control: retirement"
+    ],
+    [
+     "PERBUM",
+     "Period control: transfer"
+    ],
+    [
+     "XBZDAT",
+     "Depreciation from asset value date"
+    ],
+    [
+     "PERBAW",
+     "Period control: revaluation"
+    ],
+    [
+     "PERBAA",
+     "Period control: unplanned depreciation"
+    ]
+   ],
+   "s": [
+    "S_T090NP"
+   ]
+  },
+  "T090NS": {
+   "t": "Levels of a multilevel method: validity in years/months, base value key and depreciation percentage.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "AFAPL",
+     "Chart of depreciation"
+    ],
+    [
+     "METSTU",
+     "Multilevel method"
+    ],
+    [
+     "ZGJAHR",
+     "Valid to vintage year"
+    ],
+    [
+     "DAUJAR",
+     "Validity period in years"
+    ],
+    [
+     "DAUPER",
+     "Validity period in months"
+    ],
+    [
+     "BEZWKZ",
+     "Base value key"
+    ],
+    [
+     "AFPROZ",
+     "Depreciation percentage rate"
+    ],
+    [
+     "XPDAUR",
+     "Percentage from remaining useful life"
+    ],
+    [
+     "KGPROZ",
+     "Base value reduction %"
+    ]
+   ],
+   "s": [
+    "S_T090NS"
+   ]
+  },
+  "T090NSG": {
+   "t": "Multilevel method header: what the start of validity is and whether levels follow calendar or fiscal periods.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "AFAPL",
+     "Chart of depreciation"
+    ],
+    [
+     "METSTU",
+     "Multilevel method"
+    ],
+    [
+     "XKALE",
+     "Levels for calendar time period"
+    ],
+    [
+     "GBEGIN",
+     "Start of validity period"
+    ],
+    [
+     "XAFNAH",
+     "Levels by fiscal years and periods"
+    ]
+   ],
+   "s": [
+    "S_T090NSG"
+   ]
+  },
+  "T042": {
+   "t": "Payment program settings per company code: paying company code, special G/L transactions to pay, tolerance days and cash discount rules.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "BUKRS",
+     "Company code"
+    ],
+    [
+     "ZBUKR",
+     "Paying company code"
+    ],
+    [
+     "ULSK1",
+     "Special G/L transactions to pay (supplier)"
+    ],
+    [
+     "ULSD1",
+     "Special G/L transactions to pay (customer)"
+    ],
+    [
+     "TOLTG",
+     "Tolerance days for payables"
+    ],
+    [
+     "SKTUG",
+     "Minimum cash discount %"
+    ],
+    [
+     "XSKR1",
+     "Supplier payments always with max cash discount"
+    ],
+    [
+     "ABSBU",
+     "Sending company code"
+    ]
+   ],
+   "s": [
+    "S_T042"
+   ]
+  },
+  "T042A": {
+   "t": "Bank determination: ranking of house banks per paying company code, payment method and currency.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "ZBUKR",
+     "Paying company code"
+    ],
+    [
+     "ZLSCH",
+     "Payment method"
+    ],
+    [
+     "WAERS",
+     "Currency"
+    ],
+    [
+     "RANGF",
+     "Ranking order"
+    ],
+    [
+     "HBKID",
+     "House bank"
+    ]
+   ],
+   "s": [
+    "S_T042A"
+   ]
+  },
+  "T042B": {
+   "t": "Settings for paying company codes: minimum amounts for incoming and outgoing payments and payment advice forms.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "ZBUKR",
+     "Paying company code"
+    ],
+    [
+     "MINDS",
+     "Minimum incoming payment"
+    ],
+    [
+     "MINDH",
+     "Minimum outgoing payment"
+    ],
+    [
+     "AFORN",
+     "Payment advice form"
+    ],
+    [
+     "PDFAF",
+     "PDF payment advice form"
+    ]
+   ],
+   "s": [
+    "S_T042B"
+   ]
+  },
+  "T042E": {
+   "t": "Company-code settings for each payment method: minimum and maximum amounts, items per form, foreign partners and currencies.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "ZBUKR",
+     "Paying company code"
+    ],
+    [
+     "ZLSCH",
+     "Payment method"
+    ],
+    [
+     "ANZPO",
+     "Max items per form"
+    ],
+    [
+     "VONBT",
+     "Minimum payment amount"
+    ],
+    [
+     "BISBT",
+     "Maximum payment amount"
+    ],
+    [
+     "WAERS",
+     "Currency"
+    ],
+    [
+     "XEIPO",
+     "One payment per item"
+    ],
+    [
+     "XAUSL",
+     "Foreign business partner allowed"
+    ],
+    [
+     "XFWAE",
+     "Foreign currency allowed"
+    ]
+   ],
+   "s": [
+    "S_T042E"
+   ]
+  },
+  "T042Z": {
+   "t": "Payment methods per country: incoming/outgoing, check or transfer, required master data and print program.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "LAND1",
+     "Country"
+    ],
+    [
+     "ZLSCH",
+     "Payment method"
+    ],
+    [
+     "TEXT1",
+     "Payment method name"
+    ],
+    [
+     "XBKKT",
+     "Bank details required"
+    ],
+    [
+     "XSTRA",
+     "Street/P.O. box required"
+    ],
+    [
+     "XEINZ",
+     "Incoming payment"
+    ],
+    [
+     "XSCHK",
+     "Check payment"
+    ],
+    [
+     "PROGN",
+     "Print program"
+    ]
+   ],
+   "s": [
+    "S_T042Z"
+   ]
+  },
+  "FINSC_LEDGER": {
+   "t": "Ledgers of the universal journal: ledger type, extension ledger type, leading ledger flag, underlying ledger and accounting principle.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "RLDNR",
+     "Ledger"
+    ],
+    [
+     "LEDGER_TYPE",
+     "Ledger type"
+    ],
+    [
+     "EXT_LEDGER_TYPE",
+     "Extension ledger type"
+    ],
+    [
+     "XLEADING",
+     "Leading ledger"
+    ],
+    [
+     "CORE",
+     "Underlying ledger of an extension ledger"
+    ],
+    [
+     "VALUTYP",
+     "Valuation view"
+    ],
+    [
+     "MAN_POST_NOT_ALLWD",
+     "Manual postings not allowed"
+    ],
+    [
+     "ACC_PRINCIPLE",
+     "Accounting principle"
+    ]
+   ],
+   "s": [
+    "S_FINSCLEDGER"
+   ]
+  },
+  "T030H": {
+   "t": "Accounts for exchange rate differences on open items per G/L account and currency: realized gains/losses, valuation gains/losses and the balance sheet adjustment account.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "KTOPL",
+     "Chart of accounts"
+    ],
+    [
+     "HKONT",
+     "G/L account (open item account)"
+    ],
+    [
+     "WAERS",
+     "Currency"
+    ],
+    [
+     "CURTP",
+     "Currency type"
+    ],
+    [
+     "LKORR",
+     "Balance sheet adjustment account"
+    ],
+    [
+     "LSREA",
+     "Realized loss"
+    ],
+    [
+     "LHREA",
+     "Realized gain"
+    ],
+    [
+     "LSBEW",
+     "Valuation loss"
+    ],
+    [
+     "LHBEW",
+     "Valuation gain"
+    ]
+   ],
+   "s": [
+    "S_T030H"
+   ]
+  },
+  "T683": {
+   "t": "Procedures (pricing, tax, output, account determination) per usage and application.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "KVEWE",
+     "Usage"
+    ],
+    [
+     "KAPPL",
+     "Application"
+    ],
+    [
+     "KALSM",
+     "Procedure"
+    ],
+    [
+     "AUSVF",
+     "Exclusion procedure"
+    ],
+    [
+     "KNPRS_V",
+     "Pricing type"
+    ]
+   ],
+   "s": [
+    "S_T683"
+   ]
+  },
+  "T399X": {
+   "t": "Production order parameters per plant and order type: task list type, routing selection, costing variants for planned and actual costs.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "WERKS",
+     "Plant"
+    ],
+    [
+     "AUART",
+     "Order type"
+    ],
+    [
+     "PLNTY",
+     "Task list type"
+    ],
+    [
+     "ARBPA",
+     "Routing selection"
+    ],
+    [
+     "CPSLID",
+     "Selection ID for routings"
+    ],
+    [
+     "AUTYP",
+     "Order category"
+    ],
+    [
+     "KLVARP",
+     "Costing variant for planned costs"
+    ],
+    [
+     "KLVARI",
+     "Costing variant for actual costs"
+    ]
+   ],
+   "s": [
+    "S_T399X"
+   ]
+  },
+  "TCJED": {
+   "t": "Project coding masks: the mask for project definitions and WBS elements per coding key.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "PROID",
+     "Project coding key"
+    ],
+    [
+     "POSID",
+     "Mask for project definition and WBS element"
+    ],
+    [
+     "NEUSP",
+     "Lock new projects"
+    ],
+    [
+     "NEUSS",
+     "Lock new standard WBS"
+    ]
+   ],
+   "s": [
+    "S_TCJED"
+   ]
+  },
+  "TVAP": {
+   "t": "Sales document item categories: billing relevance, pricing, partner procedure, BOM handling, cost determination and statistical values.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "PSTYV",
+     "Item category"
+    ],
+    [
+     "FKREL",
+     "Relevant for billing"
+    ],
+    [
+     "PRSFD",
+     "Carry out pricing"
+    ],
+    [
+     "PARGR",
+     "Partner determination procedure"
+    ],
+    [
+     "STULI",
+     "Material structure"
+    ],
+    [
+     "EVRWR",
+     "Determine cost"
+    ],
+    [
+     "KOWRR",
+     "Statistical values"
+    ],
+    [
+     "FELDP",
+     "Field selection for item"
+    ]
+   ],
+   "s": [
+    "S_TVAP"
    ]
   }
  }

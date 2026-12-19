@@ -2,6 +2,11 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 10.27.0 (2026-12-19)
+
+- Tables suggested by the user, each checked against a data dictionary mirror before use: T090NP (period control), T090NS/T090NSG (multilevel methods), T042/T042A/T042B/T042E/T042Z (payment program), FINSC_LEDGER (ledgers), T030H (exchange rate difference accounts), T683 (procedures), T399X (order type parameters), TCJED (project coding mask) from se80.co.uk; TVAP (item categories) from sapdatasheet.org (tier 4). T030 on OB53, T683S on OBYZ, T001K on OMWM.
+- 17 card table rows on configuration cards.
+
 ## 10.26.0 (2026-12-19)
 
 - Table dictionary +20 configuration tables: T880 (companies), T001U (clearing between company codes), TKA3A (default account assignment), T001D/T001Q (validations, substitutions), T011 (financial statement versions), T040 (dunning keys), T047M (dunning areas), T056P (interest rate values), TCURF (translation ratios), TCK03 (costing variants), TBP1C (budget profiles), TSPA/TVTW (divisions, channels), T093C (Asset Accounting company codes), ANKB (asset class depreciation areas), T090NA (depreciation keys), TCJ_C_JOURNALS/TCJ_TRANSACTIONS (cash journal), T049L (lockboxes). Field names from se80.co.uk (tier 4).
