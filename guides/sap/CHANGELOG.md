@@ -2,6 +2,11 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 10.26.0 (2026-12-19)
+
+- Table dictionary +20 configuration tables: T880 (companies), T001U (clearing between company codes), TKA3A (default account assignment), T001D/T001Q (validations, substitutions), T011 (financial statement versions), T040 (dunning keys), T047M (dunning areas), T056P (interest rate values), TCURF (translation ratios), TCK03 (costing variants), TBP1C (budget profiles), TSPA/TVTW (divisions, channels), T093C (Asset Accounting company codes), ANKB (asset class depreciation areas), T090NA (depreciation keys), TCJ_C_JOURNALS/TCJ_TRANSACTIONS (cash journal), T049L (lockboxes). Field names from se80.co.uk (tier 4).
+- 22 card table rows on configuration cards.
+
 ## 10.25.0 (2026-12-19)
 
 - Table dictionary +22 configuration tables: T012 (house banks), T043T/T043G/T043S (tolerance groups), T074 (special G/L accounts), T047A (dunning procedures), T040S (dunning blocks), T056 (interest indicators), T683S (pricing procedure steps), T024W, TVKWZ, TVSWZ (plant assignments), TVSTZ (shipping point determination), T030K (tax accounts), ANKA (asset classes), T095 (asset accounts), TCJ41 (project profiles), TKB1A (settlement profiles), TJ20 (status profiles), T157D (movement reasons), TSKD/TSKM (tax classifications). Field names from se80.co.uk (tier 4).

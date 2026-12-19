@@ -1,8 +1,16 @@
 {
  "meta": {
-  "guideVersion": "10.25.0",
+  "guideVersion": "10.26.0",
   "lastUpdated": "2026-12-19",
   "changelog": [
+   {
+    "version": "10.26.0",
+    "date": "2026-12-19",
+    "changes": [
+     "Table dictionary +20 configuration tables: T880 (companies), T001U (clearing between company codes), TKA3A (default account assignment), T001D/T001Q (validations, substitutions), T011 (financial statement versions), T040 (dunning keys), T047M (dunning areas), T056P (interest rate values), TCURF (translation ratios), TCK03 (costing variants), TBP1C (budget profiles), TSPA/TVTW (divisions, channels), T093C (Asset Accounting company codes), ANKB (asset class depreciation areas), T090NA (depreciation keys), TCJ_C_JOURNALS/TCJ_TRANSACTIONS (cash journal), T049L (lockboxes). Field names from se80.co.uk (tier 4).",
+     "22 card table rows on configuration cards."
+    ]
+   },
    {
     "version": "10.25.0",
     "date": "2026-12-19",
@@ -1100,7 +1108,7 @@
    "SAP changes quickly. Always check against SAP Help and the SAP Notes for your release before configuring a real system. Tax rates and legal rules (for example India GST) change by notification, so check the official government source too.",
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
-  "contentVersion": "8.25.0",
+  "contentVersion": "8.26.0",
   "appVersion": "10.0.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
@@ -5336,6 +5344,126 @@
   "S_TSKM": {
    "label": "se80.co.uk (third-party data dictionary mirror): table TSKM (material tax classifications)",
    "url": "https://www.se80.co.uk/sap-tables/?name=tskm",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_T880": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table T880 (global company data)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=t880",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_T001U": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table T001U (clearing between company codes)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=t001u",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_TKA3A": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table TKA3A (default account assignment)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=tka3a",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_T001D": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table T001D (validations per company code)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=t001d",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_T001Q": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table T001Q (substitutions per company code)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=t001q",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_T011": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table T011 (financial statement versions)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=t011",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_T040": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table T040 (dunning keys)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=t040",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_T047M": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table T047M (dunning areas)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=t047m",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_T056P": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table T056P (reference interest rate values)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=t056p",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_TCURF": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table TCURF (currency translation ratios)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=tcurf",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_TCK03": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table TCK03 (costing variants)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=tck03",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_TBP1C": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table TBP1C (budget and planning profiles)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=tbp1c",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_TSPA": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table TSPA (divisions)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=tspa",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_TVTW": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table TVTW (distribution channels)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=tvtw",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_T093C": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table T093C (asset accounting company codes)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=t093c",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_ANKB": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table ANKB (asset class depreciation area defaults)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=ankb",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_T090NA": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table T090NA (depreciation keys)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=t090na",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_TCJCJOURNALS": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table TCJ_C_JOURNALS (cash journals)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=tcj_c_journals",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_TCJTRANSACTIONS": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table TCJ_TRANSACTIONS (cash journal business transactions)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=tcj_transactions",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_T049L": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table T049L (lockboxes)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=t049l",
    "tier": 4,
    "checked": "2026-12-19"
   }
@@ -55988,10 +56116,23 @@
     ]
    ],
    "s": [
-    "UGL1"
+    "UGL1",
+    "S_T880"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "T880",
+     "Company.",
+     [
+      "RCOMP",
+      "NAME1",
+      "CNTRY",
+      "LANGU"
+     ]
+    ]
    ]
   },
   "OX02": {
@@ -56977,10 +57118,24 @@
    "ed": "Set up under: Asset Accounting › Valuation.",
    "s": [
     "NPA",
-    "L_TRP"
+    "L_TRP",
+    "S_T090NA"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "T090NA",
+     "Depreciation key.",
+     [
+      "AFAPL",
+      "AFASL",
+      "XAKTIV",
+      "METHBT",
+      "XDAILY"
+     ]
+    ]
    ]
   },
   "AFAMP": {
@@ -57168,10 +57323,22 @@
    "ed": "Set up under: Asset Accounting › Migration.",
    "s": [
     "NPA",
-    "L_TRP"
+    "L_TRP",
+    "S_T093C"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "T093C",
+     "Legacy data transfer date.",
+     [
+      "BUKRS",
+      "DATUM",
+      "XANUEB"
+     ]
+    ]
    ]
   },
   "FAGL3KEH": {
@@ -57216,10 +57383,26 @@
    "ed": "Set up under: Bank & cash › Cash journal.",
    "s": [
     "BBPC",
-    "L_TRP"
+    "L_TRP",
+    "S_TCJCJOURNALS"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "TCJ_C_JOURNALS",
+     "Cash journal.",
+     [
+      "COMP_CODE",
+      "CAJO_NUMBER",
+      "GL_ACCOUNT",
+      "CURRENCY",
+      "DOC_TYPE_SK",
+      "DOC_TYPE_KZ",
+      "DOC_TYPE_DZ"
+     ]
+    ]
    ]
   },
   "FBCJC1": {
@@ -57281,10 +57464,24 @@
    "ed": "Set up under: Bank & cash › Cash journal.",
    "s": [
     "BBPC",
-    "L_TRP"
+    "L_TRP",
+    "S_TCJTRANSACTIONS"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "TCJ_TRANSACTIONS",
+     "Cash journal business transaction.",
+     [
+      "COMP_CODE",
+      "TRANSACT_NUMBER",
+      "TRANSACT_TYPE",
+      "GL_ACCOUNT",
+      "TAX_CODE"
+     ]
+    ]
    ]
   },
   "FBMP": {
@@ -57543,10 +57740,21 @@
    "s": [
     "NPA",
     "LAA1",
-    "L_TRP"
+    "L_TRP",
+    "S_T093C"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "T093C",
+     "Chart of depreciation per company code.",
+     [
+      "BUKRS",
+      "AFAPL"
+     ]
+    ]
    ]
   },
   "OAYR": {
@@ -57591,10 +57799,24 @@
    "ed": "Set up under: Asset Accounting › Valuation.",
    "s": [
     "NPA",
-    "L_TRP"
+    "L_TRP",
+    "S_ANKB"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "ANKB",
+     "Depreciation area settings in the asset class.",
+     [
+      "ANLKL",
+      "AFAPL",
+      "AFABE",
+      "XSPEB",
+      "KTOGR"
+     ]
+    ]
    ]
   },
   "OB10": {
@@ -57616,10 +57838,23 @@
    "s": [
     "BLBX",
     "ULB",
-    "L_TRP"
+    "L_TRP",
+    "S_T049L"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "T049L",
+     "Lockbox per house bank.",
+     [
+      "BUKRS",
+      "LOCKB",
+      "HBKID",
+      "LCKNR"
+     ]
+    ]
    ]
   },
   "OB17": {
@@ -57640,10 +57875,22 @@
    "ed": "Set up under: Accounts Receivable › Dunning.",
    "s": [
     "NAR",
-    "L_TRP"
+    "L_TRP",
+    "S_T040"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "T040",
+     "Dunning key.",
+     [
+      "MSCHL",
+      "MAXST",
+      "XSEPD"
+     ]
+    ]
    ]
   },
   "OB18": {
@@ -57700,10 +57947,23 @@
    "s": [
     "K_OB28",
     "L_VAL",
-    "L_TRP"
+    "L_TRP",
+    "S_T001D"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "T001D",
+     "Validation per call-up point.",
+     [
+      "BUKRS",
+      "EVENT",
+      "VALID",
+      "ACTIV"
+     ]
+    ]
    ]
   },
   "OB29": {
@@ -57938,10 +58198,25 @@
    "ed": "Set up under: General Ledger › G/L account master data.",
    "s": [
     "BBPC",
-    "L_TRP"
+    "L_TRP",
+    "S_T011"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "T011",
+     "Financial statement version.",
+     [
+      "VERSN",
+      "KTOPL",
+      "AKTVA",
+      "PSSVA",
+      "ERGAK",
+      "ERGPA"
+     ]
+    ]
    ]
   },
   "OB61": {
@@ -57963,10 +58238,21 @@
    "s": [
     "NAR",
     "LDUN",
-    "L_TRP"
+    "L_TRP",
+    "S_T047M"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "T047M",
+     "Dunning area.",
+     [
+      "BUKRS",
+      "MABER"
+     ]
+    ]
    ]
   },
   "OB62": {
@@ -58049,10 +58335,22 @@
    "s": [
     "NINT",
     "NAR",
-    "L_TRP"
+    "L_TRP",
+    "S_T056P"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "T056P",
+     "Rate value from a date.",
+     [
+      "REFERENZ",
+      "DATAB",
+      "ZSOLL"
+     ]
+    ]
    ]
   },
   "OBA0": {
@@ -58416,10 +58714,23 @@
    "s": [
     "K_OB28",
     "L_SUB",
-    "L_TRP"
+    "L_TRP",
+    "S_T001Q"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "T001Q",
+     "Substitution per call-up point.",
+     [
+      "BUKRS",
+      "EVENT",
+      "SUBST",
+      "ACTIV"
+     ]
+    ]
    ]
   },
   "OBBS": {
@@ -58440,10 +58751,25 @@
    "ed": "Set up under: Period-end & year-end close › Currencies and valuation.",
    "s": [
     "NFX",
-    "L_TRP"
+    "L_TRP",
+    "S_TCURF"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "TCURF",
+     "Translation ratio.",
+     [
+      "KURST",
+      "FCURR",
+      "TCURR",
+      "GDATU",
+      "FFACT",
+      "TFACT"
+     ]
+    ]
    ]
   },
   "OBCL": {
@@ -58757,10 +59083,24 @@
     "NTOP",
     "NGL",
     "LORGFI",
-    "L_TRP"
+    "L_TRP",
+    "S_T001"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "T001",
+     "Global company code parameters.",
+     [
+      "BUKRS",
+      "KTOPL",
+      "PERIV",
+      "RCOMP",
+      "KKBER"
+     ]
+    ]
    ]
   },
   "OBYA": {
@@ -58781,10 +59121,25 @@
    "ed": "Set up under: General Ledger › Clearing, reversal and cross-company.",
    "s": [
     "NXCC",
-    "L_TRP"
+    "L_TRP",
+    "S_T001U"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "T001U",
+     "Clearing accounts between company codes.",
+     [
+      "VBUKR",
+      "ABUKR",
+      "KONTS",
+      "KONTH",
+      "BSCHS",
+      "BSCHH"
+     ]
+    ]
    ]
   },
   "OBYC": {
@@ -58936,10 +59291,25 @@
    "s": [
     "NCLR",
     "NINT",
-    "L_TRP"
+    "L_TRP",
+    "S_TKA3A"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "TKA3A",
+     "Default account assignment per cost element.",
+     [
+      "BUKRS",
+      "KSTAR",
+      "KOSTL",
+      "AUFNR",
+      "PRCTR",
+      "REGEL"
+     ]
+    ]
    ]
   },
   "OKKN": {
@@ -58960,10 +59330,22 @@
    "ed": "Set up under: Product costing › Cost estimates.",
    "s": [
     "LCV",
-    "L_TRP"
+    "L_TRP",
+    "S_TCK03"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "TCK03",
+     "Costing type and valuation variant.",
+     [
+      "KLVAR",
+      "KALKA",
+      "BWVAR"
+     ]
+    ]
    ]
   },
   "OKKP": {
@@ -59095,10 +59477,26 @@
    "ed": "Set up under: Internal orders › Internal orders.",
    "s": [
     "NPA",
-    "L_TRP"
+    "L_TRP",
+    "S_TBP1C"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "TBP1C",
+     "Budget profile time frame and value types.",
+     [
+      "PROFIL",
+      "Y_PAST",
+      "Y_FUTURE",
+      "Y_START",
+      "BPGE",
+      "BPJA",
+      "KURST"
+     ]
+    ]
    ]
   },
   "OKOS": {
@@ -60009,10 +60407,20 @@
    "ed": "Set up under: SD · Sales › Organizational units.",
    "s": [
     "NSD",
-    "L_TRP"
+    "L_TRP",
+    "S_TSPA"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "TSPA",
+     "Division.",
+     [
+      "SPART"
+     ]
+    ]
    ]
   },
   "OVXC": {
@@ -60106,10 +60514,20 @@
    "ed": "Set up under: SD · Sales › Organizational units.",
    "s": [
     "NSD",
-    "L_TRP"
+    "L_TRP",
+    "S_TVTW"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "TVTW",
+     "Distribution channel.",
+     [
+      "VTWEG"
+     ]
+    ]
    ]
   },
   "OX08": {
@@ -203685,6 +204103,662 @@
    ],
    "s": [
     "S_TSKM"
+   ]
+  },
+  "T880": {
+   "t": "Companies (consolidation units) with name, country and language.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "RCOMP",
+     "Company"
+    ],
+    [
+     "NAME1",
+     "Company name"
+    ],
+    [
+     "CNTRY",
+     "Country"
+    ],
+    [
+     "LANGU",
+     "Language"
+    ]
+   ],
+   "s": [
+    "S_T880"
+   ]
+  },
+  "T001U": {
+   "t": "Clearing accounts used when one company code posts for another: receivable and payable accounts and posting keys.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "VBUKR",
+     "Posting company code"
+    ],
+    [
+     "ABUKR",
+     "Cleared company code"
+    ],
+    [
+     "KOMOK",
+     "Account type"
+    ],
+    [
+     "KONTS",
+     "Receivable account (debit)"
+    ],
+    [
+     "KONTH",
+     "Payable account (credit)"
+    ],
+    [
+     "BSCHS",
+     "Debit posting key"
+    ],
+    [
+     "BSCHH",
+     "Credit posting key"
+    ],
+    [
+     "UMSKZ",
+     "Special G/L indicator"
+    ],
+    [
+     "ACTIVE",
+     "Active"
+    ]
+   ],
+   "s": [
+    "S_T001U"
+   ]
+  },
+  "TKA3A": {
+   "t": "Default CO account assignment (cost center, order, profit center) per company code and cost element.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "BUKRS",
+     "Company code"
+    ],
+    [
+     "KSTAR",
+     "Cost element"
+    ],
+    [
+     "KOKRS",
+     "Controlling area"
+    ],
+    [
+     "KOSTL",
+     "Cost center"
+    ],
+    [
+     "AUFNR",
+     "Order"
+    ],
+    [
+     "REGEL",
+     "Detail rule"
+    ],
+    [
+     "PRCTR",
+     "Profit center"
+    ]
+   ],
+   "s": [
+    "S_TKA3A"
+   ]
+  },
+  "T001D": {
+   "t": "Which validation runs at which call-up point for a company code, and whether it is active.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "BUKRS",
+     "Company code"
+    ],
+    [
+     "EVENT",
+     "Call-up point"
+    ],
+    [
+     "VALID",
+     "Validation"
+    ],
+    [
+     "ACTIV",
+     "Activation level"
+    ]
+   ],
+   "s": [
+    "S_T001D"
+   ]
+  },
+  "T001Q": {
+   "t": "Which substitution runs at which call-up point for a company code, and whether it is active.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "BUKRS",
+     "Company code"
+    ],
+    [
+     "EVENT",
+     "Call-up point"
+    ],
+    [
+     "SUBST",
+     "Substitution"
+    ],
+    [
+     "ACTIV",
+     "Activation level"
+    ]
+   ],
+   "s": [
+    "S_T001Q"
+   ]
+  },
+  "T011": {
+   "t": "Financial statement versions: language, chart of accounts and the result/asset/liability items.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "VERSN",
+     "Financial statement version"
+    ],
+    [
+     "DSPRA",
+     "Maintenance language"
+    ],
+    [
+     "XERGS",
+     "Separate profit/loss item"
+    ],
+    [
+     "KTOPL",
+     "Chart of accounts"
+    ],
+    [
+     "AKTVA",
+     "Assets item"
+    ],
+    [
+     "PSSVA",
+     "Liabilities item"
+    ],
+    [
+     "ERGAK",
+     "Net result: profit"
+    ],
+    [
+     "ERGPA",
+     "Net result: loss"
+    ],
+    [
+     "ZUORD",
+     "Item keys assigned automatically"
+    ]
+   ],
+   "s": [
+    "S_T011"
+   ]
+  },
+  "T040": {
+   "t": "Dunning keys: highest dunning level allowed and whether the item prints separately.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "MSCHL",
+     "Dunning key"
+    ],
+    [
+     "MAXST",
+     "Maximum dunning level"
+    ],
+    [
+     "XSEPD",
+     "Print separately"
+    ]
+   ],
+   "s": [
+    "S_T040"
+   ]
+  },
+  "T047M": {
+   "t": "Dunning areas per company code.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "BUKRS",
+     "Company code"
+    ],
+    [
+     "MABER",
+     "Dunning area"
+    ]
+   ],
+   "s": [
+    "S_T047M"
+   ]
+  },
+  "T056P": {
+   "t": "Interest rate value per reference interest rate and start date.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "REFERENZ",
+     "Reference interest rate"
+    ],
+    [
+     "DATAB",
+     "Valid from"
+    ],
+    [
+     "ZSOLL",
+     "Interest rate"
+    ]
+   ],
+   "s": [
+    "S_T056P"
+   ]
+  },
+  "TCURF": {
+   "t": "Translation ratios between two currencies per exchange rate type and date.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "KURST",
+     "Exchange rate type"
+    ],
+    [
+     "FCURR",
+     "From currency"
+    ],
+    [
+     "TCURR",
+     "To currency"
+    ],
+    [
+     "GDATU",
+     "Valid from (inverted date)"
+    ],
+    [
+     "FFACT",
+     "From-currency units"
+    ],
+    [
+     "TFACT",
+     "To-currency units"
+    ],
+    [
+     "ABWCT",
+     "Alternative exchange rate type"
+    ]
+   ],
+   "s": [
+    "S_TCURF"
+   ]
+  },
+  "TCK03": {
+   "t": "Costing variants: costing type and valuation variant.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "KLVAR",
+     "Costing variant"
+    ],
+    [
+     "KALKA",
+     "Costing type"
+    ],
+    [
+     "BWVAR",
+     "Valuation variant"
+    ]
+   ],
+   "s": [
+    "S_TCK03"
+   ]
+  },
+  "TBP1C": {
+   "t": "Budget/planning profile per application and value type: time frame (past, future, start year), annual/period values, overall values and exchange rate type.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "PROFIL",
+     "Profile"
+    ],
+    [
+     "APPLIK",
+     "Application"
+    ],
+    [
+     "WRTTP",
+     "Value type"
+    ],
+    [
+     "BPGE",
+     "Overall values"
+    ],
+    [
+     "BPJA",
+     "Annual values"
+    ],
+    [
+     "BPPE",
+     "Period values"
+    ],
+    [
+     "AVA_ALL",
+     "Total values"
+    ],
+    [
+     "Y_FUTURE",
+     "Years in the future"
+    ],
+    [
+     "Y_PAST",
+     "Years in the past"
+    ],
+    [
+     "Y_START",
+     "Start year"
+    ],
+    [
+     "KURST",
+     "Exchange rate type"
+    ]
+   ],
+   "s": [
+    "S_TBP1C"
+   ]
+  },
+  "TSPA": {
+   "t": "Divisions.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "SPART",
+     "Division"
+    ]
+   ],
+   "s": [
+    "S_TSPA"
+   ]
+  },
+  "TVTW": {
+   "t": "Distribution channels.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "VTWEG",
+     "Distribution channel"
+    ]
+   ],
+   "s": [
+    "S_TVTW"
+   ]
+  },
+  "T093C": {
+   "t": "Asset Accounting settings per company code: fiscal year variant, chart of depreciation and the legacy data transfer date.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "BUKRS",
+     "Company code"
+    ],
+    [
+     "PERIV",
+     "Fiscal year variant"
+    ],
+    [
+     "AFAPL",
+     "Chart of depreciation"
+    ],
+    [
+     "DATUM",
+     "Legacy data transfer date"
+    ],
+    [
+     "XANUEB",
+     "Legacy transfer during year"
+    ]
+   ],
+   "s": [
+    "S_T093C"
+   ]
+  },
+  "ANKB": {
+   "t": "Per asset class and depreciation area: validity, account determination and whether negative values are allowed.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "ANLKL",
+     "Asset class"
+    ],
+    [
+     "AFAPL",
+     "Chart of depreciation"
+    ],
+    [
+     "AFABE",
+     "Depreciation area"
+    ],
+    [
+     "ADATU",
+     "Valid from"
+    ],
+    [
+     "BDATU",
+     "Valid to"
+    ],
+    [
+     "XSPEB",
+     "Area deactivated"
+    ],
+    [
+     "KTOGR",
+     "Account determination"
+    ],
+    [
+     "XNEGA",
+     "Negative values allowed"
+    ]
+   ],
+   "s": [
+    "S_ANKB"
+   ]
+  },
+  "T090NA": {
+   "t": "Depreciation keys per chart of depreciation: active status, base method and daily or period-based calculation.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "AFAPL",
+     "Chart of depreciation"
+    ],
+    [
+     "AFASL",
+     "Depreciation key"
+    ],
+    [
+     "XAKTIV",
+     "Active"
+    ],
+    [
+     "METHBT",
+     "Base method"
+    ],
+    [
+     "XDAILY",
+     "Daily depreciation"
+    ],
+    [
+     "XPERGJ",
+     "Calculate by period"
+    ]
+   ],
+   "s": [
+    "S_T090NA"
+   ]
+  },
+  "TCJ_C_JOURNALS": {
+   "t": "Cash journals per company code: G/L account, currency and document types for expenses, receipts and payments.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "COMP_CODE",
+     "Company code"
+    ],
+    [
+     "CAJO_NUMBER",
+     "Cash journal"
+    ],
+    [
+     "GL_ACCOUNT",
+     "G/L account"
+    ],
+    [
+     "CURRENCY",
+     "Currency"
+    ],
+    [
+     "DOC_TYPE_SK",
+     "Document type: G/L postings"
+    ],
+    [
+     "DOC_TYPE_KZ",
+     "Document type: supplier payments"
+    ],
+    [
+     "DOC_TYPE_DZ",
+     "Document type: customer payments"
+    ]
+   ],
+   "s": [
+    "S_TCJCJOURNALS"
+   ]
+  },
+  "TCJ_TRANSACTIONS": {
+   "t": "Business transactions of the cash journal: type, offsetting G/L account and tax code.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "COMP_CODE",
+     "Company code"
+    ],
+    [
+     "TRANSACT_NUMBER",
+     "Business transaction"
+    ],
+    [
+     "TRANSACT_TYPE",
+     "Transaction type"
+    ],
+    [
+     "GL_ACCOUNT",
+     "G/L account"
+    ],
+    [
+     "TAX_CODE",
+     "Tax code"
+    ],
+    [
+     "CJTRANSCLOSED",
+     "Transaction blocked"
+    ]
+   ],
+   "s": [
+    "S_TCJTRANSACTIONS"
+   ]
+  },
+  "T049L": {
+   "t": "Lockbox numbers per company code and house bank.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "BUKRS",
+     "Company code"
+    ],
+    [
+     "LOCKB",
+     "Lockbox"
+    ],
+    [
+     "HBKID",
+     "House bank"
+    ],
+    [
+     "LCKNR",
+     "Lockbox number at bank"
+    ]
+   ],
+   "s": [
+    "S_T049L"
    ]
   }
  }
