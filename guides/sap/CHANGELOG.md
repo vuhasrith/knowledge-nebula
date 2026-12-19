@@ -2,6 +2,10 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 10.32.0 (2026-12-19)
+
+- 46 new Basis T-code cards from SAP Learning system administration lessons that name them (tracing and logging, AS ABAP, profile parameters, printing, output devices, client copy): ST22, ST01, STAUTHTRACE, ST05, ST11, SM50, SM66, SM51, SM04, AL08, SM12, SMENQ, SM13, SM02, SMGW, SMICM, SMMS, ST06, ST02, RZ20, SMLG, DBACOCKPIT, SMX, SLG1, RZ10, RZ11, TU02, SP01, SP02, SPAD, SP11, SP12, SCC1N, SCCLN, SCC9N, SCC8N, SCC7N, SCC5N, SCC3, SCC_CLIENT_SIZE, STC01, STC02, RZ12, BD54, SE01, SE09.
+
 ## 10.31.0 (2026-12-19)
 
 - 28 new EWM T-code cards: /SCWM/GR, /SCWM/IDN, /SCWM/ODR, /SCWM/TODLV_O, /SCWM/TODLV_I, /SCWM/ADPROD, /SCWM/ADHU, /SCWM/TO_DISP, /SCWM/POST_GI_ODO, /SCWM/ADGI, /SCWM/POST, /SCWM/PACK, /SCWM/LOAD, /SCWM/UNLOAD, /SCWM/TU, /SCWM/REPL, /SCWM/PI_CREATE, /SCWM/PI_COUNT, /SCWM/PI_PROCESS, /SCWM/WM_ADJUST, /SCWM/ISU, /SCWM/LS10, /SCWM/LS11, /SCWM/SBUP, /SCWM/SBST, /SCWM/LS03, /SCWM/GWL, /SCWM/WAVETMP. Names and purpose from SAP's Fiori apps library; process steps from the SAP Learning EWM lessons where one covers them (they name no T-codes).

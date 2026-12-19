@@ -1,8 +1,15 @@
 {
  "meta": {
-  "guideVersion": "10.31.0",
+  "guideVersion": "10.32.0",
   "lastUpdated": "2026-12-19",
   "changelog": [
+   {
+    "version": "10.32.0",
+    "date": "2026-12-19",
+    "changes": [
+     "46 new Basis T-code cards from SAP Learning system administration lessons that name them (tracing and logging, AS ABAP, profile parameters, printing, output devices, client copy): ST22, ST01, STAUTHTRACE, ST05, ST11, SM50, SM66, SM51, SM04, AL08, SM12, SMENQ, SM13, SM02, SMGW, SMICM, SMMS, ST06, ST02, RZ20, SMLG, DBACOCKPIT, SMX, SLG1, RZ10, RZ11, TU02, SP01, SP02, SPAD, SP11, SP12, SCC1N, SCCLN, SCC9N, SCC8N, SCC7N, SCC5N, SCC3, SCC_CLIENT_SIZE, STC01, STC02, RZ12, BD54, SE01, SE09."
+    ]
+   },
    {
     "version": "10.31.0",
     "date": "2026-12-19",
@@ -1152,7 +1159,7 @@
    "SAP changes quickly. Always check against SAP Help and the SAP Notes for your release before configuring a real system. Tax rates and legal rules (for example India GST) change by notification, so check the official government source too.",
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
-  "contentVersion": "8.31.0",
+  "contentVersion": "8.32.0",
   "appVersion": "10.0.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
@@ -5676,6 +5683,42 @@
   "L_PYRUN": {
    "label": "SAP Learning: Processing payroll (Payroll Configuration in SAP HCM for S/4HANA)",
    "url": "https://learning.sap.com/courses/payroll-configuration-in-sap-hcm-for-s-4hana/processing-payroll-1",
+   "tier": 2,
+   "checked": "2026-12-19"
+  },
+  "L_TRACE": {
+   "label": "SAP Learning: Tracing and logging in the SAP system (Technical Implementation and Operation I)",
+   "url": "https://learning.sap.com/courses/technical-implementation-and-operation-i-of-sap-s-4hana-and-sap-business-suite/tracing-and-logging-in-the-sap-system",
+   "tier": 2,
+   "checked": "2026-12-19"
+  },
+  "L_ASABAP": {
+   "label": "SAP Learning: Describing AS ABAP (Technical Implementation and Operation I)",
+   "url": "https://learning.sap.com/courses/technical-implementation-and-operation-i-of-sap-s-4hana-and-sap-business-suite/describing-as-abap",
+   "tier": 2,
+   "checked": "2026-12-19"
+  },
+  "L_PROF": {
+   "label": "SAP Learning: Configuring SAP systems via profile parameters (Technical Implementation and Operation I)",
+   "url": "https://learning.sap.com/courses/technical-implementation-and-operation-i-of-sap-s-4hana-and-sap-business-suite/configuring-sap-systems-via-profile-parameters",
+   "tier": 2,
+   "checked": "2026-12-19"
+  },
+  "L_PRINT": {
+   "label": "SAP Learning: Monitoring and troubleshooting printing issues (Technical Implementation and Operation II)",
+   "url": "https://learning.sap.com/courses/technical-implementation-and-operation-ii-of-sap-s-4hana-and-sap-business-suite/monitoring-and-troubleshooting-printing-issues-1",
+   "tier": 2,
+   "checked": "2026-12-19"
+  },
+  "L_OUTDEV": {
+   "label": "SAP Learning: Creating output devices (Technical Implementation and Operation II)",
+   "url": "https://learning.sap.com/courses/technical-implementation-and-operation-ii-of-sap-s-4hana-and-sap-business-suite/creating-output-devices-1",
+   "tier": 2,
+   "checked": "2026-12-19"
+  },
+  "L_CLCOPY": {
+   "label": "SAP Learning: Client copy and client transport tools (Technical Implementation and Operation II)",
+   "url": "https://learning.sap.com/courses/technical-implementation-and-operation-ii-of-sap-s-4hana-and-sap-business-suite/client-copy-and-client-transport-tools-1",
    "tier": 2,
    "checked": "2026-12-19"
   }
@@ -34123,6 +34166,525 @@
       ],
       [
        "L_MONT"
+      ]
+     ],
+     [
+      "ABAP dump analysis",
+      "ST22",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "L_TRACE",
+       "L_PRINT",
+       "L_CLCOPY"
+      ]
+     ],
+     [
+      "System trace",
+      "ST01",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "L_TRACE"
+      ]
+     ],
+     [
+      "Authorization trace",
+      "STAUTHTRACE",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "L_TRACE"
+      ]
+     ],
+     [
+      "Performance trace",
+      "ST05",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "L_TRACE"
+      ]
+     ],
+     [
+      "Developer traces",
+      "ST11",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "L_TRACE"
+      ]
+     ],
+     [
+      "Work process overview",
+      "SM50",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "L_ASABAP",
+       "L_TRACE",
+       "L_PRINT"
+      ]
+     ],
+     [
+      "System-wide work process overview",
+      "SM66",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "L_ASABAP"
+      ]
+     ],
+     [
+      "Application servers",
+      "SM51",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "L_ASABAP",
+       "L_PROF"
+      ]
+     ],
+     [
+      "User list",
+      "SM04",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "L_ASABAP",
+       "L_CLCOPY"
+      ]
+     ],
+     [
+      "System-wide user list",
+      "AL08",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "L_ASABAP"
+      ]
+     ],
+     [
+      "Lock entries",
+      "SM12",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "L_ASABAP"
+      ]
+     ],
+     [
+      "Lock entries (SAP_BASIS 7.53 and later)",
+      "SMENQ",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "L_ASABAP"
+      ]
+     ],
+     [
+      "Update requests",
+      "SM13",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "L_ASABAP"
+      ]
+     ],
+     [
+      "System messages",
+      "SM02",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "L_ASABAP",
+       "L_CLCOPY"
+      ]
+     ],
+     [
+      "Gateway monitor",
+      "SMGW",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "L_ASABAP"
+      ]
+     ],
+     [
+      "ICM monitor",
+      "SMICM",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "L_ASABAP"
+      ]
+     ],
+     [
+      "Message server monitor",
+      "SMMS",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "L_ASABAP"
+      ]
+     ],
+     [
+      "Operating system monitor",
+      "ST06",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "L_ASABAP"
+      ]
+     ],
+     [
+      "Memory and buffer tuning",
+      "ST02",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "L_ASABAP"
+      ]
+     ],
+     [
+      "CCMS monitoring",
+      "RZ20",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "L_ASABAP"
+      ]
+     ],
+     [
+      "Logon groups (load balancing)",
+      "SMLG",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "L_ASABAP"
+      ]
+     ],
+     [
+      "DBA Cockpit",
+      "DBACOCKPIT",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "L_ASABAP"
+      ]
+     ],
+     [
+      "Own jobs",
+      "SMX",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "L_ASABAP"
+      ]
+     ],
+     [
+      "Application log",
+      "SLG1",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "L_PRINT"
+      ]
+     ],
+     [
+      "Maintain profiles",
+      "RZ10",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "L_PROF",
+       "L_ASABAP"
+      ]
+     ],
+     [
+      "Profile parameter details",
+      "RZ11",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "L_PROF"
+      ]
+     ],
+     [
+      "Parameter change history",
+      "TU02",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "L_PROF"
+      ]
+     ],
+     [
+      "Output controller",
+      "SP01",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "L_PRINT",
+       "L_CLCOPY"
+      ]
+     ],
+     [
+      "Own spool requests",
+      "SP02",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "L_PRINT",
+       "L_OUTDEV",
+       "L_ASABAP"
+      ]
+     ],
+     [
+      "Spool administration",
+      "SPAD",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "L_OUTDEV",
+       "L_PRINT",
+       "L_ASABAP"
+      ]
+     ],
+     [
+      "TemSe directory",
+      "SP11",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "L_PRINT"
+      ]
+     ],
+     [
+      "TemSe administration",
+      "SP12",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "L_PRINT"
+      ]
+     ],
+     [
+      "Copy customizing from transport requests",
+      "SCC1N",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "L_CLCOPY"
+      ]
+     ],
+     [
+      "Local client copy",
+      "SCCLN",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "L_CLCOPY"
+      ]
+     ],
+     [
+      "Remote client copy",
+      "SCC9N",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "L_CLCOPY"
+      ]
+     ],
+     [
+      "Client export",
+      "SCC8N",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "L_CLCOPY"
+      ]
+     ],
+     [
+      "Client import post-processing",
+      "SCC7N",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "L_CLCOPY"
+      ]
+     ],
+     [
+      "Delete client",
+      "SCC5N",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "L_CLCOPY"
+      ]
+     ],
+     [
+      "Client copy logs",
+      "SCC3",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "L_CLCOPY"
+      ]
+     ],
+     [
+      "Client size estimate",
+      "SCC_CLIENT_SIZE",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "L_CLCOPY"
+      ]
+     ],
+     [
+      "Task list manager",
+      "STC01",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "L_CLCOPY"
+      ]
+     ],
+     [
+      "Task list run monitor",
+      "STC02",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "L_CLCOPY"
+      ]
+     ],
+     [
+      "RFC server groups",
+      "RZ12",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "L_CLCOPY"
+      ]
+     ],
+     [
+      "Logical systems",
+      "BD54",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "L_CLCOPY"
+      ]
+     ],
+     [
+      "Transport Organizer (extended)",
+      "SE01",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "L_CLCOPY"
+      ]
+     ],
+     [
+      "Transport Organizer",
+      "SE09",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "L_CLCOPY"
       ]
      ]
     ],
@@ -75484,6 +76046,1031 @@
    "s": [
     "L_PYRUN",
     "L_PACT"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "ST22": {
+   "t": "ABAP dump analysis",
+   "what": "Shows ABAP short dumps: the records of runtime errors.",
+   "how": [
+    "Select date, user or program.",
+    "Open the dump.",
+    "Read what happened, where, and how to correct it."
+   ],
+   "why": "First place to look when a program terminates.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "L_TRACE",
+    "L_PRINT",
+    "L_CLCOPY"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "ST01": {
+   "t": "System trace",
+   "what": "Records internal activities such as authorization checks, database access and RFC calls.",
+   "how": [
+    "Choose what to trace and for which user.",
+    "Switch the trace on and repeat the activity.",
+    "Switch it off and read the trace."
+   ],
+   "why": "Shows what the system did behind one action.",
+   "changes": [
+    [
+     "Status",
+     "Trace written; switch it off after use."
+    ]
+   ],
+   "s": [
+    "L_TRACE"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "STAUTHTRACE": {
+   "t": "Authorization trace",
+   "what": "Traces authorization checks only.",
+   "how": [
+    "Choose the user.",
+    "Switch the trace on and repeat the activity.",
+    "Read which checks passed or failed."
+   ],
+   "why": "Finds which authorization a user is missing.",
+   "changes": [
+    [
+     "Status",
+     "Trace written."
+    ]
+   ],
+   "s": [
+    "L_TRACE"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "ST05": {
+   "t": "Performance trace",
+   "what": "Records database calls, lock calls, buffer access and remote calls.",
+   "how": [
+    "Choose the trace types.",
+    "Switch on, repeat the activity, switch off.",
+    "Read the statements and their times."
+   ],
+   "why": "Finds slow database access.",
+   "changes": [
+    [
+     "Status",
+     "Trace written."
+    ]
+   ],
+   "s": [
+    "L_TRACE"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "ST11": {
+   "t": "Developer traces",
+   "what": "Opens developer trace files with technical details of errors.",
+   "how": [
+    "Choose the trace file.",
+    "Open it.",
+    "Read the entries around the error time."
+   ],
+   "why": "Technical detail behind an error.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "L_TRACE"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "SM50": {
+   "t": "Work process overview",
+   "what": "Shows a snapshot of the work processes on the application server you are logged on to.",
+   "how": [
+    "Open the overview.",
+    "Read type, status, user and program of each work process.",
+    "Open a developer trace if needed."
+   ],
+   "why": "See what the server is busy with right now.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "L_ASABAP",
+    "L_TRACE",
+    "L_PRINT"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "SM66": {
+   "t": "System-wide work process overview",
+   "what": "Lists the work processes of all application servers.",
+   "how": [
+    "Open the list.",
+    "Filter as needed.",
+    "Read what is running and for how long."
+   ],
+   "why": "SM50 shows one server; SM66 shows all.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "L_ASABAP"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "SM51": {
+   "t": "Application servers",
+   "what": "Shows the application servers logged on to the message server and lets you switch between them.",
+   "how": [
+    "Open the list.",
+    "Choose a server.",
+    "Open its work processes."
+   ],
+   "why": "Overview of the system's instances.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "L_ASABAP",
+    "L_PROF"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "SM04": {
+   "t": "User list",
+   "what": "Shows the users logged on to the application server (system-wide from release 7.40).",
+   "how": [
+    "Open the list.",
+    "Read users, terminals and transactions.",
+    "Check before maintenance."
+   ],
+   "why": "See who is working before a client copy or downtime.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "L_ASABAP",
+    "L_CLCOPY"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "AL08": {
+   "t": "System-wide user list",
+   "what": "Lists the users logged on to all application servers.",
+   "how": [
+    "Open the list.",
+    "Read users per server.",
+    "Check activity."
+   ],
+   "why": "One list for the whole system.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "L_ASABAP"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "SM12": {
+   "t": "Lock entries",
+   "what": "Shows the lock entries currently held in the lock table (up to SAP_BASIS 7.52; SMENQ from 7.53).",
+   "how": [
+    "Select by user or table.",
+    "Read who holds which lock.",
+    "Act on stale locks with care."
+   ],
+   "why": "Explains why a user cannot change an object.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "L_ASABAP"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "SMENQ": {
+   "t": "Lock entries (SAP_BASIS 7.53 and later)",
+   "what": "Shows the lock entries in the lock table; successor of SM12.",
+   "how": [
+    "Select by user or table.",
+    "Read who holds which lock.",
+    "Act on stale locks with care."
+   ],
+   "why": "Explains why a user cannot change an object.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "L_ASABAP"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "SM13": {
+   "t": "Update requests",
+   "what": "Manages update requests: analysis, cleanup and statistics for terminated updates.",
+   "how": [
+    "Select by user and status.",
+    "Open a terminated update.",
+    "Analyse, then repeat or delete it."
+   ],
+   "why": "A terminated update means data the user saved was not written.",
+   "changes": [
+    [
+     "Status",
+     "Update requests repeated or deleted."
+    ]
+   ],
+   "s": [
+    "L_ASABAP"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "SM02": {
+   "t": "System messages",
+   "what": "Sends a system message to users.",
+   "how": [
+    "Enter the text.",
+    "Choose server, client and expiry.",
+    "Save."
+   ],
+   "why": "Warn users before downtime or a client copy.",
+   "changes": [
+    [
+     "Status",
+     "Saved; nothing posts."
+    ]
+   ],
+   "s": [
+    "L_ASABAP",
+    "L_CLCOPY"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "SMGW": {
+   "t": "Gateway monitor",
+   "what": "Monitors the gateway.",
+   "how": [
+    "Open the monitor.",
+    "Read connections.",
+    "Check logs."
+   ],
+   "why": "Checks RFC communication through the gateway.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "L_ASABAP"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "SMICM": {
+   "t": "ICM monitor",
+   "what": "Monitors the Internet Communication Manager.",
+   "how": [
+    "Open the monitor.",
+    "Read services and threads.",
+    "Check the trace."
+   ],
+   "why": "Checks HTTP communication.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "L_ASABAP"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "SMMS": {
+   "t": "Message server monitor",
+   "what": "Checks and changes message server settings and shows its traces.",
+   "how": [
+    "Open the monitor.",
+    "Read settings and clients.",
+    "Check traces."
+   ],
+   "why": "The message server connects the application servers.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "L_ASABAP"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "ST06": {
+   "t": "Operating system monitor",
+   "what": "Monitors the operating system of the server.",
+   "how": [
+    "Open the monitor.",
+    "Read CPU, memory and disk.",
+    "Compare over time."
+   ],
+   "why": "Find hardware bottlenecks.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "L_ASABAP"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "ST02": {
+   "t": "Memory and buffer tuning",
+   "what": "Tunes the main memory areas of the system.",
+   "how": [
+    "Open the overview.",
+    "Read buffer and memory use.",
+    "Check swaps."
+   ],
+   "why": "Memory settings affect performance.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "L_ASABAP"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "RZ20": {
+   "t": "CCMS monitoring",
+   "what": "SAP system monitoring with the CCMS monitor.",
+   "how": [
+    "Open a monitor set.",
+    "Read the alerts.",
+    "Drill into a node."
+   ],
+   "why": "Central view of system health.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "L_ASABAP"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "SMLG": {
+   "t": "Logon groups (load balancing)",
+   "what": "Maintains logon groups for dynamic load balancing.",
+   "how": [
+    "Create the group.",
+    "Assign servers.",
+    "Save."
+   ],
+   "why": "Spreads users across servers.",
+   "changes": [
+    [
+     "Status",
+     "Saved; nothing posts."
+    ]
+   ],
+   "s": [
+    "L_ASABAP"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "DBACOCKPIT": {
+   "t": "DBA Cockpit",
+   "what": "Database management, for example backups.",
+   "how": [
+    "Open the cockpit.",
+    "Choose the database task.",
+    "Read or schedule it."
+   ],
+   "why": "Database administration from inside the system.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "L_ASABAP"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "SMX": {
+   "t": "Own jobs",
+   "what": "Shows your own background jobs.",
+   "how": [
+    "Open the list.",
+    "Read status.",
+    "Open the log."
+   ],
+   "why": "Each user checks their own jobs.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "L_ASABAP"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "SLG1": {
+   "t": "Application log",
+   "what": "Shows application log entries.",
+   "how": [
+    "Select object, user and date.",
+    "Run.",
+    "Read the messages."
+   ],
+   "why": "Extra detail when an application reports an error.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "L_PRINT"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "RZ10": {
+   "t": "Maintain profiles",
+   "what": "Maintains profile files: import, edit, check, save and activate.",
+   "how": [
+    "Import or choose the profile.",
+    "Change parameters.",
+    "Check, save and activate."
+   ],
+   "why": "Profile parameters configure the system.",
+   "changes": [
+    [
+     "Status",
+     "Profile changed; many parameters take effect after a restart."
+    ]
+   ],
+   "s": [
+    "L_PROF",
+    "L_ASABAP"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "RZ11": {
+   "t": "Profile parameter details",
+   "what": "Shows the documentation of one profile parameter and whether it can be changed without a restart.",
+   "how": [
+    "Enter the parameter.",
+    "Read value and documentation.",
+    "Change it dynamically where allowed."
+   ],
+   "why": "Know a parameter before changing it.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "L_PROF"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "TU02": {
+   "t": "Parameter change history",
+   "what": "Shows when profile parameters last changed and on which instances.",
+   "how": [
+    "Open the overview.",
+    "Choose the instance.",
+    "Read changes by date."
+   ],
+   "why": "Find what changed before a problem started.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "L_PROF"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "SP01": {
+   "t": "Output controller",
+   "what": "Manages and monitors spool and output requests.",
+   "how": [
+    "Select by user, date or device.",
+    "Read the status.",
+    "Print, reprint or delete."
+   ],
+   "why": "Central place for printing problems.",
+   "changes": [
+    [
+     "Status",
+     "Output requests created or deleted."
+    ]
+   ],
+   "s": [
+    "L_PRINT",
+    "L_CLCOPY"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "SP02": {
+   "t": "Own spool requests",
+   "what": "Shows your own spool requests and their status, and prints directly.",
+   "how": [
+    "Open the list.",
+    "Read status.",
+    "Print or display."
+   ],
+   "why": "Each user checks their own output.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "L_PRINT",
+    "L_OUTDEV",
+    "L_ASABAP"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "SPAD": {
+   "t": "Spool administration",
+   "what": "Defines output devices and logical spool servers, with spool admin tools.",
+   "how": [
+    "Create or change the output device.",
+    "Enter device type, spool server and access method.",
+    "Save."
+   ],
+   "why": "Printers must be defined before the system can print.",
+   "changes": [
+    [
+     "Status",
+     "Saved; nothing posts."
+    ]
+   ],
+   "s": [
+    "L_OUTDEV",
+    "L_PRINT",
+    "L_ASABAP"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "SP11": {
+   "t": "TemSe directory",
+   "what": "Lists TemSe objects (temporary sequential data) matching the selection.",
+   "how": [
+    "Enter the selection.",
+    "Run.",
+    "Read the objects."
+   ],
+   "why": "Spool data is stored as TemSe objects.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "L_PRINT"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "SP12": {
+   "t": "TemSe administration",
+   "what": "Lists TemSe objects, checks memory use and runs consistency checks.",
+   "how": [
+    "Choose the function.",
+    "Run.",
+    "Read the result."
+   ],
+   "why": "Keeps spool storage consistent.",
+   "changes": [
+    [
+     "Status",
+     "Inconsistent TemSe objects can be deleted."
+    ]
+   ],
+   "s": [
+    "L_PRINT"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "SCC1N": {
+   "t": "Copy customizing from transport requests",
+   "what": "Copies customizing from transport requests into one or more target clients; successor of SCC1.",
+   "how": [
+    "Choose the requests.",
+    "Choose the target clients.",
+    "Run and check the log."
+   ],
+   "why": "Bring customizing to other clients of the same system.",
+   "changes": [
+    [
+     "Status",
+     "Customizing in the target clients changes."
+    ]
+   ],
+   "s": [
+    "L_CLCOPY"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "SCCLN": {
+   "t": "Local client copy",
+   "what": "Copies a client within the same system (SAP_BASIS 754 and later; SCCL is the classic version).",
+   "how": [
+    "Log on to the target client.",
+    "Choose source client and profile.",
+    "Run in the background and check SCC3."
+   ],
+   "why": "New clients start as a copy of an existing one.",
+   "changes": [
+    [
+     "Status",
+     "Target client data replaced."
+    ]
+   ],
+   "s": [
+    "L_CLCOPY"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "SCC9N": {
+   "t": "Remote client copy",
+   "what": "Copies a client from another system over RFC (SAP_BASIS 754 and later; SCC9 is classic).",
+   "how": [
+    "Choose the RFC destination and source client.",
+    "Choose the profile.",
+    "Run and check SCC3."
+   ],
+   "why": "Copy a client between systems without a transport.",
+   "changes": [
+    [
+     "Status",
+     "Target client data replaced."
+    ]
+   ],
+   "s": [
+    "L_CLCOPY"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "SCC8N": {
+   "t": "Client export",
+   "what": "Exports a client for a client transport (SAP_BASIS 754 and later; SCC8 is classic).",
+   "how": [
+    "Choose the profile.",
+    "Choose the target system.",
+    "Run; import with STMS, then post-process with SCC7N."
+   ],
+   "why": "Move a client to another system by transport.",
+   "changes": [
+    [
+     "Status",
+     "Export files written."
+    ]
+   ],
+   "s": [
+    "L_CLCOPY"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "SCC7N": {
+   "t": "Client import post-processing",
+   "what": "Adapts the target client after a client import (SAP_BASIS 754 and later; SCC7 is classic).",
+   "how": [
+    "Log on to the imported client.",
+    "Run post-processing.",
+    "Check the log."
+   ],
+   "why": "The imported client is usable only after this step.",
+   "changes": [
+    [
+     "Status",
+     "Target client adapted."
+    ]
+   ],
+   "s": [
+    "L_CLCOPY"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "SCC5N": {
+   "t": "Delete client",
+   "what": "Deletes a client with its client-specific data (SAP_BASIS 754 and later; SCC5 is classic).",
+   "how": [
+    "Log on to the client.",
+    "Start the deletion.",
+    "Check the log."
+   ],
+   "why": "Frees space from clients no longer needed.",
+   "changes": [
+    [
+     "Status",
+     "Client data deleted."
+    ]
+   ],
+   "s": [
+    "L_CLCOPY"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "SCC3": {
+   "t": "Client copy logs",
+   "what": "Shows client copy logs and monitors running copies.",
+   "how": [
+    "Choose the client.",
+    "Open the run.",
+    "Read status and errors."
+   ],
+   "why": "Check whether a copy finished.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "L_CLCOPY"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "SCC_CLIENT_SIZE": {
+   "t": "Client size estimate",
+   "what": "Estimates the size and memory a client copy needs.",
+   "how": [
+    "Choose the client or tables.",
+    "Run.",
+    "Read the estimate."
+   ],
+   "why": "Plan disk and time before copying.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "L_CLCOPY"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "STC01": {
+   "t": "Task list manager",
+   "what": "Searches for and runs task lists, for example to automate client copies.",
+   "how": [
+    "Choose the task list.",
+    "Fill parameters.",
+    "Run."
+   ],
+   "why": "Automates multi-step technical work.",
+   "changes": [
+    [
+     "Status",
+     "Tasks executed."
+    ]
+   ],
+   "s": [
+    "L_CLCOPY"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "STC02": {
+   "t": "Task list run monitor",
+   "what": "Shows the status of task list runs.",
+   "how": [
+    "Choose the run.",
+    "Read each task status.",
+    "Open logs."
+   ],
+   "why": "Check an automated run.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "L_CLCOPY"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "RZ12": {
+   "t": "RFC server groups",
+   "what": "Defines RFC server groups used for parallel processing, for example parallel client copy.",
+   "how": [
+    "Create the group.",
+    "Assign servers and quotas.",
+    "Save."
+   ],
+   "why": "Controls which servers do parallel work.",
+   "changes": [
+    [
+     "Status",
+     "Saved; nothing posts."
+    ]
+   ],
+   "s": [
+    "L_CLCOPY"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "BD54": {
+   "t": "Logical systems",
+   "what": "Maintains logical system names, which are converted in the target client after a copy.",
+   "how": [
+    "Open the list.",
+    "Create or change entries.",
+    "Save."
+   ],
+   "why": "After a client copy, logical system names in the copied data are converted.",
+   "changes": [
+    [
+     "Status",
+     "Saved; nothing posts."
+    ]
+   ],
+   "s": [
+    "L_CLCOPY"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "SE01": {
+   "t": "Transport Organizer (extended)",
+   "what": "Transport Organizer with extended view, for example to display client transport logs.",
+   "how": [
+    "Choose the request type.",
+    "Select requests.",
+    "Read logs."
+   ],
+   "why": "One view of transport requests.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "L_CLCOPY"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "SE09": {
+   "t": "Transport Organizer",
+   "what": "Manages transport requests; can merge objects from several requests into one.",
+   "how": [
+    "Select your requests.",
+    "Display or change them.",
+    "Include objects from other requests where needed."
+   ],
+   "why": "Changes move to other systems through transport requests.",
+   "changes": [
+    [
+     "Status",
+     "Transport requests changed."
+    ]
+   ],
+   "s": [
+    "L_CLCOPY"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
