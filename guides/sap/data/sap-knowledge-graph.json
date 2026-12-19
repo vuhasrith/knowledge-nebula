@@ -1,8 +1,16 @@
 {
  "meta": {
-  "guideVersion": "10.23.0",
-  "lastUpdated": "2026-12-18",
+  "guideVersion": "10.24.0",
+  "lastUpdated": "2026-12-19",
   "changelog": [
+   {
+    "version": "10.24.0",
+    "date": "2026-12-19",
+    "changes": [
+     "Table dictionary +18 configuration tables: NRIV (number ranges), T077D/T077K/T077S (account groups), T004 (charts of accounts), T009 (fiscal year variants), T134 (material types), T023 (material groups), T024 (purchasing groups), T024E (purchasing organizations), T001L (storage locations), TVST (shipping points), TVEP (schedule line categories), T683V (pricing procedure determination), T003O (order types), TVTA (sales areas), T169G (invoice tolerances), T001K (valuation areas). Field names from se80.co.uk (tier 4).",
+     "28 card table rows on configuration cards (number ranges, account groups, org units, SD and MM settings)."
+    ]
+   },
    {
     "version": "10.23.0",
     "date": "2026-12-18",
@@ -1084,7 +1092,7 @@
    "SAP changes quickly. Always check against SAP Help and the SAP Notes for your release before configuring a real system. Tax rates and legal rules (for example India GST) change by notification, so check the official government source too.",
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
-  "contentVersion": "8.23.0",
+  "contentVersion": "8.24.0",
   "appVersion": "10.0.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
@@ -5082,6 +5090,114 @@
    "url": "https://www.se80.co.uk/sap-tables/?name=t811c",
    "tier": 4,
    "checked": "2026-12-18"
+  },
+  "S_NRIV": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table NRIV (number range intervals)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=nriv",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_T077D": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table T077D (customer account groups)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=t077d",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_T077K": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table T077K (supplier account groups)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=t077k",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_T077S": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table T077S (G/L account groups)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=t077s",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_T004": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table T004 (charts of accounts)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=t004",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_T009": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table T009 (fiscal year variants)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=t009",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_T134": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table T134 (material types)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=t134",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_T023": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table T023 (material groups)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=t023",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_T024": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table T024 (purchasing groups)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=t024",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_T024E": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table T024E (purchasing organizations)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=t024e",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_T001L": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table T001L (storage locations)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=t001l",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_TVST": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table TVST (shipping points)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=tvst",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_TVEP": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table TVEP (schedule line categories)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=tvep",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_T683V": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table T683V (pricing procedure determination)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=t683v",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_T003O": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table T003O (order types)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=t003o",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_TVTA": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table TVTA (sales areas)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=tvta",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_T169G": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table T169G (invoice verification tolerance limits)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=t169g",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_T001K": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table T001K (valuation areas)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=t001k",
+   "tier": 4,
+   "checked": "2026-12-19"
   }
  },
  "nodes": [
@@ -47147,11 +47263,28 @@
     ]
    ],
    "s": [
-    "UGL2"
+    "UGL2",
+    "S_NRIV"
    ],
    "v": [
     "S/4HANA (all)",
     "ECC 6.0"
+   ],
+   "tb": [
+    [
+     "NRIV",
+     "Number range intervals for accounting documents per company code and year.",
+     [
+      "OBJECT",
+      "SUBOBJECT",
+      "NRRANGENR",
+      "TOYEAR",
+      "FROMNUMBER",
+      "TONUMBER",
+      "NRLEVEL",
+      "EXTERNIND"
+     ]
+    ]
    ]
   },
   "FB08": {
@@ -55763,10 +55896,24 @@
     ]
    ],
    "s": [
-    "UGL2"
+    "UGL2",
+    "S_T004"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "T004",
+     "Chart of accounts settings.",
+     [
+      "KTOPL",
+      "SAKLN",
+      "DSPRA",
+      "KKTPL",
+      "XSPER"
+     ]
+    ]
    ]
   },
   "EC02": {
@@ -55902,10 +56049,27 @@
     ]
    ],
    "s": [
-    "UAP2"
+    "UAP2",
+    "S_NRIV"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "NRIV",
+     "Business partner number range intervals.",
+     [
+      "OBJECT",
+      "SUBOBJECT",
+      "NRRANGENR",
+      "TOYEAR",
+      "FROMNUMBER",
+      "TONUMBER",
+      "NRLEVEL",
+      "EXTERNIND"
+     ]
+    ]
    ]
   },
   "SCC4": {
@@ -56701,10 +56865,27 @@
    "ed": "Set up under: Asset Accounting › Organizational structures.",
    "s": [
     "NPA",
-    "L_TRP"
+    "L_TRP",
+    "S_NRIV"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "NRIV",
+     "Asset number range intervals per company code.",
+     [
+      "OBJECT",
+      "SUBOBJECT",
+      "NRRANGENR",
+      "TOYEAR",
+      "FROMNUMBER",
+      "TONUMBER",
+      "NRLEVEL",
+      "EXTERNIND"
+     ]
+    ]
    ]
   },
   "EC01": {
@@ -56767,10 +56948,22 @@
     "NSD",
     "X_SDORG",
     "X_EC07",
-    "L_TRP"
+    "L_TRP",
+    "S_TVST"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "TVST",
+     "Shipping point.",
+     [
+      "VSTEL",
+      "FABKL",
+      "ALAND"
+     ]
+    ]
    ]
   },
   "FAA_CMP_LDT": {
@@ -56863,10 +57056,27 @@
    "ed": "Set up under: Bank & cash › Cash journal.",
    "s": [
     "BBPC",
-    "L_TRP"
+    "L_TRP",
+    "S_NRIV"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "NRIV",
+     "Cash journal document number range intervals.",
+     [
+      "OBJECT",
+      "SUBOBJECT",
+      "NRRANGENR",
+      "TOYEAR",
+      "FROMNUMBER",
+      "TONUMBER",
+      "NRLEVEL",
+      "EXTERNIND"
+     ]
+    ]
    ]
   },
   "FBCJC2": {
@@ -56977,10 +57187,27 @@
    "ed": "Set up under: Internal orders › Internal orders.",
    "s": [
     "NPA",
-    "L_TRP"
+    "L_TRP",
+    "S_NRIV"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "NRIV",
+     "Settlement document number range intervals.",
+     [
+      "OBJECT",
+      "SUBOBJECT",
+      "NRRANGENR",
+      "TOYEAR",
+      "FROMNUMBER",
+      "TONUMBER",
+      "NRLEVEL",
+      "EXTERNIND"
+     ]
+    ]
    ]
   },
   "KOT2": {
@@ -57002,10 +57229,27 @@
    "s": [
     "NPA",
     "LIO1",
-    "L_TRP"
+    "L_TRP",
+    "S_T003O"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "T003O",
+     "Order type settings.",
+     [
+      "AUART",
+      "AUTYP",
+      "NUMKR",
+      "STSMA",
+      "APROF",
+      "PPROF",
+      "BPROF",
+      "RELKZ"
+     ]
+    ]
    ]
   },
   "OAB7": {
@@ -57274,10 +57518,24 @@
     "NGL",
     "LFYV",
     "BBPC",
-    "L_TRP"
+    "L_TRP",
+    "S_T009"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "T009",
+     "Fiscal year variant.",
+     [
+      "PERIV",
+      "XKALE",
+      "XJABH",
+      "ANZBP",
+      "ANZSP"
+     ]
+    ]
    ]
   },
   "OB37": {
@@ -57975,11 +58233,26 @@
    "ed": "Set up under: Business Partner › Customer/vendor integration (CVI).",
    "s": [
     "BBPC",
-    "L_TRP"
+    "L_TRP",
+    "S_T077D"
    ],
    "v": [
     "S/4HANA (all)",
     "ECC 6.0"
+   ],
+   "tb": [
+    [
+     "T077D",
+     "Customer account groups.",
+     [
+      "KTOKD",
+      "FAUSA",
+      "FAUSF",
+      "FAUSV",
+      "NUMKR",
+      "XCPDS"
+     ]
+    ]
    ]
   },
   "OBD3": {
@@ -58000,10 +58273,25 @@
    "ed": "Set up under: Business Partner › Customer/vendor integration (CVI).",
    "s": [
     "NAP2",
-    "L_TRP"
+    "L_TRP",
+    "S_T077K"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "T077K",
+     "Supplier account groups.",
+     [
+      "KTOKK",
+      "FAUSA",
+      "FAUSF",
+      "FAUSM",
+      "NUMKR",
+      "XCPDS"
+     ]
+    ]
    ]
   },
   "OBD4": {
@@ -58026,10 +58314,24 @@
     "NGL",
     "LGLA",
     "BBPC",
-    "L_TRP"
+    "L_TRP",
+    "S_T077S"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "T077S",
+     "G/L account groups.",
+     [
+      "KTOPL",
+      "KTOKS",
+      "VONNR",
+      "BISNR",
+      "FAUSS"
+     ]
+    ]
    ]
   },
   "OBV1": {
@@ -58527,10 +58829,22 @@
    "ed": "Set up under: MM · Procurement & inventory › Inventory management.",
    "s": [
     "L_PI",
-    "L_TRP"
+    "L_TRP",
+    "S_T001L"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "T001L",
+     "Freeze allowed per storage location.",
+     [
+      "WERKS",
+      "LGORT",
+      "XBUFX"
+     ]
+    ]
    ]
   },
   "OMBS": {
@@ -58575,10 +58889,27 @@
    "ed": "Set up under: MM · Procurement & inventory › Inventory management.",
    "s": [
     "NMM",
-    "L_TRP"
+    "L_TRP",
+    "S_NRIV"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "NRIV",
+     "Material document number range intervals.",
+     [
+      "OBJECT",
+      "SUBOBJECT",
+      "NRRANGENR",
+      "TOYEAR",
+      "FROMNUMBER",
+      "TONUMBER",
+      "NRLEVEL",
+      "EXTERNIND"
+     ]
+    ]
    ]
   },
   "OMBZ": {
@@ -58647,10 +58978,22 @@
    "ed": "Set up under: MM · Procurement & inventory › Purchasing.",
    "s": [
     "NMM",
-    "L_TRP"
+    "L_TRP",
+    "S_T024"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "T024",
+     "Purchasing groups.",
+     [
+      "EKGRP",
+      "EKNAM",
+      "EKTEL"
+     ]
+    ]
    ]
   },
   "OMJ2": {
@@ -58696,10 +59039,25 @@
    "s": [
     "NMM",
     "X_IVV",
-    "L_TRP"
+    "L_TRP",
+    "S_T169G"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "T169G",
+     "Tolerance limits per company code and key.",
+     [
+      "BUKRS",
+      "TOLSL",
+      "WERT1",
+      "WERT2",
+      "PROZ1",
+      "PROZ2"
+     ]
+    ]
    ]
   },
   "OMRF": {
@@ -58770,10 +59128,26 @@
    "ed": "Set up under: Material master › Material master basics; MM · Procurement & inventory › Valuation and account determination (MM → FI).",
    "s": [
     "NMM",
-    "L_TRP"
+    "L_TRP",
+    "S_T134"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "T134",
+     "Material type settings.",
+     [
+      "MTART",
+      "NUMKI",
+      "NUMKE",
+      "PSTAT",
+      "KKREF",
+      "VPRSV",
+      "KZVPR"
+     ]
+    ]
    ]
   },
   "OMSF": {
@@ -58794,10 +59168,21 @@
    "ed": "Set up under: Material master › Material master basics.",
    "s": [
     "NMM",
-    "L_TRP"
+    "L_TRP",
+    "S_T023"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "T023",
+     "Material groups.",
+     [
+      "MATKL",
+      "SPART"
+     ]
+    ]
    ]
   },
   "OMSY": {
@@ -58842,10 +59227,22 @@
    "ed": "Set up under: MM · Procurement & inventory › Valuation and account determination (MM → FI).",
    "s": [
     "NMM",
-    "L_TRP"
+    "L_TRP",
+    "S_T001K"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "T001K",
+     "Valuation grouping code per valuation area.",
+     [
+      "BWKEY",
+      "BUKRS",
+      "BWMOD"
+     ]
+    ]
    ]
   },
   "OMWM": {
@@ -58892,10 +59289,21 @@
     "NMM",
     "LPLANT",
     "LML",
-    "L_TRP"
+    "L_TRP",
+    "S_T001K"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "T001K",
+     "Material ledger active per valuation area.",
+     [
+      "BWKEY",
+      "MLBWA"
+     ]
+    ]
    ]
   },
   "OMX2": {
@@ -59013,10 +59421,25 @@
    "s": [
     "NSD",
     "X_PRC1",
-    "L_TRP"
+    "L_TRP",
+    "S_T683V"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "T683V",
+     "Pricing procedure per sales area, document and customer procedure.",
+     [
+      "VKORG",
+      "VTWEG",
+      "SPART",
+      "KALVG",
+      "KALKS",
+      "KALSM"
+     ]
+    ]
    ]
   },
   "OVL2": {
@@ -59209,10 +59632,22 @@
    "s": [
     "NSD",
     "X_SDORG",
-    "L_TRP"
+    "L_TRP",
+    "S_TVTA"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "TVTA",
+     "Sales areas.",
+     [
+      "VKORG",
+      "VTWEG",
+      "SPART"
+     ]
+    ]
    ]
   },
   "OVXI": {
@@ -59257,10 +59692,22 @@
    "ed": "Set up under: Organisational structure › Define the logistics units; MM · Procurement & inventory › Organizational units.",
    "s": [
     "NMM",
-    "L_TRP"
+    "L_TRP",
+    "S_T024E"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "T024E",
+     "Purchasing organization.",
+     [
+      "EKORG",
+      "EKOTX",
+      "BUKRS"
+     ]
+    ]
    ]
   },
   "OX09": {
@@ -59281,10 +59728,22 @@
    "ed": "Set up under: MM · Procurement & inventory › Organizational units.",
    "s": [
     "NMM",
-    "L_TRP"
+    "L_TRP",
+    "S_T001L"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "T001L",
+     "Storage locations of the plant.",
+     [
+      "WERKS",
+      "LGORT",
+      "LGOBE"
+     ]
+    ]
    ]
   },
   "OX10": {
@@ -59369,10 +59828,21 @@
    "s": [
     "NMM",
     "LPLANT",
-    "L_TRP"
+    "L_TRP",
+    "S_T001K"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "T001K",
+     "Valuation area (plant) assigned to the company code.",
+     [
+      "BWKEY",
+      "BUKRS"
+     ]
+    ]
    ]
   },
   "V/08": {
@@ -59493,11 +59963,28 @@
    "ed": "Set up under: Business Partner › Customer/vendor integration (CVI).",
    "s": [
     "BBPC",
-    "L_TRP"
+    "L_TRP",
+    "S_NRIV"
    ],
    "v": [
     "S/4HANA (all)",
     "ECC 6.0"
+   ],
+   "tb": [
+    [
+     "NRIV",
+     "Customer number range intervals.",
+     [
+      "OBJECT",
+      "SUBOBJECT",
+      "NRRANGENR",
+      "TOYEAR",
+      "FROMNUMBER",
+      "TONUMBER",
+      "NRLEVEL",
+      "EXTERNIND"
+     ]
+    ]
    ]
   },
   "XKN1": {
@@ -59518,10 +60005,27 @@
    "ed": "Set up under: Business Partner › Customer/vendor integration (CVI).",
    "s": [
     "NAP2",
-    "L_TRP"
+    "L_TRP",
+    "S_NRIV"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "NRIV",
+     "Supplier number range intervals.",
+     [
+      "OBJECT",
+      "SUBOBJECT",
+      "NRRANGENR",
+      "TOYEAR",
+      "FROMNUMBER",
+      "TONUMBER",
+      "NRLEVEL",
+      "EXTERNIND"
+     ]
+    ]
    ]
   },
   "VOV7": {
@@ -59568,10 +60072,27 @@
    "s": [
     "X_SLC",
     "H_SLC",
-    "X_SDS"
+    "X_SDS",
+    "S_TVEP"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "TVEP",
+     "Schedule line category settings.",
+     [
+      "ETTYP",
+      "LFREL",
+      "BDART",
+      "PLART",
+      "EBANF",
+      "BWART",
+      "ATPPR",
+      "BEDSD"
+     ]
+    ]
    ]
   },
   "OPL8": {
@@ -201259,6 +201780,694 @@
    ],
    "s": [
     "S_T811C"
+   ]
+  },
+  "NRIV": {
+   "t": "Number range intervals for every number range object (documents, master data): from and to number, current level and internal or external numbering.",
+   "f": [
+    [
+     "CLIENT",
+     "Client"
+    ],
+    [
+     "OBJECT",
+     "Number range object"
+    ],
+    [
+     "SUBOBJECT",
+     "Subobject (for example company code)"
+    ],
+    [
+     "NRRANGENR",
+     "Interval number"
+    ],
+    [
+     "TOYEAR",
+     "To fiscal year"
+    ],
+    [
+     "FROMNUMBER",
+     "From number"
+    ],
+    [
+     "TONUMBER",
+     "To number"
+    ],
+    [
+     "NRLEVEL",
+     "Current number (status)"
+    ],
+    [
+     "EXTERNIND",
+     "External numbering"
+    ]
+   ],
+   "s": [
+    "S_NRIV"
+   ]
+  },
+  "T077D": {
+   "t": "Customer account groups: field status and number range.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "KTOKD",
+     "Customer account group"
+    ],
+    [
+     "FAUSA",
+     "Field status (general data)"
+    ],
+    [
+     "FAUSF",
+     "Field status (company code data)"
+    ],
+    [
+     "FAUSV",
+     "Field status (sales data)"
+    ],
+    [
+     "NUMKR",
+     "Number range"
+    ],
+    [
+     "XCPDS",
+     "One-time account group"
+    ]
+   ],
+   "s": [
+    "S_T077D"
+   ]
+  },
+  "T077K": {
+   "t": "Supplier (vendor) account groups: field status and number range.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "KTOKK",
+     "Supplier account group"
+    ],
+    [
+     "FAUSA",
+     "Field status (general data)"
+    ],
+    [
+     "FAUSF",
+     "Field status (company code data)"
+    ],
+    [
+     "FAUSM",
+     "Field status (purchasing data)"
+    ],
+    [
+     "NUMKR",
+     "Number range"
+    ],
+    [
+     "XCPDS",
+     "One-time account group"
+    ]
+   ],
+   "s": [
+    "S_T077K"
+   ]
+  },
+  "T077S": {
+   "t": "G/L account groups per chart of accounts: number interval and field status.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "KTOPL",
+     "Chart of accounts"
+    ],
+    [
+     "KTOKS",
+     "G/L account group"
+    ],
+    [
+     "VONNR",
+     "From account number"
+    ],
+    [
+     "BISNR",
+     "To account number"
+    ],
+    [
+     "FAUSS",
+     "Field status"
+    ]
+   ],
+   "s": [
+    "S_T077S"
+   ]
+  },
+  "T004": {
+   "t": "Charts of accounts: account number length, maintenance language, group chart and blocking.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "KTOPL",
+     "Chart of accounts"
+    ],
+    [
+     "SAKLN",
+     "Length of G/L account number"
+    ],
+    [
+     "DSPRA",
+     "Maintenance language"
+    ],
+    [
+     "KKTPL",
+     "Group chart of accounts"
+    ],
+    [
+     "XSPER",
+     "Chart of accounts blocked"
+    ],
+    [
+     "INTEG_CO",
+     "Integration of G/L accounts and cost elements"
+    ]
+   ],
+   "s": [
+    "S_T004"
+   ]
+  },
+  "T009": {
+   "t": "Fiscal year variants: number of posting and special periods, calendar-year and year-dependent flags.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "PERIV",
+     "Fiscal year variant"
+    ],
+    [
+     "XKALE",
+     "Periods like calendar year"
+    ],
+    [
+     "XJABH",
+     "Year-dependent"
+    ],
+    [
+     "ANZBP",
+     "Number of posting periods"
+    ],
+    [
+     "ANZSP",
+     "Number of special periods"
+    ]
+   ],
+   "s": [
+    "S_T009"
+   ]
+  },
+  "T134": {
+   "t": "Material types: number ranges, account category reference, price control and whether external or internal purchase orders are allowed.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "MTART",
+     "Material type"
+    ],
+    [
+     "NUMKI",
+     "Number range (internal)"
+    ],
+    [
+     "NUMKE",
+     "Number range (external)"
+    ],
+    [
+     "BSEXT",
+     "External purchase orders allowed"
+    ],
+    [
+     "BSINT",
+     "Internal purchase orders allowed"
+    ],
+    [
+     "PSTAT",
+     "Maintenance status (views)"
+    ],
+    [
+     "KKREF",
+     "Account category reference"
+    ],
+    [
+     "VPRSV",
+     "Price control"
+    ],
+    [
+     "KZVPR",
+     "Price control mandatory"
+    ]
+   ],
+   "s": [
+    "S_T134"
+   ]
+  },
+  "T023": {
+   "t": "Material groups.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "MATKL",
+     "Material group"
+    ],
+    [
+     "SPART",
+     "Division"
+    ],
+    [
+     "BEGRU",
+     "Authorization group"
+    ],
+    [
+     "GEWEI",
+     "Default weight unit"
+    ]
+   ],
+   "s": [
+    "S_T023"
+   ]
+  },
+  "T024": {
+   "t": "Purchasing groups (buyers) with contact details.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "EKGRP",
+     "Purchasing group"
+    ],
+    [
+     "EKNAM",
+     "Description"
+    ],
+    [
+     "EKTEL",
+     "Telephone"
+    ],
+    [
+     "SMTP_ADDR",
+     "E-mail address"
+    ]
+   ],
+   "s": [
+    "S_T024"
+   ]
+  },
+  "T024E": {
+   "t": "Purchasing organizations and their company code.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "EKORG",
+     "Purchasing organization"
+    ],
+    [
+     "EKOTX",
+     "Description"
+    ],
+    [
+     "BUKRS",
+     "Company code"
+    ],
+    [
+     "KALSE",
+     "Schema group (purchasing organization)"
+    ]
+   ],
+   "s": [
+    "S_T024E"
+   ]
+  },
+  "T001L": {
+   "t": "Storage locations per plant, with negative stock, freeze and MRP settings.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "WERKS",
+     "Plant"
+    ],
+    [
+     "LGORT",
+     "Storage location"
+    ],
+    [
+     "LGOBE",
+     "Description"
+    ],
+    [
+     "XLONG",
+     "Negative stocks allowed"
+    ],
+    [
+     "XBUFX",
+     "Freezing book inventory allowed"
+    ],
+    [
+     "DISKZ",
+     "MRP indicator"
+    ],
+    [
+     "XBLGO",
+     "Authorization check for goods movements"
+    ]
+   ],
+   "s": [
+    "S_T001L"
+   ]
+  },
+  "TVST": {
+   "t": "Shipping points: factory calendar, departure country and zone.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "VSTEL",
+     "Shipping point"
+    ],
+    [
+     "FABKL",
+     "Factory calendar"
+    ],
+    [
+     "VTRZT",
+     "Rounding-up period for scheduling (days)"
+    ],
+    [
+     "ALAND",
+     "Departure country"
+    ],
+    [
+     "AZONE",
+     "Departure zone"
+    ]
+   ],
+   "s": [
+    "S_TVST"
+   ]
+  },
+  "TVEP": {
+   "t": "Schedule line categories: delivery relevance, requirement type, purchase requisition and movement type.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "ETTYP",
+     "Schedule line category"
+    ],
+    [
+     "LFREL",
+     "Relevant for delivery"
+    ],
+    [
+     "BDART",
+     "Requirement type"
+    ],
+    [
+     "PLART",
+     "Planning type"
+    ],
+    [
+     "EBANF",
+     "Create purchase requisition"
+    ],
+    [
+     "BSART",
+     "Purchase order type"
+    ],
+    [
+     "BWART",
+     "Movement type"
+    ],
+    [
+     "LIFSP",
+     "Default delivery block"
+    ],
+    [
+     "PSTYP",
+     "Purchasing item category"
+    ],
+    [
+     "KNTTP",
+     "Account assignment category"
+    ],
+    [
+     "ATPPR",
+     "Availability check"
+    ],
+    [
+     "BEDSD",
+     "Transfer of requirements"
+    ]
+   ],
+   "s": [
+    "S_TVEP"
+   ]
+  },
+  "T683V": {
+   "t": "Pricing procedure determination: sales area plus document and customer pricing procedure give the pricing procedure.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "VKORG",
+     "Sales organization"
+    ],
+    [
+     "VTWEG",
+     "Distribution channel"
+    ],
+    [
+     "SPART",
+     "Division"
+    ],
+    [
+     "KALVG",
+     "Document pricing procedure"
+    ],
+    [
+     "KALKS",
+     "Customer pricing procedure"
+    ],
+    [
+     "KALSM",
+     "Pricing procedure"
+    ],
+    [
+     "KARTV",
+     "Condition type for fast entry"
+    ]
+   ],
+   "s": [
+    "S_T683V"
+   ]
+  },
+  "T003O": {
+   "t": "Order types: category, number range, status profile, settlement, planning and budget profiles.",
+   "f": [
+    [
+     "CLIENT",
+     "Client"
+    ],
+    [
+     "AUART",
+     "Order type"
+    ],
+    [
+     "AUTYP",
+     "Order category"
+    ],
+    [
+     "NUMKR",
+     "Number range"
+    ],
+    [
+     "OBLIGO",
+     "Commitments management active"
+    ],
+    [
+     "ERLOESE",
+     "Revenue postings allowed"
+    ],
+    [
+     "STSMA",
+     "Status profile"
+    ],
+    [
+     "APROF",
+     "Settlement profile"
+    ],
+    [
+     "PPROF",
+     "Planning profile"
+    ],
+    [
+     "BPROF",
+     "Budget profile"
+    ],
+    [
+     "RELKZ",
+     "Release immediately"
+    ],
+    [
+     "NABPF",
+     "Does not require settlement"
+    ]
+   ],
+   "s": [
+    "S_T003O"
+   ]
+  },
+  "TVTA": {
+   "t": "Sales areas (sales organization, distribution channel, division) with reference channels and divisions.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "VKORG",
+     "Sales organization"
+    ],
+    [
+     "VTWEG",
+     "Distribution channel"
+    ],
+    [
+     "SPART",
+     "Division"
+    ],
+    [
+     "VTWKU",
+     "Reference channel for customer and material masters"
+    ],
+    [
+     "SPAKU",
+     "Reference division for customers"
+    ],
+    [
+     "VTWKO",
+     "Reference channel for conditions"
+    ],
+    [
+     "SPAKO",
+     "Reference division for conditions"
+    ],
+    [
+     "MABER",
+     "Dunning area"
+    ]
+   ],
+   "s": [
+    "S_TVTA"
+   ]
+  },
+  "T169G": {
+   "t": "Tolerance limits for invoice verification per company code and tolerance key: absolute and percentage limits.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "BUKRS",
+     "Company code"
+    ],
+    [
+     "TOLSL",
+     "Tolerance key"
+    ],
+    [
+     "WERT1",
+     "Absolute limit (value 1)"
+    ],
+    [
+     "WERT2",
+     "Absolute limit (value 2)"
+    ],
+    [
+     "PROZ1",
+     "Percentage limit 1"
+    ],
+    [
+     "PROZ2",
+     "Percentage limit 2"
+    ]
+   ],
+   "s": [
+    "S_T169G"
+   ]
+  },
+  "T001K": {
+   "t": "Valuation areas (plants) with company code, valuation grouping code and material ledger activation.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "BWKEY",
+     "Valuation area"
+    ],
+    [
+     "BUKRS",
+     "Company code"
+    ],
+    [
+     "BWMOD",
+     "Valuation grouping code"
+    ],
+    [
+     "XBKNG",
+     "Negative stocks allowed"
+    ],
+    [
+     "MLBWA",
+     "Material ledger active"
+    ]
+   ],
+   "s": [
+    "S_T001K"
    ]
   }
  }

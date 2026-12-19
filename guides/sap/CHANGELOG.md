@@ -2,6 +2,11 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 10.24.0 (2026-12-19)
+
+- Table dictionary +18 configuration tables: NRIV (number ranges), T077D/T077K/T077S (account groups), T004 (charts of accounts), T009 (fiscal year variants), T134 (material types), T023 (material groups), T024 (purchasing groups), T024E (purchasing organizations), T001L (storage locations), TVST (shipping points), TVEP (schedule line categories), T683V (pricing procedure determination), T003O (order types), TVTA (sales areas), T169G (invoice tolerances), T001K (valuation areas). Field names from se80.co.uk (tier 4).
+- 28 card table rows on configuration cards (number ranges, account groups, org units, SD and MM settings).
+
 ## 10.23.0 (2026-12-18)
 
 - Table dictionary +12: FEBKO, FEBEP (bank statements and lockbox), T030 (automatic account determination), T007A (tax codes), T003 (document types), TBSL (posting keys), T052 (payment terms), T001 (company codes), T001W (plants), TVKO (sales organizations), TKA01 (controlling areas), T811C (allocation cycles). Field names from se80.co.uk (tier 4).
