@@ -2,6 +2,11 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 10.31.0 (2026-12-19)
+
+- 28 new EWM T-code cards: /SCWM/GR, /SCWM/IDN, /SCWM/ODR, /SCWM/TODLV_O, /SCWM/TODLV_I, /SCWM/ADPROD, /SCWM/ADHU, /SCWM/TO_DISP, /SCWM/POST_GI_ODO, /SCWM/ADGI, /SCWM/POST, /SCWM/PACK, /SCWM/LOAD, /SCWM/UNLOAD, /SCWM/TU, /SCWM/REPL, /SCWM/PI_CREATE, /SCWM/PI_COUNT, /SCWM/PI_PROCESS, /SCWM/WM_ADJUST, /SCWM/ISU, /SCWM/LS10, /SCWM/LS11, /SCWM/SBUP, /SCWM/SBST, /SCWM/LS03, /SCWM/GWL, /SCWM/WAVETMP. Names and purpose from SAP's Fiori apps library; process steps from the SAP Learning EWM lessons where one covers them (they name no T-codes).
+- 15 new Basis and HCM cards from SAP Learning lessons that name them: SM36, SM36WIZ, SM37, SM37C, SA38, SM64, SM62, SM69, SM65, SM21, AL11, SPAM, SU3, PA30, PA40.
+
 ## 10.30.0 (2026-12-19)
 
 - Interview practice: new question type Tables and fields, built from the guide's sourced tables. Which table a scenario step writes (from the values it stores), and which technical field holds a value in a table.

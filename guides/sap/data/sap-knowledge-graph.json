@@ -1,8 +1,16 @@
 {
  "meta": {
-  "guideVersion": "10.30.0",
+  "guideVersion": "10.31.0",
   "lastUpdated": "2026-12-19",
   "changelog": [
+   {
+    "version": "10.31.0",
+    "date": "2026-12-19",
+    "changes": [
+     "28 new EWM T-code cards: /SCWM/GR, /SCWM/IDN, /SCWM/ODR, /SCWM/TODLV_O, /SCWM/TODLV_I, /SCWM/ADPROD, /SCWM/ADHU, /SCWM/TO_DISP, /SCWM/POST_GI_ODO, /SCWM/ADGI, /SCWM/POST, /SCWM/PACK, /SCWM/LOAD, /SCWM/UNLOAD, /SCWM/TU, /SCWM/REPL, /SCWM/PI_CREATE, /SCWM/PI_COUNT, /SCWM/PI_PROCESS, /SCWM/WM_ADJUST, /SCWM/ISU, /SCWM/LS10, /SCWM/LS11, /SCWM/SBUP, /SCWM/SBST, /SCWM/LS03, /SCWM/GWL, /SCWM/WAVETMP. Names and purpose from SAP's Fiori apps library; process steps from the SAP Learning EWM lessons where one covers them (they name no T-codes).",
+     "15 new Basis and HCM cards from SAP Learning lessons that name them: SM36, SM36WIZ, SM37, SM37C, SA38, SM64, SM62, SM69, SM65, SM21, AL11, SPAM, SU3, PA30, PA40."
+    ]
+   },
    {
     "version": "10.30.0",
     "date": "2026-12-19",
@@ -1144,7 +1152,7 @@
    "SAP changes quickly. Always check against SAP Help and the SAP Notes for your release before configuring a real system. Tax rates and legal rules (for example India GST) change by notification, so check the official government source too.",
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
-  "contentVersion": "8.30.0",
+  "contentVersion": "8.31.0",
   "appVersion": "10.0.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
@@ -5633,6 +5641,42 @@
    "label": "sapdatasheet.org (third-party data dictionary mirror): table CRTX (work center texts)",
    "url": "https://www.sapdatasheet.org/abap/tabl/crtx.html",
    "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "L_BGJOB": {
+   "label": "SAP Learning: Scheduling background jobs (Technical Implementation and Operation II)",
+   "url": "https://learning.sap.com/courses/technical-implementation-and-operation-ii-of-sap-s-4hana-and-sap-business-suite/scheduling-background-jobs-1",
+   "tier": 2,
+   "checked": "2026-12-19"
+  },
+  "L_BGTRB": {
+   "label": "SAP Learning: Troubleshooting background issues (Technical Implementation and Operation II)",
+   "url": "https://learning.sap.com/courses/technical-implementation-and-operation-ii-of-sap-s-4hana-and-sap-business-suite/troubleshooting-background-issues-1",
+   "tier": 2,
+   "checked": "2026-12-19"
+  },
+  "L_MONT": {
+   "label": "SAP Learning: Monitoring tools for transports (Technical Implementation and Operation II)",
+   "url": "https://learning.sap.com/courses/technical-implementation-and-operation-ii-of-sap-s-4hana-and-sap-business-suite/monitoring-tools-1",
+   "tier": 2,
+   "checked": "2026-12-19"
+  },
+  "L_PA30": {
+   "label": "SAP Learning: Maintaining HR master data (PA30) (Business Processes in SAP HCM on S/4HANA)",
+   "url": "https://learning.sap.com/courses/business-processes-in-sap-hcm-on-s-4hana/maintaining-hr-master-data-pa30",
+   "tier": 2,
+   "checked": "2026-12-19"
+  },
+  "L_PACT": {
+   "label": "SAP Learning: Creating personnel actions (Master Data Configuration in SAP HCM for S/4HANA)",
+   "url": "https://learning.sap.com/courses/master-data-configuration-in-sap-hcm-for-s-4hana/creating-personnel-actions_ab4fc449-f6a9-45ee-b996-b0101072cfef",
+   "tier": 2,
+   "checked": "2026-12-19"
+  },
+  "L_PYRUN": {
+   "label": "SAP Learning: Processing payroll (Payroll Configuration in SAP HCM for S/4HANA)",
+   "url": "https://learning.sap.com/courses/payroll-configuration-in-sap-hcm-for-s-4hana/processing-payroll-1",
+   "tier": 2,
    "checked": "2026-12-19"
   }
  },
@@ -29248,6 +29292,333 @@
        "X_EWBIN",
        "H_FAL"
       ]
+     ],
+     [
+      "Process goods receipt",
+      "/SCWM/GR",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "X_EWM8",
+       "L_EWMGR",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Inbound delivery notifications",
+      "/SCWM/IDN",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "X_EWM7",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Outbound delivery requests",
+      "/SCWM/ODR",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "X_EWGI",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Create warehouse tasks: outbound delivery order",
+      "/SCWM/TODLV_O",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "X_EWGI",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Create warehouse tasks: inbound delivery",
+      "/SCWM/TODLV_I",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "X_EWWPT",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Create warehouse tasks: product",
+      "/SCWM/ADPROD",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "X_EWWPT",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Create warehouse tasks: handling units",
+      "/SCWM/ADHU",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "X_EWWPT",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Display warehouse tasks",
+      "/SCWM/TO_DISP",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "Post goods issue: outbound delivery order",
+      "/SCWM/POST_GI_ODO",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "X_EWGI",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Post goods issue: unplanned",
+      "/SCWM/ADGI",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "Create posting changes",
+      "/SCWM/POST",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "Pack handling units",
+      "/SCWM/PACK",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "X_EWGI",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Load transportation units",
+      "/SCWM/LOAD",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "X_EWGI",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Unload transportation units",
+      "/SCWM/UNLOAD",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "L_EWMGR",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Maintain transportation units",
+      "/SCWM/TU",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "Replenish stock",
+      "/SCWM/REPL",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "Create physical inventory documents",
+      "/SCWM/PI_CREATE",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "Count physical inventory",
+      "/SCWM/PI_COUNT",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "Process physical inventory",
+      "/SCWM/PI_PROCESS",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "Post differences",
+      "/SCWM/WM_ADJUST",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "Upload stock",
+      "/SCWM/ISU",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "H_FAL"
+      ]
+     ],
+     [
+      "Mass create storage bins",
+      "/SCWM/LS10",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "X_EWBIN",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Mass edit storage bins",
+      "/SCWM/LS11",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "X_EWBIN",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Upload storage bins",
+      "/SCWM/SBUP",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "X_EWBIN",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Sort storage bins",
+      "/SCWM/SBST",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "X_EWBIN",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Display storage bins",
+      "/SCWM/LS03",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "X_EWBIN",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Graphical warehouse layout",
+      "/SCWM/GWL",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "X_EWBIN",
+       "H_FAL"
+      ]
+     ],
+     [
+      "Maintain wave templates",
+      "/SCWM/WAVETMP",
+      "",
+      [
+       "S/4HANA (all)"
+      ],
+      [
+       "X_EWWAV",
+       "H_FAL"
+      ]
      ]
     ],
     "work": [
@@ -30732,6 +31103,29 @@
       ],
       [
        "L_PYPOST"
+      ]
+     ],
+     [
+      "Maintain HR master data",
+      "PA30",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "L_PA30"
+      ]
+     ],
+     [
+      "Personnel actions",
+      "PA40",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "L_PYRUN",
+       "L_PACT"
       ]
      ]
     ],
@@ -33595,6 +33989,141 @@
       [
        "L_LAND"
       ]
+     ],
+     [
+      "Define background job",
+      "SM36",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "L_BGJOB"
+      ]
+     ],
+     [
+      "Job wizard",
+      "SM36WIZ",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "L_BGJOB"
+      ]
+     ],
+     [
+      "Job overview",
+      "SM37",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "L_BGJOB",
+       "L_BGTRB",
+       "L_MONT"
+      ]
+     ],
+     [
+      "Extended job selection",
+      "SM37C",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "L_BGTRB"
+      ]
+     ],
+     [
+      "Run program (background possible)",
+      "SA38",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "L_BGJOB"
+      ]
+     ],
+     [
+      "Background events",
+      "SM64",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "L_BGJOB"
+      ]
+     ],
+     [
+      "Event history",
+      "SM62",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "L_BGJOB"
+      ]
+     ],
+     [
+      "External operating system commands",
+      "SM69",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "L_BGJOB"
+      ]
+     ],
+     [
+      "Background processing analysis",
+      "SM65",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "L_BGTRB"
+      ]
+     ],
+     [
+      "System log",
+      "SM21",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "L_BGTRB"
+      ]
+     ],
+     [
+      "Directories on the application server",
+      "AL11",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "L_BGTRB",
+       "L_MONT"
+      ]
+     ],
+     [
+      "Support Package Manager",
+      "SPAM",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "L_MONT"
+      ]
      ]
     ],
     "work": [
@@ -33886,6 +34415,17 @@
       ],
       [
        "L_AUTH"
+      ]
+     ],
+     [
+      "Own user settings",
+      "SU3",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "L_BGJOB"
       ]
      ]
     ],
@@ -73814,6 +74354,1139 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ]
+  },
+  "/SCWM/GR": {
+   "t": "Process goods receipt",
+   "what": "Processes goods receipt for inbound deliveries in one screen: unloading, goods receipt posting and putaway tasks.",
+   "how": [
+    "Select the inbound deliveries.",
+    "Post unloading and goods receipt.",
+    "Create putaway warehouse tasks."
+   ],
+   "why": "Goods receipt in EWM updates S/4HANA inventory.",
+   "changes": [
+    [
+     "Stock",
+     "Goods movement posted in S/4HANA inventory."
+    ],
+    [
+     "GL",
+     "Accounting document where the movement is valuated."
+    ]
+   ],
+   "s": [
+    "X_EWM8",
+    "L_EWMGR",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "/SCWM/ORDIM_O",
+     "Open warehouse tasks created.",
+     [
+      "LGNUM",
+      "TANUM",
+      "PROCTY",
+      "MATID",
+      "VSOLM",
+      "VLPLA",
+      "NLPLA",
+      "RDOCID"
+     ]
+    ]
+   ]
+  },
+  "/SCWM/IDN": {
+   "t": "Inbound delivery notifications",
+   "what": "Shows and processes inbound delivery notifications that come from the delivery integration.",
+   "how": [
+    "Select the notifications.",
+    "Check the data.",
+    "Activate to create the inbound delivery."
+   ],
+   "why": "The notification becomes the EWM inbound delivery.",
+   "changes": [
+    [
+     "Status",
+     "Saved; nothing posts."
+    ]
+   ],
+   "s": [
+    "X_EWM7",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "/SCWM/ODR": {
+   "t": "Outbound delivery requests",
+   "what": "Shows and processes outbound delivery requests received from S/4HANA deliveries.",
+   "how": [
+    "Select the requests.",
+    "Check status and errors.",
+    "Activate to create the outbound delivery order."
+   ],
+   "why": "The outbound delivery order is the EWM warehouse request for picking.",
+   "changes": [
+    [
+     "Status",
+     "Saved; nothing posts."
+    ]
+   ],
+   "s": [
+    "X_EWGI",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "/SCWM/TODLV_O": {
+   "t": "Create warehouse tasks: outbound delivery order",
+   "what": "Creates picking warehouse tasks for outbound delivery orders.",
+   "how": [
+    "Select the delivery orders.",
+    "Simulate or create the tasks.",
+    "Check the source bins found."
+   ],
+   "why": "Picking is controlled through warehouse tasks; stock removal strategies find the source bins.",
+   "changes": [
+    [
+     "Status",
+     "Warehouse tasks created; stock moves when they are confirmed."
+    ]
+   ],
+   "s": [
+    "X_EWGI",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "/SCWM/ORDIM_O",
+     "Open warehouse tasks created.",
+     [
+      "LGNUM",
+      "TANUM",
+      "PROCTY",
+      "MATID",
+      "VSOLM",
+      "VLPLA",
+      "NLPLA",
+      "RDOCID"
+     ]
+    ]
+   ]
+  },
+  "/SCWM/TODLV_I": {
+   "t": "Create warehouse tasks: inbound delivery",
+   "what": "Creates putaway warehouse tasks for inbound deliveries.",
+   "how": [
+    "Select the inbound deliveries.",
+    "Create the tasks.",
+    "Check the destination bins."
+   ],
+   "why": "Putaway is controlled through warehouse tasks.",
+   "changes": [
+    [
+     "Status",
+     "Warehouse tasks created; stock moves when they are confirmed."
+    ]
+   ],
+   "s": [
+    "X_EWWPT",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "/SCWM/ORDIM_O",
+     "Open warehouse tasks created.",
+     [
+      "LGNUM",
+      "TANUM",
+      "PROCTY",
+      "MATID",
+      "VSOLM",
+      "VLPLA",
+      "NLPLA",
+      "RDOCID"
+     ]
+    ]
+   ]
+  },
+  "/SCWM/ADPROD": {
+   "t": "Create warehouse tasks: product",
+   "what": "Creates warehouse tasks to move a product without a warehouse request.",
+   "how": [
+    "Enter warehouse, product and warehouse process type.",
+    "Enter source and destination.",
+    "Create the task."
+   ],
+   "why": "Internal moves; the warehouse process type controls the movement.",
+   "changes": [
+    [
+     "Status",
+     "Warehouse tasks created; stock moves when they are confirmed."
+    ]
+   ],
+   "s": [
+    "X_EWWPT",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "/SCWM/ORDIM_O",
+     "Open warehouse tasks created.",
+     [
+      "LGNUM",
+      "TANUM",
+      "PROCTY",
+      "MATID",
+      "VSOLM",
+      "VLPLA",
+      "NLPLA",
+      "RDOCID"
+     ]
+    ]
+   ]
+  },
+  "/SCWM/ADHU": {
+   "t": "Create warehouse tasks: handling units",
+   "what": "Creates warehouse tasks to move handling units without a warehouse request.",
+   "how": [
+    "Enter warehouse, handling unit and process type.",
+    "Enter the destination.",
+    "Create the task."
+   ],
+   "why": "Move whole handling units in one task.",
+   "changes": [
+    [
+     "Status",
+     "Warehouse tasks created; stock moves when they are confirmed."
+    ]
+   ],
+   "s": [
+    "X_EWWPT",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "/SCWM/ORDIM_O",
+     "Open warehouse tasks created.",
+     [
+      "LGNUM",
+      "TANUM",
+      "PROCTY",
+      "MATID",
+      "VSOLM",
+      "VLPLA",
+      "NLPLA",
+      "RDOCID"
+     ]
+    ]
+   ]
+  },
+  "/SCWM/TO_DISP": {
+   "t": "Display warehouse tasks",
+   "what": "Shows warehouse tasks.",
+   "how": [
+    "Enter warehouse and selection.",
+    "Read status, product, quantity and bins.",
+    "Open the source document."
+   ],
+   "why": "Check what is planned and done in the warehouse.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "/SCWM/ORDIM_O",
+     "Open warehouse tasks created.",
+     [
+      "LGNUM",
+      "TANUM",
+      "PROCTY",
+      "MATID",
+      "VSOLM",
+      "VLPLA",
+      "NLPLA",
+      "RDOCID"
+     ]
+    ]
+   ]
+  },
+  "/SCWM/POST_GI_ODO": {
+   "t": "Post goods issue: outbound delivery order",
+   "what": "Posts goods issue for outbound delivery orders.",
+   "how": [
+    "Select the delivery orders.",
+    "Check picking is complete.",
+    "Post goods issue."
+   ],
+   "why": "Goods issue reduces stock and posts cost of goods sold in S/4HANA.",
+   "changes": [
+    [
+     "Stock",
+     "Goods movement posted in S/4HANA inventory."
+    ],
+    [
+     "GL",
+     "Accounting document where the movement is valuated."
+    ]
+   ],
+   "s": [
+    "X_EWGI",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "/SCWM/ADGI": {
+   "t": "Post goods issue: unplanned",
+   "what": "Posts a goods issue that is not planned through an outbound delivery order.",
+   "how": [
+    "Enter warehouse, product and quantity.",
+    "Enter the reason and account assignment.",
+    "Post."
+   ],
+   "why": "For issues that have no warehouse request.",
+   "changes": [
+    [
+     "Stock",
+     "Goods movement posted in S/4HANA inventory."
+    ],
+    [
+     "GL",
+     "Accounting document where the movement is valuated."
+    ]
+   ],
+   "s": [
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "/SCWM/POST": {
+   "t": "Create posting changes",
+   "what": "Changes stock attributes such as stock type, batch or owner through a posting change.",
+   "how": [
+    "Enter warehouse and stock.",
+    "Enter the new attributes.",
+    "Post or create the task."
+   ],
+   "why": "Stock attributes change without moving the stock.",
+   "changes": [
+    [
+     "Stock",
+     "Stock type or other attributes changed."
+    ]
+   ],
+   "s": [
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "/SCWM/PACK": {
+   "t": "Pack handling units",
+   "what": "Packs products into handling units at a work center.",
+   "how": [
+    "Choose the work center.",
+    "Scan products and packaging material.",
+    "Close the handling unit."
+   ],
+   "why": "Packing comes after picking, before staging and loading.",
+   "changes": [
+    [
+     "Status",
+     "Saved; nothing posts."
+    ]
+   ],
+   "s": [
+    "X_EWGI",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "/SCWM/LOAD": {
+   "t": "Load transportation units",
+   "what": "Loads handling units onto a transportation unit.",
+   "how": [
+    "Select the transportation unit or vehicle.",
+    "Load the handling units.",
+    "Save."
+   ],
+   "why": "Loading is one of the steps before goods issue.",
+   "changes": [
+    [
+     "Status",
+     "Saved; nothing posts."
+    ]
+   ],
+   "s": [
+    "X_EWGI",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "/SCWM/UNLOAD": {
+   "t": "Unload transportation units",
+   "what": "Unloads handling units from a transportation unit at goods receipt.",
+   "how": [
+    "Select the transportation unit.",
+    "Unload the handling units.",
+    "Save."
+   ],
+   "why": "Unloading starts the goods receipt process.",
+   "changes": [
+    [
+     "Status",
+     "Saved; nothing posts."
+    ]
+   ],
+   "s": [
+    "L_EWMGR",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "/SCWM/TU": {
+   "t": "Maintain transportation units",
+   "what": "Creates and maintains transportation units, such as a truck, and their arrival and departure.",
+   "how": [
+    "Create the transportation unit.",
+    "Assign deliveries or handling units.",
+    "Record arrival and departure."
+   ],
+   "why": "The unit groups what is loaded or unloaded together.",
+   "changes": [
+    [
+     "Status",
+     "Saved; nothing posts."
+    ]
+   ],
+   "s": [
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "/SCWM/REPL": {
+   "t": "Replenish stock",
+   "what": "Creates replenishment warehouse tasks that refill picking bins.",
+   "how": [
+    "Enter warehouse and replenishment strategy.",
+    "Run.",
+    "Check the tasks created."
+   ],
+   "why": "Keeps picking bins stocked.",
+   "changes": [
+    [
+     "Status",
+     "Warehouse tasks created; stock moves when they are confirmed."
+    ]
+   ],
+   "s": [
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "/SCWM/ORDIM_O",
+     "Open warehouse tasks created.",
+     [
+      "LGNUM",
+      "TANUM",
+      "PROCTY",
+      "MATID",
+      "VSOLM",
+      "VLPLA",
+      "NLPLA",
+      "RDOCID"
+     ]
+    ]
+   ]
+  },
+  "/SCWM/PI_CREATE": {
+   "t": "Create physical inventory documents",
+   "what": "Creates physical inventory documents for bins or products.",
+   "how": [
+    "Choose the procedure and area.",
+    "Select bins or products.",
+    "Create and activate."
+   ],
+   "why": "Counting starts from the inventory document.",
+   "changes": [
+    [
+     "Status",
+     "Saved; nothing posts."
+    ]
+   ],
+   "s": [
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "/SCWM/PI_COUNT": {
+   "t": "Count physical inventory",
+   "what": "Enters count results for physical inventory documents.",
+   "how": [
+    "Enter the document.",
+    "Enter the quantities counted.",
+    "Save."
+   ],
+   "why": "Differences are posted later.",
+   "changes": [
+    [
+     "Status",
+     "Saved; nothing posts."
+    ]
+   ],
+   "s": [
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "/SCWM/PI_PROCESS": {
+   "t": "Process physical inventory",
+   "what": "Processes inventory documents: count, recount and post.",
+   "how": [
+    "Select the documents.",
+    "Count, recount or post.",
+    "Check the differences."
+   ],
+   "why": "One place for the whole count.",
+   "changes": [
+    [
+     "Status",
+     "Saved; nothing posts."
+    ]
+   ],
+   "s": [
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "/SCWM/WM_ADJUST": {
+   "t": "Post differences",
+   "what": "Posts physical inventory differences automatically.",
+   "how": [
+    "Select the differences.",
+    "Check values.",
+    "Post."
+   ],
+   "why": "Stock and the accounting document are corrected.",
+   "changes": [
+    [
+     "Stock",
+     "Goods movement posted in S/4HANA inventory."
+    ],
+    [
+     "GL",
+     "Accounting document where the movement is valuated."
+    ]
+   ],
+   "s": [
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "/SCWM/ISU": {
+   "t": "Upload stock",
+   "what": "Uploads initial stock into EWM from a file.",
+   "how": [
+    "Prepare the file.",
+    "Upload and check.",
+    "Post."
+   ],
+   "why": "Brings stock into EWM bins in one step.",
+   "changes": [
+    [
+     "Stock",
+     "Goods movement posted in S/4HANA inventory."
+    ],
+    [
+     "GL",
+     "Accounting document where the movement is valuated."
+    ]
+   ],
+   "s": [
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "/SCWM/LS10": {
+   "t": "Mass create storage bins",
+   "what": "Creates many storage bins at once.",
+   "how": [
+    "Enter warehouse and storage type.",
+    "Enter the bin data.",
+    "Create."
+   ],
+   "why": "Bins can be generated from a template, uploaded or made one by one.",
+   "changes": [
+    [
+     "Status",
+     "Saved; nothing posts."
+    ]
+   ],
+   "s": [
+    "X_EWBIN",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "/SCWM/AQUA",
+     "Read: available quantity per bin.",
+     [
+      "LGNUM",
+      "LGTYP",
+      "LGPLA",
+      "MATID",
+      "QUAN",
+      "UNIT"
+     ]
+    ]
+   ]
+  },
+  "/SCWM/LS11": {
+   "t": "Mass edit storage bins",
+   "what": "Changes many storage bins at once.",
+   "how": [
+    "Select the bins.",
+    "Change the attributes.",
+    "Save."
+   ],
+   "why": "Bulk changes to bin data.",
+   "changes": [
+    [
+     "Status",
+     "Saved; nothing posts."
+    ]
+   ],
+   "s": [
+    "X_EWBIN",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "/SCWM/SBUP": {
+   "t": "Upload storage bins",
+   "what": "Uploads storage bins from a file.",
+   "how": [
+    "Prepare the file.",
+    "Upload.",
+    "Check and save."
+   ],
+   "why": "One of the three ways to create bins.",
+   "changes": [
+    [
+     "Status",
+     "Saved; nothing posts."
+    ]
+   ],
+   "s": [
+    "X_EWBIN",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "/SCWM/SBST": {
+   "t": "Sort storage bins",
+   "what": "Writes the bin sorting sequence per activity area into the bin master data.",
+   "how": [
+    "Enter warehouse and activity area.",
+    "Run.",
+    "Rerun after bin or activity area changes."
+   ],
+   "why": "Sorting controls the order in which bins are visited.",
+   "changes": [
+    [
+     "Status",
+     "Saved; nothing posts."
+    ]
+   ],
+   "s": [
+    "X_EWBIN",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "/SCWM/LS03": {
+   "t": "Display storage bins",
+   "what": "Shows a storage bin and its stock.",
+   "how": [
+    "Enter warehouse and bin.",
+    "Read data and stock.",
+    "Check the activity area."
+   ],
+   "why": "Check one bin.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "X_EWBIN",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "/SCWM/AQUA",
+     "Read: available quantity per bin.",
+     [
+      "LGNUM",
+      "LGTYP",
+      "LGPLA",
+      "MATID",
+      "QUAN",
+      "UNIT"
+     ]
+    ]
+   ]
+  },
+  "/SCWM/GWL": {
+   "t": "Graphical warehouse layout",
+   "what": "Shows the warehouse as a two-dimensional picture of bins and stock.",
+   "how": [
+    "Enter the warehouse.",
+    "Choose the area.",
+    "Read stock levels and layout."
+   ],
+   "why": "Check settings and how stock is spread.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "X_EWBIN",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "/SCWM/WAVETMP": {
+   "t": "Maintain wave templates",
+   "what": "Defines wave templates that group warehouse request items into waves.",
+   "how": [
+    "Create the template.",
+    "Enter release times and limits.",
+    "Save."
+   ],
+   "why": "Waves release picking work in batches.",
+   "changes": [
+    [
+     "Status",
+     "Saved; nothing posts."
+    ]
+   ],
+   "s": [
+    "X_EWWAV",
+    "H_FAL"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  "SM36": {
+   "t": "Define background job",
+   "what": "Defines and schedules a background job: job name, class, steps and start condition.",
+   "how": [
+    "Enter job name and job class.",
+    "Add a step (ABAP program with variant, or external command).",
+    "Set the start condition (immediately, date and time, or after an event) and periodicity.",
+    "Save; the job is released."
+   ],
+   "why": "Long or regular work runs without a user waiting.",
+   "changes": [
+    [
+     "Status",
+     "Job scheduled; nothing posts until the programs run."
+    ]
+   ],
+   "s": [
+    "L_BGJOB"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "SM36WIZ": {
+   "t": "Job wizard",
+   "what": "Schedules a background job step by step with a wizard.",
+   "how": [
+    "Start the wizard.",
+    "Enter job data and steps.",
+    "Set the start condition.",
+    "Finish to release the job."
+   ],
+   "why": "A guided way to do what SM36 does.",
+   "changes": [
+    [
+     "Status",
+     "Job scheduled."
+    ]
+   ],
+   "s": [
+    "L_BGJOB"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "SM37": {
+   "t": "Job overview",
+   "what": "Shows background jobs with their status, details and job log.",
+   "how": [
+    "Select by job name, user, status and dates.",
+    "Read the status (scheduled, released, active, finished, cancelled).",
+    "Open the job log or spool."
+   ],
+   "why": "First place to look when a scheduled run did not do its work.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "L_BGJOB",
+    "L_BGTRB",
+    "L_MONT"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "SM37C": {
+   "t": "Extended job selection",
+   "what": "Selects jobs with extra criteria such as step user or spool request, and shows job statistics.",
+   "how": [
+    "Enter the extended criteria.",
+    "Run.",
+    "Read the jobs and statistics."
+   ],
+   "why": "Finds jobs the simple selection cannot.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "L_BGTRB"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "SA38": {
+   "t": "Run program (background possible)",
+   "what": "Runs an ABAP program, also in the background with a variant.",
+   "how": [
+    "Enter the program.",
+    "Choose a variant.",
+    "Run online or in the background."
+   ],
+   "why": "Run a report without the ABAP editor.",
+   "changes": [
+    [
+     "Status",
+     "Whatever the program itself does."
+    ]
+   ],
+   "s": [
+    "L_BGJOB"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "SM64": {
+   "t": "Background events",
+   "what": "Creates, triggers and administers background events that can start jobs.",
+   "how": [
+    "Create the event.",
+    "Trigger it.",
+    "Check jobs waiting for it."
+   ],
+   "why": "Jobs can start when an event is raised instead of at a time.",
+   "changes": [
+    [
+     "Status",
+     "Saved; nothing posts."
+    ]
+   ],
+   "s": [
+    "L_BGJOB"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "SM62": {
+   "t": "Event history",
+   "what": "Shows the history of background events.",
+   "how": [
+    "Open the history.",
+    "Filter by event.",
+    "Read when each was raised."
+   ],
+   "why": "Check whether an event fired.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "L_BGJOB"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "SM69": {
+   "t": "External operating system commands",
+   "what": "Defines external operating system commands that job steps can call.",
+   "how": [
+    "Create the command name.",
+    "Enter the operating system command and parameters.",
+    "Save."
+   ],
+   "why": "Jobs run operating system commands only through these definitions.",
+   "changes": [
+    [
+     "Status",
+     "Saved; nothing posts."
+    ]
+   ],
+   "s": [
+    "L_BGJOB"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "SM65": {
+   "t": "Background processing analysis",
+   "what": "Checks background processing settings, such as profile parameters on the application servers.",
+   "how": [
+    "Start the analysis.",
+    "Choose the checks.",
+    "Read the results."
+   ],
+   "why": "Finds setup problems behind failing jobs.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "L_BGTRB"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "SM21": {
+   "t": "System log",
+   "what": "Shows the system log of the application servers.",
+   "how": [
+    "Choose time range and servers.",
+    "Read the entries.",
+    "Look for unusual messages."
+   ],
+   "why": "Errors and warnings of the system are recorded here.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "L_BGTRB"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "AL11": {
+   "t": "Directories on the application server",
+   "what": "Browses directories and files on the application server, such as the transport directory and trace files.",
+   "how": [
+    "Choose the directory.",
+    "Sort by date and time.",
+    "Open the file."
+   ],
+   "why": "See files without operating system access.",
+   "changes": [
+    [
+     "Status",
+     "Display only. Nothing is posted or changed."
+    ]
+   ],
+   "s": [
+    "L_BGTRB",
+    "L_MONT"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "SPAM": {
+   "t": "Support Package Manager",
+   "what": "Applies support packages from the transport directory to the system.",
+   "how": [
+    "Load the packages.",
+    "Define the queue.",
+    "Import and confirm."
+   ],
+   "why": "Keeps the system on the current support package level.",
+   "changes": [
+    [
+     "Status",
+     "Software level of the system changes."
+    ]
+   ],
+   "s": [
+    "L_MONT"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "SU3": {
+   "t": "Own user settings",
+   "what": "Maintains your own user defaults, such as spool printing settings.",
+   "how": [
+    "Open your data.",
+    "Change defaults.",
+    "Save."
+   ],
+   "why": "Each user sets their own defaults.",
+   "changes": [
+    [
+     "Status",
+     "Saved; nothing posts."
+    ]
+   ],
+   "s": [
+    "L_BGJOB"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "PA30": {
+   "t": "Maintain HR master data",
+   "what": "Maintains one infotype record at a time for one employee.",
+   "how": [
+    "Enter the personnel number.",
+    "Choose the infotype and its validity period.",
+    "Create, copy, change, delimit or delete the record.",
+    "Save."
+   ],
+   "why": "Infotypes keep a history through validity periods: create and copy add a record and keep the old one, change overwrites it.",
+   "changes": [
+    [
+     "Status",
+     "Employee master data saved; nothing posts."
+    ]
+   ],
+   "s": [
+    "L_PA30"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ]
+  },
+  "PA40": {
+   "t": "Personnel actions",
+   "what": "Runs a personnel action, such as hiring, which shows the needed infotypes one after another.",
+   "how": [
+    "Enter personnel number and start date.",
+    "Choose the action (for example hiring).",
+    "Fill each infotype in the sequence.",
+    "Save."
+   ],
+   "why": "An action makes sure every infotype a procedure needs is maintained, in the right order.",
+   "changes": [
+    [
+     "Status",
+     "Employee master data saved; nothing posts."
+    ]
+   ],
+   "s": [
+    "L_PYRUN",
+    "L_PACT"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
    ]
   }
  },
