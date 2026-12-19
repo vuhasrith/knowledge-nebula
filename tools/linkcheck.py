@@ -62,6 +62,16 @@ def main():
     with ThreadPoolExecutor(a.workers) as ex:
         res = dict(zip(urls, ex.map(check, urls)))
     rows = [{"url": u, "ids": urls[u], "class": c, "status": s, "note": n} for u, (c, s, n) in sorted(res.items())]
+    # for a missing page, say whether its parent page (for example the course of a lesson) still answers
+    par = {r["url"]: r["url"].rstrip("/").rsplit("/", 1)[0] for r in rows if r["class"] == "broken" and r["url"].count("/") > 3}
+    with ThreadPoolExecutor(a.workers) as ex:
+        pres = dict(zip(par.values(), ex.map(check, list(dict.fromkeys(par.values())))))
+    for r in rows:
+        if r["url"] in par:
+            r["note"] = (r["note"] + "; parent page " + ("answers" if pres.get(par[r["url"]], ("",))[0] == "ok" else "also missing")).strip("; ")
+    from collections import Counter
+    from urllib.parse import urlparse
+    hosts = Counter((urlparse(r["url"]).netloc, r["class"]) for r in rows)
     count = {c: sum(1 for r in rows if r["class"] == c) for c in ("ok", "broken", "blocked", "error")}
     os.makedirs(os.path.dirname(a.out), exist_ok=True)
     json.dump({"count": count, "rows": rows}, open(a.out + ".json", "w"), indent=1)
@@ -72,10 +82,10 @@ def main():
             md += [f"## {title}", ""] + [f"- {r['status'] or ''} {r['url']} ({', '.join(r['ids'])}) {r['note']}".replace("  ", " ") for r in sel] + [""]
     open(a.out + ".md", "w").write("\n".join(md) + "\n")
     # GitHub shows at most 10 annotations per step, so broken links go out in groups
-    print(f"::notice title=Source links::{md[2]}")
+    print(f"::notice title=Source links::{md[2]}%0A" + "%0A".join(f"{h} {c}: {n}" for (h, c), n in sorted(hosts.items())))
     br = [r for r in rows if r["class"] == "broken"]
     for i in range(0, len(br), 12):
-        print("::warning title=Broken source links " + f"{i + 1}-{min(i + 12, len(br))} of {len(br)}" + "::" + "%0A".join(f"{r['status']} {r['url']} ({', '.join(r['ids'])})" for r in br[i:i + 12]))
+        print("::warning title=Broken source links " + f"{i + 1}-{min(i + 12, len(br))} of {len(br)}" + "::" + "%0A".join(f"{r['status']} {r['url']} ({', '.join(r['ids'])}) {r['note']}" for r in br[i:i + 12]))
     print(md[2])
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         open(os.environ["GITHUB_STEP_SUMMARY"], "a").write("\n".join(md) + "\n")
