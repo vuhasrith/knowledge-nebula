@@ -13,7 +13,7 @@ import argparse, json, os, socket, ssl, sys, urllib.error, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-UA = "Mozilla/5.0 (compatible; knowledge-guide-linkcheck/1.0)"
+UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36 knowledge-guide-linkcheck/1.0"
 
 def check(url, timeout=20):
     last = None
@@ -71,9 +71,11 @@ def main():
         if sel:
             md += [f"## {title}", ""] + [f"- {r['status'] or ''} {r['url']} ({', '.join(r['ids'])}) {r['note']}".replace("  ", " ") for r in sel] + [""]
     open(a.out + ".md", "w").write("\n".join(md) + "\n")
-    for r in rows:
-        if r["class"] == "broken":
-            print(f"::warning title=Broken source link::{r['url']} ({', '.join(r['ids'])}) {r['status']} {r['note']}")
+    # GitHub shows at most 10 annotations per step, so broken links go out in groups
+    print(f"::notice title=Source links::{md[2]}")
+    br = [r for r in rows if r["class"] == "broken"]
+    for i in range(0, len(br), 12):
+        print("::warning title=Broken source links " + f"{i + 1}-{min(i + 12, len(br))} of {len(br)}" + "::" + "%0A".join(f"{r['status']} {r['url']} ({', '.join(r['ids'])})" for r in br[i:i + 12]))
     print(md[2])
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         open(os.environ["GITHUB_STEP_SUMMARY"], "a").write("\n".join(md) + "\n")
