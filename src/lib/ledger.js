@@ -33,6 +33,19 @@ export function post(L, sc, V, now = Date.now()) {
   return made;
 }
 
+/** Post a whole process-twin case as one run: ents = [{ when, lines }]. Returns the new document numbers. */
+export function postCase(L, id, title, cur, ents, now = Date.now()) {
+  const run = 'R' + ++L.runs, made = [];
+  ents.forEach((e, i) => {
+    if (!e.lines.length || !balanced(e.lines)) return;
+    const no = docNo(L.next++);
+    L.docs.push({ no, t: now + i * 1000, run, scn: id, title, when: e.when, cur: cur || '', lines: e.lines.map((l) => [...l]) });
+    made.push(no);
+  });
+  if (!made.length) L.runs--;
+  return made;
+}
+
 /** Post one entry (e.g. a correct challenge answer) as its own run. Returns the document number. */
 export function postLines(L, sc, when, lines, now = Date.now()) {
   if (!lines.length || !balanced(lines)) return null;

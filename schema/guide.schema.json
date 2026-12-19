@@ -980,6 +980,101 @@
      }
     }
    }
+  },
+  "twins": {
+   "type": "array",
+   "description": "End-to-end process twins: one set of inputs through a cross-module chain of stages.",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "title",
+     "cur",
+     "intro",
+     "inputs",
+     "entries",
+     "stages",
+     "s"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "title": {
+      "type": "string"
+     },
+     "cur": {
+      "type": "string"
+     },
+     "intro": {
+      "type": "string"
+     },
+     "inputs": {
+      "type": "array",
+      "items": {
+       "type": "object"
+      }
+     },
+     "vars": {
+      "type": "array"
+     },
+     "entries": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "when",
+        "lines"
+       ]
+      }
+     },
+     "stages": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "t",
+        "node",
+        "tc",
+        "ref",
+        "e",
+        "s"
+       ],
+       "additionalProperties": false,
+       "properties": {
+        "t": {
+         "type": "string"
+        },
+        "node": {
+         "type": "string"
+        },
+        "tc": {
+         "type": "string"
+        },
+        "ref": {
+         "type": "array"
+        },
+        "e": {
+         "type": "array",
+         "items": {
+          "type": "integer"
+         }
+        },
+        "note": {
+         "type": "string"
+        },
+        "s": {
+         "$ref": "#/$defs/srcs"
+        }
+       }
+      }
+     },
+     "s": {
+      "$ref": "#/$defs/srcs"
+     }
+    }
+   }
   }
  },
  "$defs": {

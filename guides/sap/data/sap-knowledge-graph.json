@@ -1,8 +1,16 @@
 {
  "meta": {
-  "guideVersion": "10.37.0",
+  "guideVersion": "10.38.0",
   "lastUpdated": "2026-12-19",
   "changelog": [
+   {
+    "version": "10.38.0",
+    "date": "2026-12-19",
+    "changes": [
+     "New Process twin (header button): two end-to-end processes run one set of numbers through every stage across modules: Buy, stock and sell a trading good (purchasing, inventory, payables, sales, receivables) and Make to stock and sell (production, product costing, sales, receivables). Each stage shows its T-code, the tables it writes, its journal entry or why nothing posts, the documents so far and the running balances; at the end you see what is still open and the margin. What-if inputs (price control, invoice price, what the customer pays, costs) change every later stage. Post the whole case to the practice ledger as one run.",
+     "Every posting reuses the lines of an existing sourced scenario simulator (Invoice price differs from the purchase order, Order to cash, Customer pays a little less, One production order, Finished production order settled with a variance)."
+    ]
+   },
    {
     "version": "10.37.0",
     "date": "2026-12-19",
@@ -1199,7 +1207,7 @@
    "SAP changes quickly. Always check against SAP Help and the SAP Notes for your release before configuring a real system. Tax rates and legal rules (for example India GST) change by notification, so check the official government source too.",
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
-  "contentVersion": "8.37.0",
+  "contentVersion": "8.38.0",
   "appVersion": "10.0.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
@@ -212416,5 +212424,787 @@
     "always": true
    }
   ]
- }
+ },
+ "twins": [
+  {
+   "id": "buysell",
+   "title": "Buy, stock and sell a trading good",
+   "cur": "INR",
+   "intro": "One set of numbers runs from purchase order to customer payment across purchasing, inventory, accounts payable, sales and accounts receivable. Change the price control, the invoice price or what the customer pays, and watch every later stage change.",
+   "inputs": [
+    {
+     "k": "pc",
+     "l": "Price control",
+     "v": 1,
+     "opts": [
+      [
+       1,
+       "Standard price (S)"
+      ],
+      [
+       0,
+       "Moving average (V)"
+      ]
+     ]
+    },
+    {
+     "k": "qty",
+     "l": "Quantity bought",
+     "v": 10
+    },
+    {
+     "k": "po",
+     "l": "PO price per unit",
+     "v": 100
+    },
+    {
+     "k": "std",
+     "l": "Standard price per unit",
+     "v": 95
+    },
+    {
+     "k": "inv",
+     "l": "Supplier invoice price per unit",
+     "v": 104
+    },
+    {
+     "k": "sq",
+     "l": "Quantity sold",
+     "v": 8
+    },
+    {
+     "k": "p",
+     "l": "Sales price per unit",
+     "v": 150
+    },
+    {
+     "k": "t",
+     "l": "Output tax %",
+     "v": 18
+    },
+    {
+     "k": "paid",
+     "l": "Customer pays",
+     "v": 1400
+    },
+    {
+     "k": "tol",
+     "l": "Payment difference tolerance",
+     "v": 20
+    }
+   ],
+   "vars": [
+    [
+     "v",
+     "qty*(inv-po)"
+    ],
+    [
+     "c",
+     "pc*std+(1-pc)*inv"
+    ],
+    [
+     "r",
+     "sq*p"
+    ],
+    [
+     "tx",
+     "round(sq*p*t/100)"
+    ],
+    [
+     "g",
+     "r+tx"
+    ],
+    [
+     "df",
+     "g-paid"
+    ]
+   ],
+   "entries": [
+    {
+     "when": "Goods receipt",
+     "lines": [
+      [
+       "Stock",
+       "pc*qty*std+(1-pc)*qty*po",
+       ""
+      ],
+      [
+       "Price difference",
+       "pc*qty*(po-std)",
+       ""
+      ],
+      [
+       "GR/IR clearing",
+       "",
+       "qty*po"
+      ]
+     ]
+    },
+    {
+     "when": "Supplier invoice",
+     "lines": [
+      [
+       "GR/IR clearing",
+       "qty*po",
+       ""
+      ],
+      [
+       "Stock",
+       "(1-pc)*v",
+       ""
+      ],
+      [
+       "Price difference",
+       "pc*v",
+       ""
+      ],
+      [
+       "Supplier",
+       "",
+       "qty*inv"
+      ]
+     ]
+    },
+    {
+     "when": "Supplier payment",
+     "lines": [
+      [
+       "Supplier",
+       "qty*inv",
+       ""
+      ],
+      [
+       "Bank",
+       "",
+       "qty*inv"
+      ]
+     ]
+    },
+    {
+     "when": "Goods issue",
+     "lines": [
+      [
+       "Cost of goods sold",
+       "sq*c",
+       ""
+      ],
+      [
+       "Stock",
+       "",
+       "sq*c"
+      ]
+     ]
+    },
+    {
+     "when": "Billing",
+     "lines": [
+      [
+       "Customer",
+       "g",
+       ""
+      ],
+      [
+       "Revenue",
+       "",
+       "r"
+      ],
+      [
+       "Output GST",
+       "",
+       "tx"
+      ]
+     ]
+    },
+    {
+     "when": "Customer payment, difference written off",
+     "if": "df<=tol",
+     "lines": [
+      [
+       "Bank",
+       "paid",
+       ""
+      ],
+      [
+       "Payment differences",
+       "df",
+       ""
+      ],
+      [
+       "Customer",
+       "",
+       "g"
+      ]
+     ]
+    },
+    {
+     "when": "Customer payment, residual item left open",
+     "if": "df>tol",
+     "lines": [
+      [
+       "Bank",
+       "paid",
+       ""
+      ],
+      [
+       "Customer (residual item)",
+       "df",
+       ""
+      ],
+      [
+       "Customer",
+       "",
+       "g"
+      ]
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "t": "Create the purchase order",
+     "node": "mm",
+     "tc": "ME21N",
+     "ref": [
+      "p2pvar",
+      0
+     ],
+     "e": [],
+     "note": "",
+     "s": [
+      "L_P2PPOST",
+      "L_IVVAR",
+      "LAAD"
+     ]
+    },
+    {
+     "t": "Post the goods receipt",
+     "node": "mm",
+     "tc": "MIGO",
+     "ref": [
+      "p2pvar",
+      1
+     ],
+     "e": [
+      0
+     ],
+     "note": "Under standard price the stock is valued at standard and the difference to the PO price goes to price difference; under moving average the stock takes the PO price.",
+     "s": [
+      "L_P2PPOST",
+      "L_IVVAR",
+      "LAAD"
+     ]
+    },
+    {
+     "t": "Enter the supplier invoice",
+     "node": "ap",
+     "tc": "MIRO",
+     "ref": [
+      "p2pvar",
+      2
+     ],
+     "e": [
+      1
+     ],
+     "note": "Under standard price the invoice variance goes to price difference. Under moving average all units are still in stock, so the whole variance goes to stock and the moving average price becomes the invoice price.",
+     "s": [
+      "L_P2PPOST",
+      "L_IVVAR",
+      "LAAD"
+     ]
+    },
+    {
+     "t": "Pay the supplier",
+     "node": "ap",
+     "tc": "F110",
+     "ref": [
+      "p2pvar",
+      3
+     ],
+     "e": [
+      2
+     ],
+     "note": "",
+     "s": [
+      "L_P2PPOST",
+      "L_IVVAR",
+      "LAAD"
+     ]
+    },
+    {
+     "t": "Create the sales order",
+     "node": "sd",
+     "tc": "VA01",
+     "ref": [
+      "o2c",
+      0
+     ],
+     "e": [],
+     "note": "",
+     "s": [
+      "L_SHIP",
+      "LBILL",
+      "USD",
+      "LSDPA"
+     ]
+    },
+    {
+     "t": "Create the outbound delivery",
+     "node": "sd",
+     "tc": "VL01N",
+     "ref": [
+      "o2c",
+      1
+     ],
+     "e": [],
+     "note": "",
+     "s": [
+      "L_SHIP",
+      "LBILL",
+      "USD",
+      "LSDPA"
+     ]
+    },
+    {
+     "t": "Pick and post goods issue",
+     "node": "sd",
+     "tc": "VL06O",
+     "ref": [
+      "o2c",
+      2
+     ],
+     "e": [
+      3
+     ],
+     "note": "Cost of goods sold uses the material's price: the standard price (S), or the moving average price after the invoice (V).",
+     "s": [
+      "L_SHIP",
+      "LBILL",
+      "USD",
+      "LSDPA"
+     ]
+    },
+    {
+     "t": "Bill the customer",
+     "node": "ar",
+     "tc": "VF01",
+     "ref": [
+      "o2c",
+      3
+     ],
+     "e": [
+      4
+     ],
+     "note": "",
+     "s": [
+      "L_SHIP",
+      "LBILL",
+      "USD",
+      "LSDPA"
+     ]
+    },
+    {
+     "t": "Post the incoming payment",
+     "node": "ar",
+     "tc": "F-28",
+     "ref": [
+      "arshort",
+      1
+     ],
+     "e": [
+      5,
+      6
+     ],
+     "note": "Inside the tolerance the difference is written off; above it a residual item stays open on the customer.",
+     "s": [
+      "LPDIF",
+      "LOIC",
+      "UAR1"
+     ]
+    }
+   ],
+   "s": [
+    "L_P2PPOST",
+    "L_IVVAR",
+    "LAAD",
+    "L_SHIP",
+    "LBILL",
+    "USD",
+    "LSDPA",
+    "LPDIF",
+    "LOIC",
+    "UAR1"
+   ]
+  },
+  {
+   "id": "makesell",
+   "title": "Make to stock and sell",
+   "cur": "INR",
+   "intro": "One production order from planned order to settlement, then the finished product is sold. Change the costs or the standard price and see the variance at settlement and the margin on the sale.",
+   "inputs": [
+    {
+     "k": "m",
+     "l": "Component cost",
+     "v": 40000
+    },
+    {
+     "k": "a",
+     "l": "Activity cost",
+     "v": 17000
+    },
+    {
+     "k": "q",
+     "l": "Quantity received",
+     "v": 50
+    },
+    {
+     "k": "s",
+     "l": "Standard price per unit",
+     "v": 1100
+    },
+    {
+     "k": "sq",
+     "l": "Quantity sold",
+     "v": 20
+    },
+    {
+     "k": "p",
+     "l": "Sales price per unit",
+     "v": 1600
+    },
+    {
+     "k": "t",
+     "l": "Output tax %",
+     "v": 18
+    }
+   ],
+   "vars": [
+    [
+     "r",
+     "sq*p"
+    ],
+    [
+     "tx",
+     "round(sq*p*t/100)"
+    ],
+    [
+     "g",
+     "r+tx"
+    ],
+    [
+     "var",
+     "m+a-q*s"
+    ]
+   ],
+   "entries": [
+    {
+     "when": "Goods issue to the order",
+     "lines": [
+      [
+       "Raw material consumption (order)",
+       "m",
+       ""
+      ],
+      [
+       "Raw material stock",
+       "",
+       "m"
+      ]
+     ]
+    },
+    {
+     "when": "Confirmation",
+     "lines": [
+      [
+       "Production order (activity)",
+       "a",
+       ""
+      ],
+      [
+       "Work center cost center",
+       "",
+       "a"
+      ]
+     ]
+    },
+    {
+     "when": "Goods receipt from production",
+     "lines": [
+      [
+       "Finished goods stock",
+       "q*s",
+       ""
+      ],
+      [
+       "Inventory change (factory output)",
+       "",
+       "q*s"
+      ]
+     ]
+    },
+    {
+     "when": "Order settlement (variance)",
+     "lines": [
+      [
+       "Price difference",
+       "var",
+       ""
+      ],
+      [
+       "Inventory change",
+       "",
+       "var"
+      ]
+     ]
+    },
+    {
+     "when": "Goods issue to the customer",
+     "lines": [
+      [
+       "Cost of goods sold",
+       "sq*s",
+       ""
+      ],
+      [
+       "Finished goods stock",
+       "",
+       "sq*s"
+      ]
+     ]
+    },
+    {
+     "when": "Billing",
+     "lines": [
+      [
+       "Customer",
+       "g",
+       ""
+      ],
+      [
+       "Revenue",
+       "",
+       "r"
+      ],
+      [
+       "Output GST",
+       "",
+       "tx"
+      ]
+     ]
+    },
+    {
+     "when": "Customer payment",
+     "lines": [
+      [
+       "Bank",
+       "g",
+       ""
+      ],
+      [
+       "Customer",
+       "",
+       "g"
+      ]
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "t": "Convert the planned order",
+     "node": "pp",
+     "tc": "CO40",
+     "ref": [
+      "prodord",
+      0
+     ],
+     "e": [],
+     "note": "",
+     "s": [
+      "X_POCONV",
+      "X_PORL",
+      "LVAR",
+      "LSETL"
+     ]
+    },
+    {
+     "t": "Release the order",
+     "node": "pp",
+     "tc": "CO02",
+     "ref": [
+      "prodord",
+      1
+     ],
+     "e": [],
+     "note": "",
+     "s": [
+      "X_POCONV",
+      "X_PORL",
+      "LVAR",
+      "LSETL"
+     ]
+    },
+    {
+     "t": "Issue components",
+     "node": "pp",
+     "tc": "MIGO",
+     "ref": [
+      "prodord",
+      2
+     ],
+     "e": [
+      0
+     ],
+     "note": "",
+     "s": [
+      "X_POCONV",
+      "X_PORL",
+      "LVAR",
+      "LSETL"
+     ]
+    },
+    {
+     "t": "Confirm the operations",
+     "node": "pp",
+     "tc": "CO11N",
+     "ref": [
+      "prodord",
+      3
+     ],
+     "e": [
+      1
+     ],
+     "note": "The confirmation charges activity cost to the order (a CO posting from the work center's cost center).",
+     "s": [
+      "X_POCONV",
+      "X_PORL",
+      "LVAR",
+      "LSETL"
+     ]
+    },
+    {
+     "t": "Receive the product",
+     "node": "pp",
+     "tc": "MIGO",
+     "ref": [
+      "prodord",
+      4
+     ],
+     "e": [
+      2
+     ],
+     "note": "The receipt is valued at the standard price.",
+     "s": [
+      "X_POCONV",
+      "X_PORL",
+      "LVAR",
+      "LSETL"
+     ]
+    },
+    {
+     "t": "Settle the order",
+     "node": "pc",
+     "tc": "CO88",
+     "ref": [
+      "co88var",
+      1
+     ],
+     "e": [
+      3
+     ],
+     "note": "Variance = actual costs (components + activities) minus the goods receipt at standard; a negative value swaps the sides.",
+     "s": [
+      "LSETL",
+      "X_PERCO",
+      "LWIP",
+      "H_FAL"
+     ]
+    },
+    {
+     "t": "Create the sales order",
+     "node": "sd",
+     "tc": "VA01",
+     "ref": [
+      "o2c",
+      0
+     ],
+     "e": [],
+     "note": "",
+     "s": [
+      "L_SHIP",
+      "LBILL",
+      "USD",
+      "LSDPA"
+     ]
+    },
+    {
+     "t": "Pick and post goods issue",
+     "node": "sd",
+     "tc": "VL06O",
+     "ref": [
+      "o2c",
+      2
+     ],
+     "e": [
+      4
+     ],
+     "note": "Cost of goods sold at the standard price.",
+     "s": [
+      "L_SHIP",
+      "LBILL",
+      "USD",
+      "LSDPA"
+     ]
+    },
+    {
+     "t": "Bill the customer",
+     "node": "ar",
+     "tc": "VF01",
+     "ref": [
+      "o2c",
+      3
+     ],
+     "e": [
+      5
+     ],
+     "note": "",
+     "s": [
+      "L_SHIP",
+      "LBILL",
+      "USD",
+      "LSDPA"
+     ]
+    },
+    {
+     "t": "Post the incoming payment",
+     "node": "ar",
+     "tc": "F-28",
+     "ref": [
+      "o2c",
+      4
+     ],
+     "e": [
+      6
+     ],
+     "note": "",
+     "s": [
+      "L_SHIP",
+      "LBILL",
+      "USD",
+      "LSDPA"
+     ]
+    }
+   ],
+   "s": [
+    "X_POCONV",
+    "X_PORL",
+    "LVAR",
+    "LSETL",
+    "X_PERCO",
+    "LWIP",
+    "H_FAL",
+    "L_SHIP",
+    "LBILL",
+    "USD",
+    "LSDPA"
+   ]
+  }
+ ]
 }

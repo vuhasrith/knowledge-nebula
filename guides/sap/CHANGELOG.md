@@ -2,6 +2,11 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 10.38.0 (2026-12-19)
+
+- New Process twin (header button): two end-to-end processes run one set of numbers through every stage across modules: Buy, stock and sell a trading good (purchasing, inventory, payables, sales, receivables) and Make to stock and sell (production, product costing, sales, receivables). Each stage shows its T-code, the tables it writes, its journal entry or why nothing posts, the documents so far and the running balances; at the end you see what is still open and the margin. What-if inputs (price control, invoice price, what the customer pays, costs) change every later stage. Post the whole case to the practice ledger as one run.
+- Every posting reuses the lines of an existing sourced scenario simulator (Invoice price differs from the purchase order, Order to cash, Customer pays a little less, One production order, Finished production order settled with a variance).
+
 ## 10.37.0 (2026-12-19)
 
 - New Structure designer (header button and Enterprise structure topic): build an organizational structure (operating concern, controlling area, company, company codes, plants, storage locations, purchasing and sales organizations with sales areas), see it as a diagram, and get it checked against 11 sourced assignment rules. Each object shows its configuration T-codes and the table that stores it. The design is saved on this device, included in the progress backup, and can be exported as a diagram (SVG).

@@ -235,6 +235,16 @@ def content_checks(data):
                 errors.append(f"structure designer type {t['k']}: table {r[0]} is not in the table dictionary")
     for r in og.get("rules", []):
         need(f"structure designer rule {r['id']}", r.get("s"))
+    scn_ids = {x.get("id"): x for x in data.get("scenarios", [])}
+    for tw in data.get("twins") or []:
+        need(f"process twin {tw['id']}", tw.get("s"))
+        for x in tw.get("stages", []):
+            need(f"process twin {tw['id']} stage '{x['t']}'", x.get("s"))
+            sc = scn_ids.get(x["ref"][0])
+            if not sc or not (0 <= x["ref"][1] < len(sc.get("steps", []))):
+                errors.append(f"process twin {tw['id']} stage '{x['t']}': unknown scenario step {x['ref']}")
+            if x.get("tc") and x["tc"] not in cards:
+                errors.append(f"process twin {tw['id']} stage '{x['t']}': T-code {x['tc']} has no card")
     def tbl_ok(name, rows, fi):
         for r in rows or []:
             if r[0] not in tables:

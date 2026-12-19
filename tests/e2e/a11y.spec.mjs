@@ -16,6 +16,7 @@ const views = {
   'change log': async (p) => { await p.click('#logbtn'); return '#log'; },
   'data model table': async (p) => { await p.click('#dmbtn'); await p.click('#dm .dmb[data-dm="EKPO"]'); return '#dm'; },
   'structure designer': async (p) => { await p.click('#osbtn'); return '#os'; },
+  'process twin': async (p) => { await p.click('#ptbtn'); return '#pt'; },
   'data model trace': async (p) => { await p.click('#dmbtn'); await p.click('#dm [data-dmt="d"]'); return '#dm'; },
 };
 for (const [name, go] of Object.entries(views)) {
