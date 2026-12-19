@@ -2,6 +2,13 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 10.29.0 (2026-12-19)
+
+- Follow-ups from the user's research check of the 10.28 audit. New tables (sapdatasheet.org, tier 4) where the removed fields really sit: EKKN (PO account assignment), EBKN (requisition account assignment), ANLZ (time-dependent asset assignments), EKET (PO schedule lines), VBKD (payment terms, Incoterms), MAST (material-BOM link), CRTX (work center texts).
+- 17 card rows and 18 scenario step rows added with these tables.
+- Wording: AFKO-GASMG header scrap vs AFPO-PSAMG item scrap; AFPO-DWERK item plant vs AUFK-WERKS header plant; BKPF-LDGRP vs ACDOCA-RLDNR; FINSC_LEDGER table vs transaction; EWM tables are EWM-only and /SCWM/AQUA is available quantity, not the quant table; settlement entries labelled as the FI view with the standard-price condition.
+- CSKS-SEGMENT removed (only one third-party source; not in the second mirror).
+
 ## 10.28.0 (2026-12-19)
 
 - Accuracy audit: every table field (163 of 169 tables) cross-checked against a second data dictionary mirror (sapdatasheet.org). ACDOCA, MATDOC, PRCD_ELEMENTS, FINSC_LEDGER and two EWM tables are S/4HANA-only and have no second mirror.

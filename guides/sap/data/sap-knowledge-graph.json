@@ -1,8 +1,18 @@
 {
  "meta": {
-  "guideVersion": "10.28.0",
+  "guideVersion": "10.29.0",
   "lastUpdated": "2026-12-19",
   "changelog": [
+   {
+    "version": "10.29.0",
+    "date": "2026-12-19",
+    "changes": [
+     "Follow-ups from the user's research check of the 10.28 audit. New tables (sapdatasheet.org, tier 4) where the removed fields really sit: EKKN (PO account assignment), EBKN (requisition account assignment), ANLZ (time-dependent asset assignments), EKET (PO schedule lines), VBKD (payment terms, Incoterms), MAST (material-BOM link), CRTX (work center texts).",
+     "17 card rows and 18 scenario step rows added with these tables.",
+     "Wording: AFKO-GASMG header scrap vs AFPO-PSAMG item scrap; AFPO-DWERK item plant vs AUFK-WERKS header plant; BKPF-LDGRP vs ACDOCA-RLDNR; FINSC_LEDGER table vs transaction; EWM tables are EWM-only and /SCWM/AQUA is available quantity, not the quant table; settlement entries labelled as the FI view with the standard-price condition.",
+     "CSKS-SEGMENT removed (only one third-party source; not in the second mirror)."
+    ]
+   },
    {
     "version": "10.28.0",
     "date": "2026-12-19",
@@ -1127,7 +1137,7 @@
    "SAP changes quickly. Always check against SAP Help and the SAP Notes for your release before configuring a real system. Tax rates and legal rules (for example India GST) change by notification, so check the official government source too.",
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
-  "contentVersion": "8.28.0",
+  "contentVersion": "8.29.0",
   "appVersion": "10.0.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
@@ -5573,6 +5583,48 @@
   "X_SDSCHK": {
    "label": "sapdatasheet.org (third-party data dictionary mirror): table pages used to cross-check every table field in the guide",
    "url": "https://www.sapdatasheet.org/abap/tabl/",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_EKKN": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table EKKN (account assignment in purchasing document)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/ekkn.html",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_EBKN": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table EBKN (purchase requisition account assignment)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/ebkn.html",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_ANLZ": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table ANLZ (time-dependent asset allocations)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/anlz.html",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_EKET": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table EKET (scheduling agreement schedule lines)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/eket.html",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_VBKD": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table VBKD (sales document business data)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/vbkd.html",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_MAST": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table MAST (material to BOM link)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/mast.html",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_CRTX": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table CRTX (work center texts)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/crtx.html",
    "tier": 4,
    "checked": "2026-12-19"
   }
@@ -46595,7 +46647,9 @@
     "LPOC",
     "L_P2PPOST",
     "Q_EKKO",
-    "Q_EKPO"
+    "Q_EKPO",
+    "S_EKET",
+    "S_EKKN"
    ],
    "tb": [
     [
@@ -46619,6 +46673,29 @@
       "MATNR",
       "MATKL",
       "KNTTP"
+     ]
+    ],
+    [
+     "EKET",
+     "Delivery date per schedule line.",
+     [
+      "EBELN",
+      "EBELP",
+      "ETENR",
+      "EINDT",
+      "MENGE"
+     ]
+    ],
+    [
+     "EKKN",
+     "Account assignment (cost center, order, asset).",
+     [
+      "EBELN",
+      "EBELP",
+      "ZEKKN",
+      "SAKTO",
+      "KOSTL",
+      "AUFNR"
      ]
     ]
    ]
@@ -47954,7 +48031,7 @@
    "tb": [
     [
      "FINSC_LEDGER",
-     "Ledger definition.",
+     "The transaction maintains the table of the same name: one row per ledger.",
      [
       "RLDNR",
       "LEDGER_TYPE",
@@ -49750,7 +49827,8 @@
    "undo": "Delete the master while it has no postings.",
    "s": [
     "NPA",
-    "Q_ANLA"
+    "Q_ANLA",
+    "S_ANLZ"
    ],
    "v": [
     "S/4HANA (all)",
@@ -49775,6 +49853,19 @@
       "ANLN2",
       "ANLKL",
       "TXT50"
+     ]
+    ],
+    [
+     "ANLZ",
+     "Time-dependent cost center and plant.",
+     [
+      "BUKRS",
+      "ANLN1",
+      "ANLN2",
+      "BDATU",
+      "ADATU",
+      "KOSTL",
+      "WERKS"
      ]
     ]
    ]
@@ -50147,7 +50238,8 @@
    ],
    "s": [
     "BBP",
-    "Q_ANLA"
+    "Q_ANLA",
+    "S_ANLZ"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
@@ -50171,6 +50263,17 @@
       "ANLN2",
       "TXT50"
      ]
+    ],
+    [
+     "ANLZ",
+     "Time-dependent cost center.",
+     [
+      "BUKRS",
+      "ANLN1",
+      "BDATU",
+      "ADATU",
+      "KOSTL"
+     ]
     ]
    ]
   },
@@ -50190,7 +50293,8 @@
    ],
    "s": [
     "BBP",
-    "Q_ANLA"
+    "Q_ANLA",
+    "S_ANLZ"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
@@ -50215,6 +50319,17 @@
       "ANLKL",
       "TXT50",
       "AKTIV"
+     ]
+    ],
+    [
+     "ANLZ",
+     "Time-dependent cost center.",
+     [
+      "BUKRS",
+      "ANLN1",
+      "BDATU",
+      "ADATU",
+      "KOSTL"
      ]
     ]
    ]
@@ -53757,7 +53872,8 @@
     "LPOC",
     "Q_EBAN",
     "Q_EKKO",
-    "Q_EKPO"
+    "Q_EKPO",
+    "S_EKET"
    ],
    "v": [
     "S/4HANA (all)",
@@ -53801,6 +53917,18 @@
       "MATNR",
       "MATKL",
       "KNTTP"
+     ]
+    ],
+    [
+     "EKET",
+     "Delivery date per schedule line.",
+     [
+      "EBELN",
+      "EBELP",
+      "ETENR",
+      "EINDT",
+      "BANFN",
+      "BNFPO"
      ]
     ]
    ]
@@ -53862,7 +53990,8 @@
     "X_GRM",
     "Q_EKKO",
     "Q_EKPO",
-    "Q_EKBE"
+    "Q_EKBE",
+    "S_EKET"
    ],
    "v": [
     "S/4HANA (all)"
@@ -53900,6 +54029,16 @@
       "VGABE",
       "BELNR",
       "MENGE"
+     ]
+    ],
+    [
+     "EKET",
+     "Delivery date per schedule line.",
+     [
+      "EBELN",
+      "EBELP",
+      "ETENR",
+      "EINDT"
      ]
     ]
    ]
@@ -54707,7 +54846,8 @@
     "Q_VBAK",
     "Q_VBAP",
     "Q_VBEP",
-    "S_PRCD"
+    "S_PRCD",
+    "S_VBKD"
    ],
    "v": [
     "S/4HANA (all)",
@@ -54780,6 +54920,17 @@
       "KBETR",
       "KAWRT",
       "KWERT"
+     ]
+    ],
+    [
+     "VBKD",
+     "Payment terms and Incoterms (header row, items only if different).",
+     [
+      "VBELN",
+      "POSNR",
+      "ZTERM",
+      "INCO1",
+      "INCO2"
      ]
     ]
    ]
@@ -62439,7 +62590,8 @@
     "X_POMD",
     "H_FAL",
     "Q_STKO",
-    "Q_STPO"
+    "Q_STPO",
+    "S_MAST"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
@@ -62467,6 +62619,17 @@
       "MENGE",
       "MEINS",
       "AUSCH"
+     ]
+    ],
+    [
+     "MAST",
+     "Material-to-BOM link with BOM usage.",
+     [
+      "MATNR",
+      "WERKS",
+      "STLAN",
+      "STLNR",
+      "STLAL"
      ]
     ]
    ]
@@ -62537,7 +62700,8 @@
     "X_POMD",
     "H_FAL",
     "Q_STKO",
-    "Q_STPO"
+    "Q_STPO",
+    "S_MAST"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
@@ -62560,6 +62724,17 @@
       "POSNR",
       "IDNRK",
       "MENGE"
+     ]
+    ],
+    [
+     "MAST",
+     "Material-to-BOM link with BOM usage.",
+     [
+      "MATNR",
+      "WERKS",
+      "STLAN",
+      "STLNR",
+      "STLAL"
      ]
     ]
    ]
@@ -62769,7 +62944,8 @@
    "s": [
     "X_POMD",
     "H_FAL",
-    "Q_CRHD"
+    "Q_CRHD",
+    "S_CRTX"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
@@ -62782,6 +62958,16 @@
       "OBJID",
       "ARBPL",
       "WERKS"
+     ]
+    ],
+    [
+     "CRTX",
+     "Work center description.",
+     [
+      "OBJTY",
+      "OBJID",
+      "SPRAS",
+      "KTEXT"
      ]
     ]
    ]
@@ -64372,7 +64558,8 @@
    ],
    "s": [
     "H_FAL",
-    "Q_EKPO"
+    "Q_EKPO",
+    "S_EKET"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
@@ -64387,6 +64574,15 @@
       "MATNR",
       "MATKL",
       "KNTTP"
+     ]
+    ],
+    [
+     "EKET",
+     "Delivery dates.",
+     [
+      "EBELN",
+      "EBELP",
+      "EINDT"
      ]
     ]
    ]
@@ -64409,7 +64605,8 @@
    "s": [
     "H_FAL",
     "Q_EKKO",
-    "Q_EKPO"
+    "Q_EKPO",
+    "S_EKET"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
@@ -64436,6 +64633,15 @@
       "MATNR",
       "MATKL",
       "KNTTP"
+     ]
+    ],
+    [
+     "EKET",
+     "Delivery dates.",
+     [
+      "EBELN",
+      "EBELP",
+      "EINDT"
      ]
     ]
    ]
@@ -65940,7 +66146,8 @@
    "s": [
     "Q_EBAN",
     "X_PRREL",
-    "H_FAL"
+    "H_FAL",
+    "S_EBKN"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
@@ -65960,6 +66167,17 @@
       "BSART",
       "AFNAM",
       "ESTKZ"
+     ]
+    ],
+    [
+     "EBKN",
+     "Account assignment of the requisition.",
+     [
+      "BANFN",
+      "BNFPO",
+      "ZEBKN",
+      "SAKTO",
+      "KOSTL"
      ]
     ]
    ]
@@ -66023,7 +66241,8 @@
     "LPOC",
     "H_FAL",
     "Q_EKKO",
-    "Q_EKPO"
+    "Q_EKPO",
+    "S_EKET"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
@@ -66053,6 +66272,16 @@
       "KNTTP",
       "ELIKZ"
      ]
+    ],
+    [
+     "EKET",
+     "Delivery date per schedule line.",
+     [
+      "EBELN",
+      "EBELP",
+      "ETENR",
+      "EINDT"
+     ]
     ]
    ]
   },
@@ -66074,7 +66303,8 @@
    "s": [
     "H_FAL",
     "Q_EKKO",
-    "Q_EKPO"
+    "Q_EKPO",
+    "S_EKET"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
@@ -66101,6 +66331,15 @@
       "MATNR",
       "MATKL",
       "KNTTP"
+     ]
+    ],
+    [
+     "EKET",
+     "Delivery dates.",
+     [
+      "EBELN",
+      "EBELP",
+      "EINDT"
      ]
     ]
    ]
@@ -66323,7 +66562,8 @@
    ],
    "s": [
     "H_FAL",
-    "Q_EKPO"
+    "Q_EKPO",
+    "S_EKKN"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
@@ -66336,6 +66576,17 @@
       "EBELN",
       "EBELP",
       "KNTTP"
+     ]
+    ],
+    [
+     "EKKN",
+     "Account assignment searched.",
+     [
+      "EBELN",
+      "EBELP",
+      "KOSTL",
+      "AUFNR",
+      "SAKTO"
      ]
     ]
    ]
@@ -73601,6 +73852,26 @@
         "KNTTP"
        ],
        "PO items."
+      ],
+      [
+       "EKET",
+       [
+        "EBELN",
+        "EBELP",
+        "ETENR",
+        "EINDT"
+       ],
+       "Delivery date per schedule line."
+      ],
+      [
+       "EKKN",
+       [
+        "EBELN",
+        "EBELP",
+        "ZEKKN",
+        "KOSTL"
+       ],
+       "Account assignment."
       ]
      ]
     },
@@ -74052,7 +74323,9 @@
     "Q_EKBE",
     "Q_RSEG",
     "Q_RBKP",
-    "S_MATDOC"
+    "S_MATDOC",
+    "S_EKET",
+    "S_EKKN"
    ],
    "v": [
     "S/4HANA (all)",
@@ -75768,6 +76041,17 @@
         "TXT50"
        ],
        "The new asset master record."
+      ],
+      [
+       "ANLZ",
+       [
+        "ANLN1",
+        "ANLN2",
+        "ADATU",
+        "KOSTL",
+        "WERKS"
+       ],
+       "Time-dependent cost center and plant."
       ]
      ]
     },
@@ -76118,7 +76402,8 @@
     "NPA",
     "Q_ACDOCA",
     "Q_BKPF",
-    "Q_ANLA"
+    "Q_ANLA",
+    "S_ANLZ"
    ],
    "v": [
     "S/4HANA (all)",
@@ -78775,6 +79060,17 @@
         "TXT50"
        ],
        "The new asset master record."
+      ],
+      [
+       "ANLZ",
+       [
+        "ANLN1",
+        "ANLN2",
+        "ADATU",
+        "KOSTL",
+        "WERKS"
+       ],
+       "Time-dependent cost center and plant."
       ]
      ]
     },
@@ -79020,7 +79316,8 @@
     "Q_ANLA",
     "Q_AUFK",
     "Q_BKPF",
-    "S_COBRB"
+    "S_COBRB",
+    "S_ANLZ"
    ],
    "v": [
     "S/4HANA (all)",
@@ -80720,6 +81017,26 @@
         "KNTTP"
        ],
        "PO items."
+      ],
+      [
+       "EKET",
+       [
+        "EBELN",
+        "EBELP",
+        "ETENR",
+        "EINDT"
+       ],
+       "Delivery date per schedule line."
+      ],
+      [
+       "EKKN",
+       [
+        "EBELN",
+        "EBELP",
+        "ZEKKN",
+        "KOSTL"
+       ],
+       "Account assignment."
       ]
      ]
     },
@@ -80995,7 +81312,9 @@
     "Q_EKKO",
     "Q_EKPO",
     "Q_MARD",
-    "S_MATDOC"
+    "S_MATDOC",
+    "S_EKET",
+    "S_EKKN"
    ],
    "v": [
     "S/4HANA (all)",
@@ -81664,6 +81983,16 @@
         "KWERT"
        ],
        "Pricing result of the order: one row per condition, linked by VBAK-KNUMV."
+      ],
+      [
+       "VBKD",
+       [
+        "VBELN",
+        "POSNR",
+        "ZTERM",
+        "INCO1"
+       ],
+       "Payment terms and Incoterms."
       ]
      ]
     },
@@ -82097,7 +82426,8 @@
     "Q_VBFA",
     "Q_VBRK",
     "Q_VBRP",
-    "S_PRCD"
+    "S_PRCD",
+    "S_VBKD"
    ],
    "v": [
     "S/4HANA (all)",
@@ -82180,6 +82510,16 @@
         "KWERT"
        ],
        "Pricing result of the order: one row per condition, linked by VBAK-KNUMV."
+      ],
+      [
+       "VBKD",
+       [
+        "VBELN",
+        "POSNR",
+        "ZTERM",
+        "INCO1"
+       ],
+       "Payment terms and Incoterms."
       ]
      ]
     },
@@ -82500,7 +82840,8 @@
     "Q_VBFA",
     "Q_VBRK",
     "Q_VBRP",
-    "S_PRCD"
+    "S_PRCD",
+    "S_VBKD"
    ],
    "v": [
     "S/4HANA (all)",
@@ -83258,6 +83599,16 @@
         "KNTTP"
        ],
        "PO items created."
+      ],
+      [
+       "EKET",
+       [
+        "EBELN",
+        "EBELP",
+        "ETENR",
+        "EINDT"
+       ],
+       "Delivery date per schedule line."
       ]
      ]
     }
@@ -83337,7 +83688,8 @@
     "Q_EKKO",
     "Q_EKPO",
     "S_PLAF",
-    "Q_RESB"
+    "Q_RESB",
+    "S_EKET"
    ],
    "v": [
     "S/4HANA (all)",
@@ -87340,6 +87692,16 @@
         "KWERT"
        ],
        "Pricing result of the order: one row per condition, linked by VBAK-KNUMV."
+      ],
+      [
+       "VBKD",
+       [
+        "VBELN",
+        "POSNR",
+        "ZTERM",
+        "INCO1"
+       ],
+       "Payment terms and Incoterms."
       ]
      ]
     },
@@ -87660,7 +88022,8 @@
     "Q_VBFA",
     "Q_VBRK",
     "Q_VBRP",
-    "S_PRCD"
+    "S_PRCD",
+    "S_VBKD"
    ],
    "v": [
     "Cloud (SaaS)",
@@ -93343,6 +93706,16 @@
         "ESTKZ"
        ],
        "The new requisition items."
+      ],
+      [
+       "EBKN",
+       [
+        "BANFN",
+        "BNFPO",
+        "ZEBKN",
+        "KOSTL"
+       ],
+       "Account assignment."
       ]
      ]
     },
@@ -93408,6 +93781,16 @@
         "KNTTP"
        ],
        "PO items created."
+      ],
+      [
+       "EKET",
+       [
+        "EBELN",
+        "EBELP",
+        "ETENR",
+        "EINDT"
+       ],
+       "Delivery date per schedule line."
       ]
      ]
     },
@@ -93645,7 +94028,9 @@
     "Q_EKPO",
     "Q_RBKP",
     "Q_RSEG",
-    "S_MATDOC"
+    "S_MATDOC",
+    "S_EBKN",
+    "S_EKET"
    ],
    "v": [
     "S/4HANA (all)"
@@ -94280,6 +94665,16 @@
         "KWERT"
        ],
        "Pricing result of the order: one row per condition, linked by VBAK-KNUMV."
+      ],
+      [
+       "VBKD",
+       [
+        "VBELN",
+        "POSNR",
+        "ZTERM",
+        "INCO1"
+       ],
+       "Payment terms and Incoterms."
       ]
      ]
     },
@@ -94591,7 +94986,8 @@
     "Q_VBRK",
     "Q_VBRP",
     "S_PRCD",
-    "S_MATDOC"
+    "S_MATDOC",
+    "S_VBKD"
    ],
    "v": [
     "S/4HANA (all)"
@@ -95074,6 +95470,16 @@
         "KWERT"
        ],
        "Pricing result of the order: one row per condition, linked by VBAK-KNUMV."
+      ],
+      [
+       "VBKD",
+       [
+        "VBELN",
+        "POSNR",
+        "ZTERM",
+        "INCO1"
+       ],
+       "Payment terms and Incoterms."
       ]
      ]
     },
@@ -95402,7 +95808,8 @@
     "Q_VBRK",
     "Q_VBRP",
     "S_PRCD",
-    "S_MATDOC"
+    "S_MATDOC",
+    "S_VBKD"
    ],
    "v": [
     "S/4HANA (all)"
@@ -97963,6 +98370,17 @@
         "TXT50"
        ],
        "The new asset master record."
+      ],
+      [
+       "ANLZ",
+       [
+        "ANLN1",
+        "ANLN2",
+        "ADATU",
+        "KOSTL",
+        "WERKS"
+       ],
+       "Time-dependent cost center and plant."
       ]
      ]
     },
@@ -98063,7 +98481,8 @@
     "BBP",
     "Q_ACDOCA",
     "Q_ANLA",
-    "Q_BKPF"
+    "Q_BKPF",
+    "S_ANLZ"
    ],
    "v": [
     "S/4HANA (all)"
@@ -98179,6 +98598,17 @@
         "TXT50"
        ],
        "The new asset master record."
+      ],
+      [
+       "ANLZ",
+       [
+        "ANLN1",
+        "ANLN2",
+        "ADATU",
+        "KOSTL",
+        "WERKS"
+       ],
+       "Time-dependent cost center and plant."
       ]
      ]
     },
@@ -98284,7 +98714,8 @@
     "NPA",
     "Q_ACDOCA",
     "Q_ANLA",
-    "Q_BKPF"
+    "Q_BKPF",
+    "S_ANLZ"
    ],
    "v": [
     "S/4HANA (all)"
@@ -98529,6 +98960,26 @@
         "KNTTP"
        ],
        "PO items."
+      ],
+      [
+       "EKET",
+       [
+        "EBELN",
+        "EBELP",
+        "ETENR",
+        "EINDT"
+       ],
+       "Delivery date per schedule line."
+      ],
+      [
+       "EKKN",
+       [
+        "EBELN",
+        "EBELP",
+        "ZEKKN",
+        "KOSTL"
+       ],
+       "Account assignment."
       ]
      ]
     },
@@ -98615,7 +99066,9 @@
     "Q_ACDOCA",
     "Q_BKPF",
     "Q_EKKO",
-    "Q_EKPO"
+    "Q_EKPO",
+    "S_EKET",
+    "S_EKKN"
    ],
    "v": [
     "S/4HANA (all)"
@@ -99710,7 +100163,7 @@
    "level": "Core",
    "cur": "INR",
    "title": "Settling product cost collectors at period end",
-   "situation": "A plant makes two products in period-based production. Product A's collector still has unfinished work worth 30,000; product B's collector is finished with a variance of 2,000.",
+   "situation": "A plant makes two products in period-based production. Product A's collector still has unfinished work worth 30,000; product B's collector is finished with a variance of 2,000. The material has price control S (standard price), so the variance goes to the price difference account.",
    "steps": [
     {
      "t": "Test run",
@@ -99853,7 +100306,7 @@
      ]
     },
     {
-     "when": "Variance settled (FI document)",
+     "when": "Variance settled (FI view; in CO the object is credited and ends at zero)",
      "lines": [
       [
        "Price difference (production variance)",
@@ -101948,7 +102401,7 @@
    "level": "Core",
    "cur": "INR",
    "title": "Finished production order settled with a variance",
-   "situation": "A production order is delivered completely. Actual costs were 52,000 against 50,000 of goods receipt at standard; month-end settlement posts the 2,000 variance.",
+   "situation": "A production order is delivered completely. Actual costs were 52,000 against 50,000 of goods receipt at standard; month-end settlement posts the 2,000 variance. The material has price control S (standard price), so the variance goes to the price difference account.",
    "steps": [
     {
      "t": "Test run",
@@ -102035,7 +102488,7 @@
    ],
    "je": [
     {
-     "when": "Variance settled (FI document)",
+     "when": "Variance settled (FI view; in CO the object is credited and ends at zero)",
      "lines": [
       [
        "Price difference (production variance)",
@@ -196959,7 +197412,7 @@
     ],
     [
      "LDGRP",
-     "Ledger group"
+     "Ledger group (the ledger of each line is ACDOCA-RLDNR; BKPF itself is not per ledger)"
     ]
    ],
    "s": [
@@ -197401,10 +197854,6 @@
      "Profit center"
     ],
     [
-     "SEGMENT",
-     "Segment"
-    ],
-    [
      "FUNC_AREA",
      "Functional area"
     ],
@@ -197559,7 +198008,7 @@
     ],
     [
      "WERKS",
-     "Plant"
+     "Plant (order header)"
     ],
     [
      "WAERS",
@@ -199539,7 +199988,7 @@
     ],
     [
      "GASMG",
-     "Total scrap quantity"
+     "Total scrap quantity in the order (header; item scrap is AFPO-PSAMG)"
     ],
     [
      "PLNTY",
@@ -199627,6 +200076,14 @@
     [
      "WEMNG",
      "Quantity of goods received for the order item"
+    ],
+    [
+     "PSAMG",
+     "Scrap quantity in item"
+    ],
+    [
+     "DWERK",
+     "Plant (order item)"
     ]
    ],
    "s": [
@@ -201073,7 +201530,7 @@
    ]
   },
   "/SCWM/ORDIM_O": {
-   "t": "Open warehouse tasks in EWM: product, quantity, and source and destination bins of each task.",
+   "t": "Open warehouse tasks in EWM (decentralized or embedded EWM only, not classic WM): product, quantity, and source and destination bins of each task.",
    "f": [
     [
      "MANDT",
@@ -201157,7 +201614,7 @@
    ]
   },
   "/SCWM/AQUA": {
-   "t": "Available quantities in EWM: stock per bin, handling unit, product, batch, stock type and owner.",
+   "t": "Available quantity in EWM (decentralized or embedded EWM only): the stock that can be used when warehouse tasks are created. It is not the quant table; quant attributes sit in /SCWM/QUAN.",
    "f": [
     [
      "MANDT",
@@ -205424,7 +205881,7 @@
    ]
   },
   "FINSC_LEDGER": {
-   "t": "Ledgers of the universal journal: ledger type, extension ledger type, leading ledger flag, underlying ledger and accounting principle.",
+   "t": "Table of the same name as the FINSC_LEDGER setup transaction. Ledgers of the universal journal: ledger type, extension ledger type, leading ledger flag, underlying ledger and accounting principle.",
    "f": [
     [
      "MANDT",
@@ -205666,6 +206123,370 @@
    "s": [
     "S_TVAP",
     "X_SDSCHK"
+   ]
+  },
+  "EKKN": {
+   "t": "Purchase order account assignment: one row per PO item and account assignment line (an item can be split across several cost centers, orders or assets).",
+   "key": [
+    "MANDT",
+    "EBELN",
+    "EBELP",
+    "ZEKKN"
+   ],
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "EBELN",
+     "Purchase order"
+    ],
+    [
+     "EBELP",
+     "PO item"
+    ],
+    [
+     "ZEKKN",
+     "Sequential number of account assignment"
+    ],
+    [
+     "VPROZ",
+     "Distribution percentage (multiple account assignment)"
+    ],
+    [
+     "MENGE",
+     "Quantity"
+    ],
+    [
+     "SAKTO",
+     "G/L account"
+    ],
+    [
+     "KOSTL",
+     "Cost center"
+    ],
+    [
+     "AUFNR",
+     "Order"
+    ],
+    [
+     "ANLN1",
+     "Main asset number"
+    ],
+    [
+     "PS_PSP_PNR",
+     "WBS element"
+    ],
+    [
+     "PRCTR",
+     "Profit center"
+    ]
+   ],
+   "s": [
+    "S_EKKN"
+   ]
+  },
+  "EBKN": {
+   "t": "Purchase requisition account assignment: one row per requisition item and account assignment line.",
+   "key": [
+    "MANDT",
+    "BANFN",
+    "BNFPO",
+    "ZEBKN"
+   ],
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "BANFN",
+     "Purchase requisition"
+    ],
+    [
+     "BNFPO",
+     "Requisition item"
+    ],
+    [
+     "ZEBKN",
+     "Account assignment line"
+    ],
+    [
+     "VPROZ",
+     "Distribution percentage"
+    ],
+    [
+     "SAKTO",
+     "G/L account"
+    ],
+    [
+     "KOSTL",
+     "Cost center"
+    ],
+    [
+     "AUFNR",
+     "Order"
+    ],
+    [
+     "PRCTR",
+     "Profit center"
+    ],
+    [
+     "PS_PSP_PNR",
+     "WBS element"
+    ]
+   ],
+   "s": [
+    "S_EBKN"
+   ]
+  },
+  "ANLZ": {
+   "t": "Time-dependent asset assignments: cost center, plant, location and internal order, each valid between two dates (read it with a date filter).",
+   "key": [
+    "MANDT",
+    "BUKRS",
+    "ANLN1",
+    "ANLN2",
+    "BDATU"
+   ],
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "BUKRS",
+     "Company code"
+    ],
+    [
+     "ANLN1",
+     "Main asset number"
+    ],
+    [
+     "ANLN2",
+     "Asset subnumber"
+    ],
+    [
+     "BDATU",
+     "Valid to"
+    ],
+    [
+     "ADATU",
+     "Valid from"
+    ],
+    [
+     "KOSTL",
+     "Cost center"
+    ],
+    [
+     "WERKS",
+     "Plant"
+    ],
+    [
+     "STORT",
+     "Asset location"
+    ],
+    [
+     "CAUFN",
+     "Internal order"
+    ],
+    [
+     "KOSTLV",
+     "Cost center responsible for asset"
+    ]
+   ],
+   "s": [
+    "S_ANLZ"
+   ]
+  },
+  "EKET": {
+   "t": "PO schedule lines: one PO item can have several, each with its own delivery date and quantity.",
+   "key": [
+    "MANDT",
+    "EBELN",
+    "EBELP",
+    "ETENR"
+   ],
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "EBELN",
+     "Purchase order"
+    ],
+    [
+     "EBELP",
+     "PO item"
+    ],
+    [
+     "ETENR",
+     "Schedule line counter"
+    ],
+    [
+     "EINDT",
+     "Item delivery date"
+    ],
+    [
+     "MENGE",
+     "Scheduled quantity"
+    ],
+    [
+     "WEMNG",
+     "Quantity of goods received"
+    ],
+    [
+     "BANFN",
+     "Purchase requisition"
+    ],
+    [
+     "BNFPO",
+     "Requisition item"
+    ]
+   ],
+   "s": [
+    "S_EKET"
+   ]
+  },
+  "VBKD": {
+   "t": "Sales document business data: payment terms, Incoterms, price group and billing date. Item rows exist only where they differ from the header row (item number 000000), so read the header row as the fallback.",
+   "key": [
+    "MANDT",
+    "VBELN",
+    "POSNR"
+   ],
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "VBELN",
+     "Sales document"
+    ],
+    [
+     "POSNR",
+     "Item (000000 = header)"
+    ],
+    [
+     "ZTERM",
+     "Terms of payment key"
+    ],
+    [
+     "INCO1",
+     "Incoterms (part 1)"
+    ],
+    [
+     "INCO2",
+     "Incoterms (part 2)"
+    ],
+    [
+     "KONDA",
+     "Price group (customer)"
+    ],
+    [
+     "PLTYP",
+     "Price list type"
+    ],
+    [
+     "KTGRD",
+     "Account assignment group (customer)"
+    ],
+    [
+     "FKDAT",
+     "Billing date"
+    ],
+    [
+     "PRSDT",
+     "Pricing date"
+    ]
+   ],
+   "s": [
+    "S_VBKD"
+   ]
+  },
+  "MAST": {
+   "t": "Link between material, plant and BOM, with the BOM usage and alternative.",
+   "key": [
+    "MANDT",
+    "MATNR",
+    "WERKS",
+    "STLAN",
+    "STLNR",
+    "STLAL"
+   ],
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "MATNR",
+     "Material"
+    ],
+    [
+     "WERKS",
+     "Plant"
+    ],
+    [
+     "STLAN",
+     "BOM usage"
+    ],
+    [
+     "STLNR",
+     "Bill of material"
+    ],
+    [
+     "STLAL",
+     "Alternative BOM"
+    ],
+    [
+     "LOSVN",
+     "From lot size"
+    ],
+    [
+     "LOSBS",
+     "To lot size"
+    ]
+   ],
+   "s": [
+    "S_MAST"
+   ]
+  },
+  "CRTX": {
+   "t": "Work center descriptions per language; joined to CRHD on object type and object ID.",
+   "key": [
+    "MANDT",
+    "OBJTY",
+    "OBJID",
+    "SPRAS"
+   ],
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "OBJTY",
+     "Object type"
+    ],
+    [
+     "OBJID",
+     "Object ID of the resource"
+    ],
+    [
+     "SPRAS",
+     "Language"
+    ],
+    [
+     "KTEXT",
+     "Short description"
+    ]
+   ],
+   "s": [
+    "S_CRTX"
    ]
   }
  }
