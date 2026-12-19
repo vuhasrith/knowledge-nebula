@@ -443,3 +443,16 @@ ul.fld li{font-size:.9em;overflow-wrap:anywhere}ul.fld code{margin-right:6px}ul.
 .ptbal{list-style:none;padding:0;margin:6px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:4px 12px;font-size:14px}
 .ptbal li{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dotted var(--line);padding:2px 0}
 #dm.dlg{z-index:8}
+
+/* Architect case lab */
+.clpick select{margin-left:6px;max-width:100%}
+.clmeta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 0}
+.clopts{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:10px 0}
+.clopt{display:flex;gap:8px;align-items:flex-start;padding:6px 4px;border-radius:6px;cursor:pointer}
+.clopt input{margin-top:4px}
+.clopt small{display:block;font-size:13px;opacity:.9;margin-top:2px}
+.clopt.fit2{background:rgba(46,160,90,.14)}
+.clopt.fit0{background:rgba(200,70,60,.10)}
+.clverd{padding:8px 10px;border-radius:6px;font-weight:600;background:rgba(127,127,127,.12)}
+.clverd.fit2{background:rgba(46,160,90,.16)}
+.clverd.fit0{background:rgba(200,70,60,.12)}

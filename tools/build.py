@@ -245,6 +245,15 @@ def content_checks(data):
                 errors.append(f"process twin {tw['id']} stage '{x['t']}': unknown scenario step {x['ref']}")
             if x.get("tc") and x["tc"] not in cards:
                 errors.append(f"process twin {tw['id']} stage '{x['t']}': T-code {x['tc']} has no card")
+    node_ids = {n["id"] for n in data["nodes"]}
+    for cs in data.get("cases") or []:
+        need(f"case {cs['id']}", cs.get("s"))
+        if cs.get("ref") not in scn_ids:
+            errors.append(f"case {cs['id']}: unknown scenario {cs.get('ref')}")
+        if cs.get("node") not in node_ids:
+            errors.append(f"case {cs['id']}: unknown topic {cs.get('node')}")
+        if sum(1 for o in cs.get("options", []) if o.get("fit") == 2) != 1:
+            errors.append(f"case {cs['id']}: needs exactly one best option (fit 2)")
     def tbl_ok(name, rows, fi):
         for r in rows or []:
             if r[0] not in tables:

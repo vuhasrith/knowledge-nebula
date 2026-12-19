@@ -2,6 +2,12 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 10.39.0 (2026-12-19)
+
+- New Case lab (header button): 11 architect design cases (transition path for several ECC systems, cloud package, a custom field under clean core, reading data in ABAP Cloud, routing IDocs through middleware, SAC model types, migration approach, custom code scoping, controlling area for a new company code, fit-to-standard change requests, exposing an API to a partner). Read the situation, pick an option, write your reasoning, then see how each option plays out, which decision drivers your reasoning covered and the sourced model answer with the risks to watch.
+- Your answers are saved on this device and included in the progress backup. Export any case as a decision record (Markdown: context, options, decision, reasoning, consequences, risks, sources).
+- Every option, outcome and model answer restates the sourced statements of an existing scenario (same sources).
+
 ## 10.38.0 (2026-12-19)
 
 - New Process twin (header button): two end-to-end processes run one set of numbers through every stage across modules: Buy, stock and sell a trading good (purchasing, inventory, payables, sales, receivables) and Make to stock and sell (production, product costing, sales, receivables). Each stage shows its T-code, the tables it writes, its journal entry or why nothing posts, the documents so far and the running balances; at the end you see what is still open and the margin. What-if inputs (price control, invoice price, what the customer pays, costs) change every later stage. Post the whole case to the practice ledger as one run.

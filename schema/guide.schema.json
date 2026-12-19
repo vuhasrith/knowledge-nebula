@@ -1075,6 +1075,110 @@
      }
     }
    }
+  },
+  "cases": {
+   "type": "array",
+   "description": "Architect case lab: design decisions with options, rubric drivers and a sourced model answer.",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "ref",
+     "node",
+     "title",
+     "context",
+     "ask",
+     "options",
+     "drivers",
+     "model",
+     "s"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "ref": {
+      "type": "string"
+     },
+     "node": {
+      "type": "string"
+     },
+     "level": {
+      "type": "string"
+     },
+     "title": {
+      "type": "string"
+     },
+     "context": {
+      "type": "string"
+     },
+     "ask": {
+      "type": "string"
+     },
+     "options": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+       "type": "object",
+       "required": [
+        "t",
+        "fit",
+        "out"
+       ],
+       "additionalProperties": false,
+       "properties": {
+        "t": {
+         "type": "string"
+        },
+        "fit": {
+         "enum": [
+          0,
+          1,
+          2
+         ]
+        },
+        "out": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "drivers": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+       "type": "string"
+      }
+     },
+     "model": {
+      "type": "string"
+     },
+     "risks": {
+      "type": "array",
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "minItems": 2,
+       "maxItems": 2
+      }
+     },
+     "s": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "v": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   }
   }
  },
  "$defs": {

@@ -1,8 +1,17 @@
 {
  "meta": {
-  "guideVersion": "10.38.0",
+  "guideVersion": "10.39.0",
   "lastUpdated": "2026-12-19",
   "changelog": [
+   {
+    "version": "10.39.0",
+    "date": "2026-12-19",
+    "changes": [
+     "New Case lab (header button): 11 architect design cases (transition path for several ECC systems, cloud package, a custom field under clean core, reading data in ABAP Cloud, routing IDocs through middleware, SAC model types, migration approach, custom code scoping, controlling area for a new company code, fit-to-standard change requests, exposing an API to a partner). Read the situation, pick an option, write your reasoning, then see how each option plays out, which decision drivers your reasoning covered and the sourced model answer with the risks to watch.",
+     "Your answers are saved on this device and included in the progress backup. Export any case as a decision record (Markdown: context, options, decision, reasoning, consequences, risks, sources).",
+     "Every option, outcome and model answer restates the sourced statements of an existing scenario (same sources)."
+    ]
+   },
    {
     "version": "10.38.0",
     "date": "2026-12-19",
@@ -1207,7 +1216,7 @@
    "SAP changes quickly. Always check against SAP Help and the SAP Notes for your release before configuring a real system. Tax rates and legal rules (for example India GST) change by notification, so check the official government source too.",
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
-  "contentVersion": "8.38.0",
+  "contentVersion": "8.39.0",
   "appVersion": "10.0.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
@@ -213204,6 +213213,490 @@
     "LBILL",
     "USD",
     "LSDPA"
+   ]
+  }
+ ],
+ "cases": [
+  {
+   "id": "path",
+   "ref": "pathpick",
+   "node": "mig",
+   "level": "Core",
+   "title": "Pick the transition path for three ECC systems",
+   "context": "A group runs SAP ECC 6.0 in three countries on three separate systems. It wants one S/4HANA system and plans to move country by country. The board asks which transition path fits and how much time is left.",
+   "ask": "Which transition path do you recommend?",
+   "options": [
+    {
+     "t": "System conversion of one system, then add the others",
+     "fit": 0,
+     "out": "Conversion keeps one system's business data, configuration and custom code and usually needs new hardware sized at the start; merging several ERPs in phases is what selective data transition fits."
+    },
+    {
+     "t": "New implementation (greenfield)",
+     "fit": 1,
+     "out": "Fit-to-standard with Best Practices scope items; only master data and open items come over and the legacy systems stay for history."
+    },
+    {
+     "t": "Selective data transition",
+     "fit": 2,
+     "out": "Chosen configuration, code and data come over (for example open items plus a two-year slice); it fits consolidation and phased rollouts. Closed history is not moved and the source must be on a recent release."
+    }
+   ],
+   "drivers": [
+    "Selective data transition fits consolidation and phased rollouts",
+    "Closed history is not moved and the source must be on a recent release",
+    "A new implementation brings only master data and open items",
+    "Mainstream maintenance for ECC 6.0 ends 31 Dec 2027, extended maintenance to the end of 2030"
+   ],
+   "model": "Selective data transition. It moves chosen configuration, code and data and fits merging several ERPs and moving in phases. Its limits: closed history is not moved and the source must be on a recent release. A new implementation would also work but brings only master data and open items. The clock: mainstream maintenance for ECC 6.0 ends 31 Dec 2027 and optional extended maintenance runs to the end of 2030.",
+   "risks": [
+    [
+     "Expecting full history in a new implementation",
+     "Only master data and open items come over; legacy stays for history."
+    ]
+   ],
+   "s": [
+    "SUP",
+    "NBS7",
+    "M_CONV",
+    "M_PATHS",
+    "M_SDT",
+    "M_ACT"
+   ],
+   "v": [
+    "ECC 6.0 → S/4HANA"
+   ]
+  },
+  {
+   "id": "edition",
+   "ref": "cloudpick",
+   "node": "cloud",
+   "level": "Core",
+   "title": "Choose the cloud ERP package for an existing SAP customer",
+   "context": "A company has run SAP ERP for years and wants to move to cloud ERP. It wants to keep its configuration and data rather than start again.",
+   "ask": "Which package fits?",
+   "options": [
+    {
+     "t": "RISE with SAP (private edition)",
+     "fit": 2,
+     "out": "Greenfield or brownfield is possible; upgrade every 2 years, at least once in 7 years."
+    },
+    {
+     "t": "SAP GROW (public edition)",
+     "fit": 0,
+     "out": "Always greenfield, so the existing system cannot be brought over; upgrades every 6 months."
+    }
+   ],
+   "drivers": [
+    "RISE with SAP private edition allows brownfield",
+    "SAP GROW public edition is always greenfield",
+    "Private edition upgrades at least once in 7 years, public edition every 6 months"
+   ],
+   "model": "RISE with SAP (private edition), because it allows brownfield as well as greenfield, so the company can keep its system. SAP GROW (public edition) is always greenfield and upgrades every 6 months; private edition upgrades every 2 years, at least once in 7 years.",
+   "risks": [
+    [
+     "Planning a brownfield move into the public edition",
+     "SAP GROW is always greenfield."
+    ]
+   ],
+   "s": [
+    "LRG",
+    "NSAP"
+   ],
+   "v": [
+    "Cloud editions"
+   ]
+  },
+  {
+   "id": "field",
+   "ref": "keyfield",
+   "node": "clean",
+   "level": "Core",
+   "title": "Add a field for sales under clean core rules",
+   "context": "Sales wants an extra field on a screen and in reports. The system follows clean core rules and the next upgrade is planned.",
+   "ask": "How do you add the field?",
+   "options": [
+    {
+     "t": "Key-user custom field and released APIs",
+     "fit": 2,
+     "out": "Clean core level A: released, stable APIs only."
+    },
+    {
+     "t": "Modification or direct table write",
+     "fit": 0,
+     "out": "Level D: highest risk at every upgrade."
+    }
+   ],
+   "drivers": [
+    "Use the Custom Fields app and choose where the field is used",
+    "Place it on the screen with Adapt UI",
+    "Publishing can take up to 30 minutes",
+    "Released APIs keep clean core level A; modifications are level D"
+   ],
+   "model": "Create a key-user field in Custom Fields, choose where it is used (apps, reports, templates, APIs), then Save and Publish, which can take up to 30 minutes. Place it on the screen with Adapt UI and publish the new app version to the transport log. This stays at clean core level A (released, stable APIs); a modification is level D, the highest risk at every upgrade. Extensibility Inventory keeps track of all extensions.",
+   "risks": [
+    [
+     "Field not visible yet",
+     "Publishing can take up to 30 minutes, and the screen needs Adapt UI."
+    ]
+   ],
+   "s": [
+    "L_KUEXT",
+    "NCC"
+   ],
+   "v": [
+    "Cloud editions (public)"
+   ]
+  },
+  {
+   "id": "abapread",
+   "ref": "abapcloud",
+   "node": "abapc",
+   "level": "Advanced",
+   "title": "Read material data in ABAP Cloud",
+   "context": "A classic ABAP developer starts on the SAP BTP ABAP environment and needs material data for a new app.",
+   "ask": "How should the code read the data?",
+   "options": [
+    {
+     "t": "SELECT directly from table MARA",
+     "fit": 0,
+     "out": "Not allowed in ABAP for Cloud Development: compiler, runtime and ATC reject it."
+    },
+    {
+     "t": "A released CDS view or API",
+     "fit": 2,
+     "out": "Allowed: released objects are stable across upgrades."
+    }
+   ],
+   "drivers": [
+    "Released APIs and CDS views only, no direct SELECTs on SAP tables",
+    "Compiler, runtime and ATC enforce the rules",
+    "Build the app with RAP and Fiori in ADT"
+   ],
+   "model": "Use a released CDS view or API. ABAP Cloud allows released APIs only, no modifications, no Dynpros and no direct SELECTs on SAP tables, and the compiler, runtime and ATC enforce this. Build the app with RAP and Fiori in ABAP Development Tools.",
+   "risks": [
+    [
+     "Cannot find SE38 or SE80",
+     "ABAP Cloud is developed only in ABAP Development Tools for Eclipse."
+    ]
+   ],
+   "s": [
+    "LABAP",
+    "L_ABAPC",
+    "L_ADTC"
+   ],
+   "v": [
+    "SAP BTP (cloud)",
+    "S/4HANA Cloud"
+   ]
+  },
+  {
+   "id": "idocroute",
+   "ref": "idocmw",
+   "node": "idoc",
+   "level": "Advanced",
+   "title": "Route an existing IDoc interface through middleware",
+   "context": "Supplier master data goes from S/4HANA to another SAP system by ALE IDocs. IT wants it to pass through SAP Cloud Integration, without rebuilding the interface.",
+   "ask": "What do you change in S/4HANA?",
+   "options": [
+    {
+     "t": "New SM59 destination, new WE21 port, receiver port in WE20",
+     "fit": 2,
+     "out": "The port uses the middleware destination; the iFlow maps and routes the message to its receivers. Message type and basic type stay."
+    },
+    {
+     "t": "Keep the port that points at the receiving SAP system",
+     "fit": 0,
+     "out": "The IDoc still goes directly to the SAP system and never passes the middleware."
+    },
+    {
+     "t": "Change the message type and basic type",
+     "fit": 0,
+     "out": "Not needed: only the receiver port changes; message type and basic type stay."
+    }
+   ],
+   "drivers": [
+    "New RFC destination to the middleware in SM59",
+    "New tRFC port in WE21",
+    "Partner profile in WE20 points at the new port",
+    "Monitor in WE02 and in Message Processing"
+   ],
+   "model": "Usually only three things change: a new SM59 RFC destination to the middleware with a service user, a new WE21 tRFC port that uses it, and the receiver port in the WE20 partner profile. Message type and basic type stay. Monitor IDoc status in WE02 and the iFlow run in Cloud Integration under Message Processing.",
+   "risks": [
+    [
+     "IDocs stay in an outbound error status",
+     "Destination or port wrong; test the destination in SM59."
+    ],
+    [
+     "Message arrives in Cloud Integration but not at the receiver",
+     "Check the iFlow run in Message Processing."
+    ]
+   ],
+   "s": [
+    "H_IDOC",
+    "L_CPIMON",
+    "L_CPI",
+    "S_EDIDC"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "SAP BTP (cloud)"
+   ]
+  },
+  {
+   "id": "sacpick",
+   "ref": "sacmodel",
+   "node": "sac",
+   "level": "Core",
+   "title": "Pick SAC model types for a dashboard and a budget",
+   "context": "Finance wants a real-time margin dashboard on S/4HANA data now and a budget plan in SAP Analytics Cloud later.",
+   "ask": "Which model types do you use?",
+   "options": [
+    {
+     "t": "Live model for the dashboard, import model for the plan",
+     "fit": 2,
+     "out": "Live keeps data in the source with real time and source security; planning needs an import model."
+    },
+    {
+     "t": "Live model for both",
+     "fit": 0,
+     "out": "Live models cannot be used for planning."
+    },
+    {
+     "t": "Import model for both",
+     "fit": 1,
+     "out": "Works, but the dashboard reads copied data at each load instead of the source in real time."
+    }
+   ],
+   "drivers": [
+    "Live model: real time and the source system's security, no transformations, no planning",
+    "Planning needs an import model",
+    "Import models copy data in and can transform and combine sources"
+   ],
+   "model": "A live model for the dashboard and an import model for the plan. A live model leaves the data in the source, in real time with the source system's security, but allows no model-level transformations and no planning. Planning needs an import model, which copies the data into SAC and can transform and combine sources; with seamless planning the plan data is stored in a SAP Datasphere space.",
+   "risks": [
+    [
+     "Cannot enable planning on the model",
+     "It is a live model: planning needs an import model."
+    ]
+   ],
+   "s": [
+    "L_SACM",
+    "L_SACMOD"
+   ],
+   "v": [
+    "Cloud (SaaS)"
+   ]
+  },
+  {
+   "id": "loadsrc",
+   "ref": "dmcload",
+   "node": "dmc",
+   "level": "Core",
+   "title": "Choose how to load data into a new S/4HANA system",
+   "context": "A new implementation goes live next month. Master data and open items come from a compatible SAP ERP system.",
+   "ask": "Which migration approach do you pick?",
+   "options": [
+    {
+     "t": "Direct transfer over RFC",
+     "fit": 2,
+     "out": "The Migration Cockpit reads the SAP ERP directly over an RFC connection."
+    },
+    {
+     "t": "Staging tables (templates or a remote HANA schema)",
+     "fit": 1,
+     "out": "Also possible: fill the templates or a remote HANA schema with your ETL; this is the route for non-SAP or older systems."
+    }
+   ],
+   "drivers": [
+    "Direct transfer reads a compatible SAP ERP over RFC",
+    "Staging tables suit non-SAP or older systems",
+    "Fill and map, validate, load, then check with the app named in post-processing"
+   ],
+   "model": "Direct transfer, because the source is a compatible SAP ERP that the Migration Cockpit can read over RFC. Staging tables (XML or CSV templates, or a remote HANA schema) are the route for non-SAP or older systems. Either way: fill and map values, let the background checks validate, load, and verify with the app named in each object's post-processing section.",
+   "risks": [
+    [
+     "Migration user cannot load an object",
+     "The authorisation is usually the same business role as the app for creating that data by hand."
+    ]
+   ],
+   "s": [
+    "M_DMC",
+    "M_PATHS"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  {
+   "id": "codescope",
+   "ref": "ccmatc",
+   "node": "ccm",
+   "level": "Advanced",
+   "title": "Plan the custom code work before a conversion",
+   "context": "The ERP system has years of custom Z code. Usage scoping shows that a large part of it is never used.",
+   "ask": "What do you do first?",
+   "options": [
+    {
+     "t": "Delete the unused code first",
+     "fit": 2,
+     "out": "Less to analyse and adapt."
+    },
+    {
+     "t": "Analyse all code with ATC and fix every finding",
+     "fit": 1,
+     "out": "Works, but you also analyse and fix code nobody uses."
+    }
+   ],
+   "drivers": [
+    "Delete unused code with deletion transports during scoping",
+    "Import the simplification database from SAP Note 2241080",
+    "Run remote ATC with variant S4HANA_READINESS_REMOTE",
+    "SPDD during the update, SPAU after it"
+   ],
+   "model": "Delete unused code first with deletion transports during scoping, so there is less to analyse and adapt. Then import the simplification database (SAP Note 2241080) in SYCM and run the remote ATC check with variant S4HANA_READINESS_REMOTE; findings link to SAP Notes. Adjust modifications with SPDD during the update and SPAU after it.",
+   "risks": [
+    [
+     "ATC checks only the local system",
+     "Set the ATC system role to checks by object providers and define the RFC object providers."
+    ]
+   ],
+   "s": [
+    "M_CCA",
+    "L_ABAPC"
+   ],
+   "v": [
+    "ECC 6.0 → S/4HANA"
+   ]
+  },
+  {
+   "id": "coarea",
+   "ref": "orgdesign",
+   "node": "ent",
+   "level": "Core",
+   "title": "Decide the controlling area for a new company code",
+   "context": "The group opens a new company. Local rules force it to use a different fiscal year variant from the rest of the group. Finance would like it in the group's cost reporting.",
+   "ask": "Does the new company code join the group's controlling area?",
+   "options": [
+    {
+     "t": "Yes, join the group's controlling area",
+     "fit": 0,
+     "out": "Not possible: CO needs one period calendar and one operational chart of accounts."
+    },
+    {
+     "t": "No, give it its own controlling area",
+     "fit": 2,
+     "out": "It works on its own calendar; costs cannot be allocated across company codes with the group's controlling area."
+    }
+   ],
+   "drivers": [
+    "A company code joins a controlling area only if it shares the operational chart of accounts and fiscal year variant",
+    "CO needs one period calendar",
+    "Company codes, controlling area and operating concern are very hard to change after postings: design first"
+   ],
+   "model": "It cannot join the group's controlling area: a company code can join only if it shares the operational chart of accounts and fiscal year variant, because CO needs one period calendar. So it gets its own controlling area and costs cannot be allocated across company codes with the group. Decide this before go-live: company codes, controlling area and operating concern are very hard to change once there are postings.",
+   "risks": [
+    [
+     "Structure changed after go-live",
+     "Company codes, controlling area and operating concern are very hard to change once there are postings: design first."
+    ],
+    [
+     "Profitability not comparable",
+     "You cannot report across operating concerns, so most groups use one."
+    ]
+   ],
+   "s": [
+    "LORG",
+    "UGL1",
+    "LCCCR",
+    "LCCA_MC",
+    "LOPC",
+    "LPLANT",
+    "NSD"
+   ],
+   "v": [
+    "S/4HANA (all)"
+   ]
+  },
+  {
+   "id": "fitstd",
+   "ref": "actproj",
+   "node": "activate",
+   "level": "Core",
+   "title": "Handle a change request in a fit-to-standard workshop",
+   "context": "In an Explore workshop a business user asks for a screen to work the way the old system did.",
+   "ask": "What do you do?",
+   "options": [
+    {
+     "t": "Show SAP standard first, log a gap only if it justifies its value",
+     "fit": 2,
+     "out": "The backlog holds only real gaps; they are built in Realize sprints and tested in integration and user acceptance tests."
+    },
+    {
+     "t": "Write it down as a requirement and promise it",
+     "fit": 0,
+     "out": "Workshops turn into requirement lists instead of fit-to-standard."
+    }
+   ],
+   "drivers": [
+    "Explore is fit-to-standard: show SAP standard first",
+    "Log only real gaps that justify value in the backlog",
+    "Realize builds the backlog in sprints and tests it"
+   ],
+   "model": "Show SAP standard first, because Explore is fit-to-standard. Log it in the backlog only if the gap justifies its value. The backlog is built in Realize, in waves of 1 to 3 months made of 2 to 4 week sprints, and tested in integration and user acceptance tests.",
+   "risks": [
+    [
+     "Workshops turn into requirement lists",
+     "Fit-to-standard demos standard SAP and logs only gaps that justify value."
+    ]
+   ],
+   "s": [
+    "M_ACT"
+   ],
+   "v": [
+    "All releases"
+   ]
+  },
+  {
+   "id": "partnerapi",
+   "ref": "apiproxy",
+   "node": "apim",
+   "level": "Core",
+   "title": "Give a partner safe access to a back-end API",
+   "context": "A partner needs to call one of your back-end APIs. IT wants its own URL, security and a limit on how often it is called.",
+   "ask": "How do you expose the API?",
+   "options": [
+    {
+     "t": "API proxy with policies, deployed and bundled in a product",
+     "fit": 2,
+     "out": "The partner subscribes to the product in the developer portal and calls the proxy URL; policies apply to every call."
+    },
+    {
+     "t": "Create the proxy and send the partner its name",
+     "fit": 0,
+     "out": "Consumers subscribe to products, not proxies, and a proxy can be used only after it is deployed."
+    }
+   ],
+   "drivers": [
+    "Create an API proxy in Integration Suite",
+    "Add policies such as OAuth 2.0 or API key checks, rate limits and spike arrest",
+    "Deploy the proxy before it can be used",
+    "Bundle it in a product the partner subscribes to"
+   ],
+   "model": "Create an API proxy in Integration Suite, add policies such as OAuth 2.0 or API key checks, rate limits and spike arrest, deploy it (a proxy can be used and tested only after deployment) and bundle it in a product. The partner finds the product in the developer portal, subscribes and calls the proxy URL.",
+   "risks": [
+    [
+     "Partner cannot find the API",
+     "Consumers subscribe to products, not to proxies; add the proxy to a product."
+    ]
+   ],
+   "s": [
+    "LIS",
+    "L_APIM",
+    "L_APIP"
+   ],
+   "v": [
+    "SAP BTP (cloud)"
    ]
   }
  ]
