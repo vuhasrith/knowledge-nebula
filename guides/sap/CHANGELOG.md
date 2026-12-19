@@ -2,6 +2,14 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 10.28.0 (2026-12-19)
+
+- Accuracy audit: every table field (163 of 169 tables) cross-checked against a second data dictionary mirror (sapdatasheet.org). ACDOCA, MATDOC, PRCD_ELEMENTS, FINSC_LEDGER and two EWM tables are S/4HANA-only and have no second mirror.
+- 27 field meanings corrected (for example T011 net profit/loss items were swapped, T090NA METHBT is the maximum amount method, AFKO GASMG is scrap quantity, REGUH UIBAN is our house bank IBAN).
+- 39 fields removed or replaced because that table does not hold them (for example cost center sits in EKKN/EBKN/ANLZ, not EKPO/EBAN/ANLA; payment terms and Incoterms sit in VBKD, not VBAK); 115 card and step rows updated.
+- Scenarios co88var and pccsettle: variance settlement now credits the inventory change account and debits the price difference account, as the settlement lesson states.
+- Repeated source tags removed on 11 scenarios.
+
 ## 10.27.0 (2026-12-19)
 
 - Tables suggested by the user, each checked against a data dictionary mirror before use: T090NP (period control), T090NS/T090NSG (multilevel methods), T042/T042A/T042B/T042E/T042Z (payment program), FINSC_LEDGER (ledgers), T030H (exchange rate difference accounts), T683 (procedures), T399X (order type parameters), TCJED (project coding mask) from se80.co.uk; TVAP (item categories) from sapdatasheet.org (tier 4). T030 on OB53, T683S on OBYZ, T001K on OMWM.

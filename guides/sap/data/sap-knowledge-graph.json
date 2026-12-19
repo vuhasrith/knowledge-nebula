@@ -1,8 +1,19 @@
 {
  "meta": {
-  "guideVersion": "10.27.0",
+  "guideVersion": "10.28.0",
   "lastUpdated": "2026-12-19",
   "changelog": [
+   {
+    "version": "10.28.0",
+    "date": "2026-12-19",
+    "changes": [
+     "Accuracy audit: every table field (163 of 169 tables) cross-checked against a second data dictionary mirror (sapdatasheet.org). ACDOCA, MATDOC, PRCD_ELEMENTS, FINSC_LEDGER and two EWM tables are S/4HANA-only and have no second mirror.",
+     "27 field meanings corrected (for example T011 net profit/loss items were swapped, T090NA METHBT is the maximum amount method, AFKO GASMG is scrap quantity, REGUH UIBAN is our house bank IBAN).",
+     "39 fields removed or replaced because that table does not hold them (for example cost center sits in EKKN/EBKN/ANLZ, not EKPO/EBAN/ANLA; payment terms and Incoterms sit in VBKD, not VBAK); 115 card and step rows updated.",
+     "Scenarios co88var and pccsettle: variance settlement now credits the inventory change account and debits the price difference account, as the settlement lesson states.",
+     "Repeated source tags removed on 11 scenarios."
+    ]
+   },
    {
     "version": "10.27.0",
     "date": "2026-12-19",
@@ -1116,7 +1127,7 @@
    "SAP changes quickly. Always check against SAP Help and the SAP Notes for your release before configuring a real system. Tax rates and legal rules (for example India GST) change by notification, so check the official government source too.",
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
-  "contentVersion": "8.27.0",
+  "contentVersion": "8.28.0",
   "appVersion": "10.0.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
@@ -5556,6 +5567,12 @@
   "S_TVAP": {
    "label": "sapdatasheet.org (third-party data dictionary mirror): table TVAP (sales document item categories)",
    "url": "https://www.sapdatasheet.org/abap/tabl/tvap.html",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "X_SDSCHK": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table pages used to cross-check every table field in the guide",
+   "url": "https://www.sapdatasheet.org/abap/tabl/",
    "tier": 4,
    "checked": "2026-12-19"
   }
@@ -46601,9 +46618,7 @@
       "EBELP",
       "MATNR",
       "MATKL",
-      "KNTTP",
-      "EINDT",
-      "KOSTL"
+      "KNTTP"
      ]
     ]
    ]
@@ -46796,7 +46811,7 @@
       "LIFNR",
       "XBLNR",
       "RMWWR",
-      "WMWST",
+      "WMWST1",
       "ZTERM",
       "ZLSPR"
      ]
@@ -49759,9 +49774,7 @@
       "ANLN1",
       "ANLN2",
       "ANLKL",
-      "TXT50",
-      "KOSTL",
-      "WERKS"
+      "TXT50"
      ]
     ]
    ]
@@ -50156,8 +50169,7 @@
       "BUKRS",
       "ANLN1",
       "ANLN2",
-      "TXT50",
-      "KOSTL"
+      "TXT50"
      ]
     ]
    ]
@@ -50202,8 +50214,7 @@
       "ANLN2",
       "ANLKL",
       "TXT50",
-      "AKTIV",
-      "KOSTL"
+      "AKTIV"
      ]
     ]
    ]
@@ -52140,7 +52151,6 @@
       "WERKS",
       "KLVAR",
       "LOSGR",
-      "GESAMT",
       "KADKY"
      ]
     ],
@@ -52149,7 +52159,6 @@
      "Its cost component split.",
      [
       "KALNR",
-      "ELEHK",
       "KST001",
       "KST002",
       "KST003"
@@ -52656,7 +52665,7 @@
      [
       "LSTAR",
       "LEINH",
-      "KSTAR"
+      "VKSTA"
      ]
     ]
    ]
@@ -52875,9 +52884,8 @@
       "MATNR",
       "WERKS",
       "KLVAR",
-      "GESAMT",
-      "MKFLAG",
-      "FRGKZ"
+      "MKALK",
+      "FREIG"
      ]
     ],
     [
@@ -52885,7 +52893,6 @@
      "Cost component splits.",
      [
       "KALNR",
-      "ELEHK",
       "KST001"
      ]
     ]
@@ -52942,8 +52949,8 @@
      [
       "KALNR",
       "MATNR",
-      "MKFLAG",
-      "FRGKZ"
+      "MKALK",
+      "FREIG"
      ]
     ],
     [
@@ -53766,7 +53773,7 @@
       "MATNR",
       "MENGE",
       "WERKS",
-      "EINDT",
+      "LFDAT",
       "EKGRP",
       "LIFNR",
       "EBELN",
@@ -53793,8 +53800,7 @@
       "EBELP",
       "MATNR",
       "MATKL",
-      "KNTTP",
-      "EINDT"
+      "KNTTP"
      ]
     ]
    ]
@@ -53882,8 +53888,7 @@
       "EBELP",
       "MATNR",
       "MATKL",
-      "KNTTP",
-      "EINDT"
+      "KNTTP"
      ]
     ],
     [
@@ -54185,9 +54190,9 @@
       "ZEORD",
       "LIFNR",
       "EKORG",
-      "LIFAB",
-      "LIFBI",
-      "ISFIX"
+      "VDATU",
+      "BDATU",
+      "FLIFN"
      ]
     ]
    ]
@@ -54223,8 +54228,8 @@
       "WERKS",
       "ZEORD",
       "LIFNR",
-      "LIFAB",
-      "LIFBI"
+      "VDATU",
+      "BDATU"
      ]
     ]
    ]
@@ -54732,7 +54737,6 @@
       "NETWR",
       "WAERK",
       "BSTNK",
-      "ZTERM",
       "LIFSK",
       "FAKSK",
       "KNUMV"
@@ -55059,7 +55063,7 @@
       "MATNR",
       "FKIMG",
       "NETWR",
-      "MWSBT",
+      "MWSBP",
       "VGBEL",
       "AUBEL"
      ]
@@ -55188,7 +55192,7 @@
       "MATNR",
       "FKIMG",
       "NETWR",
-      "MWSBT",
+      "MWSBP",
       "VGBEL",
       "AUBEL"
      ]
@@ -55688,10 +55692,10 @@
       "RMZHL",
       "AUFNR",
       "VORNR",
-      "ARBPL",
+      "ARBID",
       "BUDAT",
       "ISM01",
-      "ISE01"
+      "ILE01"
      ]
     ],
     [
@@ -62021,8 +62025,7 @@
      [
       "KALNR",
       "MATNR",
-      "WERKS",
-      "GESAMT"
+      "WERKS"
      ]
     ]
    ]
@@ -62057,8 +62060,7 @@
      [
       "KALNR",
       "MATNR",
-      "WERKS",
-      "GESAMT"
+      "WERKS"
      ]
     ]
    ]
@@ -62449,7 +62451,6 @@
      [
       "STLNR",
       "STLAL",
-      "STLAN",
       "BMENG",
       "BMEIN",
       "DATUV"
@@ -62548,7 +62549,6 @@
      [
       "STLNR",
       "STLAL",
-      "STLAN",
       "BMENG"
      ]
     ],
@@ -62781,8 +62781,7 @@
      [
       "OBJID",
       "ARBPL",
-      "WERKS",
-      "KTEXT"
+      "WERKS"
      ]
     ]
    ]
@@ -63384,10 +63383,10 @@
       "RMZHL",
       "AUFNR",
       "VORNR",
-      "ARBPL",
+      "ARBID",
       "BUDAT",
       "ISM01",
-      "ISE01"
+      "ILE01"
      ]
     ],
     [
@@ -63447,10 +63446,10 @@
       "RMZHL",
       "AUFNR",
       "VORNR",
-      "ARBPL",
+      "ARBID",
       "BUDAT",
       "ISM01",
-      "ISE01"
+      "ILE01"
      ]
     ],
     [
@@ -63506,10 +63505,10 @@
       "RMZHL",
       "AUFNR",
       "VORNR",
-      "ARBPL",
+      "ARBID",
       "BUDAT",
       "ISM01",
-      "ISE01"
+      "ILE01"
      ]
     ],
     [
@@ -64186,7 +64185,7 @@
       "GJAHR",
       "LIFNR",
       "RMWWR",
-      "WMWST",
+      "WMWST1",
       "ZTERM"
      ]
     ],
@@ -64271,7 +64270,7 @@
       "MATNR",
       "MENGE",
       "WERKS",
-      "EINDT",
+      "LFDAT",
       "EKGRP",
       "LIFNR",
       "INFNR"
@@ -64311,7 +64310,7 @@
       "MATNR",
       "MENGE",
       "WERKS",
-      "EINDT",
+      "LFDAT",
       "EKGRP",
       "FRGZU",
       "EBELN"
@@ -64387,8 +64386,7 @@
       "EBELP",
       "MATNR",
       "MATKL",
-      "KNTTP",
-      "EINDT"
+      "KNTTP"
      ]
     ]
    ]
@@ -64437,8 +64435,7 @@
       "EBELP",
       "MATNR",
       "MATKL",
-      "KNTTP",
-      "EINDT"
+      "KNTTP"
      ]
     ]
    ]
@@ -65054,7 +65051,7 @@
       "MATNR",
       "FKIMG",
       "NETWR",
-      "MWSBT",
+      "MWSBP",
       "VGBEL",
       "AUBEL"
      ]
@@ -65699,9 +65696,8 @@
       "KALNR",
       "MATNR",
       "WERKS",
-      "GESAMT",
-      "MKFLAG",
-      "FRGKZ"
+      "MKALK",
+      "FREIG"
      ]
     ],
     [
@@ -65709,7 +65705,6 @@
      "Read: cost component split.",
      [
       "KALNR",
-      "ELEHK",
       "KST001",
       "KST002",
       "KST003"
@@ -65960,11 +65955,10 @@
       "MATNR",
       "MENGE",
       "WERKS",
-      "EINDT",
+      "LFDAT",
       "EKGRP",
       "BSART",
       "AFNAM",
-      "KOSTL",
       "ESTKZ"
      ]
     ]
@@ -66002,7 +65996,7 @@
       "MATNR",
       "MENGE",
       "WERKS",
-      "EINDT",
+      "LFDAT",
       "EKGRP",
       "FRGZU",
       "EBELN"
@@ -66057,7 +66051,6 @@
       "MATNR",
       "MATKL",
       "KNTTP",
-      "EINDT",
       "ELIKZ"
      ]
     ]
@@ -66107,8 +66100,7 @@
       "EBELP",
       "MATNR",
       "MATKL",
-      "KNTTP",
-      "EINDT"
+      "KNTTP"
      ]
     ]
    ]
@@ -66343,8 +66335,7 @@
      [
       "EBELN",
       "EBELP",
-      "KNTTP",
-      "KOSTL"
+      "KNTTP"
      ]
     ]
    ]
@@ -70298,9 +70289,9 @@
       "MATNR",
       "WERKS",
       "LIFNR",
-      "LIFAB",
-      "LIFBI",
-      "FESTE"
+      "VDATU",
+      "BDATU",
+      "NOTKZ"
      ]
     ]
    ]
@@ -71130,8 +71121,7 @@
       "LGORT",
       "BDMNG",
       "BDTER",
-      "BWART",
-      "KOSTL"
+      "BWART"
      ]
     ]
    ]
@@ -72340,7 +72330,7 @@
       "MATNR",
       "MENGE",
       "WERKS",
-      "EINDT"
+      "LFDAT"
      ]
     ]
    ]
@@ -73608,9 +73598,7 @@
         "EBELN",
         "EBELP",
         "MATNR",
-        "KNTTP",
-        "KOSTL",
-        "EINDT"
+        "KNTTP"
        ],
        "PO items."
       ]
@@ -73703,7 +73691,7 @@
         "LIFNR",
         "XBLNR",
         "RMWWR",
-        "WMWST",
+        "WMWST1",
         "ZTERM",
         "ZLSPR"
        ],
@@ -75777,9 +75765,7 @@
         "ANLN1",
         "ANLN2",
         "ANLKL",
-        "TXT50",
-        "KOSTL",
-        "WERKS"
+        "TXT50"
        ],
        "The new asset master record."
       ]
@@ -76332,7 +76318,7 @@
         "LIFNR",
         "XBLNR",
         "RMWWR",
-        "WMWST",
+        "WMWST1",
         "ZTERM",
         "ZLSPR"
        ],
@@ -78786,9 +78772,7 @@
         "ANLN1",
         "ANLN2",
         "ANLKL",
-        "TXT50",
-        "KOSTL",
-        "WERKS"
+        "TXT50"
        ],
        "The new asset master record."
       ]
@@ -79380,7 +79364,6 @@
         "WERKS",
         "KLVAR",
         "LOSGR",
-        "GESAMT",
         "KADKY"
        ],
        "The cost estimate header."
@@ -79389,7 +79372,6 @@
        "KEPH",
        [
         "KALNR",
-        "ELEHK",
         "KST001",
         "KST002",
         "KST003"
@@ -79410,8 +79392,8 @@
        [
         "KALNR",
         "MATNR",
-        "MKFLAG",
-        "FRGKZ"
+        "MKALK",
+        "FREIG"
        ],
        "Mark and release flags on the estimate."
       ],
@@ -79455,8 +79437,8 @@
        [
         "KALNR",
         "MATNR",
-        "MKFLAG",
-        "FRGKZ"
+        "MKALK",
+        "FREIG"
        ],
        "Mark and release flags on the estimate."
       ],
@@ -80735,9 +80717,7 @@
         "EBELP",
         "MATNR",
         "MATKL",
-        "KNTTP",
-        "EINDT",
-        "KOSTL"
+        "KNTTP"
        ],
        "PO items."
       ]
@@ -81384,7 +81364,7 @@
         "LIFNR",
         "XBLNR",
         "RMWWR",
-        "WMWST",
+        "WMWST1",
         "ZTERM",
         "ZLSPR"
        ],
@@ -81639,7 +81619,6 @@
         "NETWR",
         "WAERK",
         "BSTNK",
-        "ZTERM",
         "LIFSK",
         "FAKSK",
         "KNUMV"
@@ -81810,7 +81789,7 @@
         "MATNR",
         "FKIMG",
         "NETWR",
-        "MWSBT",
+        "MWSBP",
         "VGBEL",
         "AUBEL"
        ],
@@ -82156,7 +82135,6 @@
         "NETWR",
         "WAERK",
         "BSTNK",
-        "ZTERM",
         "LIFSK",
         "FAKSK",
         "KNUMV"
@@ -82290,7 +82268,7 @@
         "MATNR",
         "FKIMG",
         "NETWR",
-        "MWSBT",
+        "MWSBP",
         "VGBEL",
         "AUBEL"
        ],
@@ -82619,7 +82597,7 @@
         "MATNR",
         "FKIMG",
         "NETWR",
-        "MWSBT",
+        "MWSBP",
         "VGBEL",
         "AUBEL"
        ],
@@ -82891,7 +82869,7 @@
         "MATNR",
         "FKIMG",
         "NETWR",
-        "MWSBT",
+        "MWSBP",
         "VGBEL",
         "AUBEL"
        ],
@@ -83250,7 +83228,7 @@
         "MATNR",
         "MENGE",
         "WERKS",
-        "EINDT",
+        "LFDAT",
         "EKGRP",
         "LIFNR",
         "EBELN",
@@ -83277,8 +83255,7 @@
         "EBELP",
         "MATNR",
         "MATKL",
-        "KNTTP",
-        "EINDT"
+        "KNTTP"
        ],
        "PO items created."
       ]
@@ -83758,10 +83735,10 @@
         "RMZHL",
         "AUFNR",
         "VORNR",
-        "ARBPL",
+        "ARBID",
         "BUDAT",
         "ISM01",
-        "ISE01"
+        "ILE01"
        ],
        "The confirmation."
       ],
@@ -84488,7 +84465,7 @@
         "LIFNR",
         "XBLNR",
         "RMWWR",
-        "WMWST",
+        "WMWST1",
         "ZTERM",
         "ZLSPR"
        ],
@@ -87318,7 +87295,6 @@
         "NETWR",
         "WAERK",
         "BSTNK",
-        "ZTERM",
         "LIFSK",
         "FAKSK",
         "KNUMV"
@@ -87445,7 +87421,7 @@
         "MATNR",
         "FKIMG",
         "NETWR",
-        "MWSBT",
+        "MWSBP",
         "VGBEL",
         "AUBEL"
        ],
@@ -92057,7 +92033,7 @@
         "GJAHR",
         "LIFNR",
         "RMWWR",
-        "WMWST",
+        "WMWST1",
         "ZTERM"
        ],
        "Invoice created by the system."
@@ -92268,7 +92244,7 @@
         "LIFNR",
         "XBLNR",
         "RMWWR",
-        "WMWST",
+        "WMWST1",
         "ZTERM",
         "ZLSPR"
        ],
@@ -92405,7 +92381,7 @@
         "LIFNR",
         "XBLNR",
         "RMWWR",
-        "WMWST",
+        "WMWST1",
         "ZTERM",
         "ZLSPR"
        ],
@@ -93360,11 +93336,10 @@
         "MATNR",
         "MENGE",
         "WERKS",
-        "EINDT",
+        "LFDAT",
         "EKGRP",
         "BSART",
         "AFNAM",
-        "KOSTL",
         "ESTKZ"
        ],
        "The new requisition items."
@@ -93403,7 +93378,7 @@
         "MATNR",
         "MENGE",
         "WERKS",
-        "EINDT",
+        "LFDAT",
         "EKGRP",
         "LIFNR",
         "EBELN",
@@ -93430,8 +93405,7 @@
         "EBELP",
         "MATNR",
         "MATKL",
-        "KNTTP",
-        "EINDT"
+        "KNTTP"
        ],
        "PO items created."
       ]
@@ -93529,7 +93503,7 @@
         "LIFNR",
         "XBLNR",
         "RMWWR",
-        "WMWST",
+        "WMWST1",
         "ZTERM",
         "ZLSPR"
        ],
@@ -93947,7 +93921,7 @@
         "LIFNR",
         "XBLNR",
         "RMWWR",
-        "WMWST",
+        "WMWST1",
         "ZTERM",
         "ZLSPR"
        ],
@@ -94261,7 +94235,6 @@
         "NETWR",
         "WAERK",
         "BSTNK",
-        "ZTERM",
         "LIFSK",
         "FAKSK",
         "KNUMV"
@@ -94474,7 +94447,7 @@
         "MATNR",
         "FKIMG",
         "NETWR",
-        "MWSBT",
+        "MWSBP",
         "VGBEL",
         "AUBEL"
        ],
@@ -95056,7 +95029,6 @@
         "NETWR",
         "WAERK",
         "BSTNK",
-        "ZTERM",
         "LIFSK",
         "FAKSK",
         "KNUMV"
@@ -95287,7 +95259,7 @@
         "MATNR",
         "FKIMG",
         "NETWR",
-        "MWSBT",
+        "MWSBP",
         "VGBEL",
         "AUBEL"
        ],
@@ -95685,10 +95657,10 @@
         "RMZHL",
         "AUFNR",
         "VORNR",
-        "ARBPL",
+        "ARBID",
         "BUDAT",
         "ISM01",
-        "ISE01"
+        "ILE01"
        ],
        "The confirmation."
       ],
@@ -95755,12 +95727,12 @@
        "Stock debited, order credited."
       ],
       [
-       "AFKO",
+       "AFPO",
        [
         "AUFNR",
-        "GASMG"
+        "WEMNG"
        ],
-       "Delivered quantity updated."
+       "Goods received quantity updated."
       ],
       [
        "MATDOC",
@@ -96328,10 +96300,10 @@
         "RMZHL",
         "AUFNR",
         "VORNR",
-        "ARBPL",
+        "ARBID",
         "BUDAT",
         "ISM01",
-        "ISE01"
+        "ILE01"
        ],
        "The confirmation."
       ],
@@ -97988,9 +97960,7 @@
         "ANLN1",
         "ANLN2",
         "ANLKL",
-        "TXT50",
-        "KOSTL",
-        "WERKS"
+        "TXT50"
        ],
        "The new asset master record."
       ]
@@ -98206,9 +98176,7 @@
         "ANLN1",
         "ANLN2",
         "ANLKL",
-        "TXT50",
-        "KOSTL",
-        "WERKS"
+        "TXT50"
        ],
        "The new asset master record."
       ]
@@ -98558,9 +98526,7 @@
         "EBELP",
         "MATNR",
         "MATKL",
-        "KNTTP",
-        "EINDT",
-        "KOSTL"
+        "KNTTP"
        ],
        "PO items."
       ]
@@ -99890,12 +99856,12 @@
      "when": "Variance settled (FI document)",
      "lines": [
       [
-       "Production variance (P&L)",
+       "Price difference (production variance)",
        2000,
        0
       ],
       [
-       "Product cost collector (credit)",
+       "Inventory change (factory output)",
        0,
        2000
       ]
@@ -99970,12 +99936,12 @@
       "when": "Variance",
       "lines": [
        [
-        "Production variance",
+        "Price difference",
         "v",
         ""
        ],
        [
-        "Product cost collector",
+        "Inventory change",
         "",
         "v"
        ]
@@ -100005,9 +99971,8 @@
         "MATNR",
         "WERKS",
         "KLVAR",
-        "GESAMT",
-        "MKFLAG",
-        "FRGKZ"
+        "MKALK",
+        "FREIG"
        ],
        "One cost estimate per material in the run."
       ],
@@ -100015,7 +99980,6 @@
        "KEPH",
        [
         "KALNR",
-        "ELEHK",
         "KST001"
        ],
        "Cost component splits."
@@ -100035,9 +99999,8 @@
         "MATNR",
         "WERKS",
         "KLVAR",
-        "GESAMT",
-        "MKFLAG",
-        "FRGKZ"
+        "MKALK",
+        "FREIG"
        ],
        "One cost estimate per material in the run."
       ],
@@ -100045,7 +100008,6 @@
        "KEPH",
        [
         "KALNR",
-        "ELEHK",
         "KST001"
        ],
        "Cost component splits."
@@ -100099,9 +100061,8 @@
         "MATNR",
         "WERKS",
         "KLVAR",
-        "GESAMT",
-        "MKFLAG",
-        "FRGKZ"
+        "MKALK",
+        "FREIG"
        ],
        "One cost estimate per material in the run."
       ],
@@ -100109,7 +100070,6 @@
        "KEPH",
        [
         "KALNR",
-        "ELEHK",
         "KST001"
        ],
        "Cost component splits."
@@ -100285,10 +100245,10 @@
         "RMZHL",
         "AUFNR",
         "VORNR",
-        "ARBPL",
+        "ARBID",
         "BUDAT",
         "ISM01",
-        "ISE01"
+        "ILE01"
        ],
        "The confirmation."
       ],
@@ -100523,10 +100483,10 @@
         "RMZHL",
         "AUFNR",
         "VORNR",
-        "ARBPL",
+        "ARBID",
         "BUDAT",
         "ISM01",
-        "ISE01"
+        "ILE01"
        ],
        "The confirmation."
       ],
@@ -102078,12 +102038,12 @@
      "when": "Variance settled (FI document)",
      "lines": [
       [
-       "Production variance (P&L)",
+       "Price difference (production variance)",
        2000,
        0
       ],
       [
-       "Production order (credit)",
+       "Inventory change (factory output)",
        0,
        2000
       ]
@@ -102148,12 +102108,12 @@
       "when": "Variance",
       "lines": [
        [
-        "Production variance",
+        "Price difference",
         "c-s",
         ""
        ],
        [
-        "Production order",
+        "Inventory change",
         "",
         "c-s"
        ]
@@ -102188,7 +102148,6 @@
         "WERKS",
         "KLVAR",
         "LOSGR",
-        "GESAMT",
         "KADKY"
        ],
        "The cost estimate header."
@@ -102197,7 +102156,6 @@
        "KEPH",
        [
         "KALNR",
-        "ELEHK",
         "KST001",
         "KST002",
         "KST003"
@@ -102217,8 +102175,8 @@
        [
         "KALNR",
         "MATNR",
-        "MKFLAG",
-        "FRGKZ"
+        "MKALK",
+        "FREIG"
        ],
        "Mark and release flags on the estimate."
       ],
@@ -102248,8 +102206,8 @@
        [
         "KALNR",
         "MATNR",
-        "MKFLAG",
-        "FRGKZ"
+        "MKALK",
+        "FREIG"
        ],
        "Mark and release flags on the estimate."
       ],
@@ -102818,7 +102776,7 @@
        [
         "LSTAR",
         "LEINH",
-        "KSTAR"
+        "VKSTA"
        ],
        "Read: activity type, its unit and allocation cost element."
       ]
@@ -103909,7 +103867,7 @@
        [
         "LSTAR",
         "LEINH",
-        "KSTAR"
+        "VKSTA"
        ],
        "Read: activity type, its unit and allocation cost element."
       ]
@@ -104041,10 +103999,10 @@
         "RMZHL",
         "AUFNR",
         "VORNR",
-        "ARBPL",
+        "ARBID",
         "BUDAT",
         "ISM01",
-        "ISE01"
+        "ILE01"
        ],
        "The confirmation."
       ],
@@ -105869,7 +105827,7 @@
         "LIFNR",
         "XBLNR",
         "RMWWR",
-        "WMWST",
+        "WMWST1",
         "ZTERM",
         "ZLSPR"
        ],
@@ -106327,7 +106285,7 @@
         "GJAHR",
         "LIFNR",
         "RMWWR",
-        "WMWST",
+        "WMWST1",
         "ZTERM"
        ],
        "Invoice created by the system."
@@ -107078,7 +107036,7 @@
         "LIFNR",
         "XBLNR",
         "RMWWR",
-        "WMWST",
+        "WMWST1",
         "ZTERM",
         "ZLSPR"
        ],
@@ -107977,10 +107935,10 @@
         "RMZHL",
         "AUFNR",
         "VORNR",
-        "ARBPL",
+        "ARBID",
         "BUDAT",
         "ISM01",
-        "ISE01"
+        "ILE01"
        ],
        "The confirmation."
       ],
@@ -108017,10 +107975,10 @@
         "RMZHL",
         "AUFNR",
         "VORNR",
-        "ARBPL",
+        "ARBID",
         "BUDAT",
         "ISM01",
-        "ISE01"
+        "ILE01"
        ],
        "The confirmation."
       ],
@@ -109184,10 +109142,10 @@
         "RMZHL",
         "AUFNR",
         "VORNR",
-        "ARBPL",
+        "ARBID",
         "BUDAT",
         "ISM01",
-        "ISE01"
+        "ILE01"
        ],
        "The confirmation."
       ],
@@ -109224,10 +109182,10 @@
         "RMZHL",
         "AUFNR",
         "VORNR",
-        "ARBPL",
+        "ARBID",
         "BUDAT",
         "ISM01",
-        "ISE01"
+        "ILE01"
        ],
        "The confirmation."
       ],
@@ -110193,8 +110151,6 @@
    "s": [
     "L_PARK",
     "BBP",
-    "L_PARK",
-    "BBP",
     "Q_ACDOCA",
     "Q_BKPF",
     "S_VBKPF"
@@ -110720,10 +110676,10 @@
         "RMZHL",
         "AUFNR",
         "VORNR",
-        "ARBPL",
+        "ARBID",
         "BUDAT",
         "ISM01",
-        "ISE01"
+        "ILE01"
        ],
        "The confirmation."
       ],
@@ -111595,7 +111551,7 @@
         "LIFNR",
         "XBLNR",
         "RMWWR",
-        "WMWST",
+        "WMWST1",
         "ZTERM",
         "ZLSPR"
        ],
@@ -112111,7 +112067,7 @@
         "LIFNR",
         "XBLNR",
         "RMWWR",
-        "WMWST",
+        "WMWST1",
         "ZTERM",
         "ZLSPR"
        ],
@@ -112619,7 +112575,7 @@
         "LIFNR",
         "XBLNR",
         "RMWWR",
-        "WMWST",
+        "WMWST1",
         "ZTERM",
         "ZLSPR"
        ],
@@ -112936,7 +112892,7 @@
         "MATNR",
         "FKIMG",
         "NETWR",
-        "MWSBT",
+        "MWSBP",
         "VGBEL",
         "AUBEL"
        ],
@@ -113680,9 +113636,7 @@
     "NPA",
     "LAACL",
     "BNAA",
-    "LAACL",
-    "LPP",
-    "LTECH"
+    "LPP"
    ],
    "v": [
     "S/4HANA (all)"
@@ -113841,7 +113795,6 @@
    "s": [
     "BBP",
     "K_WHTIN",
-    "K_WHTIN",
     "Q_ACDOCA",
     "Q_BKPF"
    ],
@@ -113996,7 +113949,6 @@
     ]
    ],
    "s": [
-    "LACR",
     "LACR",
     "Q_ACDOCA",
     "Q_BKPF"
@@ -114382,8 +114334,6 @@
    "s": [
     "L_IOBUD",
     "H_FAL",
-    "L_IOBUD",
-    "H_FAL",
     "Q_ACDOCA",
     "Q_BKPF"
    ],
@@ -114747,8 +114697,6 @@
    "s": [
     "LMMCL",
     "H_FAL",
-    "LMMCL",
-    "H_FAL",
     "L_P2PPOST",
     "Q_ACDOCA",
     "Q_BKPF",
@@ -115018,8 +114966,7 @@
    "s": [
     "CTC",
     "LALLOC",
-    "UFIO",
-    "LALLOC"
+    "UFIO"
    ],
    "v": [
     "S/4HANA (all)"
@@ -115184,7 +115131,7 @@
         "LIFNR",
         "XBLNR",
         "RMWWR",
-        "WMWST",
+        "WMWST1",
         "ZTERM",
         "ZLSPR"
        ],
@@ -115530,8 +115477,6 @@
    ],
    "s": [
     "X_PERCO",
-    "H_FAL",
-    "X_PERCO",
     "H_FAL"
    ],
    "v": [
@@ -115741,9 +115686,7 @@
     "L_PI",
     "H_FRZ",
     "H_FAL",
-    "L_PI",
     "L_PIDIFF",
-    "H_FAL",
     "Q_ACDOCA",
     "Q_BKPF",
     "S_MATDOC",
@@ -115923,7 +115866,7 @@
         "MATNR",
         "FKIMG",
         "NETWR",
-        "MWSBT",
+        "MWSBP",
         "VGBEL",
         "AUBEL"
        ],
@@ -116152,7 +116095,7 @@
         "MATNR",
         "FKIMG",
         "NETWR",
-        "MWSBT",
+        "MWSBP",
         "VGBEL",
         "AUBEL"
        ],
@@ -116254,7 +116197,6 @@
     ]
    ],
    "s": [
-    "X_BIL2",
     "X_BIL2",
     "Q_ACDOCA",
     "Q_BKPF",
@@ -116874,10 +116816,10 @@
         "RMZHL",
         "AUFNR",
         "VORNR",
-        "ARBPL",
+        "ARBID",
         "BUDAT",
         "ISM01",
-        "ISE01"
+        "ILE01"
        ],
        "The confirmation."
       ],
@@ -117054,7 +116996,6 @@
     ]
    ],
    "s": [
-    "LMMCL",
     "LMMCL"
    ],
    "v": [
@@ -197022,7 +196963,8 @@
     ]
    ],
    "s": [
-    "Q_BKPF"
+    "Q_BKPF",
+    "X_SDSCHK"
    ]
   },
   "REGUH": {
@@ -197096,7 +197038,7 @@
     ],
     [
      "UIBAN",
-     "Payee IBAN"
+     "IBAN at our house bank"
     ],
     [
      "ZNME1",
@@ -197104,7 +197046,8 @@
     ]
    ],
    "s": [
-    "Q_REGUH"
+    "Q_REGUH",
+    "X_SDSCHK"
    ]
   },
   "ANLA": {
@@ -197153,14 +197096,6 @@
      "Last retirement date"
     ],
     [
-     "KOSTL",
-     "Cost center"
-    ],
-    [
-     "WERKS",
-     "Plant"
-    ],
-    [
      "INVNR",
      "Inventory number"
     ],
@@ -197171,7 +197106,8 @@
    ],
    "s": [
     "Q_ANLA",
-    "BNAA"
+    "BNAA",
+    "X_SDSCHK"
    ]
   },
   "LFB1": {
@@ -197225,7 +197161,8 @@
    ],
    "s": [
     "Q_LFB1",
-    "LBPM"
+    "LBPM",
+    "X_SDSCHK"
    ]
   },
   "KNB1": {
@@ -197275,7 +197212,8 @@
    ],
    "s": [
     "Q_KNB1",
-    "LBPM"
+    "LBPM",
+    "X_SDSCHK"
    ]
   },
   "SKB1": {
@@ -197332,7 +197270,8 @@
     ]
    ],
    "s": [
-    "Q_SKB1"
+    "Q_SKB1",
+    "X_SDSCHK"
    ]
   },
   "EKKO": {
@@ -197375,7 +197314,8 @@
     ]
    ],
    "s": [
-    "Q_EKKO"
+    "Q_EKKO",
+    "X_SDSCHK"
    ]
   },
   "EKPO": {
@@ -197410,16 +197350,8 @@
      "Account assignment category"
     ],
     [
-     "KOSTL",
-     "Cost center"
-    ],
-    [
      "LGORT",
      "Storage location"
-    ],
-    [
-     "EINDT",
-     "Delivery date"
     ],
     [
      "ELIKZ",
@@ -197427,7 +197359,8 @@
     ]
    ],
    "s": [
-    "Q_EKPO"
+    "Q_EKPO",
+    "X_SDSCHK"
    ]
   },
   "CSKS": {
@@ -197517,7 +197450,8 @@
     ]
    ],
    "s": [
-    "Q_CSKS"
+    "Q_CSKS",
+    "X_SDSCHK"
    ]
   },
   "CEPC": {
@@ -197575,7 +197509,8 @@
     ]
    ],
    "s": [
-    "Q_CEPC"
+    "Q_CEPC",
+    "X_SDSCHK"
    ],
    "note": "Profit center is filled on journal entry lines in ACDOCA (PRCTR); the segment comes from the profit center."
   },
@@ -197616,7 +197551,7 @@
     ],
     [
      "KOSTL",
-     "Responsible cost center"
+     "Cost center for basic settlement"
     ],
     [
      "PRCTR",
@@ -197664,7 +197599,8 @@
     ]
    ],
    "s": [
-    "Q_AUFK"
+    "Q_AUFK",
+    "X_SDSCHK"
    ],
    "note": "Order costs are reported from ACDOCA lines carrying the order number (AUFNR)."
   },
@@ -197702,7 +197638,7 @@
      "Activity unit (for example hours)"
     ],
     [
-     "KSTAR",
+     "VKSTA",
      "Allocation cost element"
     ],
     [
@@ -197712,15 +197648,12 @@
     [
      "TARKZ",
      "Price indicator (how the plan price is set)"
-    ],
-    [
-     "LOEKZ",
-     "Deletion flag"
     ]
    ],
    "s": [
     "Q_CSLA",
-    "X_REPOST"
+    "X_REPOST",
+    "X_SDSCHK"
    ],
    "note": "Direct activity allocation posts on a secondary cost element of category 43, taken from the activity type."
   },
@@ -197779,36 +197712,33 @@
      "Unit"
     ],
     [
-     "GESAMT",
-     "Total cost"
+     "HWAER",
+     "Local currency"
     ],
     [
-     "WAERS",
-     "Currency"
+     "MKALK",
+     "Mixed costing indicator"
     ],
     [
-     "MKFLAG",
-     "Marked as future standard price"
-    ],
-    [
-     "FRGKZ",
-     "Released as current standard price"
+     "FREIG",
+     "Release of standard cost estimate"
     ],
     [
      "KOKRS",
      "Controlling area"
     ],
     [
-     "ERNAM",
-     "Created by"
+     "ERFNM",
+     "Costed by"
     ],
     [
-     "ERDAT",
-     "Created on"
+     "CPUDT",
+     "Date the estimate was created"
     ]
    ],
    "s": [
-    "Q_KEKO"
+    "Q_KEKO",
+    "X_SDSCHK"
    ]
   },
   "KEPH": {
@@ -197839,16 +197769,8 @@
      "Costing version"
     ],
     [
-     "STLAN",
-     "BOM usage"
-    ],
-    [
      "KALKA",
      "Costing type"
-    ],
-    [
-     "ELEHK",
-     "Cost component structure"
     ],
     [
      "KST001",
@@ -197861,15 +197783,12 @@
     [
      "KST003",
      "Cost component 3"
-    ],
-    [
-     "WAERS",
-     "Currency"
     ]
    ],
    "s": [
     "Q_KEPH",
-    "X_CCS"
+    "X_CCS",
+    "X_SDSCHK"
    ],
    "note": "Which cost component sits in which column depends on the cost component structure."
   },
@@ -197936,7 +197855,8 @@
     ]
    ],
    "s": [
-    "Q_MBEW"
+    "Q_MBEW",
+    "X_SDSCHK"
    ]
   },
   "MARA": {
@@ -198017,7 +197937,8 @@
    ],
    "s": [
     "Q_MARA",
-    "X_MATS"
+    "X_MATS",
+    "X_SDSCHK"
    ]
   },
   "MARC": {
@@ -198094,7 +198015,8 @@
     ]
    ],
    "s": [
-    "Q_MARC"
+    "Q_MARC",
+    "X_SDSCHK"
    ]
   },
   "MARD": {
@@ -198161,7 +198083,8 @@
    ],
    "s": [
     "Q_MARD",
-    "K_MATDOC"
+    "K_MATDOC",
+    "X_SDSCHK"
    ],
    "note": "In S/4HANA every goods movement is stored in MATDOC; read stock through reports and released views, not by writing these fields."
   },
@@ -198214,8 +198137,8 @@
      "Storage location"
     ],
     [
-     "EINDT",
-     "Delivery date"
+     "LFDAT",
+     "Item delivery date"
     ],
     [
      "EKGRP",
@@ -198240,14 +198163,6 @@
     [
      "WAERS",
      "Currency"
-    ],
-    [
-     "KOSTL",
-     "Cost center"
-    ],
-    [
-     "SAKTO",
-     "G/L account"
     ],
     [
      "LIFNR",
@@ -198283,7 +198198,8 @@
     ]
    ],
    "s": [
-    "Q_EBAN"
+    "Q_EBAN",
+    "X_SDSCHK"
    ]
   },
   "EKBE": {
@@ -198373,7 +198289,8 @@
     ]
    ],
    "s": [
-    "Q_EKBE"
+    "Q_EKBE",
+    "X_SDSCHK"
    ]
   },
   "RBKP": {
@@ -198421,8 +198338,8 @@
      "Gross invoice amount"
     ],
     [
-     "WMWST",
-     "Tax amount"
+     "WMWST1",
+     "Tax amount in document currency"
     ],
     [
      "WAERS",
@@ -198458,7 +198375,8 @@
     ]
    ],
    "s": [
-    "Q_RBKP"
+    "Q_RBKP",
+    "X_SDSCHK"
    ]
   },
   "RSEG": {
@@ -198521,14 +198439,11 @@
     [
      "LFBNR",
      "Goods receipt referenced"
-    ],
-    [
-     "WEBRE",
-     "Goods-receipt-based invoice verification"
     ]
    ],
    "s": [
-    "Q_RSEG"
+    "Q_RSEG",
+    "X_SDSCHK"
    ]
   },
   "EINA": {
@@ -198563,10 +198478,6 @@
      "Supplier's material number"
     ],
     [
-     "INFART",
-     "Info record category"
-    ],
-    [
      "MEINS",
      "Unit"
     ],
@@ -198577,7 +198488,8 @@
    ],
    "s": [
     "Q_EINA",
-    "L_INFO"
+    "L_INFO",
+    "X_SDSCHK"
    ]
   },
   "EINE": {
@@ -198660,7 +198572,8 @@
    ],
    "s": [
     "Q_EINE",
-    "L_INFO"
+    "L_INFO",
+    "X_SDSCHK"
    ]
   },
   "LFA1": {
@@ -198721,7 +198634,8 @@
    ],
    "s": [
     "Q_LFA1",
-    "LBPM"
+    "LBPM",
+    "X_SDSCHK"
    ]
   },
   "EORD": {
@@ -198758,11 +198672,11 @@
      "Purchasing organization"
     ],
     [
-     "LIFAB",
+     "VDATU",
      "Valid from"
     ],
     [
-     "LIFBI",
+     "BDATU",
      "Valid to"
     ],
     [
@@ -198770,20 +198684,21 @@
      "Agreement"
     ],
     [
-     "KTPNR",
+     "EBELP",
      "Agreement item"
     ],
     [
-     "ISFIX",
-     "Fixed source"
+     "FLIFN",
+     "Fixed supplier"
     ],
     [
-     "FESTE",
-     "Source list usage in MRP"
+     "NOTKZ",
+     "Blocked source of supply"
     ]
    ],
    "s": [
-    "Q_EORD"
+    "Q_EORD",
+    "X_SDSCHK"
    ]
   },
   "VBAK": {
@@ -198846,14 +198761,6 @@
      "Currency"
     ],
     [
-     "ZTERM",
-     "Payment terms"
-    ],
-    [
-     "INCO1",
-     "Incoterms"
-    ],
-    [
      "LIFSK",
      "Delivery block"
     ],
@@ -198892,7 +198799,8 @@
    ],
    "s": [
     "Q_VBAK",
-    "L_SDDM"
+    "L_SDDM",
+    "X_SDSCHK"
    ],
    "note": "In S/4HANA the status fields of the old VBUK table sit in VBAK, and pricing results are stored in PRCD_ELEMENTS instead of KONV."
   },
@@ -198979,7 +198887,8 @@
    ],
    "s": [
     "Q_VBAP",
-    "L_SDDM"
+    "L_SDDM",
+    "X_SDSCHK"
    ]
   },
   "VBEP": {
@@ -199033,7 +198942,8 @@
     ]
    ],
    "s": [
-    "Q_VBEP"
+    "Q_VBEP",
+    "X_SDSCHK"
    ]
   },
   "LIKP": {
@@ -199122,7 +199032,8 @@
    ],
    "s": [
     "Q_LIKP",
-    "L_SDDM"
+    "L_SDDM",
+    "X_SDSCHK"
    ]
   },
   "LIPS": {
@@ -199187,7 +199098,8 @@
     ]
    ],
    "s": [
-    "Q_LIPS"
+    "Q_LIPS",
+    "X_SDSCHK"
    ]
   },
   "VBRK": {
@@ -199284,7 +199196,8 @@
    ],
    "s": [
     "Q_VBRK",
-    "L_SDDM"
+    "L_SDDM",
+    "X_SDSCHK"
    ]
   },
   "VBRP": {
@@ -199328,12 +199241,8 @@
      "Net value"
     ],
     [
-     "MWSBT",
-     "Tax amount"
-    ],
-    [
-     "WAERK",
-     "Currency"
+     "MWSBP",
+     "Tax amount in document currency"
     ],
     [
      "WERKS",
@@ -199361,7 +199270,8 @@
     ]
    ],
    "s": [
-    "Q_VBRP"
+    "Q_VBRP",
+    "X_SDSCHK"
    ]
   },
   "VBFA": {
@@ -199426,7 +199336,8 @@
     ]
    ],
    "s": [
-    "Q_VBFA"
+    "Q_VBFA",
+    "X_SDSCHK"
    ]
   },
   "KNA1": {
@@ -199491,7 +199402,8 @@
    ],
    "s": [
     "Q_KNA1",
-    "LBPM"
+    "LBPM",
+    "X_SDSCHK"
    ]
   },
   "KNVV": {
@@ -199574,7 +199486,8 @@
     ]
    ],
    "s": [
-    "Q_KNVV"
+    "Q_KNVV",
+    "X_SDSCHK"
    ]
   },
   "AFKO": {
@@ -199602,11 +199515,11 @@
     ],
     [
      "GSTRP",
-     "Scheduled start"
+     "Basic start date"
     ],
     [
      "GLTRP",
-     "Scheduled finish"
+     "Basic finish date"
     ],
     [
      "FTRMS",
@@ -199618,7 +199531,7 @@
     ],
     [
      "GETRI",
-     "Actual finish"
+     "Confirmed order finish date"
     ],
     [
      "IGMNG",
@@ -199626,7 +199539,7 @@
     ],
     [
      "GASMG",
-     "Quantity delivered"
+     "Total scrap quantity"
     ],
     [
      "PLNTY",
@@ -199651,14 +199564,11 @@
     [
      "STLAL",
      "Alternative BOM"
-    ],
-    [
-     "WERKS",
-     "Plant"
     ]
    ],
    "s": [
-    "Q_AFKO"
+    "Q_AFKO",
+    "X_SDSCHK"
    ],
    "note": "Order costs from goods movements, confirmations and settlement are lines in ACDOCA with the order number."
   },
@@ -199696,7 +199606,7 @@
     ],
     [
      "PWERK",
-     "Production plant"
+     "Planning plant for the order"
     ],
     [
      "LGORT",
@@ -199715,12 +199625,13 @@
      "Sales order item"
     ],
     [
-     "DISPO",
-     "MRP controller"
+     "WEMNG",
+     "Quantity of goods received for the order item"
     ]
    ],
    "s": [
-    "Q_AFPO"
+    "Q_AFPO",
+    "X_SDSCHK"
    ]
   },
   "RESB": {
@@ -199785,10 +199696,6 @@
      "Order"
     ],
     [
-     "KOSTL",
-     "Cost center"
-    ],
-    [
      "RGEKZ",
      "Backflush"
     ],
@@ -199802,7 +199709,8 @@
     ]
    ],
    "s": [
-    "Q_RESB"
+    "Q_RESB",
+    "X_SDSCHK"
    ]
   },
   "AFRU": {
@@ -199834,8 +199742,8 @@
      "Operation"
     ],
     [
-     "ARBPL",
-     "Work center"
+     "ARBID",
+     "Work center (object ID)"
     ],
     [
      "WERKS",
@@ -199850,7 +199758,7 @@
      "Activity 1 confirmed"
     ],
     [
-     "ISE01",
+     "ILE01",
      "Unit of activity 1"
     ],
     [
@@ -199874,12 +199782,13 @@
      "Cancelled"
     ],
     [
-     "UNAME",
+     "ERNAM",
      "Entered by"
     ]
    ],
    "s": [
-    "Q_AFRU"
+    "Q_AFRU",
+    "X_SDSCHK"
    ],
    "note": "Activity costs of a confirmation post to ACDOCA as Controlling lines (order debited, work center cost center credited)."
   },
@@ -199907,10 +199816,6 @@
     [
      "STLAL",
      "Alternative BOM"
-    ],
-    [
-     "STLAN",
-     "BOM usage"
     ],
     [
      "STLST",
@@ -199942,7 +199847,8 @@
     ]
    ],
    "s": [
-    "Q_STKO"
+    "Q_STKO",
+    "X_SDSCHK"
    ]
   },
   "STPO": {
@@ -200004,7 +199910,8 @@
     ]
    ],
    "s": [
-    "Q_STPO"
+    "Q_STPO",
+    "X_SDSCHK"
    ]
   },
   "CRHD": {
@@ -200040,10 +199947,6 @@
      "Work center category"
     ],
     [
-     "KTEXT",
-     "Description"
-    ],
-    [
      "STEUS",
      "Default control key"
     ],
@@ -200056,12 +199959,13 @@
      "Valid to"
     ],
     [
-     "LOEKZ",
+     "LVORM",
      "Deletion flag"
     ]
    ],
    "s": [
-    "Q_CRHD"
+    "Q_CRHD",
+    "X_SDSCHK"
    ]
   },
   "PLAF": {
@@ -200117,7 +200021,8 @@
     ]
    ],
    "s": [
-    "S_PLAF"
+    "S_PLAF",
+    "X_SDSCHK"
    ]
   },
   "PLKO": {
@@ -200180,7 +200085,8 @@
     ]
    ],
    "s": [
-    "S_PLKO"
+    "S_PLKO",
+    "X_SDSCHK"
    ]
   },
   "QALS": {
@@ -200236,7 +200142,8 @@
     ]
    ],
    "s": [
-    "S_QALS"
+    "S_QALS",
+    "X_SDSCHK"
    ]
   },
   "QAVE": {
@@ -200286,7 +200193,8 @@
     ]
    ],
    "s": [
-    "S_QAVE"
+    "S_QAVE",
+    "X_SDSCHK"
    ]
   },
   "QMEL": {
@@ -200334,7 +200242,8 @@
     ]
    ],
    "s": [
-    "S_QMEL"
+    "S_QMEL",
+    "X_SDSCHK"
    ]
   },
   "EQUI": {
@@ -200386,7 +200295,8 @@
     ]
    ],
    "s": [
-    "S_EQUI"
+    "S_EQUI",
+    "X_SDSCHK"
    ]
   },
   "IFLOT": {
@@ -200426,7 +200336,8 @@
     ]
    ],
    "s": [
-    "S_IFLOT"
+    "S_IFLOT",
+    "X_SDSCHK"
    ]
   },
   "AFIH": {
@@ -200482,7 +200393,8 @@
     ]
    ],
    "s": [
-    "S_AFIH"
+    "S_AFIH",
+    "X_SDSCHK"
    ]
   },
   "MPLA": {
@@ -200530,7 +200442,8 @@
     ]
    ],
    "s": [
-    "S_MPLA"
+    "S_MPLA",
+    "X_SDSCHK"
    ]
   },
   "BUT000": {
@@ -200587,7 +200500,8 @@
    ],
    "s": [
     "S_BUT000",
-    "LBPM"
+    "LBPM",
+    "X_SDSCHK"
    ],
    "note": "Customer and supplier roles add the customer (KNA1, KNVV, KNB1) and supplier (LFA1, LFB1) records through Customer Vendor Integration."
   },
@@ -200653,7 +200567,8 @@
    ],
    "s": [
     "S_EDIDC",
-    "H_IDOC"
+    "H_IDOC",
+    "X_SDSCHK"
    ]
   },
   "PA0001": {
@@ -200719,7 +200634,8 @@
     ]
    ],
    "s": [
-    "S_PA0001"
+    "S_PA0001",
+    "X_SDSCHK"
    ]
   },
   "PA0008": {
@@ -200773,7 +200689,8 @@
     ]
    ],
    "s": [
-    "S_PA0008"
+    "S_PA0008",
+    "X_SDSCHK"
    ]
   },
   "MATDOC": {
@@ -201049,7 +200966,8 @@
     ]
    ],
    "s": [
-    "S_COBRB"
+    "S_COBRB",
+    "X_SDSCHK"
    ]
   },
   "BPGE": {
@@ -201093,7 +201011,8 @@
     ]
    ],
    "s": [
-    "S_BPGE"
+    "S_BPGE",
+    "X_SDSCHK"
    ]
   },
   "BPEJ": {
@@ -201149,7 +201068,8 @@
     ]
    ],
    "s": [
-    "S_BPEJ"
+    "S_BPEJ",
+    "X_SDSCHK"
    ]
   },
   "/SCWM/ORDIM_O": {
@@ -201361,7 +201281,8 @@
     ]
    ],
    "s": [
-    "S_IKPF"
+    "S_IKPF",
+    "X_SDSCHK"
    ]
   },
   "ISEG": {
@@ -201457,7 +201378,8 @@
     ]
    ],
    "s": [
-    "S_ISEG"
+    "S_ISEG",
+    "X_SDSCHK"
    ]
   },
   "MHND": {
@@ -201525,7 +201447,8 @@
     ]
    ],
    "s": [
-    "S_MHND"
+    "S_MHND",
+    "X_SDSCHK"
    ]
   },
   "PAYR": {
@@ -201613,7 +201536,8 @@
     ]
    ],
    "s": [
-    "S_PAYR"
+    "S_PAYR",
+    "X_SDSCHK"
    ]
   },
   "WITH_ITEM": {
@@ -201689,7 +201613,8 @@
     ]
    ],
    "s": [
-    "S_WITHITEM"
+    "S_WITHITEM",
+    "X_SDSCHK"
    ]
   },
   "AGR_USERS": {
@@ -201725,7 +201650,8 @@
     ]
    ],
    "s": [
-    "S_AGRUSERS"
+    "S_AGRUSERS",
+    "X_SDSCHK"
    ]
   },
   "USR02": {
@@ -201777,7 +201703,8 @@
     ]
    ],
    "s": [
-    "S_USR02"
+    "S_USR02",
+    "X_SDSCHK"
    ]
   },
   "VBKPF": {
@@ -201837,7 +201764,8 @@
     ]
    ],
    "s": [
-    "S_VBKPF"
+    "S_VBKPF",
+    "X_SDSCHK"
    ]
   },
   "IMPTT": {
@@ -201881,7 +201809,8 @@
     ]
    ],
    "s": [
-    "S_IMPTT"
+    "S_IMPTT",
+    "X_SDSCHK"
    ]
   },
   "IMRG": {
@@ -201937,7 +201866,8 @@
     ]
    ],
    "s": [
-    "S_IMRG"
+    "S_IMRG",
+    "X_SDSCHK"
    ]
   },
   "KONH": {
@@ -201985,7 +201915,8 @@
     ]
    ],
    "s": [
-    "S_KONH"
+    "S_KONH",
+    "X_SDSCHK"
    ]
   },
   "KONP": {
@@ -202045,7 +201976,8 @@
     ]
    ],
    "s": [
-    "S_KONP"
+    "S_KONP",
+    "X_SDSCHK"
    ]
   },
   "CDHDR": {
@@ -202089,7 +202021,8 @@
     ]
    ],
    "s": [
-    "S_CDHDR"
+    "S_CDHDR",
+    "X_SDSCHK"
    ]
   },
   "CDPOS": {
@@ -202137,7 +202070,8 @@
     ]
    ],
    "s": [
-    "S_CDPOS"
+    "S_CDPOS",
+    "X_SDSCHK"
    ]
   },
   "MARV": {
@@ -202185,7 +202119,8 @@
     ]
    ],
    "s": [
-    "S_MARV"
+    "S_MARV",
+    "X_SDSCHK"
    ]
   },
   "T001B": {
@@ -202249,7 +202184,8 @@
     ]
    ],
    "s": [
-    "S_T001B"
+    "S_T001B",
+    "X_SDSCHK"
    ]
   },
   "TCURR": {
@@ -202289,7 +202225,8 @@
     ]
    ],
    "s": [
-    "S_TCURR"
+    "S_TCURR",
+    "X_SDSCHK"
    ]
   },
   "QAMR": {
@@ -202341,7 +202278,8 @@
     ]
    ],
    "s": [
-    "S_QAMR"
+    "S_QAMR",
+    "X_SDSCHK"
    ]
   },
   "QMFE": {
@@ -202405,7 +202343,8 @@
     ]
    ],
    "s": [
-    "S_QMFE"
+    "S_QMFE",
+    "X_SDSCHK"
    ]
   },
   "FEBKO": {
@@ -202461,7 +202400,8 @@
     ]
    ],
    "s": [
-    "S_FEBKO"
+    "S_FEBKO",
+    "X_SDSCHK"
    ]
   },
   "FEBEP": {
@@ -202529,7 +202469,8 @@
     ]
    ],
    "s": [
-    "S_FEBEP"
+    "S_FEBEP",
+    "X_SDSCHK"
    ]
   },
   "T030": {
@@ -202569,7 +202510,8 @@
     ]
    ],
    "s": [
-    "S_T030"
+    "S_T030",
+    "X_SDSCHK"
    ]
   },
   "T007A": {
@@ -202605,7 +202547,8 @@
     ]
    ],
    "s": [
-    "S_T007A"
+    "S_T007A",
+    "X_SDSCHK"
    ]
   },
   "T003": {
@@ -202657,7 +202600,8 @@
     ]
    ],
    "s": [
-    "S_T003"
+    "S_T003",
+    "X_SDSCHK"
    ]
   },
   "TBSL": {
@@ -202701,7 +202645,8 @@
     ]
    ],
    "s": [
-    "S_TBSL"
+    "S_TBSL",
+    "X_SDSCHK"
    ]
   },
   "T052": {
@@ -202769,7 +202714,8 @@
     ]
    ],
    "s": [
-    "S_T052"
+    "S_T052",
+    "X_SDSCHK"
    ]
   },
   "T001": {
@@ -202825,7 +202771,8 @@
     ]
    ],
    "s": [
-    "S_T001"
+    "S_T001",
+    "X_SDSCHK"
    ]
   },
   "T001W": {
@@ -202881,7 +202828,8 @@
     ]
    ],
    "s": [
-    "S_T001W"
+    "S_T001W",
+    "X_SDSCHK"
    ]
   },
   "TVKO": {
@@ -202913,7 +202861,8 @@
     ]
    ],
    "s": [
-    "S_TVKO"
+    "S_TVKO",
+    "X_SDSCHK"
    ]
   },
   "TKA01": {
@@ -202957,7 +202906,8 @@
     ]
    ],
    "s": [
-    "S_TKA01"
+    "S_TKA01",
+    "X_SDSCHK"
    ]
   },
   "T811C": {
@@ -203005,7 +202955,8 @@
     ]
    ],
    "s": [
-    "S_T811C"
+    "S_T811C",
+    "X_SDSCHK"
    ]
   },
   "NRIV": {
@@ -203049,7 +203000,8 @@
     ]
    ],
    "s": [
-    "S_NRIV"
+    "S_NRIV",
+    "X_SDSCHK"
    ]
   },
   "T077D": {
@@ -203085,7 +203037,8 @@
     ]
    ],
    "s": [
-    "S_T077D"
+    "S_T077D",
+    "X_SDSCHK"
    ]
   },
   "T077K": {
@@ -203121,7 +203074,8 @@
     ]
    ],
    "s": [
-    "S_T077K"
+    "S_T077K",
+    "X_SDSCHK"
    ]
   },
   "T077S": {
@@ -203153,7 +203107,8 @@
     ]
    ],
    "s": [
-    "S_T077S"
+    "S_T077S",
+    "X_SDSCHK"
    ]
   },
   "T004": {
@@ -203189,7 +203144,8 @@
     ]
    ],
    "s": [
-    "S_T004"
+    "S_T004",
+    "X_SDSCHK"
    ]
   },
   "T009": {
@@ -203221,7 +203177,8 @@
     ]
    ],
    "s": [
-    "S_T009"
+    "S_T009",
+    "X_SDSCHK"
    ]
   },
   "T134": {
@@ -203269,7 +203226,8 @@
     ]
    ],
    "s": [
-    "S_T134"
+    "S_T134",
+    "X_SDSCHK"
    ]
   },
   "T023": {
@@ -203297,7 +203255,8 @@
     ]
    ],
    "s": [
-    "S_T023"
+    "S_T023",
+    "X_SDSCHK"
    ]
   },
   "T024": {
@@ -203325,7 +203284,8 @@
     ]
    ],
    "s": [
-    "S_T024"
+    "S_T024",
+    "X_SDSCHK"
    ]
   },
   "T024E": {
@@ -203353,7 +203313,8 @@
     ]
    ],
    "s": [
-    "S_T024E"
+    "S_T024E",
+    "X_SDSCHK"
    ]
   },
   "T001L": {
@@ -203393,7 +203354,8 @@
     ]
    ],
    "s": [
-    "S_T001L"
+    "S_T001L",
+    "X_SDSCHK"
    ]
   },
   "TVST": {
@@ -203425,7 +203387,8 @@
     ]
    ],
    "s": [
-    "S_TVST"
+    "S_TVST",
+    "X_SDSCHK"
    ]
   },
   "TVEP": {
@@ -203485,7 +203448,8 @@
     ]
    ],
    "s": [
-    "S_TVEP"
+    "S_TVEP",
+    "X_SDSCHK"
    ]
   },
   "T683V": {
@@ -203525,7 +203489,8 @@
     ]
    ],
    "s": [
-    "S_T683V"
+    "S_T683V",
+    "X_SDSCHK"
    ]
   },
   "T003O": {
@@ -203581,7 +203546,8 @@
     ]
    ],
    "s": [
-    "S_T003O"
+    "S_T003O",
+    "X_SDSCHK"
    ]
   },
   "TVTA": {
@@ -203625,7 +203591,8 @@
     ]
    ],
    "s": [
-    "S_TVTA"
+    "S_TVTA",
+    "X_SDSCHK"
    ]
   },
   "T169G": {
@@ -203661,7 +203628,8 @@
     ]
    ],
    "s": [
-    "S_T169G"
+    "S_T169G",
+    "X_SDSCHK"
    ]
   },
   "T001K": {
@@ -203693,7 +203661,8 @@
     ]
    ],
    "s": [
-    "S_T001K"
+    "S_T001K",
+    "X_SDSCHK"
    ]
   },
   "T012": {
@@ -203729,7 +203698,8 @@
     ]
    ],
    "s": [
-    "S_T012"
+    "S_T012",
+    "X_SDSCHK"
    ]
   },
   "T043T": {
@@ -203773,7 +203743,8 @@
     ]
    ],
    "s": [
-    "S_T043T"
+    "S_T043T",
+    "X_SDSCHK"
    ]
   },
   "T043G": {
@@ -203817,7 +203788,8 @@
     ]
    ],
    "s": [
-    "S_T043G"
+    "S_T043G",
+    "X_SDSCHK"
    ]
   },
   "T043S": {
@@ -203853,7 +203825,8 @@
     ]
    ],
    "s": [
-    "S_T043S"
+    "S_T043S",
+    "X_SDSCHK"
    ]
   },
   "T074": {
@@ -203885,7 +203858,8 @@
     ]
    ],
    "s": [
-    "S_T074"
+    "S_T074",
+    "X_SDSCHK"
    ]
   },
   "T047A": {
@@ -203925,7 +203899,8 @@
     ]
    ],
    "s": [
-    "S_T047A"
+    "S_T047A",
+    "X_SDSCHK"
    ]
   },
   "T040S": {
@@ -203941,7 +203916,8 @@
     ]
    ],
    "s": [
-    "S_T040S"
+    "S_T040S",
+    "X_SDSCHK"
    ]
   },
   "T056": {
@@ -203961,7 +203937,8 @@
     ]
    ],
    "s": [
-    "S_T056"
+    "S_T056",
+    "X_SDSCHK"
    ]
   },
   "T683S": {
@@ -204005,7 +203982,7 @@
     ],
     [
      "KAUTO",
-     "Manual only"
+     "Condition determined manually"
     ],
     [
      "KOBED",
@@ -204025,7 +204002,8 @@
     ]
    ],
    "s": [
-    "S_T683S"
+    "S_T683S",
+    "X_SDSCHK"
    ]
   },
   "T024W": {
@@ -204045,7 +204023,8 @@
     ]
    ],
    "s": [
-    "S_T024W"
+    "S_T024W",
+    "X_SDSCHK"
    ]
   },
   "TVKWZ": {
@@ -204069,7 +204048,8 @@
     ]
    ],
    "s": [
-    "S_TVKWZ"
+    "S_TVKWZ",
+    "X_SDSCHK"
    ]
   },
   "TVSWZ": {
@@ -204089,7 +204069,8 @@
     ]
    ],
    "s": [
-    "S_TVSWZ"
+    "S_TVSWZ",
+    "X_SDSCHK"
    ]
   },
   "TVSTZ": {
@@ -204121,7 +204102,8 @@
     ]
    ],
    "s": [
-    "S_TVSTZ"
+    "S_TVSTZ",
+    "X_SDSCHK"
    ]
   },
   "T030K": {
@@ -204153,7 +204135,8 @@
     ]
    ],
    "s": [
-    "S_T030K"
+    "S_T030K",
+    "X_SDSCHK"
    ]
   },
   "ANKA": {
@@ -204193,7 +204176,8 @@
     ]
    ],
    "s": [
-    "S_ANKA"
+    "S_ANKA",
+    "X_SDSCHK"
    ]
   },
   "T095": {
@@ -204241,7 +204225,8 @@
     ]
    ],
    "s": [
-    "S_T095"
+    "S_T095",
+    "X_SDSCHK"
    ]
   },
   "TCJ41": {
@@ -204281,7 +204266,8 @@
     ]
    ],
    "s": [
-    "S_TCJ41"
+    "S_TCJ41",
+    "X_SDSCHK"
    ]
   },
   "TKB1A": {
@@ -204333,7 +204319,8 @@
     ]
    ],
    "s": [
-    "S_TKB1A"
+    "S_TKB1A",
+    "X_SDSCHK"
    ]
   },
   "TJ20": {
@@ -204357,7 +204344,8 @@
     ]
    ],
    "s": [
-    "S_TJ20"
+    "S_TJ20",
+    "X_SDSCHK"
    ]
   },
   "T157D": {
@@ -204377,7 +204365,8 @@
     ]
    ],
    "s": [
-    "S_T157D"
+    "S_T157D",
+    "X_SDSCHK"
    ]
   },
   "TSKD": {
@@ -204397,7 +204386,8 @@
     ]
    ],
    "s": [
-    "S_TSKD"
+    "S_TSKD",
+    "X_SDSCHK"
    ]
   },
   "TSKM": {
@@ -204417,7 +204407,8 @@
     ]
    ],
    "s": [
-    "S_TSKM"
+    "S_TSKM",
+    "X_SDSCHK"
    ]
   },
   "T880": {
@@ -204445,7 +204436,8 @@
     ]
    ],
    "s": [
-    "S_T880"
+    "S_T880",
+    "X_SDSCHK"
    ]
   },
   "T001U": {
@@ -204465,15 +204457,15 @@
     ],
     [
      "KOMOK",
-     "Account type"
+     "Account modification"
     ],
     [
      "KONTS",
-     "Receivable account (debit)"
+     "Account for debit clearing entry"
     ],
     [
      "KONTH",
-     "Payable account (credit)"
+     "Account for credit clearing entry"
     ],
     [
      "BSCHS",
@@ -204493,7 +204485,8 @@
     ]
    ],
    "s": [
-    "S_T001U"
+    "S_T001U",
+    "X_SDSCHK"
    ]
   },
   "TKA3A": {
@@ -204525,7 +204518,7 @@
     ],
     [
      "REGEL",
-     "Detail rule"
+     "Mandatory fields for detailed account assignment"
     ],
     [
      "PRCTR",
@@ -204533,7 +204526,8 @@
     ]
    ],
    "s": [
-    "S_TKA3A"
+    "S_TKA3A",
+    "X_SDSCHK"
    ]
   },
   "T001D": {
@@ -204561,7 +204555,8 @@
     ]
    ],
    "s": [
-    "S_T001D"
+    "S_T001D",
+    "X_SDSCHK"
    ]
   },
   "T001Q": {
@@ -204589,7 +204584,8 @@
     ]
    ],
    "s": [
-    "S_T001Q"
+    "S_T001Q",
+    "X_SDSCHK"
    ]
   },
   "T011": {
@@ -204605,11 +204601,11 @@
     ],
     [
      "DSPRA",
-     "Maintenance language"
+     "Language"
     ],
     [
      "XERGS",
-     "Separate profit/loss item"
+     "Version uses the group chart of accounts"
     ],
     [
      "KTOPL",
@@ -204625,19 +204621,20 @@
     ],
     [
      "ERGAK",
-     "Net result: profit"
+     "Item key for the net loss"
     ],
     [
      "ERGPA",
-     "Net result: loss"
+     "Item key for the net profit"
     ],
     [
      "ZUORD",
-     "Item keys assigned automatically"
+     "Item key for accounts not assigned"
     ]
    ],
    "s": [
-    "S_T011"
+    "S_T011",
+    "X_SDSCHK"
    ]
   },
   "T040": {
@@ -204661,7 +204658,8 @@
     ]
    ],
    "s": [
-    "S_T040"
+    "S_T040",
+    "X_SDSCHK"
    ]
   },
   "T047M": {
@@ -204681,7 +204679,8 @@
     ]
    ],
    "s": [
-    "S_T047M"
+    "S_T047M",
+    "X_SDSCHK"
    ]
   },
   "T056P": {
@@ -204705,7 +204704,8 @@
     ]
    ],
    "s": [
-    "S_T056P"
+    "S_T056P",
+    "X_SDSCHK"
    ]
   },
   "TCURF": {
@@ -204745,7 +204745,8 @@
     ]
    ],
    "s": [
-    "S_TCURF"
+    "S_TCURF",
+    "X_SDSCHK"
    ]
   },
   "TCK03": {
@@ -204769,7 +204770,8 @@
     ]
    ],
    "s": [
-    "S_TCK03"
+    "S_TCK03",
+    "X_SDSCHK"
    ]
   },
   "TBP1C": {
@@ -204805,19 +204807,19 @@
     ],
     [
      "AVA_ALL",
-     "Total values"
+     "Availability control against overall value"
     ],
     [
      "Y_FUTURE",
-     "Years in the future"
+     "Years allowed in the future"
     ],
     [
      "Y_PAST",
-     "Years in the past"
+     "Years allowed in the past"
     ],
     [
      "Y_START",
-     "Start year"
+     "Start from the current fiscal year"
     ],
     [
      "KURST",
@@ -204825,7 +204827,8 @@
     ]
    ],
    "s": [
-    "S_TBP1C"
+    "S_TBP1C",
+    "X_SDSCHK"
    ]
   },
   "TSPA": {
@@ -204841,7 +204844,8 @@
     ]
    ],
    "s": [
-    "S_TSPA"
+    "S_TSPA",
+    "X_SDSCHK"
    ]
   },
   "TVTW": {
@@ -204857,7 +204861,8 @@
     ]
    ],
    "s": [
-    "S_TVTW"
+    "S_TVTW",
+    "X_SDSCHK"
    ]
   },
   "T093C": {
@@ -204885,11 +204890,12 @@
     ],
     [
      "XANUEB",
-     "Legacy transfer during year"
+     "Status of legacy data transfer"
     ]
    ],
    "s": [
-    "S_T093C"
+    "S_T093C",
+    "X_SDSCHK"
    ]
   },
   "ANKB": {
@@ -204921,7 +204927,7 @@
     ],
     [
      "XSPEB",
-     "Area deactivated"
+     "Asset class locked for this chart of depreciation"
     ],
     [
      "KTOGR",
@@ -204933,7 +204939,8 @@
     ]
    ],
    "s": [
-    "S_ANKB"
+    "S_ANKB",
+    "X_SDSCHK"
    ]
   },
   "T090NA": {
@@ -204953,23 +204960,24 @@
     ],
     [
      "XAKTIV",
-     "Active"
+     "Status of depreciation key"
     ],
     [
      "METHBT",
-     "Base method"
+     "Maximum amount method"
     ],
     [
      "XDAILY",
-     "Daily depreciation"
+     "Depreciation to the exact day"
     ],
     [
      "XPERGJ",
-     "Calculate by period"
+     "Period control per fiscal year"
     ]
    ],
    "s": [
-    "S_T090NA"
+    "S_T090NA",
+    "X_SDSCHK"
    ]
   },
   "TCJ_C_JOURNALS": {
@@ -205009,7 +205017,8 @@
     ]
    ],
    "s": [
-    "S_TCJCJOURNALS"
+    "S_TCJCJOURNALS",
+    "X_SDSCHK"
    ]
   },
   "TCJ_TRANSACTIONS": {
@@ -205045,7 +205054,8 @@
     ]
    ],
    "s": [
-    "S_TCJTRANSACTIONS"
+    "S_TCJTRANSACTIONS",
+    "X_SDSCHK"
    ]
   },
   "T049L": {
@@ -205073,7 +205083,8 @@
     ]
    ],
    "s": [
-    "S_T049L"
+    "S_T049L",
+    "X_SDSCHK"
    ]
   },
   "T090NP": {
@@ -205121,7 +205132,8 @@
     ]
    ],
    "s": [
-    "S_T090NP"
+    "S_T090NP",
+    "X_SDSCHK"
    ]
   },
   "T090NS": {
@@ -205169,7 +205181,8 @@
     ]
    ],
    "s": [
-    "S_T090NS"
+    "S_T090NS",
+    "X_SDSCHK"
    ]
   },
   "T090NSG": {
@@ -205201,7 +205214,8 @@
     ]
    ],
    "s": [
-    "S_T090NSG"
+    "S_T090NSG",
+    "X_SDSCHK"
    ]
   },
   "T042": {
@@ -205245,7 +205259,8 @@
     ]
    ],
    "s": [
-    "S_T042"
+    "S_T042",
+    "X_SDSCHK"
    ]
   },
   "T042A": {
@@ -205277,7 +205292,8 @@
     ]
    ],
    "s": [
-    "S_T042A"
+    "S_T042A",
+    "X_SDSCHK"
    ]
   },
   "T042B": {
@@ -205309,7 +205325,8 @@
     ]
    ],
    "s": [
-    "S_T042B"
+    "S_T042B",
+    "X_SDSCHK"
    ]
   },
   "T042E": {
@@ -205357,7 +205374,8 @@
     ]
    ],
    "s": [
-    "S_T042E"
+    "S_T042E",
+    "X_SDSCHK"
    ]
   },
   "T042Z": {
@@ -205401,7 +205419,8 @@
     ]
    ],
    "s": [
-    "S_T042Z"
+    "S_T042Z",
+    "X_SDSCHK"
    ]
   },
   "FINSC_LEDGER": {
@@ -205493,7 +205512,8 @@
     ]
    ],
    "s": [
-    "S_T030H"
+    "S_T030H",
+    "X_SDSCHK"
    ]
   },
   "T683": {
@@ -205525,7 +205545,8 @@
     ]
    ],
    "s": [
-    "S_T683"
+    "S_T683",
+    "X_SDSCHK"
    ]
   },
   "T399X": {
@@ -205569,7 +205590,8 @@
     ]
    ],
    "s": [
-    "S_T399X"
+    "S_T399X",
+    "X_SDSCHK"
    ]
   },
   "TCJED": {
@@ -205597,7 +205619,8 @@
     ]
    ],
    "s": [
-    "S_TCJED"
+    "S_TCJED",
+    "X_SDSCHK"
    ]
   },
   "TVAP": {
@@ -205641,7 +205664,8 @@
     ]
    ],
    "s": [
-    "S_TVAP"
+    "S_TVAP",
+    "X_SDSCHK"
    ]
   }
  }
