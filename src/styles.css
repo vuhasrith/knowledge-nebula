@@ -380,3 +380,4 @@ ul.fld li{font-size:.9em;overflow-wrap:anywhere}ul.fld code{margin-right:6px}ul.
 .trail{margin:6px 0 2px;padding-left:8px;border-left:3px solid var(--cc,#6aa1ff)}.trail>b{display:block;font-size:.85em;text-transform:uppercase;letter-spacing:.03em;opacity:.8}
 .trail.nje{opacity:.9}.trail.nje>b{display:inline}
 .rcf .rl{display:inline-block;width:1.6em;height:1.6em;line-height:1.6em;text-align:center;border-radius:50%;background:var(--cc,#6aa1ff);color:#fff;margin-right:6px;font-weight:700}
+.offl{padding-left:18px;margin:6px 0}.offl li{margin:6px 0;line-height:1.5}.offl .btn{display:inline-block;margin-top:6px;text-decoration:none}

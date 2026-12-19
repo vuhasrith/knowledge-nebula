@@ -10,7 +10,11 @@ Everything is plain HTML plus a few Python scripts. You don't need a web server,
    - `guides/python/index.html`
    - `guides/mysql/index.html`
 
-The 3D map loads its 3D library (three.js) from the internet. When you are offline, press **Flat** to use the flat map. Everything else works offline.
+Everything works offline, including the 3D map: the 3D library and the font are inside each page.
+
+**Your progress** (interview schedule, practice ledger, visited topics, corrections) is kept by your browser for that exact file. To move it to another copy, browser or PC: open **Settings › Save backup file**, then in the other copy **Settings › Restore from file**.
+
+**Install as an app:** on the GitHub Pages site, Chrome or Edge offer *Install* in the address bar (on a phone: *Add to Home screen*). The installed app opens without internet and updates itself when you are online. This needs GitHub Pages turned on for the repository (Settings › Pages › branch `main`, folder `/`).
 
 ## 2. Open the code in VS Code
 

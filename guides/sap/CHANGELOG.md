@@ -2,6 +2,12 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 10.35.0 (2026-12-19)
+
+- Offline and install (Plan 11.0): Settings › Save backup file / Restore from file moves all progress (interview schedule, practice ledger, challenge score, visited topics, corrections, settings) between browsers and copies.
+- On the hosted GitHub Pages site the guide can be installed as an app (manifest + service worker) that opens without internet and updates when online.
+- About › Use it offline: download the offline copy (ZIP), install as an app, or carry progress with a backup file.
+
 ## 10.34.0 (2026-12-19)
 
 - 17 new tables from sapdatasheet.org (tier 4): TBTCO/TBTCP (background jobs), SNAP (short dumps), TSP01 (spool requests), TSP03 (output devices), E070/E071 (transport requests), HRP1000/HRP1001 (org objects and relationships), PA0000 (actions), PA0015 (additional payments), PA2001/PA2002/PA2006 (absences, attendances, quotas), T569V (payroll control record), HRPY_RGDIR and PCL2 (payroll results).

@@ -1,8 +1,17 @@
 {
  "meta": {
-  "guideVersion": "10.34.0",
+  "guideVersion": "10.35.0",
   "lastUpdated": "2026-12-19",
   "changelog": [
+   {
+    "version": "10.35.0",
+    "date": "2026-12-19",
+    "changes": [
+     "Offline and install (Plan 11.0): Settings › Save backup file / Restore from file moves all progress (interview schedule, practice ledger, challenge score, visited topics, corrections, settings) between browsers and copies.",
+     "On the hosted GitHub Pages site the guide can be installed as an app (manifest + service worker) that opens without internet and updates when online.",
+     "About › Use it offline: download the offline copy (ZIP), install as an app, or carry progress with a backup file."
+    ]
+   },
    {
     "version": "10.34.0",
     "date": "2026-12-19",
@@ -1174,7 +1183,7 @@
    "SAP changes quickly. Always check against SAP Help and the SAP Notes for your release before configuring a real system. Tax rates and legal rules (for example India GST) change by notification, so check the official government source too.",
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
-  "contentVersion": "8.34.0",
+  "contentVersion": "8.35.0",
   "appVersion": "10.0.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
