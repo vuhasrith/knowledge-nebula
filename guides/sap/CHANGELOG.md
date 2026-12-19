@@ -7,6 +7,8 @@ Generated from `meta.changelog` in the data file by `tools/build.py`. Newest fir
 - Tables and technical field names on 88 more T-code cards: maintenance (task lists, equipment BOMs, serial numbers, maintenance plans, notifications, confirmations), quality (usage decisions, defects, master inspection characteristics, methods, catalogs), production (production versions, routings, BOM reports, planned independent requirements), purchasing and inventory (invoice list, change documents, batches, subcontractor stock), sales (inquiries, quotations, contracts, invoice lists, inbound deliveries) and Basis tools (dictionary, programs, function modules, RFC destinations, update requests, application log, clients, partner profiles, qRFC queues, process chains, Note Assistant).
 - 30 new tables in the table dictionary (third-party data dictionary mirror, tier 4); every field name and meaning was checked against the table's page.
 - New weekly source link check in both GitHub repositories.
+- Source links: a new weekly check found 103 SAP Learning lessons that SAP moved or removed. 91 were matched to the lesson's new address (same lesson, checked by its title) and updated; 16 are no longer online and are now marked as such in the source list (the statements were checked when the page was online).
+- Third-party-only statements: 42 rows that rested only on a third-party or contributed source now also cite SAP's Fiori apps library, which lists the T-code; 8 Build & extend rows now also cite SAP's released API list for the CDS views they name.
 
 ## 10.40.0 (2026-12-19)
 

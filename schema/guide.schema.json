@@ -152,6 +152,14 @@
      },
      "checked": {
       "$ref": "#/$defs/date"
+     },
+     "moved": {
+      "$ref": "#/$defs/date",
+      "description": "Date the URL was updated because the page moved"
+     },
+     "gone": {
+      "$ref": "#/$defs/date",
+      "description": "Date the page was found to be no longer online"
      }
     }
    }
