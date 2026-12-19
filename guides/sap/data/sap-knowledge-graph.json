@@ -1,8 +1,16 @@
 {
  "meta": {
-  "guideVersion": "10.24.0",
+  "guideVersion": "10.25.0",
   "lastUpdated": "2026-12-19",
   "changelog": [
+   {
+    "version": "10.25.0",
+    "date": "2026-12-19",
+    "changes": [
+     "Table dictionary +22 configuration tables: T012 (house banks), T043T/T043G/T043S (tolerance groups), T074 (special G/L accounts), T047A (dunning procedures), T040S (dunning blocks), T056 (interest indicators), T683S (pricing procedure steps), T024W, TVKWZ, TVSWZ (plant assignments), TVSTZ (shipping point determination), T030K (tax accounts), ANKA (asset classes), T095 (asset accounts), TCJ41 (project profiles), TKB1A (settlement profiles), TJ20 (status profiles), T157D (movement reasons), TSKD/TSKM (tax classifications). Field names from se80.co.uk (tier 4).",
+     "27 card table rows on configuration cards."
+    ]
+   },
    {
     "version": "10.24.0",
     "date": "2026-12-19",
@@ -1092,7 +1100,7 @@
    "SAP changes quickly. Always check against SAP Help and the SAP Notes for your release before configuring a real system. Tax rates and legal rules (for example India GST) change by notification, so check the official government source too.",
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
-  "contentVersion": "8.24.0",
+  "contentVersion": "8.25.0",
   "appVersion": "10.0.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
@@ -5196,6 +5204,138 @@
   "S_T001K": {
    "label": "se80.co.uk (third-party data dictionary mirror): table T001K (valuation areas)",
    "url": "https://www.se80.co.uk/sap-tables/?name=t001k",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_T012": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table T012 (house banks)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=t012",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_T043T": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table T043T (tolerance groups for employees)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=t043t",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_T043G": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table T043G (tolerances for customer/supplier groups)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=t043g",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_T043S": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table T043S (tolerances for G/L account groups)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=t043s",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_T074": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table T074 (special G/L accounts)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=t074",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_T047A": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table T047A (dunning procedures (account level control))",
+   "url": "https://www.se80.co.uk/sap-tables/?name=t047a",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_T040S": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table T040S (dunning block reasons)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=t040s",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_T056": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table T056 (interest calculation indicators)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=t056",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_T683S": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table T683S (pricing procedure steps)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=t683s",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_T024W": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table T024W (purchasing organizations per plant)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=t024w",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_TVKWZ": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table TVKWZ (plants per sales organization)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=tvkwz",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_TVSWZ": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table TVSWZ (shipping points per plant)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=tvswz",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_TVSTZ": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table TVSTZ (shipping point determination)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=tvstz",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_T030K": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table T030K (tax account determination)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=t030k",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_ANKA": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table ANKA (asset classes)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=anka",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_T095": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table T095 (asset balance sheet accounts)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=t095",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_TCJ41": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table TCJ41 (project profiles)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=tcj41",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_TKB1A": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table TKB1A (settlement profiles)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=tkb1a",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_TJ20": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table TJ20 (status profiles)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=tj20",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_T157D": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table T157D (reasons for movement)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=t157d",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_TSKD": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table TSKD (customer tax classifications)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=tskd",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_TSKM": {
+   "label": "se80.co.uk (third-party data dictionary mirror): table TSKM (material tax classifications)",
+   "url": "https://www.se80.co.uk/sap-tables/?name=tskm",
    "tier": 4,
    "checked": "2026-12-19"
   }
@@ -49222,10 +49362,24 @@
     ]
    ],
    "s": [
-    "UAA"
+    "UAA",
+    "S_ANKA"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "ANKA",
+     "Asset class settings.",
+     [
+      "ANLKL",
+      "NUMKR",
+      "KTOGR",
+      "FELEI",
+      "XOPVW"
+     ]
+    ]
    ]
   },
   "AO90": {
@@ -49244,10 +49398,27 @@
     ]
    ],
    "s": [
-    "UAA"
+    "UAA",
+    "S_T095"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "T095",
+     "Balance sheet accounts per account determination and area.",
+     [
+      "KTOPL",
+      "KTOGR",
+      "AFABE",
+      "KTANSW",
+      "KTANZA",
+      "KTERLW",
+      "KTMEHR",
+      "KTMIND"
+     ]
+    ]
    ]
   },
   "AS01": {
@@ -49976,7 +50147,8 @@
    "s": [
     "UHB",
     "KBH",
-    "LBAM"
+    "LBAM",
+    "S_T012"
    ],
    "v": [
     "S/4HANA 1709–2023"
@@ -49989,7 +50161,19 @@
      "LBAM",
      "KBH"
     ]
-   }
+   },
+   "tb": [
+    [
+     "T012",
+     "House bank.",
+     [
+      "BUKRS",
+      "HBKID",
+      "BANKS",
+      "BANKL"
+     ]
+    ]
+   ]
   },
   "FLB2": {
    "t": "Import lockbox file",
@@ -57122,10 +57306,24 @@
    "s": [
     "NAR",
     "LDUN",
-    "L_TRP"
+    "L_TRP",
+    "S_T047A"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "T047A",
+     "Dunning procedure control.",
+     [
+      "MAHNA",
+      "RHYTH",
+      "MIVRZ",
+      "KULEP",
+      "VZSKZ"
+     ]
+    ]
    ]
   },
   "FTXP": {
@@ -57467,10 +57665,20 @@
    "s": [
     "NAR",
     "LDUN",
-    "L_TRP"
+    "L_TRP",
+    "S_T040S"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "T040S",
+     "Dunning block reasons.",
+     [
+      "MANSP"
+     ]
+    ]
    ]
   },
   "OB28": {
@@ -57592,10 +57800,23 @@
    "s": [
     "NTAX",
     "LBILLAD",
-    "L_TRP"
+    "L_TRP",
+    "S_T030K"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "T030K",
+     "Tax accounts per transaction key and tax code.",
+     [
+      "KTOPL",
+      "KTOSL",
+      "MWSKZ",
+      "KONTS"
+     ]
+    ]
    ]
   },
   "OB41": {
@@ -57656,10 +57877,21 @@
    "s": [
     "NINT",
     "NAR",
-    "L_TRP"
+    "L_TRP",
+    "S_T056"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "T056",
+     "Interest indicator and type.",
+     [
+      "VZSKZ",
+      "KENNZ"
+     ]
+    ]
    ]
   },
   "OB53": {
@@ -57842,10 +58074,25 @@
    "s": [
     "NCLR",
     "NGL",
-    "L_TRP"
+    "L_TRP",
+    "S_T043S"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "T043S",
+     "G/L tolerance group.",
+     [
+      "BUKRS",
+      "TOGRU",
+      "BETRS",
+      "BETRH",
+      "PROZS",
+      "PROZH"
+     ]
+    ]
    ]
   },
   "OBA3": {
@@ -57867,10 +58114,26 @@
    "s": [
     "NAP1",
     "LPDIF",
-    "L_TRP"
+    "L_TRP",
+    "S_T043G"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "T043G",
+     "Customer/supplier tolerance group.",
+     [
+      "BUKRS",
+      "TOGRU",
+      "BETRS",
+      "BETRH",
+      "PROZS",
+      "PROZH",
+      "TOLER"
+     ]
+    ]
    ]
   },
   "OBA4": {
@@ -57892,10 +58155,27 @@
    "s": [
     "NGL",
     "NAP1",
-    "L_TRP"
+    "L_TRP",
+    "S_T043T"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "T043T",
+     "Employee tolerance group limits.",
+     [
+      "RFPRO",
+      "BUKRS",
+      "MAXBT",
+      "MAXEB",
+      "BETRS",
+      "BETRH",
+      "PROZS",
+      "PROZH"
+     ]
+    ]
    ]
   },
   "OBA7": {
@@ -58401,10 +58681,24 @@
    "s": [
     "NAR",
     "LSGL",
-    "L_TRP"
+    "L_TRP",
+    "S_T074"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "T074",
+     "Alternative reconciliation account per special G/L indicator (customer).",
+     [
+      "KTOPL",
+      "KOART",
+      "UMSKZ",
+      "HKONT",
+      "SKONT"
+     ]
+    ]
    ]
   },
   "OBXU": {
@@ -58425,10 +58719,22 @@
    "ed": "Set up under: Accounts Payable › Payment terms and cash discount.",
    "s": [
     "NAP1",
-    "L_TRP"
+    "L_TRP",
+    "S_T030"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "T030",
+     "Cash discount account per transaction key.",
+     [
+      "KTOPL",
+      "KTOSL",
+      "KONTS"
+     ]
+    ]
    ]
   },
   "OBY6": {
@@ -58566,10 +58872,24 @@
    "s": [
     "NAP2",
     "LSGL",
-    "L_TRP"
+    "L_TRP",
+    "S_T074"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "T074",
+     "Alternative reconciliation account per special G/L indicator (supplier).",
+     [
+      "KTOPL",
+      "KOART",
+      "UMSKZ",
+      "HKONT",
+      "SKONT"
+     ]
+    ]
    ]
   },
   "OBYZ": {
@@ -58733,10 +59053,28 @@
    "s": [
     "NPA",
     "LSETP",
-    "L_TRP"
+    "L_TRP",
+    "S_TKB1A"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "TKB1A",
+     "Settlement profile.",
+     [
+      "APROF",
+      "MAXBR",
+      "BETRA",
+      "PROZE",
+      "ABSCH",
+      "URSCH",
+      "KOVOR",
+      "ABSAK",
+      "ABKST"
+     ]
+    ]
    ]
   },
   "OKOB": {
@@ -58865,10 +59203,21 @@
    "ed": "Set up under: MM · Procurement & inventory › Inventory management.",
    "s": [
     "L_CANC",
-    "L_TRP"
+    "L_TRP",
+    "S_T157D"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "T157D",
+     "Reasons per movement type.",
+     [
+      "BWART",
+      "GRUND"
+     ]
+    ]
    ]
   },
   "OMBT": {
@@ -59203,10 +59552,23 @@
    "ed": "Set up under: MM · Procurement & inventory › Organizational units.",
    "s": [
     "NMM",
-    "L_TRP"
+    "L_TRP",
+    "S_MARV"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "MARV",
+     "Current MM period per company code.",
+     [
+      "BUKRS",
+      "LFGJA",
+      "LFMON",
+      "XRUEM"
+     ]
+    ]
    ]
   },
   "OMWD": {
@@ -59372,10 +59734,30 @@
    "ed": "Set up under: Tax on sales & purchases › Tax setup; SD · Sales › Taxes and revenue posting (SD → FI).",
    "s": [
     "NSD",
-    "L_TRP"
+    "L_TRP",
+    "S_TSKD",
+    "S_TSKM"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "TSKD",
+     "Customer tax classifications.",
+     [
+      "TATYP",
+      "TAXKD"
+     ]
+    ],
+    [
+     "TSKM",
+     "Material tax classifications.",
+     [
+      "TATYP",
+      "TAXKM"
+     ]
+    ]
    ]
   },
   "OVK4": {
@@ -59396,10 +59778,30 @@
    "ed": "Set up under: Tax on sales & purchases › Tax setup; SD · Sales › Taxes and revenue posting (SD → FI).",
    "s": [
     "NSD",
-    "L_TRP"
+    "L_TRP",
+    "S_TSKD",
+    "S_TSKM"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "TSKD",
+     "Customer tax classifications.",
+     [
+      "TATYP",
+      "TAXKD"
+     ]
+    ],
+    [
+     "TSKM",
+     "Material tax classifications.",
+     [
+      "TATYP",
+      "TAXKM"
+     ]
+    ]
    ]
   },
   "OVKK": {
@@ -59460,10 +59862,23 @@
    "ed": "Set up under: SD · Sales › Organizational units.",
    "s": [
     "NSD",
-    "L_TRP"
+    "L_TRP",
+    "S_TVSTZ"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "TVSTZ",
+     "Shipping point per shipping condition, loading group and plant.",
+     [
+      "VSBED",
+      "LADGR",
+      "WERKS",
+      "VSTEL"
+     ]
+    ]
    ]
   },
   "OVX3": {
@@ -59558,10 +59973,22 @@
    "ed": "Set up under: SD · Sales › Organizational units.",
    "s": [
     "NSD",
-    "L_TRP"
+    "L_TRP",
+    "S_TVKWZ"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "TVKWZ",
+     "Plants per sales organization and channel.",
+     [
+      "VKORG",
+      "VTWEG",
+      "WERKS"
+     ]
+    ]
    ]
   },
   "OVXB": {
@@ -59607,10 +60034,21 @@
    "s": [
     "NSD",
     "X_OVXC",
-    "L_TRP"
+    "L_TRP",
+    "S_TVSWZ"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "TVSWZ",
+     "Shipping points per plant.",
+     [
+      "WERKS",
+      "VSTEL"
+     ]
+    ]
    ]
   },
   "OVXG": {
@@ -59803,10 +60241,21 @@
    "s": [
     "NMM",
     "LPLANT",
-    "L_TRP"
+    "L_TRP",
+    "S_T024W"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "T024W",
+     "Purchasing organization per plant.",
+     [
+      "WERKS",
+      "EKORG"
+     ]
+    ]
    ]
   },
   "OX18": {
@@ -59864,10 +60313,28 @@
    "s": [
     "NSD",
     "X_PRC1",
-    "L_TRP"
+    "L_TRP",
+    "S_T683S"
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "T683S",
+     "Steps of the pricing procedure.",
+     [
+      "KALSM",
+      "STUNR",
+      "ZAEHK",
+      "KSCHL",
+      "STUNB",
+      "STUN2",
+      "KOBED",
+      "KZWIW",
+      "KSTAT"
+     ]
+    ]
    ]
   },
   "VK11": {
@@ -60164,10 +60631,25 @@
    "s": [
     "L_PSWBSC",
     "X_SDS",
-    "R_RPT2"
+    "R_RPT2",
+    "S_TCJ41"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "TCJ41",
+     "Project profile.",
+     [
+      "PROFIDPROJ",
+      "WERKS",
+      "KALID",
+      "VPROF",
+      "ABGSL",
+      "STSPD"
+     ]
+    ]
    ]
   },
   "OPSJ": {
@@ -60214,10 +60696,21 @@
    "s": [
     "L_PSWBSC",
     "X_SDS",
-    "R_RPT2"
+    "R_RPT2",
+    "S_TJ20"
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "TJ20",
+     "Status profile.",
+     [
+      "STSMA",
+      "HSTNR"
+     ]
+    ]
    ]
   },
   "OPUU": {
@@ -202468,6 +202961,730 @@
    ],
    "s": [
     "S_T001K"
+   ]
+  },
+  "T012": {
+   "t": "House banks per company code with bank country and bank key.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "BUKRS",
+     "Company code"
+    ],
+    [
+     "HBKID",
+     "House bank"
+    ],
+    [
+     "BANKS",
+     "Bank country"
+    ],
+    [
+     "BANKL",
+     "Bank key"
+    ],
+    [
+     "NAME1",
+     "Contact person"
+    ],
+    [
+     "BUPLA",
+     "Business place"
+    ]
+   ],
+   "s": [
+    "S_T012"
+   ]
+  },
+  "T043T": {
+   "t": "Tolerances per FI employee tolerance group and company code: payment difference limits and maximum amounts per document and line item.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "RFPRO",
+     "Employee tolerance group"
+    ],
+    [
+     "BUKRS",
+     "Company code"
+    ],
+    [
+     "BETRS",
+     "Max payment difference (revenue)"
+    ],
+    [
+     "BETRH",
+     "Max payment difference (expense)"
+    ],
+    [
+     "PROZS",
+     "Max % payment difference (revenue)"
+    ],
+    [
+     "PROZH",
+     "Max % payment difference (expense)"
+    ],
+    [
+     "MAXBT",
+     "Max amount per document"
+    ],
+    [
+     "MAXEB",
+     "Max amount per line item"
+    ]
+   ],
+   "s": [
+    "S_T043T"
+   ]
+  },
+  "T043G": {
+   "t": "Tolerances per customer/supplier tolerance group: payment differences, grace days and residual item settings.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "BUKRS",
+     "Company code"
+    ],
+    [
+     "TOGRU",
+     "Tolerance group"
+    ],
+    [
+     "BETRS",
+     "Max payment difference (revenue)"
+    ],
+    [
+     "BETRH",
+     "Max payment difference (expense)"
+    ],
+    [
+     "PROZS",
+     "Max % (revenue)"
+    ],
+    [
+     "PROZH",
+     "Max % (expense)"
+    ],
+    [
+     "TOLER",
+     "Grace days"
+    ],
+    [
+     "ZTERM",
+     "Payment terms for residual items"
+    ]
+   ],
+   "s": [
+    "S_T043G"
+   ]
+  },
+  "T043S": {
+   "t": "Clearing difference limits per G/L account tolerance group.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "BUKRS",
+     "Company code"
+    ],
+    [
+     "TOGRU",
+     "G/L tolerance group"
+    ],
+    [
+     "BETRS",
+     "Max revenue difference"
+    ],
+    [
+     "BETRH",
+     "Max expense difference"
+    ],
+    [
+     "PROZS",
+     "Max % revenue difference"
+    ],
+    [
+     "PROZH",
+     "Max % expense difference"
+    ]
+   ],
+   "s": [
+    "S_T043S"
+   ]
+  },
+  "T074": {
+   "t": "Special G/L accounts: per account type and special G/L indicator (for example down payments), the alternative reconciliation account for each normal one.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "KTOPL",
+     "Chart of accounts"
+    ],
+    [
+     "KOART",
+     "Account type"
+    ],
+    [
+     "UMSKZ",
+     "Special G/L indicator"
+    ],
+    [
+     "HKONT",
+     "Normal reconciliation account"
+    ],
+    [
+     "SKONT",
+     "Special G/L account"
+    ]
+   ],
+   "s": [
+    "S_T074"
+   ]
+  },
+  "T047A": {
+   "t": "Dunning procedure control: interval, minimum days in arrears, grace days, interest indicator and calendar.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "MAHNA",
+     "Dunning procedure"
+    ],
+    [
+     "RHYTH",
+     "Dunning interval (days)"
+    ],
+    [
+     "MIVRZ",
+     "Minimum days in arrears"
+    ],
+    [
+     "KULEP",
+     "Line item grace days"
+    ],
+    [
+     "VZSKZ",
+     "Interest indicator for dunning interest"
+    ],
+    [
+     "KALID",
+     "Public holiday calendar"
+    ],
+    [
+     "XSALSH",
+     "Dun even with credit balance"
+    ]
+   ],
+   "s": [
+    "S_T047A"
+   ]
+  },
+  "T040S": {
+   "t": "Dunning block reasons.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "MANSP",
+     "Dunning block"
+    ]
+   ],
+   "s": [
+    "S_T040S"
+   ]
+  },
+  "T056": {
+   "t": "Interest calculation indicators and their type.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "VZSKZ",
+     "Interest indicator"
+    ],
+    [
+     "KENNZ",
+     "Interest calculation type"
+    ]
+   ],
+   "s": [
+    "S_T056"
+   ]
+  },
+  "T683S": {
+   "t": "Pricing procedure steps: condition types in order, reference steps, requirements, subtotals and statistical flags.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "KVEWE",
+     "Usage"
+    ],
+    [
+     "KAPPL",
+     "Application"
+    ],
+    [
+     "KALSM",
+     "Procedure"
+    ],
+    [
+     "STUNR",
+     "Step"
+    ],
+    [
+     "ZAEHK",
+     "Counter"
+    ],
+    [
+     "KSCHL",
+     "Condition type"
+    ],
+    [
+     "STUNB",
+     "From reference step"
+    ],
+    [
+     "STUN2",
+     "To reference step"
+    ],
+    [
+     "KAUTO",
+     "Manual only"
+    ],
+    [
+     "KOBED",
+     "Requirement"
+    ],
+    [
+     "KZWIW",
+     "Subtotal"
+    ],
+    [
+     "KSTAT",
+     "Statistical"
+    ],
+    [
+     "KOFRM",
+     "Alternative calculation formula"
+    ]
+   ],
+   "s": [
+    "S_T683S"
+   ]
+  },
+  "T024W": {
+   "t": "Which purchasing organizations may buy for which plant.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "WERKS",
+     "Plant"
+    ],
+    [
+     "EKORG",
+     "Purchasing organization"
+    ]
+   ],
+   "s": [
+    "S_T024W"
+   ]
+  },
+  "TVKWZ": {
+   "t": "Plants allowed per sales organization and distribution channel.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "VKORG",
+     "Sales organization"
+    ],
+    [
+     "VTWEG",
+     "Distribution channel"
+    ],
+    [
+     "WERKS",
+     "Plant"
+    ]
+   ],
+   "s": [
+    "S_TVKWZ"
+   ]
+  },
+  "TVSWZ": {
+   "t": "Shipping points assigned to each plant.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "WERKS",
+     "Plant"
+    ],
+    [
+     "VSTEL",
+     "Shipping point"
+    ]
+   ],
+   "s": [
+    "S_TVSWZ"
+   ]
+  },
+  "TVSTZ": {
+   "t": "Shipping point determination: shipping condition, loading group and plant give the proposed shipping point.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "VSBED",
+     "Shipping conditions"
+    ],
+    [
+     "LADGR",
+     "Loading group"
+    ],
+    [
+     "WERKS",
+     "Plant"
+    ],
+    [
+     "VSTEL",
+     "Proposed shipping point"
+    ],
+    [
+     "VSTE1",
+     "Manual alternative shipping point"
+    ]
+   ],
+   "s": [
+    "S_TVSTZ"
+   ]
+  },
+  "T030K": {
+   "t": "Tax accounts: G/L account per chart of accounts, transaction key and tax code.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "KTOPL",
+     "Chart of accounts"
+    ],
+    [
+     "KTOSL",
+     "Transaction key"
+    ],
+    [
+     "MWSKZ",
+     "Tax code"
+    ],
+    [
+     "KONTS",
+     "G/L account"
+    ],
+    [
+     "KONTH",
+     "G/L account (second)"
+    ]
+   ],
+   "s": [
+    "S_T030K"
+   ]
+  },
+  "ANKA": {
+   "t": "Asset classes: number range, account determination, screen layout and AuC line-item settlement.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "ANLKL",
+     "Asset class"
+    ],
+    [
+     "NUMKR",
+     "Number range"
+    ],
+    [
+     "KTOGR",
+     "Account determination"
+    ],
+    [
+     "FELEI",
+     "Screen layout"
+    ],
+    [
+     "XOPVW",
+     "AuC with line item settlement"
+    ],
+    [
+     "XSPEA",
+     "Class blocked"
+    ],
+    [
+     "XLOEV",
+     "Marked for deletion"
+    ]
+   ],
+   "s": [
+    "S_ANKA"
+   ]
+  },
+  "T095": {
+   "t": "Asset account determination: balance sheet accounts per chart of accounts, account determination and depreciation area.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "KTOPL",
+     "Chart of accounts"
+    ],
+    [
+     "KTOGR",
+     "Account determination"
+    ],
+    [
+     "AFABE",
+     "Depreciation area"
+    ],
+    [
+     "KTANSW",
+     "Acquisition and production cost account"
+    ],
+    [
+     "KTANZA",
+     "Down payments account"
+    ],
+    [
+     "KTERLW",
+     "Clearing account for revenue from asset sale"
+    ],
+    [
+     "KTMEHR",
+     "Gain on retirement"
+    ],
+    [
+     "KTMIND",
+     "Loss on retirement"
+    ],
+    [
+     "KTANSG",
+     "Contra account: acquisition"
+    ]
+   ],
+   "s": [
+    "S_T095"
+   ]
+  },
+  "TCJ41": {
+   "t": "Project profile defaults: plant, calendar, planning methods, network profile, results analysis key and status profile.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "PROFIDPROJ",
+     "Project profile"
+    ],
+    [
+     "WERKS",
+     "Plant"
+    ],
+    [
+     "KALID",
+     "Factory calendar"
+    ],
+    [
+     "VGPLF",
+     "Planning method for basic dates"
+    ],
+    [
+     "VPROF",
+     "Network profile"
+    ],
+    [
+     "ABGSL",
+     "Results analysis key"
+    ],
+    [
+     "STSPD",
+     "Status profile for project definition"
+    ]
+   ],
+   "s": [
+    "S_TCJ41"
+   ]
+  },
+  "TKB1A": {
+   "t": "Settlement profiles: allowed rule types (amount, quantity, percentage), allocation and source structures, default receiver and allowed receivers.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "APROF",
+     "Settlement profile"
+    ],
+    [
+     "MAXBR",
+     "Max number of distribution rules"
+    ],
+    [
+     "BETRA",
+     "Settlement by amount"
+    ],
+    [
+     "MENGE",
+     "Settlement by quantity"
+    ],
+    [
+     "PROZE",
+     "Percentage settlement"
+    ],
+    [
+     "ABSCH",
+     "Default allocation structure"
+    ],
+    [
+     "URSCH",
+     "Proposed source structure"
+    ],
+    [
+     "KOVOR",
+     "Default receiver type"
+    ],
+    [
+     "ABSAK",
+     "Settlement to G/L account"
+    ],
+    [
+     "ABKST",
+     "Settlement to cost center"
+    ]
+   ],
+   "s": [
+    "S_TKB1A"
+   ]
+  },
+  "TJ20": {
+   "t": "User status profiles.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "STSMA",
+     "Status profile"
+    ],
+    [
+     "PFLSP",
+     "Maintenance language"
+    ],
+    [
+     "HSTNR",
+     "Highest status number"
+    ]
+   ],
+   "s": [
+    "S_TJ20"
+   ]
+  },
+  "T157D": {
+   "t": "Reasons for goods movements per movement type.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "BWART",
+     "Movement type"
+    ],
+    [
+     "GRUND",
+     "Reason for movement"
+    ]
+   ],
+   "s": [
+    "S_T157D"
+   ]
+  },
+  "TSKD": {
+   "t": "Tax classifications for customers per tax category.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "TATYP",
+     "Tax category"
+    ],
+    [
+     "TAXKD",
+     "Customer tax classification"
+    ]
+   ],
+   "s": [
+    "S_TSKD"
+   ]
+  },
+  "TSKM": {
+   "t": "Tax classifications for materials per tax category.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "TATYP",
+     "Tax category"
+    ],
+    [
+     "TAXKM",
+     "Material tax classification"
+    ]
+   ],
+   "s": [
+    "S_TSKM"
    ]
   }
  }

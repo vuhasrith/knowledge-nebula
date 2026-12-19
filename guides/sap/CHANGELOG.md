@@ -2,6 +2,11 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 10.25.0 (2026-12-19)
+
+- Table dictionary +22 configuration tables: T012 (house banks), T043T/T043G/T043S (tolerance groups), T074 (special G/L accounts), T047A (dunning procedures), T040S (dunning blocks), T056 (interest indicators), T683S (pricing procedure steps), T024W, TVKWZ, TVSWZ (plant assignments), TVSTZ (shipping point determination), T030K (tax accounts), ANKA (asset classes), T095 (asset accounts), TCJ41 (project profiles), TKB1A (settlement profiles), TJ20 (status profiles), T157D (movement reasons), TSKD/TSKM (tax classifications). Field names from se80.co.uk (tier 4).
+- 27 card table rows on configuration cards.
+
 ## 10.24.0 (2026-12-19)
 
 - Table dictionary +18 configuration tables: NRIV (number ranges), T077D/T077K/T077S (account groups), T004 (charts of accounts), T009 (fiscal year variants), T134 (material types), T023 (material groups), T024 (purchasing groups), T024E (purchasing organizations), T001L (storage locations), TVST (shipping points), TVEP (schedule line categories), T683V (pricing procedure determination), T003O (order types), TVTA (sales areas), T169G (invoice tolerances), T001K (valuation areas). Field names from se80.co.uk (tier 4).
