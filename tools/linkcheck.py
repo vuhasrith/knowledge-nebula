@@ -57,7 +57,7 @@ def main():
             data = json.load(open(path, encoding="utf-8"))
             for k, s in (data.get("sources") or {}).items():
                 u = (s or {}).get("url") or ""
-                if u.startswith(("http://", "https://")):
+                if u.startswith(("http://", "https://")) and not (s or {}).get("gone"):  # known gone: already labelled
                     urls.setdefault(u, []).append(f"{g}:{k}")
     with ThreadPoolExecutor(a.workers) as ex:
         res = dict(zip(urls, ex.map(check, urls)))
