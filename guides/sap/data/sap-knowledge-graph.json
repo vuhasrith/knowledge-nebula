@@ -1,8 +1,16 @@
 {
  "meta": {
-  "guideVersion": "10.36.0",
+  "guideVersion": "10.37.0",
   "lastUpdated": "2026-12-19",
   "changelog": [
+   {
+    "version": "10.37.0",
+    "date": "2026-12-19",
+    "changes": [
+     "New Structure designer (header button and Enterprise structure topic): build an organizational structure (operating concern, controlling area, company, company codes, plants, storage locations, purchasing and sales organizations with sales areas), see it as a diagram, and get it checked against 11 sourced assignment rules. Each object shows its configuration T-codes and the table that stores it. The design is saved on this device, included in the progress backup, and can be exported as a diagram (SVG).",
+     "Table TKA02 (controlling area assignment, sapdatasheet.org, tier 4)."
+    ]
+   },
    {
     "version": "10.36.0",
     "date": "2026-12-19",
@@ -1191,7 +1199,7 @@
    "SAP changes quickly. Always check against SAP Help and the SAP Notes for your release before configuring a real system. Tax rates and legal rules (for example India GST) change by notification, so check the official government source too.",
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
-  "contentVersion": "8.36.0",
+  "contentVersion": "8.37.0",
   "appVersion": "10.0.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
@@ -5889,6 +5897,12 @@
   "S_E071": {
    "label": "sapdatasheet.org (third-party data dictionary mirror): table E071 (Change & Transport System: Object Entries of Requests/Tasks)",
    "url": "https://www.sapdatasheet.org/abap/tabl/e071.html",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_TKA02": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table TKA02 (Controlling area assignment)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/tka02.html",
    "tier": 4,
    "checked": "2026-12-19"
   }
@@ -212088,6 +212102,319 @@
    "ck": {
     "TRKORR": "E070"
    }
+  },
+  "TKA02": {
+   "t": "Controlling area assignment: which controlling area each company code (and business area) belongs to.",
+   "key": [
+    "MANDT",
+    "BUKRS",
+    "GSBER"
+   ],
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "BUKRS",
+     "Company code"
+    ],
+    [
+     "GSBER",
+     "Business area"
+    ],
+    [
+     "KOKRS",
+     "Controlling area"
+    ]
+   ],
+   "s": [
+    "S_TKA02"
+   ],
+   "ck": {
+    "BUKRS": "T001",
+    "KOKRS": "TKA01"
+   }
   }
+ },
+ "orgdesign": {
+  "types": [
+   {
+    "k": "oc",
+    "n": "Operating concern",
+    "w": "Top level for profitability analysis; groups controlling areas.",
+    "s": [
+     "LMGA"
+    ],
+    "tc": [],
+    "tb": [
+     [
+      "TKA01",
+      "ERKRS on the controlling area"
+     ]
+    ]
+   },
+   {
+    "k": "ca",
+    "n": "Controlling area",
+    "w": "Closed unit for cost accounting; can span company codes that share one chart of accounts.",
+    "s": [
+     "LMGA"
+    ],
+    "tc": [
+     "OKKP"
+    ],
+    "tb": [
+     [
+      "TKA01",
+      ""
+     ],
+     [
+      "TKA02",
+      "company code assignment"
+     ]
+    ]
+   },
+   {
+    "k": "co",
+    "n": "Company (consolidation unit)",
+    "w": "The group-level unit that company codes roll up to.",
+    "s": [
+     "NGL",
+     "LORGSD"
+    ],
+    "tc": [
+     "OX15",
+     "OX16"
+    ],
+    "tb": [
+     [
+      "T880",
+      ""
+     ],
+     [
+      "T001",
+      "RCOMP on the company code"
+     ]
+    ]
+   },
+   {
+    "k": "cc",
+    "n": "Company code",
+    "w": "Legal entity for external accounting; belongs to one controlling area.",
+    "s": [
+     "LORG"
+    ],
+    "tc": [
+     "OX02",
+     "EC01"
+    ],
+    "tb": [
+     [
+      "T001",
+      ""
+     ]
+    ]
+   },
+   {
+    "k": "pl",
+    "n": "Plant",
+    "w": "Production, procurement or maintenance site; belongs to exactly one company code.",
+    "s": [
+     "LORG"
+    ],
+    "tc": [
+     "OX10",
+     "OX18"
+    ],
+    "tb": [
+     [
+      "T001W",
+      ""
+     ],
+     [
+      "T001K",
+      "valuation area to company code"
+     ]
+    ]
+   },
+   {
+    "k": "sl",
+    "n": "Storage location",
+    "w": "Where stock is physically kept inside a plant; every plant needs at least one.",
+    "s": [
+     "LORG"
+    ],
+    "tc": [
+     "OX09"
+    ],
+    "tb": [
+     [
+      "T001L",
+      ""
+     ]
+    ]
+   },
+   {
+    "k": "po",
+    "n": "Purchasing organization",
+    "w": "Buys goods; can be central, cross-plant (per company code) or plant-specific.",
+    "s": [
+     "LORG"
+    ],
+    "tc": [
+     "OX08",
+     "OX17"
+    ],
+    "tb": [
+     [
+      "T024E",
+      ""
+     ],
+     [
+      "T024W",
+      "plants it buys for"
+     ]
+    ]
+   },
+   {
+    "k": "so",
+    "n": "Sales organization",
+    "w": "Responsible for selling; assigned to exactly one company code. A sales area is sales organization + distribution channel + division.",
+    "s": [
+     "NSD",
+     "X_SDORG",
+     "LORG"
+    ],
+    "tc": [
+     "OVX5",
+     "OVX3",
+     "OVXG",
+     "OVX6"
+    ],
+    "tb": [
+     [
+      "TVKO",
+      ""
+     ],
+     [
+      "TVTA",
+      "sales areas"
+     ],
+     [
+      "TVKWZ",
+      "plants per sales organization and channel"
+     ]
+    ]
+   }
+  ],
+  "rules": [
+   {
+    "id": "cc_ca",
+    "lv": "error",
+    "t": "Every company code belongs to one controlling area.",
+    "s": [
+     "LORG"
+    ]
+   },
+   {
+    "id": "ca_same",
+    "lv": "error",
+    "t": "Company codes in one controlling area must share the operational chart of accounts and fiscal year variant.",
+    "s": [
+     "NGL",
+     "LCCCR"
+    ]
+   },
+   {
+    "id": "ca_oc",
+    "lv": "warn",
+    "t": "Each controlling area is assigned to an operating concern, which decides the profitability structure it reports into.",
+    "s": [
+     "NGL",
+     "LOPC"
+    ]
+   },
+   {
+    "id": "oc_many",
+    "lv": "warn",
+    "t": "You cannot report across operating concerns, so most groups use a single operating concern.",
+    "s": [
+     "LOPC"
+    ]
+   },
+   {
+    "id": "pl_cc",
+    "lv": "error",
+    "t": "A plant belongs to exactly one company code; every stock value in the plant lands in that company code's books.",
+    "s": [
+     "LORG",
+     "LPLANT",
+     "NMM"
+    ]
+   },
+   {
+    "id": "pl_sl",
+    "lv": "error",
+    "t": "Every plant needs at least one storage location.",
+    "s": [
+     "LORG"
+    ]
+   },
+   {
+    "id": "po_pl",
+    "lv": "warn",
+    "t": "A purchasing organization buys only for the plants assigned to it.",
+    "s": [
+     "NMM",
+     "LPLANT"
+    ]
+   },
+   {
+    "id": "po_cc",
+    "lv": "warn",
+    "t": "A purchasing organization can be central, cross-plant for one company code, or plant-specific.",
+    "s": [
+     "LORG"
+    ]
+   },
+   {
+    "id": "so_cc",
+    "lv": "error",
+    "t": "A sales organization is assigned to exactly one company code, whose books receive its revenue and receivables.",
+    "s": [
+     "NSD",
+     "X_SDORG",
+     "LORGSD"
+    ]
+   },
+   {
+    "id": "so_sa",
+    "lv": "error",
+    "t": "A sales area (sales organization + distribution channel + division) is mandatory in S/4HANA.",
+    "s": [
+     "LORG"
+    ]
+   },
+   {
+    "id": "so_pl",
+    "lv": "warn",
+    "t": "Sales and shipping need their organizational units and assignments, including the plants that may deliver, before any order or delivery.",
+    "s": [
+     "NSD",
+     "L_TRP"
+    ]
+   },
+   {
+    "id": "first",
+    "lv": "info",
+    "t": "Design the structure before anything else: company codes, controlling area and operating concern are very hard to change once there are postings.",
+    "s": [
+     "LCCA_MC",
+     "LOPC"
+    ],
+    "always": true
+   }
+  ]
  }
 }

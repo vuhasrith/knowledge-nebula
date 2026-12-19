@@ -891,6 +891,95 @@
      }
     }
    }
+  },
+  "orgdesign": {
+   "type": "object",
+   "description": "Enterprise structure designer: object types and sourced assignment rules.",
+   "required": [
+    "types",
+    "rules"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "types": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "k",
+       "n",
+       "w",
+       "s",
+       "tc",
+       "tb"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "k": {
+        "type": "string"
+       },
+       "n": {
+        "type": "string"
+       },
+       "w": {
+        "type": "string"
+       },
+       "s": {
+        "$ref": "#/$defs/srcs"
+       },
+       "tc": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "tb": {
+        "type": "array",
+        "items": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    },
+    "rules": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "lv",
+       "t",
+       "s"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string"
+       },
+       "lv": {
+        "enum": [
+         "error",
+         "warn",
+         "info"
+        ]
+       },
+       "t": {
+        "type": "string"
+       },
+       "s": {
+        "$ref": "#/$defs/srcs"
+       },
+       "always": {
+        "type": "boolean"
+       }
+      }
+     }
+    }
+   }
   }
  },
  "$defs": {

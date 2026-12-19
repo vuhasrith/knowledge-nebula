@@ -2,6 +2,11 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 10.37.0 (2026-12-19)
+
+- New Structure designer (header button and Enterprise structure topic): build an organizational structure (operating concern, controlling area, company, company codes, plants, storage locations, purchasing and sales organizations with sales areas), see it as a diagram, and get it checked against 11 sourced assignment rules. Each object shows its configuration T-codes and the table that stores it. The design is saved on this device, included in the progress backup, and can be exported as a diagram (SVG).
+- Table TKA02 (controlling area assignment, sapdatasheet.org, tier 4).
+
 ## 10.36.0 (2026-12-19)
 
 - New Data model explorer (header button): every table with its fields, the T-codes and scenario steps that write it, and a link map. Trace a document follows a scenario through its tables and shows the fields that carry the link from one step to the next. Find a field lists every table that holds a technical field.

@@ -224,6 +224,17 @@ def content_checks(data):
                 errors.append(f"table {tn}: check-table field {f} is not listed for that table")
             if ct not in tables:
                 errors.append(f"table {tn}: check table {ct} of {f} is not in the table dictionary")
+    og = data.get("orgdesign") or {}
+    for t in og.get("types", []):
+        need(f"structure designer type {t['k']}", t.get("s"))
+        for c in t.get("tc", []):
+            if c not in cards:
+                errors.append(f"structure designer type {t['k']}: T-code {c} has no card")
+        for r in t.get("tb", []):
+            if r[0] not in tables:
+                errors.append(f"structure designer type {t['k']}: table {r[0]} is not in the table dictionary")
+    for r in og.get("rules", []):
+        need(f"structure designer rule {r['id']}", r.get("s"))
     def tbl_ok(name, rows, fi):
         for r in rows or []:
             if r[0] not in tables:
