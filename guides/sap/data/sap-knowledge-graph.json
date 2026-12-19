@@ -1,8 +1,16 @@
 {
  "meta": {
-  "guideVersion": "10.35.0",
+  "guideVersion": "10.36.0",
   "lastUpdated": "2026-12-19",
   "changelog": [
+   {
+    "version": "10.36.0",
+    "date": "2026-12-19",
+    "changes": [
+     "New Data model explorer (header button): every table with its fields, the T-codes and scenario steps that write it, and a link map. Trace a document follows a scenario through its tables and shows the fields that carry the link from one step to the next. Find a field lists every table that holds a technical field.",
+     "266 check-table links on 114 tables (field to check table, from the Check table column of each table's sapdatasheet.org page, tier 4); links between scenario steps are derived from the fields both steps store and are labelled that way."
+    ]
+   },
    {
     "version": "10.35.0",
     "date": "2026-12-19",
@@ -1183,7 +1191,7 @@
    "SAP changes quickly. Always check against SAP Help and the SAP Notes for your release before configuring a real system. Tax rates and legal rules (for example India GST) change by notification, so check the official government source too.",
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
-  "contentVersion": "8.35.0",
+  "contentVersion": "8.36.0",
   "appVersion": "10.0.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
@@ -201770,7 +201778,10 @@
    "s": [
     "Q_BKPF",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "BUKRS": "T001"
+   }
   },
   "REGUH": {
    "t": "Payment run settlement data: one row per payment the payment program (F110) creates.",
@@ -201853,7 +201864,14 @@
    "s": [
     "Q_REGUH",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "ZBUKR": "T001",
+    "LIFNR": "LFA1",
+    "KUNNR": "KNA1",
+    "RZAWE": "T042Z",
+    "HBKID": "T012"
+   }
   },
   "ANLA": {
    "t": "Asset master: one row per asset and sub-number per company code. Asset postings themselves go to ACDOCA.",
@@ -201913,7 +201931,12 @@
     "Q_ANLA",
     "BNAA",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "BUKRS": "T093C",
+    "ANLKL": "ANKA",
+    "LIFNR": "LFA1"
+   }
   },
   "LFB1": {
    "t": "Supplier data per company code (maintained through the business partner): reconciliation account, payment terms and methods.",
@@ -201968,7 +201991,14 @@
     "Q_LFB1",
     "LBPM",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "LIFNR": "LFA1",
+    "BUKRS": "T001",
+    "AKONT": "SKB1",
+    "HBKID": "T012",
+    "TOGRU": "T043G"
+   }
   },
   "KNB1": {
    "t": "Customer data per company code (maintained through the business partner): reconciliation account, payment terms.",
@@ -202019,7 +202049,13 @@
     "Q_KNB1",
     "LBPM",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "KUNNR": "KNA1",
+    "BUKRS": "T001",
+    "AKONT": "SKB1",
+    "TOGRU": "T043G"
+   }
   },
   "SKB1": {
    "t": "G/L account data per company code: currency, open item management, field status group, tax category, reconciliation type.",
@@ -202077,7 +202113,10 @@
    "s": [
     "Q_SKB1",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "BUKRS": "T001"
+   }
   },
   "EKKO": {
    "t": "Purchasing document header: one row per purchase order or contract.",
@@ -202121,7 +202160,12 @@
    "s": [
     "Q_EKKO",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "BUKRS": "T001",
+    "EKORG": "T024E",
+    "EKGRP": "T024"
+   }
   },
   "EKPO": {
    "t": "Purchasing document item: one row per PO item.",
@@ -202166,7 +202210,11 @@
    "s": [
     "Q_EKPO",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "EBELN": "EKKO",
+    "MATKL": "T023"
+   }
   },
   "CSKS": {
    "t": "Cost center master: one row per cost center and validity period, with its company code, profit center, category and person responsible.",
@@ -202253,7 +202301,13 @@
    "s": [
     "Q_CSKS",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "KOKRS": "TKA01",
+    "BUKRS": "T001",
+    "WERKS": "T001W",
+    "KALSM": "T683"
+   }
   },
   "CEPC": {
    "t": "Profit center master: one row per profit center and validity period.",
@@ -202313,7 +202367,11 @@
     "Q_CEPC",
     "X_SDSCHK"
    ],
-   "note": "Profit center is filled on journal entry lines in ACDOCA (PRCTR); the segment comes from the profit center."
+   "note": "Profit center is filled on journal entry lines in ACDOCA (PRCTR); the segment comes from the profit center.",
+   "ck": {
+    "KOKRS": "TKA01",
+    "BUKRS": "T001"
+   }
   },
   "AUFK": {
    "t": "Order master: one header per order, shared by internal orders, production, maintenance and other order types.",
@@ -202403,7 +202461,13 @@
     "Q_AUFK",
     "X_SDSCHK"
    ],
-   "note": "Order costs are reported from ACDOCA lines carrying the order number (AUFNR)."
+   "note": "Order costs are reported from ACDOCA lines carrying the order number (AUFNR).",
+   "ck": {
+    "BUKRS": "T001",
+    "KOKRS": "TKA01",
+    "KOSTL": "CSKS",
+    "WERKS": "T001W"
+   }
   },
   "CSLA": {
    "t": "Activity type master: one row per activity type and validity period, such as machine or labour hours.",
@@ -202456,7 +202520,10 @@
     "X_REPOST",
     "X_SDSCHK"
    ],
-   "note": "Direct activity allocation posts on a secondary cost element of category 43, taken from the activity type."
+   "note": "Direct activity allocation posts on a secondary cost element of category 43, taken from the activity type.",
+   "ck": {
+    "KOKRS": "TKA01"
+   }
   },
   "KEKO": {
    "t": "Product cost estimate header: material, plant, costing variant, lot size, total and the mark/release flags.",
@@ -202540,7 +202607,13 @@
    "s": [
     "Q_KEKO",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "MATNR": "MARA",
+    "WERKS": "T001W",
+    "KLVAR": "TCK03",
+    "KOKRS": "TKA01"
+   }
   },
   "KEPH": {
    "t": "Cost component split of a cost estimate: the total broken into cost components such as material, labour and overhead.",
@@ -202658,7 +202731,11 @@
    "s": [
     "Q_MBEW",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "MATNR": "MARA",
+    "BWKEY": "T001K"
+   }
   },
   "MARA": {
    "t": "Material master, general data: one row per material, valid for all plants.",
@@ -202740,7 +202817,12 @@
     "Q_MARA",
     "X_MATS",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "MTART": "T134",
+    "MATKL": "T023",
+    "SPART": "TSPA"
+   }
   },
   "MARC": {
    "t": "Material master, plant data: MRP and procurement settings per material and plant.",
@@ -202818,7 +202900,12 @@
    "s": [
     "Q_MARC",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "MATNR": "MARA",
+    "WERKS": "T001W",
+    "EKGRP": "T024"
+   }
   },
   "MARD": {
    "t": "Material master, storage location data: stock quantities per material, plant and storage location by stock type.",
@@ -202887,7 +202974,12 @@
     "K_MATDOC",
     "X_SDSCHK"
    ],
-   "note": "In S/4HANA every goods movement is stored in MATDOC; read stock through reports and released views, not by writing these fields."
+   "note": "In S/4HANA every goods movement is stored in MATDOC; read stock through reports and released views, not by writing these fields.",
+   "ck": {
+    "MATNR": "MARA",
+    "WERKS": "MARC",
+    "LGORT": "T001L"
+   }
   },
   "EBAN": {
    "t": "Purchase requisition: one row per requisition item, an internal request that can become a purchase order.",
@@ -203001,7 +203093,15 @@
    "s": [
     "Q_EBAN",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "WERKS": "T001W",
+    "EKGRP": "T024",
+    "EKORG": "T024E",
+    "LIFNR": "LFA1",
+    "EBELN": "EKKO",
+    "EBELP": "EKPO"
+   }
   },
   "EKBE": {
    "t": "Purchase order history: one row per event on a PO item, such as a goods receipt or an invoice receipt.",
@@ -203092,7 +203192,13 @@
    "s": [
     "Q_EKBE",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "EBELN": "EKKO",
+    "EBELP": "EKPO",
+    "MATNR": "MARA",
+    "WERKS": "T001W"
+   }
   },
   "RBKP": {
    "t": "Incoming invoice header (logistics invoice verification): one row per supplier invoice; its accounting document is in BKPF.",
@@ -203178,7 +203284,11 @@
    "s": [
     "Q_RBKP",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "BUKRS": "T001",
+    "LIFNR": "LFA1"
+   }
   },
   "RSEG": {
    "t": "Incoming invoice items: one row per PO item invoiced.",
@@ -203245,7 +203355,14 @@
    "s": [
     "Q_RSEG",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "EBELN": "EKKO",
+    "EBELP": "EKPO",
+    "MATNR": "MARA",
+    "WERKS": "T001W",
+    "MWSKZ": "T007A"
+   }
   },
   "EINA": {
    "t": "Purchasing info record, general data: which supplier supplies which material.",
@@ -203291,7 +203408,12 @@
     "Q_EINA",
     "L_INFO",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "MATNR": "MARA",
+    "MATKL": "T023",
+    "LIFNR": "LFA1"
+   }
   },
   "EINE": {
    "t": "Purchasing info record, purchasing organization data: price, delivery time and tolerances.",
@@ -203375,7 +203497,14 @@
     "Q_EINE",
     "L_INFO",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "INFNR": "EINA",
+    "EKORG": "T024E",
+    "WERKS": "T001W",
+    "EKGRP": "T024",
+    "MWSKZ": "T007A"
+   }
   },
   "LFA1": {
    "t": "Supplier master, general data. In S/4HANA suppliers are business partners; LFA1 stays as the supplier view linked to the partner.",
@@ -203500,7 +203629,15 @@
    "s": [
     "Q_EORD",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "MATNR": "MARA",
+    "WERKS": "T001W",
+    "LIFNR": "LFA1",
+    "EKORG": "T024E",
+    "EBELN": "EKKO",
+    "EBELP": "EKPO"
+   }
   },
   "VBAK": {
    "t": "Sales document header: one row per inquiry, quotation, order, contract or return, with sales area, customer and status.",
@@ -203603,7 +203740,12 @@
     "L_SDDM",
     "X_SDSCHK"
    ],
-   "note": "In S/4HANA the status fields of the old VBUK table sit in VBAK, and pricing results are stored in PRCD_ELEMENTS instead of KONV."
+   "note": "In S/4HANA the status fields of the old VBUK table sit in VBAK, and pricing results are stored in PRCD_ELEMENTS instead of KONV.",
+   "ck": {
+    "VKORG": "TVKO",
+    "SPART": "TVTA",
+    "KUNNR": "KNA1"
+   }
   },
   "VBAP": {
    "t": "Sales document items: material, quantity, price, plant and item category.",
@@ -203690,7 +203832,11 @@
     "Q_VBAP",
     "L_SDDM",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "MATNR": "MARA",
+    "LGORT": "T001L"
+   }
   },
   "VBEP": {
    "t": "Sales order schedule lines: dates and quantities per item after the availability check.",
@@ -203745,7 +203891,10 @@
    "s": [
     "Q_VBEP",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "ETTYP": "TVEP"
+   }
   },
   "LIKP": {
    "t": "Delivery header: one row per outbound (or returns) delivery, with shipping point, dates and status.",
@@ -203835,7 +203984,12 @@
     "Q_LIKP",
     "L_SDDM",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "VSTEL": "TVST",
+    "KUNNR": "KNA1",
+    "KUNAG": "KNA1"
+   }
   },
   "LIPS": {
    "t": "Delivery items: material, quantity, plant and the sales order item it came from.",
@@ -203901,7 +204055,12 @@
    "s": [
     "Q_LIPS",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "MATNR": "MARA",
+    "WERKS": "T001W",
+    "LGORT": "T001L"
+   }
   },
   "VBRK": {
    "t": "Billing document header: invoice, credit memo or cancellation, with payer, values and the accounting status.",
@@ -203999,7 +204158,15 @@
     "Q_VBRK",
     "L_SDDM",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "VKORG": "TVKO",
+    "VTWEG": "TVTW",
+    "SPART": "TSPA",
+    "KUNAG": "KNA1",
+    "KUNRG": "KNA1",
+    "BUKRS": "T001"
+   }
   },
   "VBRP": {
    "t": "Billing document items: billed quantity and value with references to the delivery and the sales order.",
@@ -204073,7 +204240,11 @@
    "s": [
     "Q_VBRP",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "MATNR": "MARA",
+    "WERKS": "T001W"
+   }
   },
   "VBFA": {
    "t": "Sales document flow: one row per link from a preceding document to a subsequent one (quotation to order, order to delivery, delivery to invoice).",
@@ -204205,7 +204376,10 @@
     "Q_KNA1",
     "LBPM",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "KTOKD": "T077D"
+   }
   },
   "KNVV": {
    "t": "Customer master, sales area data: pricing, shipping, billing and account assignment settings per sales area.",
@@ -204289,7 +204463,13 @@
    "s": [
     "Q_KNVV",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "KUNNR": "KNA1",
+    "VKORG": "TVKO",
+    "VTWEG": "TVTW",
+    "SPART": "TSPA"
+   }
   },
   "AFKO": {
    "t": "Production order header: quantities, dates, routing and BOM used.",
@@ -204371,7 +204551,10 @@
     "Q_AFKO",
     "X_SDSCHK"
    ],
-   "note": "Order costs from goods movements, confirmations and settlement are lines in ACDOCA with the order number."
+   "note": "Order costs from goods movements, confirmations and settlement are lines in ACDOCA with the order number.",
+   "ck": {
+    "AUFNR": "AUFK"
+   }
   },
   "AFPO": {
    "t": "Production order items: the material produced, quantity and receiving storage location.",
@@ -204441,7 +204624,12 @@
    "s": [
     "Q_AFPO",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "AUFNR": "AUFK",
+    "PWERK": "T001W",
+    "DWERK": "T001W"
+   }
   },
   "RESB": {
    "t": "Reservations and dependent requirements: components an order needs, with required and withdrawn quantities.",
@@ -204520,7 +204708,13 @@
    "s": [
     "Q_RESB",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "MATNR": "MARA",
+    "WERKS": "T001W",
+    "LGORT": "T001L",
+    "AUFNR": "AUFK"
+   }
   },
   "AFRU": {
    "t": "Order confirmations: one row per confirmation of an operation, with times, activities and work center.",
@@ -204599,7 +204793,11 @@
     "Q_AFRU",
     "X_SDSCHK"
    ],
-   "note": "Activity costs of a confirmation post to ACDOCA as Controlling lines (order debited, work center cost center credited)."
+   "note": "Activity costs of a confirmation post to ACDOCA as Controlling lines (order debited, work center cost center credited).",
+   "ck": {
+    "AUFNR": "AUFK",
+    "WERKS": "T001W"
+   }
   },
   "STKO": {
    "t": "Bill of material header: usage, base quantity, status and validity.",
@@ -204775,7 +204973,10 @@
    "s": [
     "Q_CRHD",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "WERKS": "T001W"
+   }
   },
   "PLAF": {
    "t": "Planned orders created by MRP: material, quantity, dates and procurement type.",
@@ -204832,7 +205033,11 @@
    "s": [
     "S_PLAF",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "MATNR": "MARA",
+    "PLWRK": "T001W"
+   }
   },
   "PLKO": {
    "t": "Task list header: routings, inspection plans and maintenance task lists.",
@@ -204896,7 +205101,10 @@
    "s": [
     "S_PLKO",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "WERKS": "T001W"
+   }
   },
   "QALS": {
    "t": "Inspection lot record: one row per inspection lot, with origin, material, quantities and status flags.",
@@ -204953,7 +205161,12 @@
    "s": [
     "S_QALS",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "WERK": "T001W",
+    "MATNR": "MARA",
+    "AUFNR": "AUFK"
+   }
   },
   "QAVE": {
    "t": "Usage decision: the code, valuation, who decided and when, per inspection lot.",
@@ -205004,7 +205217,10 @@
    "s": [
     "S_QAVE",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "PRUEFLOS": "QALS"
+   }
   },
   "QMEL": {
    "t": "Notification header: one row per notification, with type, text, priority and links to material or order.",
@@ -205053,7 +205269,11 @@
    "s": [
     "S_QMEL",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "MATNR": "MARA",
+    "AUFNR": "AUFK"
+   }
   },
   "EQUI": {
    "t": "Equipment master: one row per piece of equipment.",
@@ -205106,7 +205326,10 @@
    "s": [
     "S_EQUI",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "MATNR": "MARA"
+   }
   },
   "IFLOT": {
    "t": "Functional location: the places in a technical structure where equipment is installed.",
@@ -205204,7 +205427,13 @@
    "s": [
     "S_AFIH",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "AUFNR": "AUFK",
+    "EQUNR": "EQUI",
+    "QMNUM": "QMEL",
+    "WARPL": "MPLA"
+   }
   },
   "MPLA": {
    "t": "Maintenance plan: category, strategy, scheduling period and call horizon.",
@@ -205445,7 +205674,11 @@
    "s": [
     "S_PA0001",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "BUKRS": "T001",
+    "KOSTL": "CSKS"
+   }
   },
   "PA0008": {
    "t": "HR master record, infotype 0008 (basic pay): pay scale and wage types with amounts per period.",
@@ -205777,7 +206010,11 @@
    "s": [
     "S_COBRB",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "BUKRS": "T001",
+    "AUFNR": "AUFK"
+   }
   },
   "BPGE": {
    "t": "Budget and plan totals for an object (internal order, WBS element) over all years, per value type, version and budget type.",
@@ -206092,7 +206329,11 @@
    "s": [
     "S_IKPF",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "WERKS": "T001W",
+    "LGORT": "T001L"
+   }
   },
   "ISEG": {
    "t": "Physical inventory items: book quantity before the count, counted quantity, difference amount, and the material document that posted it.",
@@ -206189,7 +206430,12 @@
    "s": [
     "S_ISEG",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "MATNR": "MARA",
+    "WERKS": "MARC",
+    "LGORT": "MARD"
+   }
   },
   "MHND": {
    "t": "Dunning data: one row per dunned item of a dunning run, with the account, document, due date, dunning level and block.",
@@ -206258,7 +206504,14 @@
    "s": [
     "S_MHND",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "BUKRS": "T001",
+    "KUNNR": "KNA1",
+    "LIFNR": "LFA1",
+    "MSCHL": "T040",
+    "MANSP": "T040S"
+   }
   },
   "PAYR": {
    "t": "Cheque register: one row per cheque with house bank, cheque number, payment document, amount, print data, void and encashment information.",
@@ -206347,7 +206600,12 @@
    "s": [
     "S_PAYR",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "ZBUKR": "T001",
+    "HBKID": "T012",
+    "RZAWE": "T042Z"
+   }
   },
   "WITH_ITEM": {
    "t": "Withholding tax items: one row per withholding tax type and FI line item, with base, tax amount, rate and (India) challan and certificate data.",
@@ -206424,7 +206682,10 @@
    "s": [
     "S_WITHITEM",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "BUKRS": "T001"
+   }
   },
   "AGR_USERS": {
    "t": "Role-to-user assignments with validity dates.",
@@ -206461,7 +206722,10 @@
    "s": [
     "S_AGRUSERS",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "UNAME": "USR02"
+   }
   },
   "USR02": {
    "t": "User logon data: validity, user type, user group, lock status and last logon.",
@@ -206575,7 +206839,10 @@
    "s": [
     "S_VBKPF",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "BLART": "T003"
+   }
   },
   "IMPTT": {
    "t": "Measuring points and counters: object, category, description and target value.",
@@ -206677,7 +206944,10 @@
    "s": [
     "S_IMRG",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "POINT": "IMPTT"
+   }
   },
   "KONH": {
    "t": "Condition record header: condition type, condition table, variable key and validity.",
@@ -206881,7 +207151,10 @@
    "s": [
     "S_CDPOS",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "CHANGENR": "CDHDR"
+   }
   },
   "MARV": {
    "t": "Material control record per company code: current and previous MM period and whether backposting is allowed.",
@@ -206930,7 +207203,10 @@
    "s": [
     "S_MARV",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "BUKRS": "T001"
+   }
   },
   "T001B": {
    "t": "Open posting periods per posting period variant and account type or account range.",
@@ -207089,7 +207365,10 @@
    "s": [
     "S_QAMR",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "PRUEFLOS": "QALS"
+   }
   },
   "QMFE": {
    "t": "Notification items (defects): problem codes, object part, defect class and defective quantity.",
@@ -207154,7 +207433,10 @@
    "s": [
     "S_QMFE",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "QMNUM": "QMEL"
+   }
   },
   "FEBKO": {
    "t": "Bank statement header: sending bank, account, statement number and date, opening balance type and status.",
@@ -207211,7 +207493,11 @@
    "s": [
     "S_FEBKO",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "HKONT": "SKB1",
+    "BUKRS": "T001"
+   }
   },
   "FEBEP": {
    "t": "Bank statement lines: amount, value date, external transaction and posting rule, and the accounting document posted.",
@@ -207321,7 +207607,10 @@
    "s": [
     "S_T030",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "KTOPL": "T004"
+   }
   },
   "T007A": {
    "t": "Tax codes per tax procedure: tax type and control indicators.",
@@ -207358,7 +207647,10 @@
    "s": [
     "S_T007A",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "KALSM": "T683"
+   }
   },
   "T003": {
    "t": "Document types: number range, reversal document type and which account types may be posted.",
@@ -207525,7 +207817,10 @@
    "s": [
     "S_T052",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "ZLSCH": "T042Z"
+   }
   },
   "T001": {
    "t": "Company codes: name, country, currency, chart of accounts, fiscal year variant, company and credit control area.",
@@ -207582,7 +207877,10 @@
    "s": [
     "S_T001",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "PERIV": "T009"
+   }
   },
   "T001W": {
    "t": "Plants: name, valuation area, address, purchasing organization and maintenance planning plant.",
@@ -207639,7 +207937,12 @@
    "s": [
     "S_T001W",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "BWKEY": "T001K",
+    "EKORG": "T024E",
+    "LIFNR": "LFA1"
+   }
   },
   "TVKO": {
    "t": "Sales organizations and the company code each belongs to.",
@@ -207672,7 +207975,11 @@
    "s": [
     "S_TVKO",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "BUKRS": "T001",
+    "KUNNR": "KNA1"
+   }
   },
   "TKA01": {
    "t": "Controlling areas: currency, chart of accounts, fiscal year variant, standard hierarchy and operating concern.",
@@ -207717,7 +208024,10 @@
    "s": [
     "S_TKA01",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "LMONA": "T009"
+   }
   },
   "T811C": {
    "t": "Allocation cycles (assessment, distribution): validity, status and last run.",
@@ -207918,7 +208228,10 @@
    "s": [
     "S_T077S",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "KTOPL": "T004"
+   }
   },
   "T004": {
    "t": "Charts of accounts: account number length, maintenance language, group chart and blocking.",
@@ -208124,7 +208437,10 @@
    "s": [
     "S_T024E",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "BUKRS": "T001"
+   }
   },
   "T001L": {
    "t": "Storage locations per plant, with negative stock, freeze and MRP settings.",
@@ -208165,7 +208481,10 @@
    "s": [
     "S_T001L",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "WERKS": "T001W"
+   }
   },
   "TVST": {
    "t": "Shipping points: factory calendar, departure country and zone.",
@@ -208300,7 +208619,13 @@
    "s": [
     "S_T683V",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "VKORG": "TVKO",
+    "VTWEG": "TVTW",
+    "SPART": "TSPA",
+    "KALSM": "T683"
+   }
   },
   "T003O": {
    "t": "Order types: category, number range, status profile, settlement, planning and budget profiles.",
@@ -208357,7 +208682,12 @@
    "s": [
     "S_T003O",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "STSMA": "TJ20",
+    "APROF": "TKB1A",
+    "BPROF": "TBP1C"
+   }
   },
   "TVTA": {
    "t": "Sales areas (sales organization, distribution channel, division) with reference channels and divisions.",
@@ -208402,7 +208732,15 @@
    "s": [
     "S_TVTA",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "VKORG": "TVKO",
+    "VTWKU": "TVTW",
+    "SPAKU": "TSPA",
+    "VTWKO": "TVTW",
+    "SPAKO": "TSPA",
+    "MABER": "T047M"
+   }
   },
   "T169G": {
    "t": "Tolerance limits for invoice verification per company code and tolerance key: absolute and percentage limits.",
@@ -208439,7 +208777,10 @@
    "s": [
     "S_T169G",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "BUKRS": "T001"
+   }
   },
   "T001K": {
    "t": "Valuation areas (plants) with company code, valuation grouping code and material ledger activation.",
@@ -208472,7 +208813,10 @@
    "s": [
     "S_T001K",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "BUKRS": "T001"
+   }
   },
   "T012": {
    "t": "House banks per company code with bank country and bank key.",
@@ -208509,7 +208853,10 @@
    "s": [
     "S_T012",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "BUKRS": "T001"
+   }
   },
   "T043T": {
    "t": "Tolerances per FI employee tolerance group and company code: payment difference limits and maximum amounts per document and line item.",
@@ -208554,7 +208901,10 @@
    "s": [
     "S_T043T",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "BUKRS": "T001"
+   }
   },
   "T043G": {
    "t": "Tolerances per customer/supplier tolerance group: payment differences, grace days and residual item settings.",
@@ -208599,7 +208949,10 @@
    "s": [
     "S_T043G",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "BUKRS": "T001"
+   }
   },
   "T043S": {
    "t": "Clearing difference limits per G/L account tolerance group.",
@@ -208636,7 +208989,10 @@
    "s": [
     "S_T043S",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "BUKRS": "T001"
+   }
   },
   "T074": {
    "t": "Special G/L accounts: per account type and special G/L indicator (for example down payments), the alternative reconciliation account for each normal one.",
@@ -208669,7 +209025,10 @@
    "s": [
     "S_T074",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "KTOPL": "T004"
+   }
   },
   "T047A": {
    "t": "Dunning procedure control: interval, minimum days in arrears, grace days, interest indicator and calendar.",
@@ -208710,7 +209069,10 @@
    "s": [
     "S_T047A",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "VZSKZ": "T056"
+   }
   },
   "T040S": {
    "t": "Dunning block reasons.",
@@ -208813,7 +209175,10 @@
    "s": [
     "S_T683S",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "KALSM": "T683"
+   }
   },
   "T024W": {
    "t": "Which purchasing organizations may buy for which plant.",
@@ -208834,7 +209199,11 @@
    "s": [
     "S_T024W",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "WERKS": "T001W",
+    "EKORG": "T024E"
+   }
   },
   "TVKWZ": {
    "t": "Plants allowed per sales organization and distribution channel.",
@@ -208859,7 +209228,11 @@
    "s": [
     "S_TVKWZ",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "VKORG": "TVKO",
+    "WERKS": "T001W"
+   }
   },
   "TVSWZ": {
    "t": "Shipping points assigned to each plant.",
@@ -208880,7 +209253,11 @@
    "s": [
     "S_TVSWZ",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "WERKS": "T001W",
+    "VSTEL": "TVST"
+   }
   },
   "TVSTZ": {
    "t": "Shipping point determination: shipping condition, loading group and plant give the proposed shipping point.",
@@ -208913,7 +209290,12 @@
    "s": [
     "S_TVSTZ",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "WERKS": "T001W",
+    "VSTEL": "TVSWZ",
+    "VSTE1": "TVSWZ"
+   }
   },
   "T030K": {
    "t": "Tax accounts: G/L account per chart of accounts, transaction key and tax code.",
@@ -208946,7 +209328,11 @@
    "s": [
     "S_T030K",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "KTOPL": "T004",
+    "MWSKZ": "T007A"
+   }
   },
   "ANKA": {
    "t": "Asset classes: number range, account determination, screen layout and AuC line-item settlement.",
@@ -209036,7 +209422,10 @@
    "s": [
     "S_T095",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "KTOPL": "T004"
+   }
   },
   "TCJ41": {
    "t": "Project profile defaults: plant, calendar, planning methods, network profile, results analysis key and status profile.",
@@ -209077,7 +209466,11 @@
    "s": [
     "S_TCJ41",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "WERKS": "T001W",
+    "STSPD": "TJ20"
+   }
   },
   "TKB1A": {
    "t": "Settlement profiles: allowed rule types (amount, quantity, percentage), allocation and source structures, default receiver and allowed receivers.",
@@ -209296,7 +209689,13 @@
    "s": [
     "S_T001U",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "VBUKR": "T001",
+    "ABUKR": "T001",
+    "BSCHS": "TBSL",
+    "BSCHH": "TBSL"
+   }
   },
   "TKA3A": {
    "t": "Default CO account assignment (cost center, order, profit center) per company code and cost element.",
@@ -209337,7 +209736,14 @@
    "s": [
     "S_TKA3A",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "BUKRS": "T001",
+    "KOKRS": "TKA01",
+    "KOSTL": "CSKS",
+    "AUFNR": "AUFK",
+    "PRCTR": "CEPC"
+   }
   },
   "T001D": {
    "t": "Which validation runs at which call-up point for a company code, and whether it is active.",
@@ -209366,7 +209772,10 @@
    "s": [
     "S_T001D",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "BUKRS": "T001"
+   }
   },
   "T001Q": {
    "t": "Which substitution runs at which call-up point for a company code, and whether it is active.",
@@ -209395,7 +209804,10 @@
    "s": [
     "S_T001Q",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "BUKRS": "T001"
+   }
   },
   "T011": {
    "t": "Financial statement versions: language, chart of accounts and the result/asset/liability items.",
@@ -209444,7 +209856,10 @@
    "s": [
     "S_T011",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "KTOPL": "T004"
+   }
   },
   "T040": {
    "t": "Dunning keys: highest dunning level allowed and whether the item prints separately.",
@@ -209490,7 +209905,10 @@
    "s": [
     "S_T047M",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "BUKRS": "T001"
+   }
   },
   "T056P": {
    "t": "Interest rate value per reference interest rate and start date.",
@@ -209705,7 +210123,11 @@
    "s": [
     "S_T093C",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "BUKRS": "T001",
+    "PERIV": "T009"
+   }
   },
   "ANKB": {
    "t": "Per asset class and depreciation area: validity, account determination and whether negative values are allowed.",
@@ -209750,7 +210172,10 @@
    "s": [
     "S_ANKB",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "ANLKL": "ANKA"
+   }
   },
   "T090NA": {
    "t": "Depreciation keys per chart of depreciation: active status, base method and daily or period-based calculation.",
@@ -209828,7 +210253,14 @@
    "s": [
     "S_TCJCJOURNALS",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "COMP_CODE": "T001",
+    "GL_ACCOUNT": "SKB1",
+    "DOC_TYPE_SK": "T003",
+    "DOC_TYPE_KZ": "T003",
+    "DOC_TYPE_DZ": "T003"
+   }
   },
   "TCJ_TRANSACTIONS": {
    "t": "Business transactions of the cash journal: type, offsetting G/L account and tax code.",
@@ -209865,7 +210297,12 @@
    "s": [
     "S_TCJTRANSACTIONS",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "COMP_CODE": "T001",
+    "GL_ACCOUNT": "SKB1",
+    "TAX_CODE": "T007A"
+   }
   },
   "T049L": {
    "t": "Lockbox numbers per company code and house bank.",
@@ -209894,7 +210331,11 @@
    "s": [
     "S_T049L",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "BUKRS": "T001",
+    "HBKID": "T012"
+   }
   },
   "T090NP": {
    "t": "Period control methods: which period control applies to acquisitions, retirements, transfers and revaluations.",
@@ -209992,7 +210433,10 @@
    "s": [
     "S_T090NS",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "METSTU": "T090NSG"
+   }
   },
   "T090NSG": {
    "t": "Multilevel method header: what the start of validity is and whether levels follow calendar or fiscal periods.",
@@ -210070,7 +210514,12 @@
    "s": [
     "S_T042",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "BUKRS": "T001",
+    "ZBUKR": "T001",
+    "ABSBU": "T001"
+   }
   },
   "T042A": {
    "t": "Bank determination: ranking of house banks per paying company code, payment method and currency.",
@@ -210103,7 +210552,12 @@
    "s": [
     "S_T042A",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "ZBUKR": "T001",
+    "ZLSCH": "T042E",
+    "HBKID": "T012"
+   }
   },
   "T042B": {
    "t": "Settings for paying company codes: minimum amounts for incoming and outgoing payments and payment advice forms.",
@@ -210136,7 +210590,10 @@
    "s": [
     "S_T042B",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "ZBUKR": "T001"
+   }
   },
   "T042E": {
    "t": "Company-code settings for each payment method: minimum and maximum amounts, items per form, foreign partners and currencies.",
@@ -210185,7 +210642,11 @@
    "s": [
     "S_T042E",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "ZBUKR": "T001",
+    "ZLSCH": "T042Z"
+   }
   },
   "T042Z": {
    "t": "Payment methods per country: incoming/outgoing, check or transfer, required master data and print program.",
@@ -210323,7 +210784,10 @@
    "s": [
     "S_T030H",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "KTOPL": "T004"
+   }
   },
   "T683": {
    "t": "Procedures (pricing, tax, output, account determination) per usage and application.",
@@ -210401,7 +210865,13 @@
    "s": [
     "S_T399X",
     "X_SDSCHK"
-   ]
+   ],
+   "ck": {
+    "WERKS": "T001W",
+    "AUART": "T003O",
+    "KLVARP": "TCK03",
+    "KLVARI": "TCK03"
+   }
   },
   "TCJED": {
    "t": "Project coding masks: the mask for project definitions and WBS elements per coding key.",
@@ -210537,7 +211007,13 @@
    ],
    "s": [
     "S_EKKN"
-   ]
+   ],
+   "ck": {
+    "EBELN": "EKKO",
+    "EBELP": "EKPO",
+    "KOSTL": "CSKS",
+    "AUFNR": "AUFK"
+   }
   },
   "EBKN": {
    "t": "Purchase requisition account assignment: one row per requisition item and account assignment line.",
@@ -210591,7 +211067,12 @@
    ],
    "s": [
     "S_EBKN"
-   ]
+   ],
+   "ck": {
+    "BNFPO": "EBAN",
+    "KOSTL": "CSKS",
+    "AUFNR": "AUFK"
+   }
   },
   "ANLZ": {
    "t": "Time-dependent asset assignments: cost center, plant, location and internal order, each valid between two dates (read it with a date filter).",
@@ -210650,7 +211131,13 @@
    ],
    "s": [
     "S_ANLZ"
-   ]
+   ],
+   "ck": {
+    "BUKRS": "T001",
+    "ANLN2": "ANLA",
+    "WERKS": "T001W",
+    "CAUFN": "AUFK"
+   }
   },
   "EKET": {
    "t": "PO schedule lines: one PO item can have several, each with its own delivery date and quantity.",
@@ -210700,7 +211187,12 @@
    ],
    "s": [
     "S_EKET"
-   ]
+   ],
+   "ck": {
+    "EBELN": "EKKO",
+    "EBELP": "EKPO",
+    "BNFPO": "EBAN"
+   }
   },
   "VBKD": {
    "t": "Sales document business data: payment terms, Incoterms, price group and billing date. Item rows exist only where they differ from the header row (item number 000000), so read the header row as the fallback.",
@@ -210805,7 +211297,11 @@
    ],
    "s": [
     "S_MAST"
-   ]
+   ],
+   "ck": {
+    "MATNR": "MARA",
+    "WERKS": "T001W"
+   }
   },
   "CRTX": {
    "t": "Work center descriptions per language; joined to CRHD on object type and object ID.",
@@ -211039,7 +211535,10 @@
    ],
    "key": [
     "RQIDENT"
-   ]
+   ],
+   "ck": {
+    "RQDEST": "TSP03"
+   }
   },
   "TSP03": {
    "t": "Output devices: device type, host, access method and location.",
@@ -211585,7 +212084,10 @@
    "key": [
     "TRKORR",
     "AS4POS"
-   ]
+   ],
+   "ck": {
+    "TRKORR": "E070"
+   }
   }
  }
 }

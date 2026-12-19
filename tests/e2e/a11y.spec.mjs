@@ -14,6 +14,8 @@ const views = {
   'about': async (p) => { await p.click('#abtbtn'); return '#abt'; },
   'settings': async (p) => { await p.click('#setbtn'); return '#set'; },
   'change log': async (p) => { await p.click('#logbtn'); return '#log'; },
+  'data model table': async (p) => { await p.click('#dmbtn'); await p.click('#dm .dmb[data-dm="EKPO"]'); return '#dm'; },
+  'data model trace': async (p) => { await p.click('#dmbtn'); await p.click('#dm [data-dmt="d"]'); return '#dm'; },
 };
 for (const [name, go] of Object.entries(views)) {
   test('accessibility: ' + name, async ({ page }) => {

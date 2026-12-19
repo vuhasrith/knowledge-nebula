@@ -381,3 +381,29 @@ ul.fld li{font-size:.9em;overflow-wrap:anywhere}ul.fld code{margin-right:6px}ul.
 .trail.nje{opacity:.9}.trail.nje>b{display:inline}
 .rcf .rl{display:inline-block;width:1.6em;height:1.6em;line-height:1.6em;text-align:center;border-radius:50%;background:var(--cc,#6aa1ff);color:#fff;margin-right:6px;font-weight:700}
 .offl{padding-left:18px;margin:6px 0}.offl li{margin:6px 0;line-height:1.5}.offl .btn{display:inline-block;margin-top:6px;text-decoration:none}
+
+.dmlink{background:none;border:0;padding:0;color:inherit;cursor:pointer;font:inherit;text-decoration:underline dotted;text-underline-offset:3px}
+.tbh .dmlink code{text-decoration:underline dotted}
+.dmlist,.dmrow{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.dmb{display:inline-flex;gap:6px;align-items:baseline;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:12px;padding:6px 10px;cursor:pointer;font:inherit;text-align:left;max-width:100%}
+.dmb span{color:var(--mute);font-size:13px}
+.dmlist .dmb{width:100%}
+.dmmap{width:100%;height:auto;margin:8px 0 0;display:block}
+.dmmap line{stroke:var(--acc);stroke-width:1.6}
+.dmmap line.dmt{stroke-dasharray:5 4;opacity:.7}
+.dmmap rect{fill:var(--panel);stroke:var(--line)}
+.dmmap .dmc rect{fill:var(--acc);stroke:none}
+.dmmap .dmc text{fill:#fff;font-weight:700}
+.dmmap text{fill:var(--ink);font:12px ui-monospace,monospace;text-anchor:middle}
+.dmmap .dmn{cursor:pointer}.dmmap .dmn:hover rect{stroke:var(--acc);stroke-width:2}
+.dmleg span{display:inline-block;width:22px;height:0;border-top:2px solid var(--acc);vertical-align:middle}
+.dmleg .dmt1{border-top-style:dashed}
+.dmh{margin:4px 0}
+.dmtrail{list-style:none;padding:0;margin:8px 0}
+.dmtrail li{border-left:3px solid var(--line);padding:6px 0 8px 12px;margin-left:4px}
+.dmcarry{font-size:13px;color:var(--mute);margin:-2px 0 6px}
+.dmlbl select{margin-left:6px;max-width:100%}
+.dmsteps li{margin:4px 0}
+#dmq,#dmfq{width:100%;margin:8px 0}
+.dmb code{flex:0 0 auto}
+.dmlist{display:grid;grid-template-columns:1fr;gap:6px}

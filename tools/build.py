@@ -218,6 +218,12 @@ def content_checks(data):
     tables = data.get("tables") or {}
     for tn, tb in tables.items():
         need(f"table {tn}", tb.get("s"))
+        known_f = {f[0] for f in tb["f"]}
+        for f, ct in (tb.get("ck") or {}).items():
+            if f not in known_f:
+                errors.append(f"table {tn}: check-table field {f} is not listed for that table")
+            if ct not in tables:
+                errors.append(f"table {tn}: check table {ct} of {f} is not in the table dictionary")
     def tbl_ok(name, rows, fi):
         for r in rows or []:
             if r[0] not in tables:

@@ -2,6 +2,11 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 10.36.0 (2026-12-19)
+
+- New Data model explorer (header button): every table with its fields, the T-codes and scenario steps that write it, and a link map. Trace a document follows a scenario through its tables and shows the fields that carry the link from one step to the next. Find a field lists every table that holds a technical field.
+- 266 check-table links on 114 tables (field to check table, from the Check table column of each table's sapdatasheet.org page, tier 4); links between scenario steps are derived from the fields both steps store and are labelled that way.
+
 ## 10.35.0 (2026-12-19)
 
 - Offline and install (Plan 11.0): Settings › Save backup file / Restore from file moves all progress (interview schedule, practice ledger, challenge score, visited topics, corrections, settings) between browsers and copies.

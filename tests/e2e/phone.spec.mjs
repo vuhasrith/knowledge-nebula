@@ -13,7 +13,7 @@ test('phone: Ask box has a full row and Run tables show the Fiori app under the 
 test('phone: practice ledger tabs can all be reached', async ({ page }) => {
   await page.goto(url('guides/sap/index.html'));
   await page.click('#ledbtn');
-  const last = page.locator('.ledtabs button').last();
+  const last = page.locator('#led .ledtabs button').last();
   await last.scrollIntoViewIfNeeded();
   await expect(last).toBeInViewport();
 });
