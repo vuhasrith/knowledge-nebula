@@ -1,8 +1,16 @@
 {
  "meta": {
-  "guideVersion": "10.33.0",
+  "guideVersion": "10.34.0",
   "lastUpdated": "2026-12-19",
   "changelog": [
+   {
+    "version": "10.34.0",
+    "date": "2026-12-19",
+    "changes": [
+     "17 new tables from sapdatasheet.org (tier 4): TBTCO/TBTCP (background jobs), SNAP (short dumps), TSP01 (spool requests), TSP03 (output devices), E070/E071 (transport requests), HRP1000/HRP1001 (org objects and relationships), PA0000 (actions), PA0015 (additional payments), PA2001/PA2002/PA2006 (absences, attendances, quotas), T569V (payroll control record), HRPY_RGDIR and PCL2 (payroll results).",
+     "37 table rows on 24 Basis and HCM cards."
+    ]
+   },
    {
     "version": "10.33.0",
     "date": "2026-12-19",
@@ -1166,7 +1174,7 @@
    "SAP changes quickly. Always check against SAP Help and the SAP Notes for your release before configuring a real system. Tax rates and legal rules (for example India GST) change by notification, so check the official government source too.",
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
-  "contentVersion": "8.33.0",
+  "contentVersion": "8.34.0",
   "appVersion": "10.0.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
@@ -5763,6 +5771,108 @@
    "label": "SAP Learning: Processing payroll with a correction run (Business Processes in SAP HCM on SAP S/4HANA)",
    "url": "https://learning.sap.com/courses/business-processes-in-sap-hcm-on-s-4hana/processing-payroll-with-correction-run_bcc9fb93-c3ce-4eb4-ae3d-7e3158cd9293",
    "tier": 2,
+   "checked": "2026-12-19"
+  },
+  "S_TBTCO": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table TBTCO (Job Status Overview Table)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/tbtco.html",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_TBTCP": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table TBTCP (Background Job Step Overview)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/tbtcp.html",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_SNAP": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table SNAP (ABAP/4 Snapshot for Runtime Errors)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/snap.html",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_TSP01": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table TSP01 (Spool Requests)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/tsp01.html",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_TSP03": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table TSP03 (Spool: Printer declaration)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/tsp03.html",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_HRP1000": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table HRP1000 (Infotype 1000 DB Table)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/hrp1000.html",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_HRP1001": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table HRP1001 (Infotype 1001 DB Table)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/hrp1001.html",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_PA0000": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table PA0000 (HR Master Record: Infotype 0000 (Actions))",
+   "url": "https://www.sapdatasheet.org/abap/tabl/pa0000.html",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_PA0015": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table PA0015 (HR Master Record: Infotype 0015 (Additional Payments))",
+   "url": "https://www.sapdatasheet.org/abap/tabl/pa0015.html",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_PA2001": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table PA2001 (HR Time Record: Infotype 2001 (Absences))",
+   "url": "https://www.sapdatasheet.org/abap/tabl/pa2001.html",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_PA2002": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table PA2002 (HR Time Record: Infotype 2002 (Attendances))",
+   "url": "https://www.sapdatasheet.org/abap/tabl/pa2002.html",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_PA2006": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table PA2006 (HR Time Record: Infotype 2006 (Absence Quotas))",
+   "url": "https://www.sapdatasheet.org/abap/tabl/pa2006.html",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_T569V": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table T569V (Control Records)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/t569v.html",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_HRPYRGDIR": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table HRPY_RGDIR (Directory for Payroll Results)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/hrpy_rgdir.html",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_PCL2": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table PCL2 (HR Cluster 2)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/pcl2.html",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_E070": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table E070 (Change & Transport System: Header of Requests/Tasks)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/e070.html",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_E071": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table E071 (Change & Transport System: Object Entries of Requests/Tasks)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/e071.html",
+   "tier": 4,
    "checked": "2026-12-19"
   }
  },
@@ -75904,10 +76014,38 @@
     ]
    ],
    "s": [
-    "L_BGJOB"
+    "L_BGJOB",
+    "S_TBTCO",
+    "S_TBTCP"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "TBTCO",
+     "Job header and status.",
+     [
+      "JOBNAME",
+      "JOBCOUNT",
+      "SDLSTRTDT",
+      "SDLSTRTTM",
+      "STATUS",
+      "PERIODIC"
+     ]
+    ],
+    [
+     "TBTCP",
+     "Job steps.",
+     [
+      "JOBNAME",
+      "JOBCOUNT",
+      "STEPCOUNT",
+      "PROGNAME",
+      "VARIANT",
+      "AUTHCKNAM"
+     ]
+    ]
    ]
   },
   "SM36WIZ": {
@@ -75927,10 +76065,38 @@
     ]
    ],
    "s": [
-    "L_BGJOB"
+    "L_BGJOB",
+    "S_TBTCO",
+    "S_TBTCP"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "TBTCO",
+     "Job header and status.",
+     [
+      "JOBNAME",
+      "JOBCOUNT",
+      "SDLSTRTDT",
+      "SDLSTRTTM",
+      "STATUS",
+      "PERIODIC"
+     ]
+    ],
+    [
+     "TBTCP",
+     "Job steps.",
+     [
+      "JOBNAME",
+      "JOBCOUNT",
+      "STEPCOUNT",
+      "PROGNAME",
+      "VARIANT",
+      "AUTHCKNAM"
+     ]
+    ]
    ]
   },
   "SM37": {
@@ -75951,10 +76117,38 @@
    "s": [
     "L_BGJOB",
     "L_BGTRB",
-    "L_MONT"
+    "L_MONT",
+    "S_TBTCO",
+    "S_TBTCP"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "TBTCO",
+     "Job header and status.",
+     [
+      "JOBNAME",
+      "JOBCOUNT",
+      "SDLSTRTDT",
+      "SDLSTRTTM",
+      "STATUS",
+      "PERIODIC"
+     ]
+    ],
+    [
+     "TBTCP",
+     "Job steps.",
+     [
+      "JOBNAME",
+      "JOBCOUNT",
+      "STEPCOUNT",
+      "PROGNAME",
+      "VARIANT",
+      "AUTHCKNAM"
+     ]
+    ]
    ]
   },
   "SM37C": {
@@ -75973,10 +76167,38 @@
     ]
    ],
    "s": [
-    "L_BGTRB"
+    "L_BGTRB",
+    "S_TBTCO",
+    "S_TBTCP"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "TBTCO",
+     "Job header and status.",
+     [
+      "JOBNAME",
+      "JOBCOUNT",
+      "SDLSTRTDT",
+      "SDLSTRTTM",
+      "STATUS",
+      "PERIODIC"
+     ]
+    ],
+    [
+     "TBTCP",
+     "Job steps.",
+     [
+      "JOBNAME",
+      "JOBCOUNT",
+      "STEPCOUNT",
+      "PROGNAME",
+      "VARIANT",
+      "AUTHCKNAM"
+     ]
+    ]
    ]
   },
   "SA38": {
@@ -76039,10 +76261,23 @@
     ]
    ],
    "s": [
-    "L_BGJOB"
+    "L_BGJOB",
+    "S_TBTCO"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "TBTCO",
+     "Jobs waiting for an event.",
+     [
+      "JOBNAME",
+      "JOBCOUNT",
+      "EVENTID",
+      "STATUS"
+     ]
+    ]
    ]
   },
   "SM69": {
@@ -76195,10 +76430,24 @@
     ]
    ],
    "s": [
-    "L_PA30"
+    "L_PA30",
+    "S_PA0000"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "PA0000",
+     "Actions.",
+     [
+      "PERNR",
+      "BEGDA",
+      "MASSN",
+      "MASSG",
+      "STAT2"
+     ]
+    ]
    ]
   },
   "PA40": {
@@ -76219,10 +76468,25 @@
    ],
    "s": [
     "L_PYRUN",
-    "L_PACT"
+    "L_PACT",
+    "S_PA0000"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "PA0000",
+     "The action record each personnel action writes.",
+     [
+      "PERNR",
+      "BEGDA",
+      "ENDDA",
+      "MASSN",
+      "MASSG",
+      "STAT2"
+     ]
+    ]
    ]
   },
   "ST22": {
@@ -76243,10 +76507,23 @@
    "s": [
     "L_TRACE",
     "L_PRINT",
-    "L_CLCOPY"
+    "L_CLCOPY",
+    "S_SNAP"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "SNAP",
+     "Short dumps.",
+     [
+      "DATUM",
+      "UZEIT",
+      "AHOST",
+      "UNAME"
+     ]
+    ]
    ]
   },
   "ST01": {
@@ -76844,10 +77121,26 @@
    ],
    "s": [
     "L_PRINT",
-    "L_CLCOPY"
+    "L_CLCOPY",
+    "S_TSP01"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "TSP01",
+     "Spool requests.",
+     [
+      "RQIDENT",
+      "RQOWNER",
+      "RQDEST",
+      "RQTITLE",
+      "RQCRETIME",
+      "RQFINAL",
+      "RQPJHERR"
+     ]
+    ]
    ]
   },
   "SP02": {
@@ -76868,10 +77161,24 @@
    "s": [
     "L_PRINT",
     "L_OUTDEV",
-    "L_ASABAP"
+    "L_ASABAP",
+    "S_TSP01"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "TSP01",
+     "Your own spool requests.",
+     [
+      "RQIDENT",
+      "RQOWNER",
+      "RQDEST",
+      "RQTITLE",
+      "RQCRETIME"
+     ]
+    ]
    ]
   },
   "SPAD": {
@@ -76892,10 +77199,24 @@
    "s": [
     "L_OUTDEV",
     "L_PRINT",
-    "L_ASABAP"
+    "L_ASABAP",
+    "S_TSP03"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "TSP03",
+     "Output device definition.",
+     [
+      "PADEST",
+      "PATYPE",
+      "PAHOST",
+      "PAMETHOD",
+      "PASTANDORT"
+     ]
+    ]
    ]
   },
   "SP11": {
@@ -77222,10 +77543,36 @@
     ]
    ],
    "s": [
-    "L_CLCOPY"
+    "L_CLCOPY",
+    "S_E070",
+    "S_E071"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "E070",
+     "Request and task headers.",
+     [
+      "TRKORR",
+      "TRFUNCTION",
+      "TRSTATUS",
+      "AS4USER",
+      "TARSYSTEM",
+      "STRKORR"
+     ]
+    ],
+    [
+     "E071",
+     "Objects in the request.",
+     [
+      "TRKORR",
+      "PGMID",
+      "OBJECT",
+      "OBJ_NAME"
+     ]
+    ]
    ]
   },
   "SE09": {
@@ -77244,10 +77591,36 @@
     ]
    ],
    "s": [
-    "L_CLCOPY"
+    "L_CLCOPY",
+    "S_E070",
+    "S_E071"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "E070",
+     "Request and task headers.",
+     [
+      "TRKORR",
+      "TRFUNCTION",
+      "TRSTATUS",
+      "AS4USER",
+      "TARSYSTEM",
+      "STRKORR"
+     ]
+    ],
+    [
+     "E071",
+     "Objects in the request.",
+     [
+      "TRKORR",
+      "PGMID",
+      "OBJECT",
+      "OBJ_NAME"
+     ]
+    ]
    ]
   },
   "PPOME": {
@@ -77271,10 +77644,38 @@
    ],
    "s": [
     "L_OMUPD",
-    "L_PYPOST"
+    "L_PYPOST",
+    "S_HRP1000",
+    "S_HRP1001"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "HRP1000",
+     "Org units, positions and other objects.",
+     [
+      "PLVAR",
+      "OTYPE",
+      "OBJID",
+      "BEGDA",
+      "ENDDA",
+      "STEXT"
+     ]
+    ],
+    [
+     "HRP1001",
+     "Relationships, for example position belongs to org unit.",
+     [
+      "OTYPE",
+      "OBJID",
+      "RSIGN",
+      "RELAT",
+      "SCLAS",
+      "SOBID"
+     ]
+    ]
    ]
   },
   "PA60": {
@@ -77298,10 +77699,37 @@
    ],
    "s": [
     "L_TMBAS",
-    "L_PYPOST"
+    "L_PYPOST",
+    "S_PA2001",
+    "S_PA2002"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "PA2001",
+     "Absences.",
+     [
+      "PERNR",
+      "AWART",
+      "BEGDA",
+      "ENDDA",
+      "STDAZ",
+      "ABWTG"
+     ]
+    ],
+    [
+     "PA2002",
+     "Attendances.",
+     [
+      "PERNR",
+      "AWART",
+      "BEGDA",
+      "ENDDA",
+      "STDAZ"
+     ]
+    ]
    ]
   },
   "PA61": {
@@ -77325,10 +77753,37 @@
    ],
    "s": [
     "L_TMREC",
-    "L_PYPOST"
+    "L_PYPOST",
+    "S_PA2001",
+    "S_PA2002"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "PA2001",
+     "Absences.",
+     [
+      "PERNR",
+      "AWART",
+      "BEGDA",
+      "ENDDA",
+      "STDAZ",
+      "ABWTG"
+     ]
+    ],
+    [
+     "PA2002",
+     "Attendances.",
+     [
+      "PERNR",
+      "AWART",
+      "BEGDA",
+      "ENDDA",
+      "STDAZ"
+     ]
+    ]
    ]
   },
   "PTMW": {
@@ -77352,10 +77807,37 @@
    ],
    "s": [
     "L_TMREC",
-    "L_PYPOST"
+    "L_PYPOST",
+    "S_PA2001",
+    "S_PA2002"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "PA2001",
+     "Absences.",
+     [
+      "PERNR",
+      "AWART",
+      "BEGDA",
+      "ENDDA",
+      "STDAZ",
+      "ABWTG"
+     ]
+    ],
+    [
+     "PA2002",
+     "Attendances.",
+     [
+      "PERNR",
+      "AWART",
+      "BEGDA",
+      "ENDDA",
+      "STDAZ"
+     ]
+    ]
    ]
   },
   "PT50": {
@@ -77374,10 +77856,25 @@
     ]
    ],
    "s": [
-    "L_TMREC"
+    "L_TMREC",
+    "S_PA2006"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "PA2006",
+     "Absence quotas.",
+     [
+      "PERNR",
+      "KTART",
+      "ANZHL",
+      "KVERB",
+      "DESTA",
+      "DEEND"
+     ]
+    ]
    ]
   },
   "PA20": {
@@ -77397,10 +77894,24 @@
    ],
    "s": [
     "L_HRDM",
-    "L_TMBAS"
+    "L_TMBAS",
+    "S_PA0000"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "PA0000",
+     "Actions.",
+     [
+      "PERNR",
+      "BEGDA",
+      "MASSN",
+      "MASSG",
+      "STAT2"
+     ]
+    ]
    ]
   },
   "PA70": {
@@ -77424,10 +77935,24 @@
    ],
    "s": [
     "L_HRDM",
-    "L_PYPOST"
+    "L_PYPOST",
+    "S_PA0015"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "PA0015",
+     "Example: additional payments (infotype 0015) for many employees.",
+     [
+      "PERNR",
+      "BEGDA",
+      "LGART",
+      "BETRG",
+      "WAERS"
+     ]
+    ]
    ]
   },
   "PA03": {
@@ -77452,10 +77977,25 @@
    "s": [
     "L_PYREP",
     "L_PYCORR",
-    "L_PYPOST"
+    "L_PYPOST",
+    "S_T569V"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "T569V",
+     "Control record per payroll area.",
+     [
+      "ABKRS",
+      "PABRJ",
+      "PABRP",
+      "STATE",
+      "UABRJ",
+      "UABRP"
+     ]
+    ]
    ]
   },
   "PC00_M99_CALC": {
@@ -77479,10 +78019,36 @@
    ],
    "s": [
     "L_PYCORR",
-    "L_PYPOST"
+    "L_PYPOST",
+    "S_HRPYRGDIR",
+    "S_PCL2"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "HRPY_RGDIR",
+     "Directory of payroll results.",
+     [
+      "PERNR",
+      "SEQNR",
+      "ABKRS",
+      "FPPER",
+      "INPER",
+      "SRTZA",
+      "RUNDT"
+     ]
+    ],
+    [
+     "PCL2",
+     "Payroll results stored as clusters.",
+     [
+      "RELID",
+      "SRTFD",
+      "CLUSTD"
+     ]
+    ]
    ]
   },
   "PU01": {
@@ -77506,10 +78072,36 @@
    ],
    "s": [
     "L_PYREP",
-    "L_PYPOST"
+    "L_PYPOST",
+    "S_HRPYRGDIR",
+    "S_PCL2"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "HRPY_RGDIR",
+     "Directory of payroll results.",
+     [
+      "PERNR",
+      "SEQNR",
+      "ABKRS",
+      "FPPER",
+      "INPER",
+      "SRTZA",
+      "RUNDT"
+     ]
+    ],
+    [
+     "PCL2",
+     "Payroll results stored as clusters.",
+     [
+      "RELID",
+      "SRTFD",
+      "CLUSTD"
+     ]
+    ]
    ]
   },
   "PC_PAYRESULT": {
@@ -77528,10 +78120,36 @@
     ]
    ],
    "s": [
-    "L_PYREP"
+    "L_PYREP",
+    "S_HRPYRGDIR",
+    "S_PCL2"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "HRPY_RGDIR",
+     "Directory of payroll results.",
+     [
+      "PERNR",
+      "SEQNR",
+      "ABKRS",
+      "FPPER",
+      "INPER",
+      "SRTZA",
+      "RUNDT"
+     ]
+    ],
+    [
+     "PCL2",
+     "Payroll results stored as clusters.",
+     [
+      "RELID",
+      "SRTFD",
+      "CLUSTD"
+     ]
+    ]
    ]
   }
  },
@@ -210212,6 +210830,752 @@
    ],
    "s": [
     "S_CRTX"
+   ]
+  },
+  "TBTCO": {
+   "t": "Background job header: job name and count, planned start, who scheduled and released it, status.",
+   "f": [
+    [
+     "JOBNAME",
+     "Job name"
+    ],
+    [
+     "JOBCOUNT",
+     "Job ID"
+    ],
+    [
+     "SDLSTRTDT",
+     "Planned start date"
+    ],
+    [
+     "SDLSTRTTM",
+     "Planned start time"
+    ],
+    [
+     "SDLUNAME",
+     "User who scheduled the job"
+    ],
+    [
+     "RELUNAME",
+     "User who released the job"
+    ],
+    [
+     "STRTDATE",
+     "Actual start date"
+    ],
+    [
+     "STATUS",
+     "Job status"
+    ],
+    [
+     "PERIODIC",
+     "Periodic job flag"
+    ],
+    [
+     "EVENTID",
+     "Event that starts the job"
+    ],
+    [
+     "JOBCLASS",
+     "Job class"
+    ],
+    [
+     "AUTHCKNAM",
+     "User whose authorizations the job runs with"
+    ]
+   ],
+   "s": [
+    "S_TBTCO"
+   ],
+   "key": [
+    "JOBNAME",
+    "JOBCOUNT"
+   ]
+  },
+  "TBTCP": {
+   "t": "Steps of a background job: program, variant and step status.",
+   "f": [
+    [
+     "JOBNAME",
+     "Job name"
+    ],
+    [
+     "JOBCOUNT",
+     "Job ID"
+    ],
+    [
+     "STEPCOUNT",
+     "Step number"
+    ],
+    [
+     "PROGNAME",
+     "Program run in the step"
+    ],
+    [
+     "VARIANT",
+     "Variant"
+    ],
+    [
+     "AUTHCKNAM",
+     "Step user for authorization checks"
+    ],
+    [
+     "LISTIDENT",
+     "Spool ID of the step's output list"
+    ],
+    [
+     "XPGPROG",
+     "External program"
+    ],
+    [
+     "STATUS",
+     "Step status"
+    ]
+   ],
+   "s": [
+    "S_TBTCP"
+   ],
+   "key": [
+    "JOBNAME",
+    "JOBCOUNT",
+    "STEPCOUNT"
+   ]
+  },
+  "SNAP": {
+   "t": "Short dump store: date, time, application server and user of each runtime error.",
+   "f": [
+    [
+     "DATUM",
+     "Date"
+    ],
+    [
+     "UZEIT",
+     "Time"
+    ],
+    [
+     "AHOST",
+     "Application server"
+    ],
+    [
+     "UNAME",
+     "User"
+    ],
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "MODNO",
+     "Work process index"
+    ],
+    [
+     "FLIST",
+     "Dump data"
+    ]
+   ],
+   "s": [
+    "S_SNAP"
+   ]
+  },
+  "TSP01": {
+   "t": "Spool requests: owner, output device, title, copies and status.",
+   "f": [
+    [
+     "RQIDENT",
+     "Spool request number"
+    ],
+    [
+     "RQOWNER",
+     "Owner (user)"
+    ],
+    [
+     "RQDEST",
+     "Output device"
+    ],
+    [
+     "RQTITLE",
+     "Title"
+    ],
+    [
+     "RQCOPIES",
+     "Number of copies"
+    ],
+    [
+     "RQCRETIME",
+     "Created on"
+    ],
+    [
+     "RQFINAL",
+     "Spool request completed"
+    ],
+    [
+     "RQ1DISPO",
+     "Print immediately"
+    ],
+    [
+     "RQ2DISPO",
+     "Delete after output"
+    ],
+    [
+     "RQPJDONE",
+     "Output requests completed"
+    ],
+    [
+     "RQPJHERR",
+     "Output requests with errors"
+    ]
+   ],
+   "s": [
+    "S_TSP01"
+   ],
+   "key": [
+    "RQIDENT"
+   ]
+  },
+  "TSP03": {
+   "t": "Output devices: device type, host, access method and location.",
+   "f": [
+    [
+     "PADEST",
+     "Output device"
+    ],
+    [
+     "PATYPE",
+     "Device type"
+    ],
+    [
+     "PAOSNAME",
+     "Host spooler printer name"
+    ],
+    [
+     "PAHOST",
+     "Host name"
+    ],
+    [
+     "PAMETHOD",
+     "Access method"
+    ],
+    [
+     "PASTANDORT",
+     "Location"
+    ],
+    [
+     "PAMSG",
+     "Status message"
+    ]
+   ],
+   "s": [
+    "S_TSP03"
+   ],
+   "key": [
+    "PADEST"
+   ]
+  },
+  "HRP1000": {
+   "t": "Organizational objects (infotype 1000): object type and ID, validity and name, per plan version.",
+   "f": [
+    [
+     "PLVAR",
+     "Plan version"
+    ],
+    [
+     "OTYPE",
+     "Object type (for example organizational unit, position)"
+    ],
+    [
+     "OBJID",
+     "Object ID"
+    ],
+    [
+     "ISTAT",
+     "Planning status"
+    ],
+    [
+     "BEGDA",
+     "Start date"
+    ],
+    [
+     "ENDDA",
+     "End date"
+    ],
+    [
+     "SHORT",
+     "Object abbreviation"
+    ],
+    [
+     "STEXT",
+     "Object name"
+    ]
+   ],
+   "s": [
+    "S_HRP1000"
+   ]
+  },
+  "HRP1001": {
+   "t": "Relationships between organizational objects (infotype 1001).",
+   "f": [
+    [
+     "PLVAR",
+     "Plan version"
+    ],
+    [
+     "OTYPE",
+     "Object type"
+    ],
+    [
+     "OBJID",
+     "Object ID"
+    ],
+    [
+     "RSIGN",
+     "Relationship direction"
+    ],
+    [
+     "RELAT",
+     "Relationship type"
+    ],
+    [
+     "BEGDA",
+     "Start date"
+    ],
+    [
+     "ENDDA",
+     "End date"
+    ],
+    [
+     "SCLAS",
+     "Type of related object"
+    ],
+    [
+     "SOBID",
+     "ID of related object"
+    ],
+    [
+     "PROZT",
+     "Weighting percentage"
+    ]
+   ],
+   "s": [
+    "S_HRP1001"
+   ]
+  },
+  "PA0000": {
+   "t": "Actions infotype: action type, reason and employment status per period.",
+   "f": [
+    [
+     "PERNR",
+     "Personnel number"
+    ],
+    [
+     "BEGDA",
+     "Start date"
+    ],
+    [
+     "ENDDA",
+     "End date"
+    ],
+    [
+     "MASSN",
+     "Action type"
+    ],
+    [
+     "MASSG",
+     "Reason for action"
+    ],
+    [
+     "STAT2",
+     "Employment status"
+    ]
+   ],
+   "s": [
+    "S_PA0000"
+   ]
+  },
+  "PA0015": {
+   "t": "Additional payments infotype: one-off wage type amounts per personnel number.",
+   "f": [
+    [
+     "PERNR",
+     "Personnel number"
+    ],
+    [
+     "BEGDA",
+     "Date"
+    ],
+    [
+     "LGART",
+     "Wage type"
+    ],
+    [
+     "BETRG",
+     "Amount"
+    ],
+    [
+     "WAERS",
+     "Currency"
+    ],
+    [
+     "ANZHL",
+     "Number"
+    ],
+    [
+     "ZEINH",
+     "Unit"
+    ],
+    [
+     "PABRJ",
+     "Payroll year"
+    ],
+    [
+     "PABRP",
+     "Payroll period"
+    ]
+   ],
+   "s": [
+    "S_PA0015"
+   ]
+  },
+  "PA2001": {
+   "t": "Absences infotype: absence type, dates, times and hours or days.",
+   "f": [
+    [
+     "PERNR",
+     "Personnel number"
+    ],
+    [
+     "SUBTY",
+     "Subtype (absence type)"
+    ],
+    [
+     "BEGDA",
+     "Start date"
+    ],
+    [
+     "ENDDA",
+     "End date"
+    ],
+    [
+     "BEGUZ",
+     "Start time"
+    ],
+    [
+     "ENDUZ",
+     "End time"
+    ],
+    [
+     "AWART",
+     "Attendance or absence type"
+    ],
+    [
+     "ABWTG",
+     "Absence days"
+    ],
+    [
+     "STDAZ",
+     "Absence hours"
+    ],
+    [
+     "ABRTG",
+     "Payroll days"
+    ],
+    [
+     "ABRST",
+     "Payroll hours"
+    ]
+   ],
+   "s": [
+    "S_PA2001"
+   ]
+  },
+  "PA2002": {
+   "t": "Attendances infotype: attendance type, dates, times, hours and optional wage type.",
+   "f": [
+    [
+     "PERNR",
+     "Personnel number"
+    ],
+    [
+     "SUBTY",
+     "Subtype (attendance type)"
+    ],
+    [
+     "BEGDA",
+     "Start date"
+    ],
+    [
+     "ENDDA",
+     "End date"
+    ],
+    [
+     "BEGUZ",
+     "Start time"
+    ],
+    [
+     "ENDUZ",
+     "End time"
+    ],
+    [
+     "AWART",
+     "Attendance or absence type"
+    ],
+    [
+     "STDAZ",
+     "Attendance hours"
+    ],
+    [
+     "LGART",
+     "Wage type"
+    ],
+    [
+     "VERSL",
+     "Overtime compensation type"
+    ]
+   ],
+   "s": [
+    "S_PA2002"
+   ]
+  },
+  "PA2006": {
+   "t": "Absence quotas infotype: quota type, entitlement, amount used and deduction period.",
+   "f": [
+    [
+     "PERNR",
+     "Personnel number"
+    ],
+    [
+     "BEGDA",
+     "Start date"
+    ],
+    [
+     "ENDDA",
+     "End date"
+    ],
+    [
+     "KTART",
+     "Absence quota type"
+    ],
+    [
+     "ANZHL",
+     "Quota entitlement"
+    ],
+    [
+     "KVERB",
+     "Quota used (deducted)"
+    ],
+    [
+     "DESTA",
+     "Deduction from"
+    ],
+    [
+     "DEEND",
+     "Deduction to"
+    ]
+   ],
+   "s": [
+    "S_PA2006"
+   ]
+  },
+  "T569V": {
+   "t": "Payroll control record per payroll area: current payroll period, status and earliest retroactive period.",
+   "f": [
+    [
+     "ABKRS",
+     "Payroll area"
+    ],
+    [
+     "VWSAZ",
+     "Control record type"
+    ],
+    [
+     "PABRJ",
+     "Payroll year"
+    ],
+    [
+     "PABRP",
+     "Payroll period"
+    ],
+    [
+     "STATE",
+     "Status of control record"
+    ],
+    [
+     "UABRJ",
+     "Earliest year for retroactive accounting"
+    ],
+    [
+     "UABRP",
+     "Earliest period for retroactive accounting"
+    ]
+   ],
+   "s": [
+    "S_T569V"
+   ],
+   "key": [
+    "ABKRS",
+    "VWSAZ"
+   ]
+  },
+  "HRPY_RGDIR": {
+   "t": "Directory of payroll results per personnel number: for-period, in-period, payroll type, run date and status.",
+   "f": [
+    [
+     "PERNR",
+     "Personnel number"
+    ],
+    [
+     "SEQNR",
+     "Sequence number"
+    ],
+    [
+     "ABKRS",
+     "Payroll area"
+    ],
+    [
+     "FPPER",
+     "For-period"
+    ],
+    [
+     "INPER",
+     "In-period"
+    ],
+    [
+     "SRTZA",
+     "Status of record"
+    ],
+    [
+     "PAYTY",
+     "Payroll type"
+    ],
+    [
+     "VOID",
+     "Reversal indicator"
+    ],
+    [
+     "RUNDT",
+     "Run date"
+    ],
+    [
+     "PAYDT",
+     "Pay date"
+    ]
+   ],
+   "s": [
+    "S_HRPYRGDIR"
+   ],
+   "key": [
+    "PERNR",
+    "SEQNR"
+   ]
+  },
+  "PCL2": {
+   "t": "HR cluster 2: stores payroll results as clusters by area ID and key.",
+   "f": [
+    [
+     "RELID",
+     "Cluster area ID"
+    ],
+    [
+     "SRTFD",
+     "Cluster key"
+    ],
+    [
+     "SRTF2",
+     "Sort field (duplicate key)"
+    ],
+    [
+     "AEDTM",
+     "Last changed on"
+    ],
+    [
+     "UNAME",
+     "User"
+    ],
+    [
+     "PGMID",
+     "Program"
+    ],
+    [
+     "CLUSTD",
+     "Cluster data"
+    ]
+   ],
+   "s": [
+    "S_PCL2"
+   ]
+  },
+  "E070": {
+   "t": "Transport request and task headers: type, status, target, owner and parent request.",
+   "f": [
+    [
+     "TRKORR",
+     "Request or task"
+    ],
+    [
+     "TRFUNCTION",
+     "Type of request or task"
+    ],
+    [
+     "TRSTATUS",
+     "Status"
+    ],
+    [
+     "TARSYSTEM",
+     "Transport target"
+    ],
+    [
+     "AS4USER",
+     "Owner"
+    ],
+    [
+     "AS4DATE",
+     "Date of last change"
+    ],
+    [
+     "STRKORR",
+     "Higher-level request"
+    ]
+   ],
+   "s": [
+    "S_E070"
+   ],
+   "key": [
+    "TRKORR"
+   ]
+  },
+  "E071": {
+   "t": "Objects in transport requests and tasks.",
+   "f": [
+    [
+     "TRKORR",
+     "Request or task"
+    ],
+    [
+     "AS4POS",
+     "Line"
+    ],
+    [
+     "PGMID",
+     "Program ID"
+    ],
+    [
+     "OBJECT",
+     "Object type"
+    ],
+    [
+     "OBJ_NAME",
+     "Object name"
+    ],
+    [
+     "LOCKFLAG",
+     "Lock or import status"
+    ]
+   ],
+   "s": [
+    "S_E071"
+   ],
+   "key": [
+    "TRKORR",
+    "AS4POS"
    ]
   }
  }
