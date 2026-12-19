@@ -1,8 +1,17 @@
 {
  "meta": {
-  "guideVersion": "10.40.0",
+  "guideVersion": "10.41.0",
   "lastUpdated": "2026-12-19",
   "changelog": [
+   {
+    "version": "10.41.0",
+    "date": "2026-12-19",
+    "changes": [
+     "Tables and technical field names on 88 more T-code cards: maintenance (task lists, equipment BOMs, serial numbers, maintenance plans, notifications, confirmations), quality (usage decisions, defects, master inspection characteristics, methods, catalogs), production (production versions, routings, BOM reports, planned independent requirements), purchasing and inventory (invoice list, change documents, batches, subcontractor stock), sales (inquiries, quotations, contracts, invoice lists, inbound deliveries) and Basis tools (dictionary, programs, function modules, RFC destinations, update requests, application log, clients, partner profiles, qRFC queues, process chains, Note Assistant).",
+     "30 new tables in the table dictionary (third-party data dictionary mirror, tier 4); every field name and meaning was checked against the table's page.",
+     "New weekly source link check in both GitHub repositories."
+    ]
+   },
    {
     "version": "10.40.0",
     "date": "2026-12-19",
@@ -1226,7 +1235,7 @@
    "SAP changes quickly. Always check against SAP Help and the SAP Notes for your release before configuring a real system. Tax rates and legal rules (for example India GST) change by notification, so check the official government source too.",
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
-  "contentVersion": "8.40.0",
+  "contentVersion": "8.41.0",
   "appVersion": "10.0.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
@@ -5930,6 +5939,186 @@
   "S_TKA02": {
    "label": "sapdatasheet.org (third-party data dictionary mirror): table TKA02 (Controlling area assignment)",
    "url": "https://www.sapdatasheet.org/abap/tabl/tka02.html",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_PLPO": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table PLPO (Task list - operation/activity)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/plpo.html",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_MPOS": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table MPOS (Maintenance item)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/mpos.html",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_MKAL": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table MKAL (Production Versions of Material)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/mkal.html",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_PBIM": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table PBIM (Independent Requirements for Material)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/pbim.html",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_PBED": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table PBED (Independent Requirements Data)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/pbed.html",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_QPMK": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table QPMK (Inspection characteristic master)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/qpmk.html",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_QMTB": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table QMTB (Inspection method master)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/qmtb.html",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_QPGR": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table QPGR (Code groups)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/qpgr.html",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_QPCD": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table QPCD (Codes)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/qpcd.html",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_MCH1": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table MCH1 (Batches (if Batch Management Cross-Plant))",
+   "url": "https://www.sapdatasheet.org/abap/tabl/mch1.html",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_MSLB": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table MSLB (Special Stocks with Vendor)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/mslb.html",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_BKDF": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table BKDF (Document Header Supplement for Recurring Entry)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/bkdf.html",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_FDES": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table FDES (Cash Management Memo Records)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/fdes.html",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_RFCDES": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table RFCDES (Destination table for Remote Function Call)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/rfcdes.html",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_DD02L": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table DD02L (SAP Tables)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/dd02l.html",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_DD03L": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table DD03L (Table Fields)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/dd03l.html",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_TRDIR": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table TRDIR (System Table TRDIR)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/trdir.html",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_TFDIR": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table TFDIR (Function Module)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/tfdir.html",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_SEOCLASS": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table SEOCLASS (Class/interface)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/seoclass.html",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_VBHDR": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table VBHDR (Update header)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/vbhdr.html",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_BALHDR": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table BALHDR (Application log: log header)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/balhdr.html",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_T000": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table T000 (Clients)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/t000.html",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_EDP13": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table EDP13 (Partner Profile: Outbound (technical parameters))",
+   "url": "https://www.sapdatasheet.org/abap/tabl/edp13.html",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_TRFCQOUT": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table TRFCQOUT (tRFC Queue Description (Outbound Queue))",
+   "url": "https://www.sapdatasheet.org/abap/tabl/trfcqout.html",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_TRFCQIN": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table TRFCQIN (Inbound queue table)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/trfcqin.html",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_RSPCCHAIN": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table RSPCCHAIN (Process chain)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/rspcchain.html",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_CWBNTHEAD": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table CWBNTHEAD (Note Header)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/cwbnthead.html",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_TEMSG": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table TEMSG (System messages)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/temsg.html",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_USR01": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table USR01 (User master record (runtime data))",
+   "url": "https://www.sapdatasheet.org/abap/tabl/usr01.html",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_TFRM": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table TFRM (Formulas)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/tfrm.html",
    "tier": 4,
    "checked": "2026-12-19"
   }
@@ -57672,6 +57861,31 @@
    "pre": "Developer key and a package; a transport request for non-local objects.",
    "v": [
     "Classic ABAP: ECC and S/4HANA on-premise / Private"
+   ],
+   "tb": [
+    [
+     "DD02L",
+     "Tables.",
+     [
+      "TABNAME",
+      "AS4LOCAL",
+      "TABCLASS",
+      "CONTFLAG",
+      "MAINFLAG"
+     ]
+    ],
+    [
+     "DD03L",
+     "Fields of each table.",
+     [
+      "TABNAME",
+      "FIELDNAME",
+      "POSITION",
+      "KEYFLAG",
+      "ROLLNAME",
+      "CHECKTABLE"
+     ]
+    ]
    ]
   },
   "SE16": {
@@ -57717,6 +57931,20 @@
    ],
    "v": [
     "Classic ABAP: ECC and S/4HANA on-premise / Private"
+   ],
+   "tb": [
+    [
+     "TRDIR",
+     "Programs.",
+     [
+      "NAME",
+      "SUBC",
+      "CNAM",
+      "UNAM",
+      "UDAT",
+      "SECU"
+     ]
+    ]
    ]
   },
   "SE37": {
@@ -57739,6 +57967,17 @@
    ],
    "v": [
     "Classic ABAP: ECC and S/4HANA on-premise / Private"
+   ],
+   "tb": [
+    [
+     "TFDIR",
+     "Function modules.",
+     [
+      "FUNCNAME",
+      "PNAME",
+      "FMODE"
+     ]
+    ]
    ]
   },
   "SE24": {
@@ -57761,6 +58000,16 @@
    ],
    "v": [
     "Classic ABAP: ECC and S/4HANA on-premise / Private"
+   ],
+   "tb": [
+    [
+     "SEOCLASS",
+     "Classes and interfaces.",
+     [
+      "CLSNAME",
+      "CLSTYPE"
+     ]
+    ]
    ]
   },
   "SE80": {
@@ -58192,6 +58441,20 @@
    "v": [
     "S/4HANA (all)",
     "ECC 6.0"
+   ],
+   "tb": [
+    [
+     "T000",
+     "Clients.",
+     [
+      "MANDT",
+      "MTEXT",
+      "CCCATEGORY",
+      "CCCORACTIV",
+      "CCNOCLIIND",
+      "CCCOPYLOCK"
+     ]
+    ]
    ]
   },
   "STMS": {
@@ -58583,6 +58846,17 @@
    "v": [
     "S/4HANA (all)",
     "ECC 6.0"
+   ],
+   "tb": [
+    [
+     "RFCDES",
+     "RFC destinations.",
+     [
+      "RFCDEST",
+      "RFCTYPE",
+      "RFCOPTIONS"
+     ]
+    ]
    ]
   },
   "WE21": {
@@ -58629,6 +58903,20 @@
    "v": [
     "S/4HANA (all)",
     "ECC 6.0"
+   ],
+   "tb": [
+    [
+     "EDP13",
+     "Outbound partner profiles.",
+     [
+      "RCVPRN",
+      "RCVPRT",
+      "MESTYP",
+      "IDOCTYP",
+      "RCVPOR",
+      "OUTMOD"
+     ]
+    ]
    ]
   },
   "WE02": {
@@ -58712,6 +59000,17 @@
    ],
    "v": [
     "ECC 6.0 → S/4HANA"
+   ],
+   "tb": [
+    [
+     "CWBNTHEAD",
+     "Notes in the Note Assistant.",
+     [
+      "NUMM",
+      "VERSNO",
+      "INCOMPLETE"
+     ]
+    ]
    ]
   },
   "SPDD": {
@@ -58823,6 +59122,19 @@
    ],
    "v": [
     "SAP BW/4HANA"
+   ],
+   "tb": [
+    [
+     "RSPCCHAIN",
+     "Process chains.",
+     [
+      "CHAIN_ID",
+      "TYPE",
+      "VARIANTE",
+      "EVENT_START",
+      "EVENT_GREEN"
+     ]
+    ]
    ]
   },
   "/IWFND/ROUTING": {
@@ -62691,6 +63003,16 @@
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "TFRM",
+     "Routines by group and number.",
+     [
+      "GRPZE",
+      "GRPNO"
+     ]
+    ]
    ]
   },
   "XDN1": {
@@ -64020,7 +64342,31 @@
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
    ],
-   "ed": "Fiori: Maintain PIRs (F3445)."
+   "ed": "Fiori: Maintain PIRs (F3445).",
+   "tb": [
+    [
+     "PBIM",
+     "Requirements per material, plant, type and version.",
+     [
+      "MATNR",
+      "WERKS",
+      "BEDAE",
+      "VERSB",
+      "VERVS"
+     ]
+    ],
+    [
+     "PBED",
+     "Quantities per date or period.",
+     [
+      "BDZEI",
+      "PDATU",
+      "PLNMG",
+      "MEINS",
+      "ENTLU"
+     ]
+    ]
+   ]
   },
   "CS01": {
    "t": "Create bill of material",
@@ -64444,6 +64790,23 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "MKAL",
+     "Production versions.",
+     [
+      "MATNR",
+      "WERKS",
+      "VERID",
+      "ADATU",
+      "BDATU",
+      "PLNNR",
+      "STLAL",
+      "BSTMI",
+      "BSTMA"
+     ]
+    ]
    ]
   },
   "QS21": {
@@ -64467,6 +64830,18 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "QPMK",
+     "Master inspection characteristics.",
+     [
+      "ZAEHLER",
+      "MKMNR",
+      "VERSION",
+      "LOEKZ"
+     ]
+    ]
    ]
   },
   "QS23": {
@@ -64490,6 +64865,18 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "QPMK",
+     "Master inspection characteristics.",
+     [
+      "ZAEHLER",
+      "MKMNR",
+      "VERSION",
+      "LOEKZ"
+     ]
+    ]
    ]
   },
   "QS31": {
@@ -64513,6 +64900,18 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "QMTB",
+     "Inspection methods.",
+     [
+      "WERKS",
+      "PMTNR",
+      "VERSION",
+      "LOEKZ"
+     ]
+    ]
    ]
   },
   "QP01": {
@@ -65406,6 +65805,20 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "EQUI",
+     "Equipment master.",
+     [
+      "EQUNR",
+      "EQTYP",
+      "EQART",
+      "MATNR",
+      "SERNR",
+      "OBJNR"
+     ]
+    ]
    ]
   },
   "IQ02": {
@@ -65429,6 +65842,20 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "EQUI",
+     "Equipment master.",
+     [
+      "EQUNR",
+      "EQTYP",
+      "EQART",
+      "MATNR",
+      "SERNR",
+      "OBJNR"
+     ]
+    ]
    ]
   },
   "IQ03": {
@@ -65452,6 +65879,20 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "EQUI",
+     "Equipment master.",
+     [
+      "EQUNR",
+      "EQTYP",
+      "EQART",
+      "MATNR",
+      "SERNR",
+      "OBJNR"
+     ]
+    ]
    ]
   },
   "IP01": {
@@ -65561,6 +66002,32 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "MPLA",
+     "Maintenance plan.",
+     [
+      "WARPL",
+      "MPTYP",
+      "STRAT",
+      "WPTXT",
+      "HORIZ",
+      "CALL_CONFIRM"
+     ]
+    ],
+    [
+     "MPOS",
+     "Maintenance items: object, task list, order type.",
+     [
+      "WAPOS",
+      "WARPL",
+      "EQUNR",
+      "PLNTY",
+      "PLNNR",
+      "AUART"
+     ]
+    ]
    ]
   },
   "/SCWM/MON": {
@@ -66736,6 +67203,18 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "TRFCQOUT",
+     "Outbound queues.",
+     [
+      "QNAME",
+      "DEST",
+      "QSTATE",
+      "QCOUNT"
+     ]
+    ]
    ]
   },
   "SMQ2": {
@@ -66759,6 +67238,17 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "TRFCQIN",
+     "Inbound queues.",
+     [
+      "QNAME",
+      "QSTATE",
+      "QCOUNT"
+     ]
+    ]
    ]
   },
   "FB03": {
@@ -68344,6 +68834,20 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "MCH1",
+     "Batch master.",
+     [
+      "MATNR",
+      "CHARG",
+      "VFDAT",
+      "HSDAT",
+      "LIFNR",
+      "LICHA"
+     ]
+    ]
    ]
   },
   "MI01": {
@@ -70368,6 +70872,21 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "BKDF",
+     "Run schedule.",
+     [
+      "BUKRS",
+      "BELNR",
+      "GJAHR",
+      "DBBDT",
+      "DBEDT",
+      "DBATR",
+      "DBMON"
+     ]
+    ]
    ]
   },
   "F.15": {
@@ -70457,6 +70976,22 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "FDES",
+     "Memo records.",
+     [
+      "BUKRS",
+      "IDENR",
+      "DATUM",
+      "EBENE",
+      "DSART",
+      "WRSHB",
+      "DISPW",
+      "AVDAT"
+     ]
+    ]
    ]
   },
   "FB07": {
@@ -70630,6 +71165,22 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "BKDF",
+     "Run schedule.",
+     [
+      "BUKRS",
+      "BELNR",
+      "GJAHR",
+      "DBBDT",
+      "DBEDT",
+      "DBATR",
+      "DBMON",
+      "DBTAG"
+     ]
+    ]
    ]
   },
   "F.14": {
@@ -73035,6 +73586,20 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "MBEW",
+     "Stock value per material and valuation area.",
+     [
+      "MATNR",
+      "BWKEY",
+      "BKLAS",
+      "VPRSV",
+      "STPRS",
+      "VERPR"
+     ]
+    ]
    ]
   },
   "MBLB": {
@@ -73058,6 +73623,20 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "MSLB",
+     "Stock at the supplier.",
+     [
+      "MATNR",
+      "WERKS",
+      "LIFNR",
+      "SOBKZ",
+      "LBLAB",
+      "LBINS"
+     ]
+    ]
    ]
   },
   "MM04": {
@@ -73080,6 +73659,33 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "CDHDR",
+     "Change document headers (object class MATERIAL).",
+     [
+      "OBJECTCLAS",
+      "OBJECTID",
+      "CHANGENR",
+      "USERNAME",
+      "UDATE",
+      "TCODE"
+     ]
+    ],
+    [
+     "CDPOS",
+     "Changed fields.",
+     [
+      "OBJECTCLAS",
+      "OBJECTID",
+      "CHANGENR",
+      "TABNAME",
+      "FNAME",
+      "VALUE_NEW",
+      "VALUE_OLD"
+     ]
+    ]
    ]
   },
   "MM19": {
@@ -73124,6 +73730,33 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "RBKP",
+     "Invoice header.",
+     [
+      "BELNR",
+      "GJAHR",
+      "BUKRS",
+      "LIFNR",
+      "BUDAT",
+      "RMWWR",
+      "WAERS",
+      "ZLSPR"
+     ]
+    ],
+    [
+     "RSEG",
+     "Invoice items.",
+     [
+      "BELNR",
+      "EBELN",
+      "EBELP",
+      "MENGE",
+      "WRBTR"
+     ]
+    ]
    ]
   },
   "VA11": {
@@ -73146,6 +73779,34 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "VBAK",
+     "Inquiry header.",
+     [
+      "VBELN",
+      "AUART",
+      "VBTYP",
+      "VKORG",
+      "KUNNR",
+      "ANGDT",
+      "BNDDT",
+      "NETWR"
+     ]
+    ],
+    [
+     "VBAP",
+     "Items.",
+     [
+      "VBELN",
+      "POSNR",
+      "MATNR",
+      "KWMENG",
+      "NETWR",
+      "ABGRU"
+     ]
+    ]
    ]
   },
   "VA13": {
@@ -73168,6 +73829,34 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "VBAK",
+     "Inquiry header.",
+     [
+      "VBELN",
+      "AUART",
+      "VBTYP",
+      "VKORG",
+      "KUNNR",
+      "ANGDT",
+      "BNDDT",
+      "NETWR"
+     ]
+    ],
+    [
+     "VBAP",
+     "Items.",
+     [
+      "VBELN",
+      "POSNR",
+      "MATNR",
+      "KWMENG",
+      "NETWR",
+      "ABGRU"
+     ]
+    ]
    ]
   },
   "VA15": {
@@ -73190,6 +73879,34 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "VBAK",
+     "Inquiry header.",
+     [
+      "VBELN",
+      "AUART",
+      "VBTYP",
+      "VKORG",
+      "KUNNR",
+      "ANGDT",
+      "BNDDT",
+      "NETWR"
+     ]
+    ],
+    [
+     "VBAP",
+     "Items.",
+     [
+      "VBELN",
+      "POSNR",
+      "MATNR",
+      "KWMENG",
+      "NETWR",
+      "ABGRU"
+     ]
+    ]
    ]
   },
   "VA22": {
@@ -73212,6 +73929,34 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "VBAK",
+     "Quotation header.",
+     [
+      "VBELN",
+      "AUART",
+      "VBTYP",
+      "VKORG",
+      "KUNNR",
+      "ANGDT",
+      "BNDDT",
+      "NETWR"
+     ]
+    ],
+    [
+     "VBAP",
+     "Items.",
+     [
+      "VBELN",
+      "POSNR",
+      "MATNR",
+      "KWMENG",
+      "NETWR",
+      "ABGRU"
+     ]
+    ]
    ]
   },
   "VA45": {
@@ -73234,6 +73979,34 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "VBAK",
+     "Contract header.",
+     [
+      "VBELN",
+      "AUART",
+      "VBTYP",
+      "VKORG",
+      "KUNNR",
+      "ANGDT",
+      "BNDDT",
+      "NETWR"
+     ]
+    ],
+    [
+     "VBAP",
+     "Items.",
+     [
+      "VBELN",
+      "POSNR",
+      "MATNR",
+      "KWMENG",
+      "NETWR",
+      "ABGRU"
+     ]
+    ]
    ]
   },
   "V.01": {
@@ -73256,6 +74029,19 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "VBAK",
+     "Sales document header.",
+     [
+      "VBELN",
+      "AUART",
+      "VKORG",
+      "KUNNR",
+      "GBSTK"
+     ]
+    ]
    ]
   },
   "V.14": {
@@ -73278,6 +74064,19 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "VBAK",
+     "Sales document header with its delivery block.",
+     [
+      "VBELN",
+      "AUART",
+      "VKORG",
+      "KUNNR",
+      "LIFSK"
+     ]
+    ]
    ]
   },
   "V.15": {
@@ -73300,6 +74099,29 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "VBAK",
+     "Sales document header.",
+     [
+      "VBELN",
+      "AUART",
+      "VKORG",
+      "KUNNR",
+      "GBSTK"
+     ]
+    ],
+    [
+     "VBAP",
+     "Items.",
+     [
+      "VBELN",
+      "POSNR",
+      "MATNR",
+      "KWMENG"
+     ]
+    ]
    ]
   },
   "VL06F": {
@@ -73323,6 +74145,20 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "LIKP",
+     "Delivery header and statuses.",
+     [
+      "VBELN",
+      "LFART",
+      "VSTEL",
+      "KUNNR",
+      "WBSTK",
+      "FKSTK"
+     ]
+    ]
    ]
   },
   "VL31N": {
@@ -73345,6 +74181,30 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "LIKP",
+     "Delivery header.",
+     [
+      "VBELN",
+      "LFART",
+      "ERDAT"
+     ]
+    ],
+    [
+     "LIPS",
+     "Delivery items with the purchase order they refer to.",
+     [
+      "VBELN",
+      "POSNR",
+      "MATNR",
+      "LFIMG",
+      "WERKS",
+      "VGBEL",
+      "VGPOS"
+     ]
+    ]
    ]
   },
   "VL33N": {
@@ -73367,6 +74227,29 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "LIKP",
+     "Delivery header.",
+     [
+      "VBELN",
+      "LFART",
+      "ERDAT"
+     ]
+    ],
+    [
+     "LIPS",
+     "Delivery items.",
+     [
+      "VBELN",
+      "POSNR",
+      "MATNR",
+      "LFIMG",
+      "VGBEL",
+      "VGPOS"
+     ]
+    ]
    ]
   },
   "VK31": {
@@ -73527,6 +74410,20 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "VBRK",
+     "Billing documents the list groups.",
+     [
+      "VBELN",
+      "FKART",
+      "FKDAT",
+      "KUNRG",
+      "NETWR",
+      "WAERK"
+     ]
+    ]
    ]
   },
   "VF23": {
@@ -73549,6 +74446,20 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "VBRK",
+     "Billing document header.",
+     [
+      "VBELN",
+      "FKART",
+      "FKDAT",
+      "KUNRG",
+      "NETWR",
+      "WAERK"
+     ]
+    ]
    ]
   },
   "VF26": {
@@ -73571,6 +74482,20 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "VBRK",
+     "Billing document header.",
+     [
+      "VBELN",
+      "FKART",
+      "FKDAT",
+      "KUNRG",
+      "NETWR",
+      "WAERK"
+     ]
+    ]
    ]
   },
   "CS12": {
@@ -73594,6 +74519,43 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "STKO",
+     "BOM header.",
+     [
+      "STLTY",
+      "STLNR",
+      "STLAL",
+      "BMENG",
+      "BMEIN",
+      "DATUV"
+     ]
+    ],
+    [
+     "STPO",
+     "BOM items.",
+     [
+      "STLNR",
+      "POSNR",
+      "POSTP",
+      "IDNRK",
+      "MENGE",
+      "MEINS"
+     ]
+    ],
+    [
+     "MAST",
+     "Material to BOM link.",
+     [
+      "MATNR",
+      "WERKS",
+      "STLAN",
+      "STLNR",
+      "STLAL"
+     ]
+    ]
    ]
   },
   "CS13": {
@@ -73617,6 +74579,32 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "STKO",
+     "BOM header.",
+     [
+      "STLTY",
+      "STLNR",
+      "STLAL",
+      "BMENG",
+      "BMEIN",
+      "DATUV"
+     ]
+    ],
+    [
+     "STPO",
+     "BOM items.",
+     [
+      "STLNR",
+      "POSNR",
+      "POSTP",
+      "IDNRK",
+      "MENGE",
+      "MEINS"
+     ]
+    ]
    ]
   },
   "CS14": {
@@ -73640,6 +74628,32 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "STKO",
+     "BOM header.",
+     [
+      "STLTY",
+      "STLNR",
+      "STLAL",
+      "BMENG",
+      "BMEIN",
+      "DATUV"
+     ]
+    ],
+    [
+     "STPO",
+     "BOM items.",
+     [
+      "STLNR",
+      "POSNR",
+      "POSTP",
+      "IDNRK",
+      "MENGE",
+      "MEINS"
+     ]
+    ]
    ]
   },
   "CS20": {
@@ -73663,6 +74677,32 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "STKO",
+     "BOM header.",
+     [
+      "STLTY",
+      "STLNR",
+      "STLAL",
+      "BMENG",
+      "BMEIN",
+      "DATUV"
+     ]
+    ],
+    [
+     "STPO",
+     "BOM items.",
+     [
+      "STLNR",
+      "POSNR",
+      "POSTP",
+      "IDNRK",
+      "MENGE",
+      "MEINS"
+     ]
+    ]
    ]
   },
   "CA11": {
@@ -73686,6 +74726,33 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "PLKO",
+     "Routing header.",
+     [
+      "PLNTY",
+      "PLNNR",
+      "PLNAL",
+      "WERKS",
+      "VERWE",
+      "KTEXT"
+     ]
+    ],
+    [
+     "PLPO",
+     "Operations.",
+     [
+      "PLNTY",
+      "PLNNR",
+      "VORNR",
+      "ARBID",
+      "STEUS",
+      "LTXA1",
+      "DAUNO"
+     ]
+    ]
    ]
   },
   "CA13": {
@@ -73709,6 +74776,33 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "PLKO",
+     "Routing header.",
+     [
+      "PLNTY",
+      "PLNNR",
+      "PLNAL",
+      "WERKS",
+      "VERWE",
+      "KTEXT"
+     ]
+    ],
+    [
+     "PLPO",
+     "Operations.",
+     [
+      "PLNTY",
+      "PLNNR",
+      "VORNR",
+      "ARBID",
+      "STEUS",
+      "LTXA1",
+      "DAUNO"
+     ]
+    ]
    ]
   },
   "CR11": {
@@ -73778,6 +74872,22 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "AFRU",
+     "Confirmations.",
+     [
+      "RUECK",
+      "RMZHL",
+      "AUFNR",
+      "VORNR",
+      "BUDAT",
+      "ISM01",
+      "ILE01",
+      "STOKZ"
+     ]
+    ]
    ]
   },
   "CO15": {
@@ -73904,6 +75014,29 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "AUFK",
+     "Order master data.",
+     [
+      "AUFNR",
+      "AUART",
+      "AUTYP",
+      "KTEXT",
+      "WERKS"
+     ]
+    ],
+    [
+     "AFKO",
+     "Order header: dates and quantities.",
+     [
+      "AUFNR",
+      "GAMNG",
+      "GSTRP",
+      "GLTRP"
+     ]
+    ]
    ]
   },
   "CO08": {
@@ -73926,6 +75059,28 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "AUFK",
+     "Order master data.",
+     [
+      "AUFNR",
+      "AUART",
+      "AUTYP",
+      "WERKS"
+     ]
+    ],
+    [
+     "AFKO",
+     "Order header.",
+     [
+      "AUFNR",
+      "GAMNG",
+      "GSTRP",
+      "GLTRP"
+     ]
+    ]
    ]
   },
   "MD11": {
@@ -73986,6 +75141,21 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "PLAF",
+     "Planned orders.",
+     [
+      "PLNUM",
+      "MATNR",
+      "PLWRK",
+      "GSMNG",
+      "PSTTR",
+      "PEDTR",
+      "AUFFX"
+     ]
+    ]
    ]
   },
   "MD14": {
@@ -74058,6 +75228,30 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "PBIM",
+     "Requirements per material, plant, type and version.",
+     [
+      "MATNR",
+      "WERKS",
+      "BEDAE",
+      "VERSB",
+      "VERVS"
+     ]
+    ],
+    [
+     "PBED",
+     "Quantities per date or period.",
+     [
+      "BDZEI",
+      "PDATU",
+      "PLNMG",
+      "MEINS",
+      "ENTLU"
+     ]
+    ]
    ]
   },
   "MD63": {
@@ -74081,6 +75275,30 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "PBIM",
+     "Requirements per material, plant, type and version.",
+     [
+      "MATNR",
+      "WERKS",
+      "BEDAE",
+      "VERSB",
+      "VERVS"
+     ]
+    ],
+    [
+     "PBED",
+     "Quantities per date or period.",
+     [
+      "BDZEI",
+      "PDATU",
+      "PLNMG",
+      "MEINS",
+      "ENTLU"
+     ]
+    ]
    ]
   },
   "MD09": {
@@ -74222,6 +75440,20 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "QAVE",
+     "Usage decision.",
+     [
+      "PRUEFLOS",
+      "VCODEGRP",
+      "VCODE",
+      "VBEWERTUNG",
+      "VNAME",
+      "VDATUM"
+     ]
+    ]
    ]
   },
   "QA13": {
@@ -74245,6 +75477,20 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "QAVE",
+     "Usage decision.",
+     [
+      "PRUEFLOS",
+      "VCODEGRP",
+      "VCODE",
+      "VBEWERTUNG",
+      "VNAME",
+      "VDATUM"
+     ]
+    ]
    ]
   },
   "QA16": {
@@ -74393,6 +75639,20 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "QMFE",
+     "Defect items.",
+     [
+      "QMNUM",
+      "FENUM",
+      "FEKAT",
+      "FEGRP",
+      "FECOD",
+      "ANZFEHLER"
+     ]
+    ]
    ]
   },
   "QF03": {
@@ -74416,6 +75676,20 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "QMFE",
+     "Defect items.",
+     [
+      "QMNUM",
+      "FENUM",
+      "FEKAT",
+      "FEGRP",
+      "FECOD",
+      "ANZFEHLER"
+     ]
+    ]
    ]
   },
   "QM02": {
@@ -74476,6 +75750,20 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "QMEL",
+     "Notification header.",
+     [
+      "QMNUM",
+      "QMART",
+      "QMTXT",
+      "PRIOK",
+      "QMDAT",
+      "AUFNR"
+     ]
+    ]
    ]
   },
   "QM11": {
@@ -74499,6 +75787,20 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "QMEL",
+     "Notification header.",
+     [
+      "QMNUM",
+      "QMART",
+      "QMTXT",
+      "PRIOK",
+      "QMDAT",
+      "AUFNR"
+     ]
+    ]
    ]
   },
   "QS24": {
@@ -74522,6 +75824,18 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "QPMK",
+     "Master inspection characteristics.",
+     [
+      "ZAEHLER",
+      "MKMNR",
+      "VERSION",
+      "LOEKZ"
+     ]
+    ]
    ]
   },
   "QS41": {
@@ -74545,6 +75859,26 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "QPGR",
+     "Code groups.",
+     [
+      "KATALOGART",
+      "CODEGRUPPE",
+      "STATUS"
+     ]
+    ],
+    [
+     "QPCD",
+     "Codes.",
+     [
+      "KATALOGART",
+      "CODEGRUPPE",
+      "CODE"
+     ]
+    ]
    ]
   },
   "QS42": {
@@ -74568,6 +75902,26 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "QPGR",
+     "Code groups.",
+     [
+      "KATALOGART",
+      "CODEGRUPPE",
+      "STATUS"
+     ]
+    ],
+    [
+     "QPCD",
+     "Codes.",
+     [
+      "KATALOGART",
+      "CODEGRUPPE",
+      "CODE"
+     ]
+    ]
    ]
   },
   "IA01": {
@@ -74591,6 +75945,33 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "PLKO",
+     "Task list header.",
+     [
+      "PLNTY",
+      "PLNNR",
+      "PLNAL",
+      "WERKS",
+      "KTEXT",
+      "STATU"
+     ]
+    ],
+    [
+     "PLPO",
+     "Operations: work center, control key, work.",
+     [
+      "PLNTY",
+      "PLNNR",
+      "VORNR",
+      "ARBID",
+      "STEUS",
+      "LTXA1",
+      "ARBEI"
+     ]
+    ]
    ]
   },
   "IA03": {
@@ -74614,6 +75995,33 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "PLKO",
+     "Task list header.",
+     [
+      "PLNTY",
+      "PLNNR",
+      "PLNAL",
+      "WERKS",
+      "KTEXT",
+      "STATU"
+     ]
+    ],
+    [
+     "PLPO",
+     "Operations: work center, control key, work.",
+     [
+      "PLNTY",
+      "PLNNR",
+      "VORNR",
+      "ARBID",
+      "STEUS",
+      "LTXA1",
+      "ARBEI"
+     ]
+    ]
    ]
   },
   "IA05": {
@@ -74637,6 +76045,33 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "PLKO",
+     "Task list header.",
+     [
+      "PLNTY",
+      "PLNNR",
+      "PLNAL",
+      "WERKS",
+      "KTEXT",
+      "STATU"
+     ]
+    ],
+    [
+     "PLPO",
+     "Operations: work center, control key, work.",
+     [
+      "PLNTY",
+      "PLNNR",
+      "VORNR",
+      "ARBID",
+      "STEUS",
+      "LTXA1",
+      "ARBEI"
+     ]
+    ]
    ]
   },
   "IA07": {
@@ -74660,6 +76095,33 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "PLKO",
+     "Task list header.",
+     [
+      "PLNTY",
+      "PLNNR",
+      "PLNAL",
+      "WERKS",
+      "KTEXT",
+      "STATU"
+     ]
+    ],
+    [
+     "PLPO",
+     "Operations: work center, control key, work.",
+     [
+      "PLNTY",
+      "PLNNR",
+      "VORNR",
+      "ARBID",
+      "STEUS",
+      "LTXA1",
+      "ARBEI"
+     ]
+    ]
    ]
   },
   "IB01": {
@@ -74683,6 +76145,32 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "STKO",
+     "BOM header.",
+     [
+      "STLTY",
+      "STLNR",
+      "STLAL",
+      "BMENG",
+      "BMEIN",
+      "DATUV"
+     ]
+    ],
+    [
+     "STPO",
+     "BOM items.",
+     [
+      "STLNR",
+      "POSNR",
+      "POSTP",
+      "IDNRK",
+      "MENGE",
+      "MEINS"
+     ]
+    ]
    ]
   },
   "IB03": {
@@ -74706,6 +76194,32 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "STKO",
+     "BOM header.",
+     [
+      "STLTY",
+      "STLNR",
+      "STLAL",
+      "BMENG",
+      "BMEIN",
+      "DATUV"
+     ]
+    ],
+    [
+     "STPO",
+     "BOM items.",
+     [
+      "STLNR",
+      "POSNR",
+      "POSTP",
+      "IDNRK",
+      "MENGE",
+      "MEINS"
+     ]
+    ]
    ]
   },
   "IK01": {
@@ -74876,6 +76390,32 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "MPLA",
+     "Maintenance plan.",
+     [
+      "WARPL",
+      "MPTYP",
+      "STRAT",
+      "WPTXT",
+      "HORIZ",
+      "CALL_CONFIRM"
+     ]
+    ],
+    [
+     "MPOS",
+     "Maintenance items: object, task list, order type.",
+     [
+      "WAPOS",
+      "WARPL",
+      "EQUNR",
+      "PLNTY",
+      "PLNNR",
+      "AUART"
+     ]
+    ]
    ]
   },
   "IP12": {
@@ -74899,6 +76439,32 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "MPLA",
+     "Maintenance plan.",
+     [
+      "WARPL",
+      "MPTYP",
+      "STRAT",
+      "WPTXT",
+      "HORIZ",
+      "CALL_CONFIRM"
+     ]
+    ],
+    [
+     "MPOS",
+     "Maintenance items: object, task list, order type.",
+     [
+      "WAPOS",
+      "WARPL",
+      "EQUNR",
+      "PLNTY",
+      "PLNNR",
+      "AUART"
+     ]
+    ]
    ]
   },
   "IP19": {
@@ -74922,6 +76488,32 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "MPLA",
+     "Maintenance plan.",
+     [
+      "WARPL",
+      "MPTYP",
+      "STRAT",
+      "WPTXT",
+      "HORIZ",
+      "CALL_CONFIRM"
+     ]
+    ],
+    [
+     "MPOS",
+     "Maintenance items: object, task list, order type.",
+     [
+      "WAPOS",
+      "WARPL",
+      "EQUNR",
+      "PLNTY",
+      "PLNNR",
+      "AUART"
+     ]
+    ]
    ]
   },
   "IP24": {
@@ -74945,6 +76537,32 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "MPLA",
+     "Maintenance plan.",
+     [
+      "WARPL",
+      "MPTYP",
+      "STRAT",
+      "WPTXT",
+      "HORIZ",
+      "CALL_CONFIRM"
+     ]
+    ],
+    [
+     "MPOS",
+     "Maintenance items: object, task list, order type.",
+     [
+      "WAPOS",
+      "WARPL",
+      "EQUNR",
+      "PLNTY",
+      "PLNNR",
+      "AUART"
+     ]
+    ]
    ]
   },
   "IP41": {
@@ -75075,6 +76693,20 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "QMEL",
+     "Notification header.",
+     [
+      "QMNUM",
+      "QMART",
+      "QMTXT",
+      "PRIOK",
+      "QMDAT",
+      "AUFNR"
+     ]
+    ]
    ]
   },
   "IW34": {
@@ -75098,6 +76730,31 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "QMEL",
+     "Notification header.",
+     [
+      "QMNUM",
+      "QMART",
+      "QMTXT",
+      "PRIOK",
+      "QMDAT",
+      "AUFNR"
+     ]
+    ],
+    [
+     "AFIH",
+     "Maintenance order header: notification it came from.",
+     [
+      "AUFNR",
+      "QMNUM",
+      "EQUNR",
+      "ILOAN",
+      "IWERK"
+     ]
+    ]
    ]
   },
   "IW43": {
@@ -75121,6 +76778,22 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "AFRU",
+     "Confirmations.",
+     [
+      "RUECK",
+      "RMZHL",
+      "AUFNR",
+      "VORNR",
+      "BUDAT",
+      "ISM01",
+      "ILE01",
+      "STOKZ"
+     ]
+    ]
    ]
   },
   "IW45": {
@@ -75144,6 +76817,22 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "AFRU",
+     "Confirmations.",
+     [
+      "RUECK",
+      "RMZHL",
+      "AUFNR",
+      "VORNR",
+      "BUDAT",
+      "ISM01",
+      "ILE01",
+      "STOKZ"
+     ]
+    ]
    ]
   },
   "IW49": {
@@ -75166,6 +76855,31 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "AFIH",
+     "Maintenance order header.",
+     [
+      "AUFNR",
+      "IPHAS",
+      "EQUNR",
+      "QMNUM",
+      "WARPL",
+      "IWERK"
+     ]
+    ],
+    [
+     "AUFK",
+     "Order master data.",
+     [
+      "AUFNR",
+      "AUART",
+      "KTEXT",
+      "WERKS",
+      "ERDAT"
+     ]
+    ]
    ]
   },
   "IE05": {
@@ -75189,6 +76903,20 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "EQUI",
+     "Equipment master.",
+     [
+      "EQUNR",
+      "EQTYP",
+      "EQART",
+      "MATNR",
+      "SERNR",
+      "OBJNR"
+     ]
+    ]
    ]
   },
   "IH08": {
@@ -75212,6 +76940,20 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "EQUI",
+     "Equipment master.",
+     [
+      "EQUNR",
+      "EQTYP",
+      "EQART",
+      "MATNR",
+      "SERNR",
+      "OBJNR"
+     ]
+    ]
    ]
   },
   "IH06": {
@@ -75235,6 +76977,19 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "IFLOT",
+     "Functional locations.",
+     [
+      "TPLNR",
+      "FLTYP",
+      "TPLMA",
+      "IWERK",
+      "OBJNR"
+     ]
+    ]
    ]
   },
   "IQ09": {
@@ -75258,6 +77013,20 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "EQUI",
+     "Equipment master.",
+     [
+      "EQUNR",
+      "EQTYP",
+      "EQART",
+      "MATNR",
+      "SERNR",
+      "OBJNR"
+     ]
+    ]
    ]
   },
   "/SCWM/GR": {
@@ -76279,6 +78048,17 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "TRDIR",
+     "Programs (read: the program to run).",
+     [
+      "NAME",
+      "SUBC",
+      "SECU"
+     ]
+    ]
    ]
   },
   "SM64": {
@@ -76469,6 +78249,19 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "USR01",
+     "Your defaults.",
+     [
+      "BNAME",
+      "SPLD",
+      "DATFM",
+      "DCPFM",
+      "LANGU"
+     ]
+    ]
    ]
   },
   "PA30": {
@@ -76850,6 +78643,20 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "VBHDR",
+     "Update requests.",
+     [
+      "VBKEY",
+      "VBUSR",
+      "VBDATE",
+      "VBRC",
+      "VBREPORT",
+      "VBTCODE"
+     ]
+    ]
    ]
   },
   "SM02": {
@@ -76873,6 +78680,19 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "TEMSG",
+     "System messages.",
+     [
+      "ID",
+      "EMTEXT",
+      "DATCRE",
+      "DATDEL",
+      "AUTHOR"
+     ]
+    ]
    ]
   },
   "SMGW": {
@@ -77093,6 +78913,21 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "BALHDR",
+     "Log headers.",
+     [
+      "LOGNUMBER",
+      "OBJECT",
+      "SUBOBJECT",
+      "EXTNUMBER",
+      "ALDATE",
+      "ALUSER",
+      "MSG_CNT_AL"
+     ]
+    ]
    ]
   },
   "RZ10": {
@@ -205362,6 +207197,10 @@
     [
      "OBJNR",
      "Object number"
+    ],
+    [
+     "SERNR",
+     "Serial number"
     ]
    ],
    "s": [
@@ -212162,6 +214001,1032 @@
     "BUKRS": "T001",
     "KOKRS": "TKA01"
    }
+  },
+  "PLPO": {
+   "t": "Operations of task lists and routings: operation number, work center, control key, text, work and duration.",
+   "f": [
+    [
+     "PLNTY",
+     "Task list type"
+    ],
+    [
+     "PLNNR",
+     "Task list group"
+    ],
+    [
+     "PLNKN",
+     "Task list node"
+    ],
+    [
+     "VORNR",
+     "Operation number"
+    ],
+    [
+     "ARBID",
+     "Work center object ID"
+    ],
+    [
+     "STEUS",
+     "Control key"
+    ],
+    [
+     "LTXA1",
+     "Operation short text"
+    ],
+    [
+     "WERKS",
+     "Plant"
+    ],
+    [
+     "ARBEI",
+     "Work involved"
+    ],
+    [
+     "DAUNO",
+     "Normal duration"
+    ],
+    [
+     "ANZZL",
+     "Number of capacities required"
+    ]
+   ],
+   "s": [
+    "S_PLPO"
+   ],
+   "key": [
+    "PLNTY",
+    "PLNNR",
+    "PLNKN"
+   ]
+  },
+  "MPOS": {
+   "t": "Maintenance items of a maintenance plan: reference object, task list and the order or notification type to create.",
+   "f": [
+    [
+     "WAPOS",
+     "Maintenance item"
+    ],
+    [
+     "WARPL",
+     "Maintenance plan"
+    ],
+    [
+     "PSTXT",
+     "Item short text"
+    ],
+    [
+     "IWERK",
+     "Maintenance planning plant"
+    ],
+    [
+     "EQUNR",
+     "Equipment"
+    ],
+    [
+     "PLNTY",
+     "Task list type"
+    ],
+    [
+     "PLNNR",
+     "Task list group"
+    ],
+    [
+     "AUART",
+     "Order type"
+    ],
+    [
+     "QMART",
+     "Notification type"
+    ]
+   ],
+   "s": [
+    "S_MPOS"
+   ],
+   "key": [
+    "WAPOS"
+   ]
+  },
+  "MKAL": {
+   "t": "Production versions: which routing and which BOM a material uses in a plant, by lot size and validity.",
+   "f": [
+    [
+     "MATNR",
+     "Material"
+    ],
+    [
+     "WERKS",
+     "Plant"
+    ],
+    [
+     "VERID",
+     "Production version"
+    ],
+    [
+     "TEXT1",
+     "Description"
+    ],
+    [
+     "ADATU",
+     "Valid from"
+    ],
+    [
+     "BDATU",
+     "Valid to"
+    ],
+    [
+     "PLNTY",
+     "Task list type"
+    ],
+    [
+     "PLNNR",
+     "Task list group"
+    ],
+    [
+     "STLAL",
+     "Alternative BOM"
+    ],
+    [
+     "STLAN",
+     "BOM usage"
+    ],
+    [
+     "BSTMI",
+     "Lot size from"
+    ],
+    [
+     "BSTMA",
+     "Lot size to"
+    ]
+   ],
+   "s": [
+    "S_MKAL"
+   ],
+   "key": [
+    "MATNR",
+    "WERKS",
+    "VERID"
+   ]
+  },
+  "PBIM": {
+   "t": "Planned independent requirements header per material, plant, requirements type and version.",
+   "f": [
+    [
+     "MATNR",
+     "Material"
+    ],
+    [
+     "WERKS",
+     "Plant"
+    ],
+    [
+     "BEDAE",
+     "Requirements type"
+    ],
+    [
+     "VERSB",
+     "Version"
+    ],
+    [
+     "PBDNR",
+     "Requirements plan"
+    ],
+    [
+     "VERVS",
+     "Version active"
+    ]
+   ],
+   "s": [
+    "S_PBIM"
+   ]
+  },
+  "PBED": {
+   "t": "Planned independent requirement quantities per date or period.",
+   "f": [
+    [
+     "BDZEI",
+     "Independent requirements pointer"
+    ],
+    [
+     "PDATU",
+     "Requirement date"
+    ],
+    [
+     "PLNMG",
+     "Planned quantity"
+    ],
+    [
+     "MEINS",
+     "Base unit"
+    ],
+    [
+     "ENTLU",
+     "Period indicator (day, week, month)"
+    ],
+    [
+     "PERXX",
+     "Planning period"
+    ]
+   ],
+   "s": [
+    "S_PBED"
+   ]
+  },
+  "QPMK": {
+   "t": "Master inspection characteristics per plant and version.",
+   "f": [
+    [
+     "ZAEHLER",
+     "Plant"
+    ],
+    [
+     "MKMNR",
+     "Master inspection characteristic"
+    ],
+    [
+     "VERSION",
+     "Version"
+    ],
+    [
+     "LOEKZ",
+     "Status of master record"
+    ]
+   ],
+   "s": [
+    "S_QPMK"
+   ]
+  },
+  "QMTB": {
+   "t": "Inspection methods per plant and version.",
+   "f": [
+    [
+     "WERKS",
+     "Plant"
+    ],
+    [
+     "PMTNR",
+     "Inspection method"
+    ],
+    [
+     "VERSION",
+     "Version"
+    ],
+    [
+     "LOEKZ",
+     "Status of master record"
+    ]
+   ],
+   "s": [
+    "S_QMTB"
+   ]
+  },
+  "QPGR": {
+   "t": "Code groups per catalog type.",
+   "f": [
+    [
+     "KATALOGART",
+     "Catalog type"
+    ],
+    [
+     "CODEGRUPPE",
+     "Code group"
+    ],
+    [
+     "STATUS",
+     "Status of master record"
+    ],
+    [
+     "INAKTIV",
+     "Inactive"
+    ]
+   ],
+   "s": [
+    "S_QPGR"
+   ]
+  },
+  "QPCD": {
+   "t": "Codes inside a code group of a catalog.",
+   "f": [
+    [
+     "KATALOGART",
+     "Catalog type"
+    ],
+    [
+     "CODEGRUPPE",
+     "Code group"
+    ],
+    [
+     "CODE",
+     "Code"
+    ]
+   ],
+   "s": [
+    "S_QPCD"
+   ]
+  },
+  "MCH1": {
+   "t": "Batch master: material, batch, dates and supplier batch.",
+   "f": [
+    [
+     "MATNR",
+     "Material"
+    ],
+    [
+     "CHARG",
+     "Batch"
+    ],
+    [
+     "VFDAT",
+     "Shelf life expiration date"
+    ],
+    [
+     "HSDAT",
+     "Date of manufacture"
+    ],
+    [
+     "LIFNR",
+     "Supplier"
+    ],
+    [
+     "LICHA",
+     "Supplier batch"
+    ],
+    [
+     "ERSDA",
+     "Created on"
+    ]
+   ],
+   "s": [
+    "S_MCH1"
+   ],
+   "key": [
+    "MATNR",
+    "CHARG"
+   ]
+  },
+  "MSLB": {
+   "t": "Stock provided to a supplier (for example a subcontractor) per material, plant and batch.",
+   "f": [
+    [
+     "MATNR",
+     "Material"
+    ],
+    [
+     "WERKS",
+     "Plant"
+    ],
+    [
+     "CHARG",
+     "Batch"
+    ],
+    [
+     "SOBKZ",
+     "Special stock indicator"
+    ],
+    [
+     "LIFNR",
+     "Supplier"
+    ],
+    [
+     "LBLAB",
+     "Unrestricted-use stock"
+    ],
+    [
+     "LBINS",
+     "Stock in quality inspection"
+    ]
+   ],
+   "s": [
+    "S_MSLB"
+   ]
+  },
+  "BKDF": {
+   "t": "Run schedule of a recurring entry document: first and last run, next run date and interval.",
+   "f": [
+    [
+     "BUKRS",
+     "Company code"
+    ],
+    [
+     "BELNR",
+     "Recurring entry document"
+    ],
+    [
+     "GJAHR",
+     "Fiscal year"
+    ],
+    [
+     "DBBDT",
+     "First run date"
+    ],
+    [
+     "DBEDT",
+     "Last run date"
+    ],
+    [
+     "DBATR",
+     "Next run date"
+    ],
+    [
+     "DBMON",
+     "Interval in months"
+    ],
+    [
+     "DBTAG",
+     "Run date (day)"
+    ],
+    [
+     "DBAKZ",
+     "Run schedule"
+    ]
+   ],
+   "s": [
+    "S_BKDF"
+   ],
+   "key": [
+    "BUKRS",
+    "BELNR",
+    "GJAHR"
+   ]
+  },
+  "FDES": {
+   "t": "Memo records for cash planning: planning date, level, type and amounts.",
+   "f": [
+    [
+     "BUKRS",
+     "Company code"
+    ],
+    [
+     "IDENR",
+     "Memo record ID"
+    ],
+    [
+     "DATUM",
+     "Planning date"
+    ],
+    [
+     "EBENE",
+     "Planning level"
+    ],
+    [
+     "DSART",
+     "Planning type"
+    ],
+    [
+     "WRSHB",
+     "Amount in planned currency"
+    ],
+    [
+     "DMSHB",
+     "Amount in local currency"
+    ],
+    [
+     "DISPW",
+     "Planned currency"
+    ],
+    [
+     "AVDAT",
+     "Expiration date"
+    ],
+    [
+     "ARCHK",
+     "Archiving category"
+    ]
+   ],
+   "s": [
+    "S_FDES"
+   ]
+  },
+  "RFCDES": {
+   "t": "RFC destinations: name, connection type and connection options.",
+   "f": [
+    [
+     "RFCDEST",
+     "RFC destination"
+    ],
+    [
+     "RFCTYPE",
+     "Connection type"
+    ],
+    [
+     "RFCOPTIONS",
+     "Connection options"
+    ]
+   ],
+   "s": [
+    "S_RFCDES"
+   ],
+   "key": [
+    "RFCDEST"
+   ]
+  },
+  "DD02L": {
+   "t": "Dictionary list of tables: category, delivery class, activation and maintenance flag.",
+   "f": [
+    [
+     "TABNAME",
+     "Table name"
+    ],
+    [
+     "AS4LOCAL",
+     "Activation status"
+    ],
+    [
+     "TABCLASS",
+     "Table category"
+    ],
+    [
+     "CONTFLAG",
+     "Delivery class"
+    ],
+    [
+     "MAINFLAG",
+     "Maintenance with standard tools allowed"
+    ],
+    [
+     "AS4USER",
+     "Last changed by"
+    ]
+   ],
+   "s": [
+    "S_DD02L"
+   ]
+  },
+  "DD03L": {
+   "t": "Dictionary fields of each table: position, key flag, data element, type, length and check table.",
+   "f": [
+    [
+     "TABNAME",
+     "Table name"
+    ],
+    [
+     "FIELDNAME",
+     "Field name"
+    ],
+    [
+     "POSITION",
+     "Position"
+    ],
+    [
+     "KEYFLAG",
+     "Key field"
+    ],
+    [
+     "ROLLNAME",
+     "Data element"
+    ],
+    [
+     "DATATYPE",
+     "Data type"
+    ],
+    [
+     "LENG",
+     "Length"
+    ],
+    [
+     "CHECKTABLE",
+     "Check table"
+    ]
+   ],
+   "s": [
+    "S_DD03L"
+   ]
+  },
+  "TRDIR": {
+   "t": "ABAP programs: type, author, last change and authorization group.",
+   "f": [
+    [
+     "NAME",
+     "Program name"
+    ],
+    [
+     "SUBC",
+     "Program type"
+    ],
+    [
+     "CNAM",
+     "Author"
+    ],
+    [
+     "CDAT",
+     "Created on"
+    ],
+    [
+     "UNAM",
+     "Last changed by"
+    ],
+    [
+     "UDAT",
+     "Changed on"
+    ],
+    [
+     "SECU",
+     "Authorization group"
+    ],
+    [
+     "RSTAT",
+     "Status"
+    ]
+   ],
+   "s": [
+    "S_TRDIR"
+   ],
+   "key": [
+    "NAME"
+   ]
+  },
+  "TFDIR": {
+   "t": "Function modules: main program, include number and type (normal or remote-enabled).",
+   "f": [
+    [
+     "FUNCNAME",
+     "Function module"
+    ],
+    [
+     "PNAME",
+     "Program (function group)"
+    ],
+    [
+     "INCLUDE",
+     "Include number"
+    ],
+    [
+     "FMODE",
+     "Type: local, remote-enabled ..."
+    ]
+   ],
+   "s": [
+    "S_TFDIR"
+   ],
+   "key": [
+    "FUNCNAME"
+   ]
+  },
+  "SEOCLASS": {
+   "t": "Global classes and interfaces.",
+   "f": [
+    [
+     "CLSNAME",
+     "Class or interface name"
+    ],
+    [
+     "CLSTYPE",
+     "Class type"
+    ]
+   ],
+   "s": [
+    "S_SEOCLASS"
+   ],
+   "key": [
+    "CLSNAME"
+   ]
+  },
+  "VBHDR": {
+   "t": "Update requests: user, date, return code and the program and transaction that created them.",
+   "f": [
+    [
+     "VBKEY",
+     "Update key"
+    ],
+    [
+     "VBUSR",
+     "User"
+    ],
+    [
+     "VBDATE",
+     "Date and time"
+    ],
+    [
+     "VBRC",
+     "Return code"
+    ],
+    [
+     "VBREPORT",
+     "Program that created it"
+    ],
+    [
+     "VBTCODE",
+     "Transaction that created it"
+    ]
+   ],
+   "s": [
+    "S_VBHDR"
+   ],
+   "key": [
+    "VBKEY"
+   ]
+  },
+  "BALHDR": {
+   "t": "Application log headers: object, subobject, external ID, date, user, transaction and message count.",
+   "f": [
+    [
+     "LOGNUMBER",
+     "Log number"
+    ],
+    [
+     "OBJECT",
+     "Object"
+    ],
+    [
+     "SUBOBJECT",
+     "Subobject"
+    ],
+    [
+     "EXTNUMBER",
+     "External ID"
+    ],
+    [
+     "ALDATE",
+     "Date"
+    ],
+    [
+     "ALTIME",
+     "Time"
+    ],
+    [
+     "ALUSER",
+     "User"
+    ],
+    [
+     "ALTCODE",
+     "Transaction"
+    ],
+    [
+     "ALPROG",
+     "Program"
+    ],
+    [
+     "MSG_CNT_AL",
+     "Number of messages"
+    ]
+   ],
+   "s": [
+    "S_BALHDR"
+   ]
+  },
+  "T000": {
+   "t": "Clients and their settings: role, change and transport setting, cross-client maintenance and copy protection.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "MTEXT",
+     "Client name"
+    ],
+    [
+     "ORT01",
+     "City"
+    ],
+    [
+     "CCCATEGORY",
+     "Client role (production, test ...)"
+    ],
+    [
+     "CCCORACTIV",
+     "Changes and transports for client-specific objects"
+    ],
+    [
+     "CCNOCLIIND",
+     "Maintenance of cross-client objects"
+    ],
+    [
+     "CCCOPYLOCK",
+     "Protection against client copy and comparison tools"
+    ]
+   ],
+   "s": [
+    "S_T000"
+   ],
+   "key": [
+    "MANDT"
+   ]
+  },
+  "EDP13": {
+   "t": "Outbound partner profiles: receiver, message type, basic type, receiver port and output mode.",
+   "f": [
+    [
+     "RCVPRN",
+     "Receiver partner number"
+    ],
+    [
+     "RCVPRT",
+     "Receiver partner type"
+    ],
+    [
+     "RCVPFC",
+     "Receiver partner function"
+    ],
+    [
+     "MESTYP",
+     "Message type"
+    ],
+    [
+     "IDOCTYP",
+     "Basic type"
+    ],
+    [
+     "RCVPOR",
+     "Receiver port"
+    ],
+    [
+     "OUTMOD",
+     "Output mode"
+    ]
+   ],
+   "s": [
+    "S_EDP13"
+   ]
+  },
+  "TRFCQOUT": {
+   "t": "Outbound qRFC queue entries: queue name, destination, status and counter.",
+   "f": [
+    [
+     "QNAME",
+     "Queue name"
+    ],
+    [
+     "DEST",
+     "Destination"
+    ],
+    [
+     "QSTATE",
+     "Queue status"
+    ],
+    [
+     "QCOUNT",
+     "Counter"
+    ]
+   ],
+   "s": [
+    "S_TRFCQOUT"
+   ]
+  },
+  "TRFCQIN": {
+   "t": "Inbound qRFC queue entries: queue name, status and counter.",
+   "f": [
+    [
+     "QNAME",
+     "Queue name"
+    ],
+    [
+     "QSTATE",
+     "Queue status"
+    ],
+    [
+     "QCOUNT",
+     "Counter"
+    ],
+    [
+     "DEST",
+     "Destination"
+    ]
+   ],
+   "s": [
+    "S_TRFCQIN"
+   ]
+  },
+  "RSPCCHAIN": {
+   "t": "Process chains: the processes (type and variant) in a chain and the events that link them.",
+   "f": [
+    [
+     "CHAIN_ID",
+     "Process chain"
+    ],
+    [
+     "OBJVERS",
+     "Object version"
+    ],
+    [
+     "TYPE",
+     "Process type"
+    ],
+    [
+     "VARIANTE",
+     "Process variant"
+    ],
+    [
+     "EVENT_START",
+     "Start event"
+    ],
+    [
+     "EVENT_GREEN",
+     "Event after success"
+    ]
+   ],
+   "s": [
+    "S_RSPCCHAIN"
+   ]
+  },
+  "CWBNTHEAD": {
+   "t": "SAP Notes known to the Note Assistant: note number, version, incomplete flag.",
+   "f": [
+    [
+     "NUMM",
+     "Note number"
+    ],
+    [
+     "VERSNO",
+     "Version"
+    ],
+    [
+     "INCOMPLETE",
+     "Incomplete"
+    ]
+   ],
+   "s": [
+    "S_CWBNTHEAD"
+   ]
+  },
+  "TEMSG": {
+   "t": "System messages: text, created, expiry, author and client.",
+   "f": [
+    [
+     "ID",
+     "Message ID"
+    ],
+    [
+     "EMTEXT",
+     "Message text"
+    ],
+    [
+     "DATCRE",
+     "Created on"
+    ],
+    [
+     "DATDEL",
+     "Expiry date"
+    ],
+    [
+     "AUTHOR",
+     "Author"
+    ],
+    [
+     "CLIENT",
+     "Client"
+    ]
+   ],
+   "s": [
+    "S_TEMSG"
+   ],
+   "key": [
+    "ID"
+   ]
+  },
+  "USR01": {
+   "t": "User defaults: output device, print parameters, date and decimal format, logon language.",
+   "f": [
+    [
+     "BNAME",
+     "User name"
+    ],
+    [
+     "SPLD",
+     "Output device"
+    ],
+    [
+     "SPLG",
+     "Print parameter 1"
+    ],
+    [
+     "SPDB",
+     "Print parameter 2"
+    ],
+    [
+     "DATFM",
+     "Date format"
+    ],
+    [
+     "DCPFM",
+     "Decimal format"
+    ],
+    [
+     "LANGU",
+     "Logon language"
+    ]
+   ],
+   "s": [
+    "S_USR01"
+   ],
+   "key": [
+    "BNAME"
+   ]
+  },
+  "TFRM": {
+   "t": "Routines (formulas) for copying control, pricing and other requirements, by group and number.",
+   "f": [
+    [
+     "GRPZE",
+     "Group (for example copying control)"
+    ],
+    [
+     "GRPNO",
+     "Routine number"
+    ]
+   ],
+   "s": [
+    "S_TFRM"
+   ]
   }
  },
  "orgdesign": {

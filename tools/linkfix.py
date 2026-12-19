@@ -44,5 +44,5 @@ for r in broken:
 os.makedirs(os.path.join(ROOT, "build"), exist_ok=True)
 json.dump({"sitemap_urls": len(urls), "rows": out}, open(os.path.join(ROOT, "build", "linkfix.json"), "w"), indent=1)
 print(f"::notice title=Lesson matches::{len(urls)} SAP Learning addresses known; {sum(1 for o in out if o['new'])} of {len(out)} missing lessons have a candidate")
-for i in range(0, len(out), 8):
-    print("::warning title=Moved lessons " + f"{i + 1}-{min(i + 8, len(out))}" + "::" + "%0A".join(f"{','.join(o['ids'])} | {o['how']} | {' ; '.join(o['new']) or '-'}" for o in out[i:i + 8]))
+for i in range(0, len(out), 12):
+    print("::warning title=Moved lessons " + f"{i + 1}-{min(i + 12, len(out))}" + "::" + "%0A".join(f"{','.join(o['ids'])} | {o['how']} | {' ; '.join(o['new']) or '-'}" for o in out[i:i + 12]))

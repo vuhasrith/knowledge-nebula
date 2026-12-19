@@ -2,6 +2,12 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 10.41.0 (2026-12-19)
+
+- Tables and technical field names on 88 more T-code cards: maintenance (task lists, equipment BOMs, serial numbers, maintenance plans, notifications, confirmations), quality (usage decisions, defects, master inspection characteristics, methods, catalogs), production (production versions, routings, BOM reports, planned independent requirements), purchasing and inventory (invoice list, change documents, batches, subcontractor stock), sales (inquiries, quotations, contracts, invoice lists, inbound deliveries) and Basis tools (dictionary, programs, function modules, RFC destinations, update requests, application log, clients, partner profiles, qRFC queues, process chains, Note Assistant).
+- 30 new tables in the table dictionary (third-party data dictionary mirror, tier 4); every field name and meaning was checked against the table's page.
+- New weekly source link check in both GitHub repositories.
+
 ## 10.40.0 (2026-12-19)
 
 - New My progress (header button): a mastery heatmap of every topic, built from your interview recall, ledger challenges, mock exams and design cases on this device. Weakest topics come with a one-tap practice session, and the heatmap can colour the map itself.
