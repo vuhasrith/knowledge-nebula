@@ -2,6 +2,12 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 10.42.0 (2026-12-23)
+
+- Checked your list of reversal and cancellation T-codes. Already correct, no change: FB08, FBRA, MR8M, VF11, VL09, QA12, PCP0.
+- New cards: F.80 (mass reversal), AB08 (reverse asset document), CN29 (cancel network confirmation), QAC2 (transfer inspection stock). MBST added to the old-code lookup: removed in S/4HANA, cancel in MIGO.
+- Deeper: CO13 (goods movements posted back; where to look when none appear, SAP KBA 3379004), IW45 (cancel from the confirmation list), MIGO cancellation (Cancellation › Material document, movement type 102 for 101; cancel fields in MATDOC).
+
 ## 10.41.0 (2026-12-19)
 
 - Tables and technical field names on 88 more T-code cards: maintenance (task lists, equipment BOMs, serial numbers, maintenance plans, notifications, confirmations), quality (usage decisions, defects, master inspection characteristics, methods, catalogs), production (production versions, routings, BOM reports, planned independent requirements), purchasing and inventory (invoice list, change documents, batches, subcontractor stock), sales (inquiries, quotations, contracts, invoice lists, inbound deliveries) and Basis tools (dictionary, programs, function modules, RFC destinations, update requests, application log, clients, partner profiles, qRFC queues, process chains, Note Assistant).

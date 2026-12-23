@@ -1,8 +1,17 @@
 {
  "meta": {
-  "guideVersion": "10.41.0",
-  "lastUpdated": "2026-12-19",
+  "guideVersion": "10.42.0",
+  "lastUpdated": "2026-12-23",
   "changelog": [
+   {
+    "version": "10.42.0",
+    "date": "2026-12-23",
+    "changes": [
+     "Checked your list of reversal and cancellation T-codes. Already correct, no change: FB08, FBRA, MR8M, VF11, VL09, QA12, PCP0.",
+     "New cards: F.80 (mass reversal), AB08 (reverse asset document), CN29 (cancel network confirmation), QAC2 (transfer inspection stock). MBST added to the old-code lookup: removed in S/4HANA, cancel in MIGO.",
+     "Deeper: CO13 (goods movements posted back; where to look when none appear, SAP KBA 3379004), IW45 (cancel from the confirmation list), MIGO cancellation (Cancellation › Material document, movement type 102 for 101; cancel fields in MATDOC)."
+    ]
+   },
    {
     "version": "10.41.0",
     "date": "2026-12-19",
@@ -1237,7 +1246,7 @@
    "SAP changes quickly. Always check against SAP Help and the SAP Notes for your release before configuring a real system. Tax rates and legal rules (for example India GST) change by notification, so check the official government source too.",
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
-  "contentVersion": "8.41.0",
+  "contentVersion": "8.42.0",
   "appVersion": "10.0.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
@@ -6230,6 +6239,60 @@
    "url": "https://www.sapdatasheet.org/abap/tabl/tfrm.html",
    "tier": 4,
    "checked": "2026-12-19"
+  },
+  "H_AAREV": {
+   "label": "SAP Help (legacy release 4.6C): Reversing the asset posting (AB08: select the asset posting, Reverse, reversal reason)",
+   "url": "https://help.sap.com/SAPHelp_46c/helpdata/EN/6e/1214e89f0411d189b80000e829fbbd/content.htm",
+   "tier": 2,
+   "checked": "2026-12-23"
+  },
+  "H_CANCONF": {
+   "label": "SAP Help (legacy release 4.6C): Canceling confirmations (choose the confirmation; reason long text; a cancellation is undone only by entering a new confirmation)",
+   "url": "https://help.sap.com/saphelp_46C/helpdata/EN/b1/c04dc4439a11d189410000e829fbbd/content.htm",
+   "tier": 2,
+   "checked": "2026-12-23"
+  },
+  "H_PMCANC": {
+   "label": "SAP Help (ERP 6.0): Cancelling a completion confirmation with unknown number (Plant Maintenance / Customer Service: from the confirmation list, with a cancellation reason)",
+   "url": "https://help.sap.com/saphelp_erp60_sp/helpdata/en/9c/29bf53d25ab64ce10000000a174cb4/content.htm",
+   "tier": 2,
+   "checked": "2026-12-23"
+  },
+  "K_3379004": {
+   "label": "SAP Knowledge Base Article 3379004: Missing goods movements after canceling confirmations (check CO14 goods movements overview, then COGI, CO1P, COFC)",
+   "url": "https://userapps.support.sap.com/sap/support/knowledge/en/3379004",
+   "tier": 1,
+   "checked": "2026-12-23"
+  },
+  "L_PSCONF": {
+   "label": "SAP Learning: Confirming actual dates for networks (confirmations post actual costs, dates and labor; activity must be released)",
+   "url": "https://learning.sap.com/courses/exploring-logistics-projects-in-sap-s-4hana/confirming-actual-dates-for-networks-1",
+   "tier": 2,
+   "checked": "2026-12-23"
+  },
+  "L_QMSTK": {
+   "label": "SAP Learning: Executing stock transfers (Quality Management: Move Inspection Stock in Manage Inspection Lots; whole lot only; new material document linked to the lot)",
+   "url": "https://learning.sap.com/learning-journeys/configuring-sap-s-4hana-quality-management/executing-stock-transfers",
+   "tier": 2,
+   "checked": "2026-12-23"
+  },
+  "T_SLMIGO": {
+   "label": "Tutorialspoint: SAP Simple Logistics, MIGO (old MB transactions MB01…MBST, MBSU removed and replaced by MIGO)",
+   "url": "https://www.tutorialspoint.com/sap_simple_logistics/sap_simple_logistics_migo.htm",
+   "tier": 4,
+   "checked": "2026-12-23"
+  },
+  "UREVM": {
+   "label": "Course study notes: s4hana_Document Reversal.pdf, p.7 (mass reversal F.80)",
+   "url": "",
+   "tier": "user",
+   "checked": "2026-12-23"
+  },
+  "UAAREV": {
+   "label": "Course study notes: S4HANA_Parallel_Accounting and AA_END_USER NOTES 06022026.pdf, p.71 (reverse asset document AB08)",
+   "url": "",
+   "tier": "user",
+   "checked": "2026-12-23"
   }
  },
  "nodes": [
@@ -10102,6 +10165,23 @@
        "L_ACCDEF",
        "H_FAL"
       ]
+     ],
+     [
+      "Mass reversal of journal entries",
+      "F.80",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)",
+       "ECC 6.0"
+      ],
+      [
+       "UREVM",
+       "UREV",
+       "H_FAL",
+       "L_REV",
+       "Q_BKPF",
+       "Q_ACDOCA"
+      ]
      ]
     ],
     "work": [
@@ -13803,6 +13883,22 @@
       [
        "L_AUC",
        "NPA"
+      ]
+     ],
+     [
+      "Reverse asset document",
+      "AB08",
+      "",
+      [
+       "S/4HANA (all)",
+       "ECC 6.0"
+      ],
+      [
+       "H_AAREV",
+       "UAAREV",
+       "H_FAL",
+       "Q_BKPF",
+       "Q_ACDOCA"
       ]
      ]
     ],
@@ -27637,6 +27733,20 @@
       [
        "X_QM1",
        "H_FAL"
+      ]
+     ],
+     [
+      "Transfer inspection stock",
+      "QAC2",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "H_FAL",
+       "L_QMSTK",
+       "S_QALS",
+       "S_MATDOC"
       ]
      ]
     ],
@@ -43735,6 +43845,19 @@
       [
        "L_PSWBS"
       ]
+     ],
+     [
+      "Cancel network confirmation",
+      "CN29",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "H_FAL",
+       "L_PSCONF",
+       "H_CANCONF"
+      ]
      ]
     ],
     "quiz": [
@@ -48514,7 +48637,7 @@
     ]
    ],
    "pre": "An open purchase order; automatic account determination (OBYC) set up.",
-   "undo": "Cancel the material document in MIGO, which posts a reversal movement.",
+   "undo": "Cancel the material document in MIGO (Cancellation › Material document): the reversal movement type is the original plus one, for example 102 for 101. The old MBST transaction is gone in S/4HANA.",
    "ed": "Material documents live in MATDOC; MKPF/MSEG are no longer the storage tables in S/4HANA.",
    "v": [
     "S/4HANA (all)"
@@ -48528,7 +48651,9 @@
     "Q_BKPF",
     "Q_ACDOCA",
     "Q_EKBE",
-    "S_MATDOC"
+    "S_MATDOC",
+    "L_CANC",
+    "T_SLMIGO"
    ],
    "ecc": {
     "k": "changed",
@@ -48607,7 +48732,10 @@
       "EBELN",
       "EBELP",
       "KOSTL",
-      "AUFNR"
+      "AUFNR",
+      "SMBLN",
+      "SMBLP",
+      "CANCELLED"
      ]
     ]
    ]
@@ -70008,20 +70136,26 @@
    "t": "Cancel production order confirmation",
    "what": "Cancels a confirmation of a production order operation.",
    "how": [
-    "Enter the confirmation or order and operation.",
-    "Check the confirmation.",
-    "Save the cancellation."
+    "Enter the confirmation number, or the order and operation, and select the confirmation.",
+    "Check it.",
+    "Save the cancellation; you can add a long text with the reason."
    ],
    "why": "Corrects a wrong confirmation.",
    "changes": [
     [
      "Status",
      "The confirmation is flagged as cancelled (AFRU-STOKZ)."
+    ],
+    [
+     "Stock",
+     "Goods movements that came with the confirmation are posted back. If none appears in the goods movements overview of CO14, look in COGI, CO1P and COFC and post the records there."
     ]
    ],
    "s": [
     "Q_AFRU",
-    "H_FAL"
+    "H_FAL",
+    "H_CANCONF",
+    "K_3379004"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
@@ -70037,7 +70171,8 @@
       "STOKZ"
      ]
     ]
-   ]
+   ],
+   "undo": "A cancellation cannot be undone; enter the confirmation again."
   },
   "MD05": {
    "t": "MRP list (single material)",
@@ -76959,9 +77094,9 @@
    "t": "Cancel maintenance order confirmation",
    "what": "Cancels a confirmation of a maintenance order operation.",
    "how": [
-    "Enter the confirmation.",
-    "Check it.",
-    "Save the cancellation."
+    "Enter the confirmation number; if you don't know it, open the confirmation list and pick it there.",
+    "Enter the cancellation reason.",
+    "Save."
    ],
    "why": "Corrects a wrong confirmation.",
    "changes": [
@@ -76972,7 +77107,8 @@
    ],
    "s": [
     "X_PMCNF",
-    "H_FAL"
+    "H_FAL",
+    "H_PMCANC"
    ],
    "v": [
     "S/4HANA (all)"
@@ -76992,7 +77128,8 @@
       "STOKZ"
      ]
     ]
-   ]
+   ],
+   "undo": "Enter a new confirmation with the right values."
   },
   "IW49": {
    "t": "Display operations (list)",
@@ -80200,6 +80337,214 @@
       "RELID",
       "SRTFD",
       "CLUSTD"
+     ]
+    ]
+   ]
+  },
+  "F.80": {
+   "t": "Mass reversal of journal entries",
+   "what": "Reverses many FI documents in one run: a range of document numbers or a hand-picked list, all with the same reversal reason.",
+   "how": [
+    "Enter company code, document numbers (a range, or single numbers with multiple selection) and fiscal year.",
+    "Enter the reversal reason; set Test run and execute to see which documents can be reversed.",
+    "Run again without test run (or choose Reverse documents) to post all reversals at once."
+   ],
+   "why": "Saves posting FB08 document by document when a batch of entries was wrong, for example a whole upload.",
+   "changes": [
+    [
+     "Document",
+     "One reversal document per original document."
+    ],
+    [
+     "GL",
+     "Each reversal posts the original's debits and credits the other way round."
+    ],
+    [
+     "Status",
+     "Each original document shows it was reversed."
+    ]
+   ],
+   "s": [
+    "UREVM",
+    "UREV",
+    "H_FAL",
+    "L_REV",
+    "Q_BKPF",
+    "Q_ACDOCA"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)",
+    "ECC 6.0"
+   ],
+   "pre": "Same as FB08: documents with cleared items are reset first (FBRA); the posting period must be open.",
+   "ed": "SAP's Fiori apps library lists it as Reverse Journal Entries - Multi. Single document: FB08.",
+   "tb": [
+    [
+     "BKPF",
+     "Each reversal gets its own header; the original points to it.",
+     [
+      "BUKRS",
+      "BELNR",
+      "GJAHR",
+      "BLART",
+      "BUDAT",
+      "TCODE",
+      "AWTYP",
+      "AWKEY",
+      "STBLG",
+      "STJAH"
+     ]
+    ]
+   ]
+  },
+  "AB08": {
+   "t": "Reverse asset document",
+   "what": "Reverses one asset posting (acquisition, transfer, retirement and so on) with a reversal document.",
+   "how": [
+    "Enter company code, asset number, sub-number and fiscal year.",
+    "The asset's postings are listed: select the line item to reverse and choose Reverse.",
+    "Enter the reversal reason and post; the system reports the new document number."
+   ],
+   "why": "Corrects a wrong asset transaction while keeping the original and its reversal visible on the asset.",
+   "changes": [
+    [
+     "Document",
+     "A reversal document with its own number."
+    ],
+    [
+     "Asset",
+     "The asset values in the asset explorer (AW01N) show the reversal; check there, then run depreciation (AFABN)."
+    ],
+    [
+     "GL",
+     "The original posting's lines are reversed."
+    ]
+   ],
+   "s": [
+    "H_AAREV",
+    "UAAREV",
+    "H_FAL",
+    "Q_BKPF",
+    "Q_ACDOCA"
+   ],
+   "v": [
+    "S/4HANA (all)",
+    "ECC 6.0"
+   ],
+   "ed": "SAP's Fiori apps library lists it as Reverse Journal Entry - Asset Accounting-Specific.",
+   "tb": [
+    [
+     "ACDOCA",
+     "Reversal lines carry the asset.",
+     [
+      "RLDNR",
+      "RBUKRS",
+      "GJAHR",
+      "BELNR",
+      "DOCLN",
+      "RACCT",
+      "HSL",
+      "ANLN1",
+      "ANLN2",
+      "AWTYP",
+      "AWREF"
+     ]
+    ],
+    [
+     "BKPF",
+     "Reversal journal entry header.",
+     [
+      "BUKRS",
+      "BELNR",
+      "GJAHR",
+      "BLART",
+      "BUDAT",
+      "TCODE",
+      "AWTYP",
+      "AWKEY",
+      "STBLG",
+      "STJAH"
+     ]
+    ]
+   ]
+  },
+  "CN29": {
+   "t": "Cancel network confirmation",
+   "what": "Cancels a confirmation entered for a network activity.",
+   "how": [
+    "Enter the confirmation (or the network and activity) and select the confirmation.",
+    "Check what it recorded.",
+    "Save the cancellation; you can add a long text with the reason."
+   ],
+   "why": "A network confirmation records actual dates, work and actual costs and can change the activity status, so a wrong one must be cancelled, not edited.",
+   "changes": [
+    [
+     "Status",
+     "The confirmation is cancelled; to record the right values, enter a new confirmation."
+    ]
+   ],
+   "s": [
+    "H_FAL",
+    "L_PSCONF",
+    "H_CANCONF"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "undo": "A cancellation cannot be undone; enter the confirmation again."
+  },
+  "QAC2": {
+   "t": "Transfer inspection stock",
+   "what": "Moves the stock that belongs to an inspection lot, while it is still in quality inspection.",
+   "how": [
+    "Enter the inspection lot.",
+    "Enter where the stock goes and the posting date.",
+    "Post."
+   ],
+   "why": "Fixes stock that went to the wrong place before the usage decision; normal MM transfer postings cannot move stock that is managed by an inspection lot.",
+   "changes": [
+    [
+     "Stock",
+     "The stock stays in inspection stock, at its new place."
+    ],
+    [
+     "Document",
+     "A material document records the move and is linked to the inspection lot."
+    ]
+   ],
+   "s": [
+    "H_FAL",
+    "L_QMSTK",
+    "S_QALS",
+    "S_MATDOC"
+   ],
+   "v": [
+    "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "ed": "In SAP Fiori the Manage Inspection Lots app has Move Inspection Stock for the same job; it moves the whole lot quantity only, no split.",
+   "tb": [
+    [
+     "QALS",
+     "The inspection lot the stock belongs to.",
+     [
+      "PRUEFLOS",
+      "WERK",
+      "MATNR",
+      "CHARG"
+     ]
+    ],
+    [
+     "MATDOC",
+     "Material document of the move.",
+     [
+      "MBLNR",
+      "MJAHR",
+      "ZEILE",
+      "BWART",
+      "MATNR",
+      "WERKS",
+      "LGORT",
+      "MENGE"
      ]
     ]
    ]
@@ -202064,6 +202409,18 @@
     "K_2397684"
    ],
    "m": "people"
+  },
+  "MBST": {
+   "to": [
+    "MIGO"
+   ],
+   "t": "Cancel material document: removed in S/4HANA (not in SAP's Fiori apps library for 2025); cancel in MIGO with Cancellation › Material document.",
+   "s": [
+    "T_SLMIGO",
+    "H_FAL",
+    "L_CANC"
+   ],
+   "m": "log"
   }
  },
  "ivwhy": {
