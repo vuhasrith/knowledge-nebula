@@ -1,8 +1,16 @@
 {
  "meta": {
-  "guideVersion": "10.42.0",
+  "guideVersion": "10.43.0",
   "lastUpdated": "2026-12-23",
   "changelog": [
+   {
+    "version": "10.43.0",
+    "date": "2026-12-23",
+    "changes": [
+     "Process map in the practice ledger (the process-mining view planned with the process twin): each scenario run you post is a case, each document an event. The map shows which step directly followed which and how many cases took each path; reversals (rework) are red; variants are listed with their share; tap a step for where cases came from and went to.",
+     "Generate practice runs: post 20 runs of one scenario with amounts varied by up to 30% and about one run in six reversed, to see patterns. Download the map as SVG; the OCEL 2.0 export stays on the Export tab."
+    ]
+   },
    {
     "version": "10.42.0",
     "date": "2026-12-23",
@@ -1246,7 +1254,7 @@
    "SAP changes quickly. Always check against SAP Help and the SAP Notes for your release before configuring a real system. Tax rates and legal rules (for example India GST) change by notification, so check the official government source too.",
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
-  "contentVersion": "8.42.0",
+  "contentVersion": "8.43.0",
   "appVersion": "10.0.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",

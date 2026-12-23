@@ -477,3 +477,9 @@ ul.fld li{font-size:.9em;overflow-wrap:anywhere}ul.fld code{margin-right:6px}ul.
 .exnav button.ans{background:rgba(63,155,209,.25)}.exnav button.flag{outline:2px dashed #e0a020;outline-offset:1px}.exnav button[aria-current]{border:2px solid currentColor;font-weight:700}
 .exrev li{margin:8px 0}.exrev li div{margin-top:2px}
 .clopt input{flex:0 0 auto}
+/* process map (ledger) */
+.pmctl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:8px 0}.pmctl label{font-size:13px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}.pmctl select{max-width:100%}
+.pmstats{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}.pmstats span{background:var(--soft);border-radius:8px;padding:4px 10px;font-size:13px}.pmstats span.w{background:#fde8e4;color:#7a1f14}
+.pmwrap{overflow:auto;max-height:70vh;background:#fff;border:1px solid var(--line,#d5dde8);border-radius:10px;padding:4px;margin-bottom:10px}.pmwrap .pmsvg{display:block;margin:0 auto;width:auto;height:auto;max-width:none}
+.pmn[data-pmn]:not(.se){cursor:pointer}.pmn:focus{outline:none}.pmn:focus-visible rect{stroke:#0a6ed1;stroke-width:3}
+.lsteps span.rev{background:#fde8e4;color:#7a1f14}.pmdet p{margin:4px 0}

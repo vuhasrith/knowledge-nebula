@@ -2,6 +2,11 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 10.43.0 (2026-12-23)
+
+- Process map in the practice ledger (the process-mining view planned with the process twin): each scenario run you post is a case, each document an event. The map shows which step directly followed which and how many cases took each path; reversals (rework) are red; variants are listed with their share; tap a step for where cases came from and went to.
+- Generate practice runs: post 20 runs of one scenario with amounts varied by up to 30% and about one run in six reversed, to see patterns. Download the map as SVG; the OCEL 2.0 export stays on the Export tab.
+
 ## 10.42.0 (2026-12-23)
 
 - Checked your list of reversal and cancellation T-codes. Already correct, no change: FB08, FBRA, MR8M, VF11, VL09, QA12, PCP0.

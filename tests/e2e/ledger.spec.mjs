@@ -46,3 +46,28 @@ test('ledger: saved across reloads, cleared with two taps', async ({ page }) => 
   await page.click('#led [data-lt=j]');
   await expect(page.locator('#ledbody')).toContainText('Nothing posted yet');
 });
+
+test('ledger: process map from postings, practice runs, step details, SVG export', async ({ page }) => {
+  await postP2P(page);
+  await page.click('#ledbtn');
+  await page.click('#led [data-lt=p]');
+  await expect(page.locator('#ledbody .pmsvg')).toBeVisible();
+  await expect(page.locator('#ledbody .pmstats')).toContainText('1 cases');
+  await page.selectOption('#pmgsc', sc.id);
+  await page.click('#pmgen');
+  await expect(page.locator('#pmmsg')).toContainText('Posted 20 practice runs');
+  await expect(page.locator('#ledbody .pmstats')).toContainText('21 cases');
+  await expect(page.locator('#pmscn')).toHaveValue(sc.id);
+  const node = page.locator('#ledbody g[data-pmn][role=button]').first();
+  await node.focus(); await page.keyboard.press('Enter');
+  await expect(page.locator('#ledbody .pmdet')).toBeVisible();
+  await expect(page.locator('#ledbody .pmdet')).toContainText('Went to:');
+  await page.selectOption('#pmmin', '5');
+  await expect(page.locator('#ledbody .pmsvg')).toBeVisible();
+  const [dl] = await Promise.all([page.waitForEvent('download'), page.click('#pmsvgdl')]);
+  expect(dl.suggestedFilename()).toBe('process-map.svg');
+  const svg = (await (await dl.createReadStream()).toArray().then((c) => Buffer.concat(c).toString()));
+  expect(svg).toContain('<svg xmlns="http://www.w3.org/2000/svg"');
+  const a11y = await new AxeBuilder({ page }).include('#led').withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
+  expect(a11y.violations.map((v) => v.id)).toEqual([]);
+});
