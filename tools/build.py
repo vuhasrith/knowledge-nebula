@@ -266,6 +266,28 @@ def content_checks(data):
         for x in ro.get("twins", []):
             if x not in twin_ids:
                 errors.append(f"role path {ro['id']}: unknown process twin {x}")
+    pj = data.get("project")
+    if pj:
+        for x in pj.get("s", []):
+            if x not in data["sources"]:
+                errors.append(f"project: unknown source {x}")
+        for p in pj.get("paths", []):
+            if p["node"] not in node_ids:
+                errors.append(f"project path {p['id']}: unknown topic {p['node']}")
+        clusters_ok = {c["id"] for c in data.get("clusters", [])}
+        for x in pj.get("modules", []):
+            if x not in clusters_ok:
+                errors.append(f"project: unknown module {x}")
+        scn_ids = {s.get("id") for s in data.get("scenarios") or []}
+        for ph in pj.get("phases", []):
+            if ph["gate"] not in case_ids:
+                errors.append(f"project phase {ph['id']}: gate {ph['gate']} is not a case")
+            for t in ph.get("tasks", []):
+                k, v = t["k"], t["v"]
+                bad = (k == "topic" and v not in node_ids) or (k == "case" and v not in case_ids) or (k == "scn" and v not in scn_ids) \
+                    or (k == "twin" and v not in twin_ids) or (k == "card" and v not in (data.get("tcodes") or {}))
+                if bad:
+                    errors.append(f"project phase {ph['id']}: task {k} {v} points to nothing")
     def tbl_ok(name, rows, fi):
         for r in rows or []:
             if r[0] not in tables:

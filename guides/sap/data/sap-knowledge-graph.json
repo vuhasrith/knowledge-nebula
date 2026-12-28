@@ -1,8 +1,16 @@
 {
  "meta": {
-  "guideVersion": "10.45.0",
+  "guideVersion": "10.46.0",
   "lastUpdated": "2026-12-28",
   "changelog": [
+   {
+    "version": "10.46.0",
+    "date": "2026-12-28",
+    "changes": [
+     "Project simulation: run a practice S/4HANA project from Prepare to Run. Pick the transition path (new implementation, system conversion or selective data transition) and the modules in scope; each SAP Activate phase lists tasks that open the guide's topics, design cases, scenarios, ledger challenges, process twins, mock exams and monitoring T-codes, and ends with a quality gate decision.",
+     "A project health score reacts to your gate decisions and to tasks you skip, and the end screen gives a go-live verdict. The score is a rule of the simulation, not an SAP measure. Export the project plan with your progress as Markdown."
+    ]
+   },
    {
     "version": "10.45.0",
     "date": "2026-12-28",
@@ -1271,7 +1279,7 @@
    "SAP changes quickly. Always check against SAP Help and the SAP Notes for your release before configuring a real system. Tax rates and legal rules (for example India GST) change by notification, so check the official government source too.",
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
-  "contentVersion": "8.45.0",
+  "contentVersion": "8.46.0",
   "appVersion": "10.0.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
@@ -218931,5 +218939,218 @@
     "makesell"
    ]
   }
- ]
+ ],
+ "project": {
+  "intro": "Run a practice S/4HANA project from start to go-live. Pick the transition path and the modules in scope, then work phase by phase the SAP Activate way: each phase has tasks that open the guide's own topics, design cases, scenarios and process twins, and ends with a quality gate decision. Decisions and skipped tasks move a project health score. The score is a game rule of this simulation, not an SAP measure.",
+  "paths": [
+   {
+    "id": "greenf",
+    "t": "New implementation (greenfield)",
+    "node": "greenf"
+   },
+   {
+    "id": "conv",
+    "t": "System conversion (brownfield)",
+    "node": "conv"
+   },
+   {
+    "id": "sdt",
+    "t": "Selective data transition",
+    "node": "sdt"
+   }
+  ],
+  "modules": [
+   "fin",
+   "ctrl",
+   "log"
+  ],
+  "phases": [
+   {
+    "id": "prepare",
+    "t": "Prepare",
+    "what": "Scope document, work breakdown structure and project plans; governance is set up.",
+    "tasks": [
+     {
+      "k": "topic",
+      "v": "activate",
+      "t": "Read how SAP Activate runs a project"
+     },
+     {
+      "k": "topic",
+      "v": "mig",
+      "t": "Confirm the transition path and what it means"
+     },
+     {
+      "k": "case",
+      "v": "edition",
+      "t": "Decide the cloud ERP package",
+      "opt": true
+     },
+     {
+      "k": "topic",
+      "v": "ent",
+      "t": "Agree the enterprise structure"
+     },
+     {
+      "k": "org",
+      "v": "",
+      "t": "Draw the organizational structure and pass its checks"
+     }
+    ],
+    "gate": "path"
+   },
+   {
+    "id": "explore",
+    "t": "Explore",
+    "what": "Fit-to-standard workshops show SAP standard first; real gaps go into a backlog, and sprints are planned.",
+    "tasks": [
+     {
+      "k": "modtopics",
+      "v": "*",
+      "t": "Walk through the standard processes of each module in scope"
+     },
+     {
+      "k": "case",
+      "v": "coarea",
+      "t": "Settle the controlling area design"
+     },
+     {
+      "k": "backlog",
+      "v": "*",
+      "t": "Size the configuration backlog per module"
+     }
+    ],
+    "gate": "fitstd"
+   },
+   {
+    "id": "realize",
+    "t": "Realize",
+    "what": "Configuration and build in waves of 1–3 months made of 2–4 week sprints; integration and user acceptance tests.",
+    "tasks": [
+     {
+      "k": "config",
+      "v": "*",
+      "t": "Configure each setup group in scope"
+     },
+     {
+      "k": "unit",
+      "v": "*",
+      "t": "Unit test: build the journal entries of the module's scenarios (ledger challenge)"
+     },
+     {
+      "k": "twin",
+      "v": "buysell",
+      "t": "Integration test: buy and sell end to end",
+      "path": [
+       "greenf",
+       "conv",
+       "sdt"
+      ]
+     },
+     {
+      "k": "twin",
+      "v": "makesell",
+      "t": "Integration test: make and sell end to end"
+     },
+     {
+      "k": "case",
+      "v": "codescope",
+      "t": "Plan the custom code work",
+      "path": [
+       "conv",
+       "sdt"
+      ]
+     },
+     {
+      "k": "case",
+      "v": "abapread",
+      "t": "Build an extension the clean core way",
+      "opt": true
+     }
+    ],
+    "gate": "field"
+   },
+   {
+    "id": "deploy",
+    "t": "Deploy",
+    "what": "Cutover, planned in Realize, runs on the last weekend before go-live; then hypercare.",
+    "tasks": [
+     {
+      "k": "scn",
+      "v": "dmcload",
+      "t": "Rehearse the data load with the migration cockpit",
+      "path": [
+       "greenf",
+       "sdt"
+      ]
+     },
+     {
+      "k": "scn",
+      "v": "convsand",
+      "t": "Rehearse the conversion on a sandbox",
+      "path": [
+       "conv"
+      ]
+     },
+     {
+      "k": "topic",
+      "v": "dmc",
+      "t": "Check how loaded data is verified",
+      "path": [
+       "greenf",
+       "sdt"
+      ]
+     },
+     {
+      "k": "exam",
+      "v": "*",
+      "t": "Go-live readiness: pass a mock exam for the team's role"
+     }
+    ],
+    "gate": "loadsrc"
+   },
+   {
+    "id": "run",
+    "t": "Run",
+    "what": "Operate the system with SAP's sixteen standards for operations.",
+    "tasks": [
+     {
+      "k": "card",
+      "v": "SM37",
+      "t": "Monitor background jobs"
+     },
+     {
+      "k": "card",
+      "v": "ST22",
+      "t": "Check short dumps"
+     },
+     {
+      "k": "card",
+      "v": "SM21",
+      "t": "Read the system log"
+     },
+     {
+      "k": "card",
+      "v": "SLG1",
+      "t": "Read application logs"
+     },
+     {
+      "k": "card",
+      "v": "SM13",
+      "t": "Check update requests"
+     },
+     {
+      "k": "card",
+      "v": "WE02",
+      "t": "Watch IDocs"
+     }
+    ],
+    "gate": "idocroute"
+   }
+  ],
+  "s": [
+   "M_ACT",
+   "M_PATHS"
+  ]
+ }
 }

@@ -2,6 +2,11 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 10.46.0 (2026-12-28)
+
+- Project simulation: run a practice S/4HANA project from Prepare to Run. Pick the transition path (new implementation, system conversion or selective data transition) and the modules in scope; each SAP Activate phase lists tasks that open the guide's topics, design cases, scenarios, ledger challenges, process twins, mock exams and monitoring T-codes, and ends with a quality gate decision.
+- A project health score reacts to your gate decisions and to tasks you skip, and the end screen gives a go-live verdict. The score is a rule of the simulation, not an SAP measure. Export the project plan with your progress as Markdown.
+
 ## 10.45.0 (2026-12-28)
 
 - Tables and technical field names on 40 more T-code cards: cost element groups (KAH1-3), commitments (KSB2, KOB2N), variances and WIP (KKS1, KKS6, KKAS, KKAT, KKAQ), Basis tools (SE80, SE16, SM30, SM64, SM69, RZ10, RZ12, SMLG, SP11, SP12, SCC3, BD54, SPAM, SPAU, SPDD, SE06, STMS), forms (Smart Forms, Adobe forms), IDoc ports (WE21), MRP lists (MD45), capacities (CR11, CR13), cheque lots (FCHI), assets (EC08, ABLDT) and materials (ME2ON, MB5T, MIBC, MM19). Now 634 of 760 cards.
