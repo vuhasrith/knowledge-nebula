@@ -19,6 +19,7 @@ const views = {
   'process twin': async (p) => { await p.click('#ptbtn'); return '#pt'; },
   'my progress': async (p) => { await p.click('#msbtn'); return '#ms'; },
   'mock exam': async (p) => { await p.click('#msbtn'); await p.locator('#ms [data-exopen="all"]').click(); await p.selectOption('#exn', '10'); await p.click('#exgo'); return '#ex'; },
+  'mind map': async (p) => { await p.click('#mmbtn'); await p.click('#mmbody [data-mmn="m:fin"]'); return '#mm'; },
   'case lab': async (p) => { await p.click('#clbtn'); await p.locator('#cl input[name="clopt"]').first().check(); await p.click('#clgo'); return '#cl'; },
   'data model trace': async (p) => { await p.click('#dmbtn'); await p.click('#dm [data-dmt="d"]'); return '#dm'; },
 };

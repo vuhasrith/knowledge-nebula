@@ -1,8 +1,16 @@
 {
  "meta": {
-  "guideVersion": "10.43.0",
-  "lastUpdated": "2026-12-23",
+  "guideVersion": "10.44.0",
+  "lastUpdated": "2026-12-28",
   "changelog": [
+   {
+    "version": "10.44.0",
+    "date": "2026-12-28",
+    "changes": [
+     "Mind maps for the whole guide and for every module (Finance, Controlling, Logistics and the rest): module → topics → key ideas, process steps, T-codes, tables, setup, scenarios, watch-outs and connected topics, all built from the guide's own sourced content.",
+     "Open and close branches, search, tap a leaf to open its T-code card, table or topic. Download a map as a picture (SVG), a Markdown outline or OPML for mind-map apps such as XMind or MindNode. Open it from the header, from the button on any topic, or with #mindmap / #mindmap-fin in the address."
+    ]
+   },
    {
     "version": "10.43.0",
     "date": "2026-12-23",
@@ -1254,7 +1262,7 @@
    "SAP changes quickly. Always check against SAP Help and the SAP Notes for your release before configuring a real system. Tax rates and legal rules (for example India GST) change by notification, so check the official government source too.",
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
-  "contentVersion": "8.43.0",
+  "contentVersion": "8.44.0",
   "appVersion": "10.0.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",

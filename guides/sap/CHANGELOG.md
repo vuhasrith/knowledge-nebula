@@ -2,6 +2,11 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 10.44.0 (2026-12-28)
+
+- Mind maps for the whole guide and for every module (Finance, Controlling, Logistics and the rest): module → topics → key ideas, process steps, T-codes, tables, setup, scenarios, watch-outs and connected topics, all built from the guide's own sourced content.
+- Open and close branches, search, tap a leaf to open its T-code card, table or topic. Download a map as a picture (SVG), a Markdown outline or OPML for mind-map apps such as XMind or MindNode. Open it from the header, from the button on any topic, or with #mindmap / #mindmap-fin in the address.
+
 ## 10.43.0 (2026-12-23)
 
 - Process map in the practice ledger (the process-mining view planned with the process twin): each scenario run you post is a case, each document an event. The map shows which step directly followed which and how many cases took each path; reversals (rework) are red; variants are listed with their share; tap a step for where cases came from and went to.
