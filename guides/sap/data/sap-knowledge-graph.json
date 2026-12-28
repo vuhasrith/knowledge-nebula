@@ -1,8 +1,17 @@
 {
  "meta": {
-  "guideVersion": "10.44.0",
+  "guideVersion": "10.45.0",
   "lastUpdated": "2026-12-28",
   "changelog": [
+   {
+    "version": "10.45.0",
+    "date": "2026-12-28",
+    "changes": [
+     "Tables and technical field names on 40 more T-code cards: cost element groups (KAH1-3), commitments (KSB2, KOB2N), variances and WIP (KKS1, KKS6, KKAS, KKAT, KKAQ), Basis tools (SE80, SE16, SM30, SM64, SM69, RZ10, RZ12, SMLG, SP11, SP12, SCC3, BD54, SPAM, SPAU, SPDD, SE06, STMS), forms (Smart Forms, Adobe forms), IDoc ports (WE21), MRP lists (MD45), capacities (CR11, CR13), cheque lots (FCHI), assets (EC08, ABLDT) and materials (ME2ON, MB5T, MIBC, MM19). Now 634 of 760 cards.",
+     "26 new tables in the table dictionary (third-party data dictionary mirror, tier 4); every field name and meaning was checked against the table's page.",
+     "The remaining cards without tables are mostly monitors and tools whose data sits in memory or files (work processes, locks, traces, system log), Fiori/OData tools and IMG activities with no table we could confirm."
+    ]
+   },
    {
     "version": "10.44.0",
     "date": "2026-12-28",
@@ -1262,7 +1271,7 @@
    "SAP changes quickly. Always check against SAP Help and the SAP Notes for your release before configuring a real system. Tax rates and legal rules (for example India GST) change by notification, so check the official government source too.",
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
-  "contentVersion": "8.44.0",
+  "contentVersion": "8.45.0",
   "appVersion": "10.0.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
@@ -6309,6 +6318,168 @@
    "url": "",
    "tier": "user",
    "checked": "2026-12-23"
+  },
+  "S_SETHEADER": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table SETHEADER (Set Header and Directory)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/setheader.html",
+   "tier": 4,
+   "checked": "2026-12-28"
+  },
+  "S_SETNODE": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table SETNODE (Lower-level sets in sets)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/setnode.html",
+   "tier": 4,
+   "checked": "2026-12-28"
+  },
+  "S_SETLEAF": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table SETLEAF (Values in Sets)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/setleaf.html",
+   "tier": 4,
+   "checked": "2026-12-28"
+  },
+  "S_COOI": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table COOI (Commitments Management: Line Items)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/cooi.html",
+   "tier": 4,
+   "checked": "2026-12-28"
+  },
+  "S_COSB": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table COSB (CO Object: Total Variances/Results Analyses)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/cosb.html",
+   "tier": 4,
+   "checked": "2026-12-28"
+  },
+  "S_TADIR": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table TADIR (Directory of Repository Objects)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/tadir.html",
+   "tier": 4,
+   "checked": "2026-12-28"
+  },
+  "S_TVDIR": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table TVDIR (View Directory)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/tvdir.html",
+   "tier": 4,
+   "checked": "2026-12-28"
+  },
+  "S_STXFADM": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table STXFADM (Smart Forms: Administration)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/stxfadm.html",
+   "tier": 4,
+   "checked": "2026-12-28"
+  },
+  "S_FPCONTEXT": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table FPCONTEXT (Form Objects: Context)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/fpcontext.html",
+   "tier": 4,
+   "checked": "2026-12-28"
+  },
+  "S_EDIPORT": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table EDIPORT (Summary Table for all Port Types for IDoc Processing)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/ediport.html",
+   "tier": 4,
+   "checked": "2026-12-28"
+  },
+  "S_SXPGCOSTAB": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table SXPGCOSTAB (Definition of logical OS commands (customer table))",
+   "url": "https://www.sapdatasheet.org/abap/tabl/sxpgcostab.html",
+   "tier": 4,
+   "checked": "2026-12-28"
+  },
+  "S_BTCEVTJOB": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table BTCEVTJOB (List of jobs waiting for events)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/btcevtjob.html",
+   "tier": 4,
+   "checked": "2026-12-28"
+  },
+  "S_TPFET": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table TPFET (Table of profile parameters)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/tpfet.html",
+   "tier": 4,
+   "checked": "2026-12-28"
+  },
+  "S_RZLLITAB": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table RZLLITAB (Assignments of Logon/Server Groups to Instances)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/rzllitab.html",
+   "tier": 4,
+   "checked": "2026-12-28"
+  },
+  "S_TST01": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table TST01 (TemSe: List of objects and parts)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/tst01.html",
+   "tier": 4,
+   "checked": "2026-12-28"
+  },
+  "S_CCCFLOW": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table CCCFLOW (Client Copy Control Flow)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/cccflow.html",
+   "tier": 4,
+   "checked": "2026-12-28"
+  },
+  "S_TBDLS": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table TBDLS (Logical system)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/tbdls.html",
+   "tier": 4,
+   "checked": "2026-12-28"
+  },
+  "S_PAT01": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table PAT01 (Patch Status)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/pat01.html",
+   "tier": 4,
+   "checked": "2026-12-28"
+  },
+  "S_SMODILOG": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table SMODILOG (Log of Customer Modifications to Dev. Env. Objects)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/smodilog.html",
+   "tier": 4,
+   "checked": "2026-12-28"
+  },
+  "S_TRNSPACET": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table TRNSPACET (SL: Namespaces (Transportable))",
+   "url": "https://www.sapdatasheet.org/abap/tabl/trnspacet.html",
+   "tier": 4,
+   "checked": "2026-12-28"
+  },
+  "S_TMSBUFFER": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table TMSBUFFER (TMS import buffer (generated table for view))",
+   "url": "https://www.sapdatasheet.org/abap/tabl/tmsbuffer.html",
+   "tier": 4,
+   "checked": "2026-12-28"
+  },
+  "S_MDKP": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table MDKP (Header Data for MRP Document)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/mdkp.html",
+   "tier": 4,
+   "checked": "2026-12-28"
+  },
+  "S_KAKO": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table KAKO (Capacity Header Segment)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/kako.html",
+   "tier": 4,
+   "checked": "2026-12-28"
+  },
+  "S_PCEC": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table PCEC (Prenumbered Checks)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/pcec.html",
+   "tier": 4,
+   "checked": "2026-12-28"
+  },
+  "S_T096": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table T096 (Chart of depreciation)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/t096.html",
+   "tier": 4,
+   "checked": "2026-12-28"
+  },
+  "S_ANLB": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table ANLB (Depreciation terms)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/anlb.html",
+   "tier": 4,
+   "checked": "2026-12-28"
+  },
+  "S_MARCF": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table MARC (Plant Data for Material), fields TRAME, UMLMC, ABCIN",
+   "url": "https://www.sapdatasheet.org/abap/tabl/marc.html",
+   "tier": 4,
+   "checked": "2026-12-28"
   }
  },
  "nodes": [
@@ -51666,6 +51837,16 @@
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "T096",
+     "The new chart of depreciation and the reference it was copied from.",
+     [
+      "AFAPL",
+      "AFAPLO"
+     ]
+    ]
    ]
   },
   "OAOA": {
@@ -52486,6 +52667,33 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "ANLA",
+     "The legacy asset's master record.",
+     [
+      "BUKRS",
+      "ANLN1",
+      "ANLN2",
+      "ANLKL",
+      "TXT50",
+      "ZUGDT"
+     ]
+    ],
+    [
+     "ANLB",
+     "Depreciation terms per area for the legacy asset.",
+     [
+      "BUKRS",
+      "ANLN1",
+      "ANLN2",
+      "AFABE",
+      "AFASL",
+      "NDJAR",
+      "AFABG"
+     ]
+    ]
    ]
   },
   "FI12_HBANK": {
@@ -52824,6 +53032,21 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "PCEC",
+     "One row per cheque lot.",
+     [
+      "ZBUKR",
+      "HBKID",
+      "HKTID",
+      "STAPL",
+      "CHECF",
+      "CHECT",
+      "CHECL"
+     ]
+    ]
    ]
   },
   "FCHN": {
@@ -56007,6 +56230,18 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "MARC",
+     "Stock in transit per material and plant.",
+     [
+      "MATNR",
+      "WERKS",
+      "TRAME",
+      "UMLMC"
+     ]
+    ]
    ]
   },
   "MB52": {
@@ -56598,6 +56833,18 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "MSLB",
+     "Component stock held at each subcontractor.",
+     [
+      "MATNR",
+      "WERKS",
+      "LIFNR",
+      "LBLAB"
+     ]
+    ]
    ]
   },
   "MB54": {
@@ -58212,6 +58459,16 @@
    "ed": "SE16N is the newer variant; access is usually restricted in production.",
    "v": [
     "Classic ABAP: ECC and S/4HANA on-premise / Private"
+   ],
+   "tb": [
+    [
+     "DD02L",
+     "The table you pick must exist in the dictionary.",
+     [
+      "TABNAME",
+      "TABCLASS"
+     ]
+    ]
    ]
   },
   "SE38": {
@@ -58335,6 +58592,19 @@
    ],
    "v": [
     "Classic ABAP: ECC and S/4HANA on-premise / Private"
+   ],
+   "tb": [
+    [
+     "TADIR",
+     "Each object listed belongs to a package here.",
+     [
+      "PGMID",
+      "OBJECT",
+      "OBJ_NAME",
+      "DEVCLASS",
+      "AUTHOR"
+     ]
+    ]
    ]
   },
   "SM30": {
@@ -58358,6 +58628,19 @@
    "pre": "A table maintenance generator exists for the table.",
    "v": [
     "Classic ABAP: ECC and S/4HANA on-premise / Private"
+   ],
+   "tb": [
+    [
+     "TVDIR",
+     "The table or view needs a generated maintenance dialog.",
+     [
+      "TABNAME",
+      "AREA",
+      "TYPE",
+      "LISTE",
+      "DETAIL"
+     ]
+    ]
    ]
   },
   "SE71": {
@@ -58402,6 +58685,18 @@
    ],
    "v": [
     "Classic ABAP: ECC and S/4HANA on-premise / Private"
+   ],
+   "tb": [
+    [
+     "STXFADM",
+     "One row per Smart Form.",
+     [
+      "FORMNAME",
+      "DEVCLASS",
+      "VERSION",
+      "LASTUSER"
+     ]
+    ]
    ]
   },
   "SFP": {
@@ -58424,6 +58719,17 @@
    ],
    "v": [
     "Classic ABAP: ECC and S/4HANA on-premise / Private"
+   ],
+   "tb": [
+    [
+     "FPCONTEXT",
+     "The form and the interface it uses.",
+     [
+      "NAME",
+      "STATE",
+      "INTERFACE"
+     ]
+    ]
    ]
   },
   "OX15": {
@@ -58782,6 +59088,20 @@
    "v": [
     "S/4HANA (all)",
     "ECC 6.0"
+   ],
+   "tb": [
+    [
+     "TMSBUFFER",
+     "The import queue of each system.",
+     [
+      "DOMNAM",
+      "SYSNAM",
+      "TRKORR",
+      "IMPFLG",
+      "MAXRC",
+      "TARCLI"
+     ]
+    ]
    ]
   },
   "SE06": {
@@ -58804,6 +59124,17 @@
    "v": [
     "S/4HANA (all)",
     "ECC 6.0"
+   ],
+   "tb": [
+    [
+     "TRNSPACET",
+     "Namespace change settings (system change option).",
+     [
+      "NAMESPACE",
+      "ROLE",
+      "SAPFLAG"
+     ]
+    ]
    ]
   },
   "PFCG": {
@@ -59183,6 +59514,17 @@
    "v": [
     "S/4HANA (all)",
     "ECC 6.0"
+   ],
+   "tb": [
+    [
+     "EDIPORT",
+     "One row per port you create.",
+     [
+      "PORT",
+      "PORTTYP",
+      "DESCRI"
+     ]
+    ]
    ]
   },
   "WE20": {
@@ -59336,6 +59678,19 @@
    ],
    "v": [
     "ECC 6.0 → S/4HANA"
+   ],
+   "tb": [
+    [
+     "SMODILOG",
+     "Modified SAP objects the adjustment lists.",
+     [
+      "OBJ_TYPE",
+      "OBJ_NAME",
+      "OPERATION",
+      "MOD_USER",
+      "TRKORR"
+     ]
+    ]
    ]
   },
   "SYCM": {
@@ -59401,6 +59756,19 @@
    ],
    "v": [
     "ECC 6.0 → S/4HANA"
+   ],
+   "tb": [
+    [
+     "SMODILOG",
+     "Modified SAP objects the adjustment lists.",
+     [
+      "OBJ_TYPE",
+      "OBJ_NAME",
+      "OPERATION",
+      "MOD_USER",
+      "TRKORR"
+     ]
+    ]
    ]
   },
   "RSPC": {
@@ -68325,6 +68693,37 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "SETHEADER",
+     "The new cost element group is a set: its header.",
+     [
+      "SETCLASS",
+      "SUBCLASS",
+      "SETNAME",
+      "SETTYPE"
+     ]
+    ],
+    [
+     "SETNODE",
+     "Lower-level groups of the group.",
+     [
+      "SETNAME",
+      "SUBSETNAME"
+     ]
+    ],
+    [
+     "SETLEAF",
+     "Cost element values or intervals in the group.",
+     [
+      "SETNAME",
+      "VALSIGN",
+      "VALOPTION",
+      "VALFROM",
+      "VALTO"
+     ]
+    ]
    ]
   },
   "KB11N": {
@@ -72260,6 +72659,21 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "COSB",
+     "Work in process per product cost collector and period.",
+     [
+      "OBJNR",
+      "GJAHR",
+      "WRTTP",
+      "VERSN",
+      "ABKAT",
+      "KSTAR",
+      "WOG001"
+     ]
+    ]
    ]
   },
   "KKAT": {
@@ -72283,6 +72697,21 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "COSB",
+     "Calculated WIP (read).",
+     [
+      "OBJNR",
+      "GJAHR",
+      "WRTTP",
+      "VERSN",
+      "ABKAT",
+      "KSTAR",
+      "WOG001"
+     ]
+    ]
    ]
   },
   "KKAQ": {
@@ -72306,6 +72735,21 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "COSB",
+     "Calculated WIP of the orders (read).",
+     [
+      "OBJNR",
+      "GJAHR",
+      "WRTTP",
+      "VERSN",
+      "ABKAT",
+      "KSTAR",
+      "WOG001"
+     ]
+    ]
    ]
   },
   "KKS6": {
@@ -72330,6 +72774,21 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "COSB",
+     "Target cost and variance totals per product cost collector.",
+     [
+      "OBJNR",
+      "GJAHR",
+      "WRTTP",
+      "VERSN",
+      "ABKAT",
+      "KSTAR",
+      "WOG001"
+     ]
+    ]
    ]
   },
   "KKS1": {
@@ -72353,6 +72812,21 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "COSB",
+     "Variance totals per order and variance category.",
+     [
+      "OBJNR",
+      "GJAHR",
+      "WRTTP",
+      "VERSN",
+      "ABKAT",
+      "KSTAR",
+      "WOG001"
+     ]
+    ]
    ]
   },
   "KOB3": {
@@ -72440,6 +72914,22 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "COOI",
+     "Open commitments on cost centers (read).",
+     [
+      "REFBT",
+      "REFBN",
+      "RFPOS",
+      "OBJNR",
+      "SAKTO",
+      "LIFNR",
+      "BUDAT",
+      "TWAER"
+     ]
+    ]
    ]
   },
   "KOB2N": {
@@ -72462,6 +72952,22 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "COOI",
+     "Open commitments on orders (read).",
+     [
+      "REFBT",
+      "REFBN",
+      "RFPOS",
+      "OBJNR",
+      "SAKTO",
+      "LIFNR",
+      "BUDAT",
+      "TWAER"
+     ]
+    ]
    ]
   },
   "KP27": {
@@ -72508,6 +73014,37 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "SETHEADER",
+     "The group's header.",
+     [
+      "SETCLASS",
+      "SUBCLASS",
+      "SETNAME",
+      "SETTYPE"
+     ]
+    ],
+    [
+     "SETNODE",
+     "Lower-level groups of the group.",
+     [
+      "SETNAME",
+      "SUBSETNAME"
+     ]
+    ],
+    [
+     "SETLEAF",
+     "Cost element values or intervals in the group.",
+     [
+      "SETNAME",
+      "VALSIGN",
+      "VALOPTION",
+      "VALFROM",
+      "VALTO"
+     ]
+    ]
    ]
   },
   "KAH3": {
@@ -72531,6 +73068,37 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "SETHEADER",
+     "The group's header (read).",
+     [
+      "SETCLASS",
+      "SUBCLASS",
+      "SETNAME",
+      "SETTYPE"
+     ]
+    ],
+    [
+     "SETNODE",
+     "Lower-level groups of the group.",
+     [
+      "SETNAME",
+      "SUBSETNAME"
+     ]
+    ],
+    [
+     "SETLEAF",
+     "Cost element values or intervals in the group.",
+     [
+      "SETNAME",
+      "VALSIGN",
+      "VALOPTION",
+      "VALFROM",
+      "VALTO"
+     ]
+    ]
    ]
   },
   "KSU6": {
@@ -73573,6 +74141,17 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "MARC",
+     "The cycle counting indicator the analysis sets.",
+     [
+      "MATNR",
+      "WERKS",
+      "ABCIN"
+     ]
+    ]
    ]
   },
   "MMPV": {
@@ -74018,6 +74597,18 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "MARA",
+     "The material's general data as it was on the key date.",
+     [
+      "MATNR",
+      "MTART",
+      "MATKL",
+      "MEINS"
+     ]
+    ]
    ]
   },
   "MIR5": {
@@ -75136,6 +75727,21 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "KAKO",
+     "One row per available capacity.",
+     [
+      "KAPID",
+      "WERKS",
+      "NAME",
+      "KAPAR",
+      "KALID",
+      "BEGZT",
+      "ENDZT"
+     ]
+    ]
    ]
   },
   "CR13": {
@@ -75159,6 +75765,21 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "KAKO",
+     "The capacity shown (read).",
+     [
+      "KAPID",
+      "WERKS",
+      "NAME",
+      "KAPAR",
+      "KALID",
+      "BEGZT",
+      "ENDZT"
+     ]
+    ]
    ]
   },
   "CO14": {
@@ -75653,6 +76274,20 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "MDKP",
+     "MRP list headers evaluated.",
+     [
+      "DTART",
+      "MATNR",
+      "PLWRK",
+      "DTNUM",
+      "DSDAT",
+      "DISPO"
+     ]
+    ]
    ]
   },
   "QA01": {
@@ -78393,6 +79028,18 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "BTCEVTJOB",
+     "Jobs waiting for the event you raise.",
+     [
+      "EVENTID",
+      "EVENTPARM",
+      "JOBNAME",
+      "JOBCOUNT"
+     ]
+    ]
    ]
   },
   "SM62": {
@@ -78450,6 +79097,19 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "SXPGCOSTAB",
+     "One row per logical command you define.",
+     [
+      "NAME",
+      "OPSYSTEM",
+      "OPCOMMAND",
+      "PARAMETERS",
+      "ADDPAR"
+     ]
+    ]
    ]
   },
   "SM65": {
@@ -78539,6 +79199,17 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "PAT01",
+     "Import steps per support package.",
+     [
+      "PATCH",
+      "STEPNAME",
+      "RET_CODE"
+     ]
+    ]
    ]
   },
   "SU3": {
@@ -79159,6 +79830,17 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "RZLLITAB",
+     "Group-to-instance assignments (RFC server groups for RZ12, logon groups for SMLG).",
+     [
+      "CLASSNAME",
+      "APPLSERVER",
+      "GROUPTYPE"
+     ]
+    ]
    ]
   },
   "DBACOCKPIT": {
@@ -79263,6 +79945,18 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "TPFET",
+     "Profile parameters saved per profile version.",
+     [
+      "PFNAME",
+      "VERSNR",
+      "PARNAME",
+      "PVALUE"
+     ]
+    ]
    ]
   },
   "RZ11": {
@@ -79444,6 +80138,19 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "TST01",
+     "TemSe objects listed.",
+     [
+      "DNAME",
+      "DPART",
+      "DTYPE",
+      "DCREATER",
+      "DSIZE"
+     ]
+    ]
    ]
   },
   "SP12": {
@@ -79466,6 +80173,19 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "TST01",
+     "TemSe objects listed.",
+     [
+      "DNAME",
+      "DPART",
+      "DTYPE",
+      "DCREATER",
+      "DSIZE"
+     ]
+    ]
    ]
   },
   "SCC1N": {
@@ -79620,6 +80340,21 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "CCCFLOW",
+     "One log row per client copy run.",
+     [
+      "MANDT",
+      "TSTAMP",
+      "SOURCEMAND",
+      "STATUS",
+      "UNAME",
+      "NBRTAB",
+      "RUNTIME"
+     ]
+    ]
    ]
   },
   "SCC_CLIENT_SIZE": {
@@ -79708,6 +80443,17 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "RZLLITAB",
+     "Group-to-instance assignments (RFC server groups for RZ12, logon groups for SMLG).",
+     [
+      "CLASSNAME",
+      "APPLSERVER",
+      "GROUPTYPE"
+     ]
+    ]
    ]
   },
   "BD54": {
@@ -79730,6 +80476,15 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "TBDLS",
+     "One row per logical system.",
+     [
+      "LOGSYS"
+     ]
+    ]
    ]
   },
   "SE01": {
@@ -205303,11 +206058,24 @@
     [
      "LVORM",
      "Deletion flag (plant level)"
+    ],
+    [
+     "TRAME",
+     "Stock in transit"
+    ],
+    [
+     "UMLMC",
+     "Stock in transfer (plant to plant)"
+    ],
+    [
+     "ABCIN",
+     "Cycle counting indicator"
     ]
    ],
    "s": [
     "Q_MARC",
-    "X_SDSCHK"
+    "X_SDSCHK",
+    "S_MARCF"
    ],
    "ck": {
     "MATNR": "MARA",
@@ -215558,6 +216326,955 @@
    ],
    "s": [
     "S_TFRM"
+   ]
+  },
+  "SETHEADER": {
+   "t": "Header of a set (group), such as a cost element or cost center group: set class, name and type.",
+   "f": [
+    [
+     "SETCLASS",
+     "Set class (what kind of group)"
+    ],
+    [
+     "SUBCLASS",
+     "Organizational unit as set subclass (for example the controlling area)"
+    ],
+    [
+     "SETNAME",
+     "Set name"
+    ],
+    [
+     "SETTYPE",
+     "Set type"
+    ],
+    [
+     "CREUSER",
+     "Created by"
+    ],
+    [
+     "UPDUSER",
+     "Last changed by"
+    ]
+   ],
+   "s": [
+    "S_SETHEADER"
+   ],
+   "key": [
+    "SETCLASS",
+    "SUBCLASS",
+    "SETNAME"
+   ]
+  },
+  "SETNODE": {
+   "t": "Which lower-level groups sit under a group (the group hierarchy).",
+   "f": [
+    [
+     "SETCLASS",
+     "Set class"
+    ],
+    [
+     "SUBCLASS",
+     "Set subclass"
+    ],
+    [
+     "SETNAME",
+     "Set name"
+    ],
+    [
+     "LINEID",
+     "Line"
+    ],
+    [
+     "SUBSETNAME",
+     "Name of the lower-level set"
+    ],
+    [
+     "SEQNR",
+     "Sequence"
+    ]
+   ],
+   "s": [
+    "S_SETNODE"
+   ]
+  },
+  "SETLEAF": {
+   "t": "The values (for example cost element intervals) that belong to a group.",
+   "f": [
+    [
+     "SETCLASS",
+     "Set class"
+    ],
+    [
+     "SUBCLASS",
+     "Set subclass"
+    ],
+    [
+     "SETNAME",
+     "Set name"
+    ],
+    [
+     "LINEID",
+     "Line"
+    ],
+    [
+     "VALSIGN",
+     "Include or exclude"
+    ],
+    [
+     "VALOPTION",
+     "Option (single value, interval)"
+    ],
+    [
+     "VALFROM",
+     "Value from"
+    ],
+    [
+     "VALTO",
+     "Value to"
+    ]
+   ],
+   "s": [
+    "S_SETLEAF"
+   ]
+  },
+  "COOI": {
+   "t": "Open commitments (for example purchase requisitions and purchase orders) on CO objects: the reference document, object, amounts and dates.",
+   "f": [
+    [
+     "REFBT",
+     "Reference document category"
+    ],
+    [
+     "REFBN",
+     "Reference document number"
+    ],
+    [
+     "RFPOS",
+     "Item of the reference document"
+    ],
+    [
+     "OBJNR",
+     "Object number (cost center, order…)"
+    ],
+    [
+     "KOKRS",
+     "Controlling area"
+    ],
+    [
+     "BUKRS",
+     "Company code"
+    ],
+    [
+     "SAKTO",
+     "G/L account"
+    ],
+    [
+     "LIFNR",
+     "Supplier"
+    ],
+    [
+     "MATNR",
+     "Material"
+    ],
+    [
+     "BUDAT",
+     "Posting date"
+    ],
+    [
+     "GJAHR",
+     "Fiscal year"
+    ],
+    [
+     "PERIO",
+     "Period"
+    ],
+    [
+     "TWAER",
+     "Transaction currency"
+    ]
+   ],
+   "s": [
+    "S_COOI"
+   ]
+  },
+  "COSB": {
+   "t": "Totals of results analysis and variance calculation per CO object: work in process, variances and their category, by period.",
+   "f": [
+    [
+     "LEDNR",
+     "Ledger for CO objects"
+    ],
+    [
+     "OBJNR",
+     "Object number"
+    ],
+    [
+     "GJAHR",
+     "Fiscal year"
+    ],
+    [
+     "WRTTP",
+     "Value type"
+    ],
+    [
+     "VERSN",
+     "Version"
+    ],
+    [
+     "ABKAT",
+     "Category for variance or results analysis"
+    ],
+    [
+     "KSTAR",
+     "Cost element"
+    ],
+    [
+     "BEKNZ",
+     "Debit/credit indicator"
+    ],
+    [
+     "TWAER",
+     "Transaction currency"
+    ],
+    [
+     "WTG001",
+     "Total value in transaction currency (period 1, and so on)"
+    ],
+    [
+     "WOG001",
+     "Total value in object currency (period 1, and so on)"
+    ]
+   ],
+   "s": [
+    "S_COSB"
+   ]
+  },
+  "TADIR": {
+   "t": "Every repository object with its package, author, original system and language.",
+   "f": [
+    [
+     "PGMID",
+     "Program ID"
+    ],
+    [
+     "OBJECT",
+     "Object type"
+    ],
+    [
+     "OBJ_NAME",
+     "Object name"
+    ],
+    [
+     "SRCSYSTEM",
+     "Original system"
+    ],
+    [
+     "AUTHOR",
+     "Person responsible"
+    ],
+    [
+     "DEVCLASS",
+     "Package"
+    ],
+    [
+     "MASTERLANG",
+     "Original language"
+    ],
+    [
+     "CREATED_ON",
+     "Created on"
+    ]
+   ],
+   "s": [
+    "S_TADIR"
+   ],
+   "key": [
+    "PGMID",
+    "OBJECT",
+    "OBJ_NAME"
+   ]
+  },
+  "TVDIR": {
+   "t": "Generated table maintenance dialogs: function group, maintenance type and screens of each table or view.",
+   "f": [
+    [
+     "TABNAME",
+     "Table or view with extended table maintenance"
+    ],
+    [
+     "AREA",
+     "Function group of the maintenance modules"
+    ],
+    [
+     "TYPE",
+     "Maintenance type: one-step or two-step"
+    ],
+    [
+     "LISTE",
+     "Overview screen number"
+    ],
+    [
+     "DETAIL",
+     "Single screen number"
+    ],
+    [
+     "CLTCODE",
+     "Transaction for view maintenance"
+    ]
+   ],
+   "s": [
+    "S_TVDIR"
+   ],
+   "key": [
+    "TABNAME"
+   ]
+  },
+  "STXFADM": {
+   "t": "Directory of Smart Forms: name, package, version, created and changed by.",
+   "f": [
+    [
+     "FORMNAME",
+     "Smart Form name"
+    ],
+    [
+     "MASTERLANG",
+     "Original language"
+    ],
+    [
+     "DEVCLASS",
+     "Package"
+    ],
+    [
+     "VERSION",
+     "Version"
+    ],
+    [
+     "FIRSTUSER",
+     "Created by"
+    ],
+    [
+     "LASTUSER",
+     "Last changed by"
+    ],
+    [
+     "FORMTYPE",
+     "Form type"
+    ]
+   ],
+   "s": [
+    "S_STXFADM"
+   ],
+   "key": [
+    "FORMNAME"
+   ]
+  },
+  "FPCONTEXT": {
+   "t": "Adobe (PDF-based) forms: form name, its interface and status.",
+   "f": [
+    [
+     "NAME",
+     "Form name"
+    ],
+    [
+     "STATE",
+     "Status"
+    ],
+    [
+     "TYPE",
+     "Form type"
+    ],
+    [
+     "INTERFACE",
+     "Form interface"
+    ],
+    [
+     "FIRSTUSER",
+     "Created by"
+    ],
+    [
+     "LASTUSER",
+     "Last changed by"
+    ]
+   ],
+   "s": [
+    "S_FPCONTEXT"
+   ]
+  },
+  "EDIPORT": {
+   "t": "IDoc ports and their port type.",
+   "f": [
+    [
+     "PORT",
+     "Port"
+    ],
+    [
+     "PORTTYP",
+     "Port type"
+    ],
+    [
+     "DESCRI",
+     "Port description"
+    ]
+   ],
+   "s": [
+    "S_EDIPORT"
+   ],
+   "key": [
+    "PORT"
+   ]
+  },
+  "SXPGCOSTAB": {
+   "t": "Logical operating system commands: name, operating system, the command and its parameters.",
+   "f": [
+    [
+     "NAME",
+     "Logical command name"
+    ],
+    [
+     "OPSYSTEM",
+     "Operating system"
+    ],
+    [
+     "OPCOMMAND",
+     "Operating system command"
+    ],
+    [
+     "PARAMETERS",
+     "Parameters"
+    ],
+    [
+     "ADDPAR",
+     "Additional parameters allowed"
+    ],
+    [
+     "CREATEDBY",
+     "Created by"
+    ]
+   ],
+   "s": [
+    "S_SXPGCOSTAB"
+   ]
+  },
+  "BTCEVTJOB": {
+   "t": "Background jobs scheduled to start when an event is raised.",
+   "f": [
+    [
+     "EVENTID",
+     "Event ID"
+    ],
+    [
+     "EVENTPARM",
+     "Event parameter"
+    ],
+    [
+     "JOBNAME",
+     "Job name"
+    ],
+    [
+     "JOBCOUNT",
+     "Job number"
+    ]
+   ],
+   "s": [
+    "S_BTCEVTJOB"
+   ]
+  },
+  "TPFET": {
+   "t": "Profile parameters saved in profile versions: profile, version, parameter and value.",
+   "f": [
+    [
+     "PFNAME",
+     "Profile name"
+    ],
+    [
+     "VERSNR",
+     "Profile version"
+    ],
+    [
+     "PARNAME",
+     "Parameter name"
+    ],
+    [
+     "PVALUE",
+     "Parameter value"
+    ]
+   ],
+   "s": [
+    "S_TPFET"
+   ]
+  },
+  "RZLLITAB": {
+   "t": "Which application server instances belong to a logon group or an RFC server group.",
+   "f": [
+    [
+     "CLASSNAME",
+     "Group name"
+    ],
+    [
+     "APPLSERVER",
+     "Application server instance"
+    ],
+    [
+     "GROUPTYPE",
+     "Group type (logon or server group)"
+    ],
+    [
+     "RESP_TIME",
+     "Response time threshold"
+    ],
+    [
+     "USERS",
+     "Number of users threshold"
+    ]
+   ],
+   "s": [
+    "S_RZLLITAB"
+   ]
+  },
+  "TST01": {
+   "t": "TemSe objects (temporary sequential data such as spool data and job logs): name, type, creator, size and storage.",
+   "f": [
+    [
+     "DCLIENT",
+     "Client"
+    ],
+    [
+     "DNAME",
+     "TemSe object name"
+    ],
+    [
+     "DPART",
+     "Part number"
+    ],
+    [
+     "DTYPE",
+     "Object type"
+    ],
+    [
+     "DCRETIME",
+     "Created at"
+    ],
+    [
+     "DCREATER",
+     "Created by"
+    ],
+    [
+     "DSTOTYP",
+     "Storage type"
+    ],
+    [
+     "DSIZE",
+     "Size"
+    ]
+   ],
+   "s": [
+    "S_TST01"
+   ]
+  },
+  "CCCFLOW": {
+   "t": "Log of client copies: target and source client, status, user, tables and rows copied, runtime.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "TSTAMP",
+     "Time stamp"
+    ],
+    [
+     "SOURCEMAND",
+     "Source client"
+    ],
+    [
+     "STATUS",
+     "Status"
+    ],
+    [
+     "UNAME",
+     "User"
+    ],
+    [
+     "NBRTAB",
+     "Number of tables"
+    ],
+    [
+     "NBRINS",
+     "Rows inserted"
+    ],
+    [
+     "NBRDEL",
+     "Rows deleted"
+    ],
+    [
+     "RUNTIME",
+     "Runtime"
+    ],
+    [
+     "PROFIL",
+     "Copy profile"
+    ],
+    [
+     "TEST_MODE",
+     "Test run"
+    ]
+   ],
+   "s": [
+    "S_CCCFLOW"
+   ]
+  },
+  "TBDLS": {
+   "t": "List of logical system names (for ALE, IDocs and client assignment).",
+   "f": [
+    [
+     "LOGSYS",
+     "Logical system"
+    ]
+   ],
+   "s": [
+    "S_TBDLS"
+   ],
+   "key": [
+    "LOGSYS"
+   ]
+  },
+  "PAT01": {
+   "t": "Status of support packages during import: patch, step and return code.",
+   "f": [
+    [
+     "PATCH",
+     "Support package"
+    ],
+    [
+     "SEQUENCE",
+     "Sequence"
+    ],
+    [
+     "STEPNAME",
+     "Import step"
+    ],
+    [
+     "RET_CODE",
+     "Return code"
+    ],
+    [
+     "MESSAGE",
+     "Message"
+    ]
+   ],
+   "s": [
+    "S_PAT01"
+   ]
+  },
+  "SMODILOG": {
+   "t": "Log of modifications to SAP objects, which SPDD and SPAU read after an upgrade.",
+   "f": [
+    [
+     "OBJ_TYPE",
+     "Object type"
+    ],
+    [
+     "OBJ_NAME",
+     "Object name"
+    ],
+    [
+     "SUB_TYPE",
+     "Subobject type"
+    ],
+    [
+     "SUB_NAME",
+     "Subobject name"
+    ],
+    [
+     "OPERATION",
+     "Operation"
+    ],
+    [
+     "MOD_USER",
+     "Modified by"
+    ],
+    [
+     "MOD_DATE",
+     "Modified on"
+    ],
+    [
+     "SPAU",
+     "SPAU flag"
+    ],
+    [
+     "TRKORR",
+     "Transport request"
+    ]
+   ],
+   "s": [
+    "S_SMODILOG"
+   ]
+  },
+  "TRNSPACET": {
+   "t": "Namespaces and their role and change settings.",
+   "f": [
+    [
+     "NAMESPACE",
+     "Namespace"
+    ],
+    [
+     "ROLE",
+     "Role (producer or recipient)"
+    ],
+    [
+     "SSCRFLAG",
+     "Registration required"
+    ],
+    [
+     "SAPFLAG",
+     "SAP namespace"
+    ],
+    [
+     "CHANGEUSER",
+     "Changed by"
+    ]
+   ],
+   "s": [
+    "S_TRNSPACET"
+   ],
+   "key": [
+    "NAMESPACE"
+   ]
+  },
+  "TMSBUFFER": {
+   "t": "Transport requests waiting in a system's import queue, with their import status and return code.",
+   "f": [
+    [
+     "DOMNAM",
+     "Transport domain"
+    ],
+    [
+     "SYSNAM",
+     "System"
+    ],
+    [
+     "TRKORR",
+     "Transport request"
+    ],
+    [
+     "IMPFLG",
+     "Import flag"
+    ],
+    [
+     "MAXRC",
+     "Highest return code"
+    ],
+    [
+     "TARCLI",
+     "Target client"
+    ],
+    [
+     "PROJECT",
+     "Project"
+    ],
+    [
+     "OWNER",
+     "Owner"
+    ]
+   ],
+   "s": [
+    "S_TMSBUFFER"
+   ]
+  },
+  "MDKP": {
+   "t": "Header of an MRP list or stock/requirements list per material and plant, with the MRP controller, procurement type and exception counts.",
+   "f": [
+    [
+     "DTART",
+     "MRP list type"
+    ],
+    [
+     "MATNR",
+     "Material"
+    ],
+    [
+     "PLWRK",
+     "Planning plant"
+    ],
+    [
+     "DTNUM",
+     "MRP list number"
+    ],
+    [
+     "DSDAT",
+     "Planning date"
+    ],
+    [
+     "DISPO",
+     "MRP controller"
+    ],
+    [
+     "BESKZ",
+     "Procurement type"
+    ],
+    [
+     "DISMM",
+     "MRP type"
+    ]
+   ],
+   "s": [
+    "S_MDKP"
+   ]
+  },
+  "KAKO": {
+   "t": "Available capacities: capacity ID, plant, name, category, factory calendar, unit, start and finish time.",
+   "f": [
+    [
+     "KAPID",
+     "Capacity ID"
+    ],
+    [
+     "WERKS",
+     "Plant"
+    ],
+    [
+     "NAME",
+     "Capacity name"
+    ],
+    [
+     "KAPAR",
+     "Capacity category"
+    ],
+    [
+     "KALID",
+     "Factory calendar"
+    ],
+    [
+     "MEINS",
+     "Base unit of capacity"
+    ],
+    [
+     "BEGZT",
+     "Start time"
+    ],
+    [
+     "ENDZT",
+     "Finish time"
+    ],
+    [
+     "POOLK",
+     "Pooled capacity"
+    ]
+   ],
+   "s": [
+    "S_KAKO"
+   ],
+   "key": [
+    "KAPID"
+   ]
+  },
+  "PCEC": {
+   "t": "Cheque lots per paying company code, house bank and account: the number range, last number used and next lot.",
+   "f": [
+    [
+     "ZBUKR",
+     "Paying company code"
+    ],
+    [
+     "HBKID",
+     "House bank"
+    ],
+    [
+     "HKTID",
+     "Account ID"
+    ],
+    [
+     "STAPL",
+     "Lot number"
+    ],
+    [
+     "CHECF",
+     "Cheque number from"
+    ],
+    [
+     "CHECT",
+     "Cheque number to"
+    ],
+    [
+     "CHECL",
+     "Last cheque number assigned"
+    ],
+    [
+     "FSTAP",
+     "Next lot"
+    ],
+    [
+     "PURDT",
+     "Purchase date"
+    ]
+   ],
+   "s": [
+    "S_PCEC"
+   ]
+  },
+  "T096": {
+   "t": "Charts of depreciation and their reference.",
+   "f": [
+    [
+     "AFAPL",
+     "Chart of depreciation"
+    ],
+    [
+     "AFAPLO",
+     "Reference chart"
+    ]
+   ],
+   "s": [
+    "S_T096"
+   ],
+   "key": [
+    "AFAPL"
+   ]
+  },
+  "ANLB": {
+   "t": "Depreciation terms of an asset per depreciation area: key, useful life and start date of depreciation.",
+   "f": [
+    [
+     "BUKRS",
+     "Company code"
+    ],
+    [
+     "ANLN1",
+     "Asset"
+    ],
+    [
+     "ANLN2",
+     "Sub-number"
+    ],
+    [
+     "AFABE",
+     "Depreciation area"
+    ],
+    [
+     "AFASL",
+     "Depreciation key"
+    ],
+    [
+     "NDJAR",
+     "Useful life in years"
+    ],
+    [
+     "NDPER",
+     "Useful life in periods"
+    ],
+    [
+     "AFABG",
+     "Depreciation start date"
+    ]
+   ],
+   "s": [
+    "S_ANLB"
+   ],
+   "key": [
+    "BUKRS",
+    "ANLN1",
+    "ANLN2",
+    "AFABE"
    ]
   }
  },

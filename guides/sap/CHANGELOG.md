@@ -2,6 +2,12 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 10.45.0 (2026-12-28)
+
+- Tables and technical field names on 40 more T-code cards: cost element groups (KAH1-3), commitments (KSB2, KOB2N), variances and WIP (KKS1, KKS6, KKAS, KKAT, KKAQ), Basis tools (SE80, SE16, SM30, SM64, SM69, RZ10, RZ12, SMLG, SP11, SP12, SCC3, BD54, SPAM, SPAU, SPDD, SE06, STMS), forms (Smart Forms, Adobe forms), IDoc ports (WE21), MRP lists (MD45), capacities (CR11, CR13), cheque lots (FCHI), assets (EC08, ABLDT) and materials (ME2ON, MB5T, MIBC, MM19). Now 634 of 760 cards.
+- 26 new tables in the table dictionary (third-party data dictionary mirror, tier 4); every field name and meaning was checked against the table's page.
+- The remaining cards without tables are mostly monitors and tools whose data sits in memory or files (work processes, locks, traces, system log), Fiori/OData tools and IMG activities with no table we could confirm.
+
 ## 10.44.0 (2026-12-28)
 
 - Mind maps for the whole guide and for every module (Finance, Controlling, Logistics and the rest): module → topics → key ideas, process steps, T-codes, tables, setup, scenarios, watch-outs and connected topics, all built from the guide's own sourced content.

@@ -1,10 +1,17 @@
 {
  "meta": {
-  "guideVersion": "1.0.0",
-  "lastUpdated": "2026-12-13",
+  "guideVersion": "1.0.1",
+  "lastUpdated": "2026-12-28",
   "contentVersion": "1.0.0",
-  "appVersion": "1.0.0",
+  "appVersion": "1.0.1",
   "changelog": [
+   {
+    "version": "1.0.1",
+    "date": "2026-12-28",
+    "changes": [
+     "Source fix: the MySQL 8.0 end-of-life page had gone offline; the statement now cites endoflife.date (8.0 extended support ended 30 April 2026; 8.4 LTS to 30 April 2032). Same facts as before."
+    ]
+   },
    {
     "version": "1.0.0",
     "date": "2026-12-13",
@@ -309,10 +316,10 @@
    "checked": "2026-12-13"
   },
   "MY_EOL": {
-   "label": "endoflife.ai: MySQL 8.0 reached end of life on 30 April 2026; 8.4 LTS supported to April 2032",
-   "url": "https://dev.to/endoflifeai/mysql-80-is-now-end-of-life-heres-the-version-map-you-actually-need-43p8",
+   "label": "endoflife.date: MySQL 8.0 extended support ended 30 April 2026; 8.4 LTS extended support to 30 April 2032",
+   "url": "https://endoflife.date/mysql",
    "tier": 3,
-   "checked": "2026-12-13"
+   "checked": "2026-12-28"
   },
   "RUN": {
    "label": "Run by this guide on MySQL Community Server 8.0.46 (default SQL mode, Linux): output shown is what the server returned",
