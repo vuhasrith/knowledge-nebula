@@ -1,8 +1,16 @@
 {
  "meta": {
-  "guideVersion": "10.47.0",
+  "guideVersion": "10.48.0",
   "lastUpdated": "2026-12-29",
   "changelog": [
+   {
+    "version": "10.48.0",
+    "date": "2026-12-29",
+    "changes": [
+     "Month-end close simulation: run a month-end or year-end close like a closing cockpit. Phases follow the guide's close sequence (lock periods, subledger closing, valuation, allocations, reporting, year end); each phase opens when the one before is done.",
+     "Posting tasks (depreciation run, GR/IR reposting, PO accruals, foreign currency valuation, overhead, assessment, order settlement and more) run the guide's sourced scenario simulators and post into your practice ledger, so the trial balance and process map fill up. Some runs fail with one of that scenario's common problems, which you fix before running again. Status tasks (OB52, MMPV, OKP1, FAA_CLOSE_FISC_YEARS, FAGLGVTR) show what they change. At the end: a close summary and a runbook export (Markdown)."
+    ]
+   },
    {
     "version": "10.47.0",
     "date": "2026-12-29",
@@ -1287,7 +1295,7 @@
    "SAP changes quickly. Always check against SAP Help and the SAP Notes for your release before configuring a real system. Tax rates and legal rules (for example India GST) change by notification, so check the official government source too.",
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
-  "contentVersion": "8.47.0",
+  "contentVersion": "8.48.0",
   "appVersion": "10.0.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
@@ -219159,6 +219167,228 @@
   "s": [
    "M_ACT",
    "M_PATHS"
+  ]
+ },
+ "close": {
+  "intro": "Run a month-end or year-end close like a closing cockpit. Tasks follow the guide's close sequence: lock periods, subledger closing, valuation, allocations, reporting and, at year end, the year-end steps. A phase opens when the one before it is done. Posting tasks run the guide's own scenario simulators and post into your practice ledger; sometimes a run fails with one of that scenario's common problems, which you fix before running again.",
+  "note": "The amounts come from the scenarios' example numbers, scaled for your company; the order is the guide's teaching sequence, while a real company's closing calendar sets its own order and timing.",
+  "s": [
+   "LPP",
+   "LAACL",
+   "LMMCL",
+   "LFCV",
+   "LCCPEC",
+   "LTECH",
+   "LFCC"
+  ],
+  "phases": [
+   {
+    "id": "lock",
+    "t": "Lock periods",
+    "what": "Open the new period and close the old one per account type and in CO.",
+    "s": [
+     "LPP"
+    ],
+    "tasks": [
+     {
+      "id": "ob52",
+      "t": "Open the new posting period and close the old one per account type",
+      "kind": "status",
+      "tc": "OB52"
+     },
+     {
+      "id": "mmpv",
+      "t": "Move the materials management period forward",
+      "kind": "status",
+      "tc": "MMPV"
+     }
+    ]
+   },
+   {
+    "id": "sub",
+    "t": "Subledger closing",
+    "what": "Depreciation run, GR/IR reclassification, accruals.",
+    "s": [
+     "LAACL"
+    ],
+    "tasks": [
+     {
+      "id": "depr",
+      "t": "Depreciation posting run (test run first)",
+      "kind": "post",
+      "app": "Schedule Asset Accounting Jobs (F1914) · AFAB in SAP GUI",
+      "sc": "aalife",
+      "when": [
+       "Depreciation to date"
+      ],
+      "s": [
+       "LAACL",
+       "UAPL",
+       "K_3743928"
+      ]
+     },
+     {
+      "id": "grir",
+      "t": "Analyse GR/IR and repost open balances",
+      "kind": "post",
+      "tc": "F.19",
+      "sc": "f19ind",
+      "when": [
+       "Reposting"
+      ]
+     },
+     {
+      "id": "accr",
+      "t": "Post the approved purchase order accruals",
+      "kind": "post",
+      "tc": "ACEPOSTINGRUN",
+      "sc": "poaccr",
+      "when": [
+       "Accrual"
+      ]
+     },
+     {
+      "id": "inv",
+      "t": "Balance sheet valuation of stock",
+      "kind": "post",
+      "tc": "MRN9",
+      "sc": "mrn9",
+      "when": [
+       "Delta"
+      ],
+      "year": true
+     }
+    ]
+   },
+   {
+    "id": "val",
+    "t": "Valuation",
+    "what": "Foreign currency valuation of open items and balances.",
+    "s": [
+     "LMMCL"
+    ],
+    "tasks": [
+     {
+      "id": "fcv",
+      "t": "Foreign currency valuation of open items and balances",
+      "kind": "post",
+      "tc": "FAGL_FCV",
+      "sc": "fcvap",
+      "when": [
+       "Valuation"
+      ]
+     },
+     {
+      "id": "regrp",
+      "t": "Regroup receivables and payables by balance",
+      "kind": "post",
+      "tc": "FAGLF101",
+      "sc": "regrp",
+      "when": [
+       "Regrouping"
+      ],
+      "year": true
+     }
+    ]
+   },
+   {
+    "id": "alloc",
+    "t": "Allocations",
+    "what": "Assessments, distributions and settlements in CO.",
+    "s": [
+     "LFCV"
+    ],
+    "tasks": [
+     {
+      "id": "ovh",
+      "t": "Overhead on production orders",
+      "kind": "post",
+      "tc": "CO43",
+      "sc": "ordpe",
+      "when": [
+       "Overhead"
+      ]
+     },
+     {
+      "id": "assess",
+      "t": "Assessment cycle for shared costs",
+      "kind": "post",
+      "tc": "KSU5",
+      "sc": "ksu5pct",
+      "when": [
+       "Assessment"
+      ]
+     },
+     {
+      "id": "io",
+      "t": "Settle internal orders collectively",
+      "kind": "post",
+      "tc": "KO8G",
+      "sc": "ko8gmon",
+      "when": [
+       "To cost center",
+       "To G/L account"
+      ]
+     },
+     {
+      "id": "var",
+      "t": "Settle production orders (variances)",
+      "kind": "post",
+      "tc": "CO88",
+      "sc": "co88var",
+      "when": [
+       "Variance"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "rep",
+    "t": "Reporting",
+    "what": "Financial statements and balance confirmations.",
+    "s": [
+     "LCCPEC"
+    ],
+    "tasks": [
+     {
+      "id": "tb",
+      "t": "Check the trial balance and the G/L account balances",
+      "kind": "check",
+      "tc": "FAGLB03"
+     },
+     {
+      "id": "okp1",
+      "t": "Lock the Controlling period per business transaction",
+      "kind": "status",
+      "tc": "OKP1"
+     }
+    ]
+   },
+   {
+    "id": "ye",
+    "t": "Year end",
+    "what": "Asset year-end close, then balance carryforward to the new year.",
+    "s": [
+     "LTECH"
+    ],
+    "tasks": [
+     {
+      "id": "faa",
+      "t": "Close the fiscal year in Asset Accounting",
+      "kind": "status",
+      "tc": "FAA_CLOSE_FISC_YEARS",
+      "year": true
+     },
+     {
+      "id": "gvtr",
+      "t": "Carry balances forward into the new fiscal year",
+      "kind": "status",
+      "tc": "FAGLGVTR",
+      "year": true
+     }
+    ],
+    "year": true
+   }
   ]
  }
 }

@@ -22,6 +22,7 @@ const views = {
   'mind map': async (p) => { await p.click('#mmbtn'); await p.click('#mmbody [data-mmn="m:fin"]'); return '#mm'; },
   'project simulation': async (p) => { await p.click('#pjbtn'); await p.click('#pjstart'); return '#pj'; },
   'study plan': async (p) => { await p.click('#spbtn'); await p.click('#spstart'); return '#sp'; },
+  'close simulation': async (p) => { await p.click('#czbtn'); await p.click('#czstart'); await p.locator('#cz [data-czrun]').first().click(); return '#cz'; },
   'case lab': async (p) => { await p.click('#clbtn'); await p.locator('#cl input[name="clopt"]').first().check(); await p.click('#clgo'); return '#cl'; },
   'data model trace': async (p) => { await p.click('#dmbtn'); await p.click('#dm [data-dmt="d"]'); return '#dm'; },
 };

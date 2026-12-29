@@ -266,6 +266,30 @@ def content_checks(data):
         for x in ro.get("twins", []):
             if x not in twin_ids:
                 errors.append(f"role path {ro['id']}: unknown process twin {x}")
+    cz = data.get("close")
+    if cz:
+        scn_map = {s.get("id"): s for s in data.get("scenarios") or []}
+        for x in cz.get("s", []):
+            if x not in data["sources"]:
+                errors.append(f"close: unknown source {x}")
+        for ph in cz.get("phases", []):
+            for x in ph.get("s", []):
+                if x not in data["sources"]:
+                    errors.append(f"close phase {ph['id']}: unknown source {x}")
+            for t in ph.get("tasks", []):
+                if t.get("tc") and t["tc"] not in data.get("tcodes", {}):
+                    errors.append(f"close task {t['id']}: no card {t['tc']}")
+                if t["kind"] == "post":
+                    sc = scn_map.get(t.get("sc"))
+                    if not sc or not sc.get("sim"):
+                        errors.append(f"close task {t['id']}: unknown scenario {t.get('sc')}")
+                    elif not set(t.get("when") or []) <= {e.get("when") for e in sc["sim"]["entries"]} or not t.get("when"):
+                        errors.append(f"close task {t['id']}: unknown entry in {t.get('when')}")
+                elif not t.get("tc"):
+                    errors.append(f"close task {t['id']}: needs a card")
+                for x in t.get("s", []):
+                    if x not in data["sources"]:
+                        errors.append(f"close task {t['id']}: unknown source {x}")
     pj = data.get("project")
     if pj:
         for x in pj.get("s", []):

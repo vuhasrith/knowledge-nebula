@@ -3,7 +3,7 @@
 import { simulate } from './ledger.js';
 import { XF } from './core.js';
 
-const KEEP = /%|year|month|headcount|tolerance|life/i, KEEP_START = /^(quantity|units?\b(?! cost| price)|qty|book quantity|counted|hours|approved hours|days|rate on|closing rate)/i;
+const KEEP = /%|year|month|headcount|tolerance|life/i, KEEP_START = /^(rate at\b|quantity|units?\b(?! cost| price)|qty|book quantity|counted|hours|approved hours|days|rate on|closing rate)/i;
 /** Inputs for a challenge: the scenario defaults, or (factor != 1) amounts scaled together so their relations hold. */
 export function inputs(sc, factor = 1) {
   const V = {};

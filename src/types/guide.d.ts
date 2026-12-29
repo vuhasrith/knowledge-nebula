@@ -71,6 +71,14 @@ export interface KnowledgeNebulaGuideData {
       url?: string;
       tier: 1 | 2 | 3 | 4 | 5 | "user";
       checked: Date;
+      /**
+       * Date the URL was updated because the page moved
+       */
+      moved?: string;
+      /**
+       * Date the page was found to be no longer online
+       */
+      gone?: string;
     };
   };
   /**
@@ -301,7 +309,198 @@ export interface KnowledgeNebulaGuideData {
       f: [[unknown, unknown], ...[unknown, unknown][]];
       note?: string;
       s: Srcs;
+      /**
+       * Check table per field (data dictionary foreign key), only where the check table is in this dictionary.
+       */
+      ck?: {
+        [k: string]: string;
+      };
     };
+  };
+  /**
+   * Enterprise structure designer: object types and sourced assignment rules.
+   */
+  orgdesign?: {
+    types: {
+      k: string;
+      n: string;
+      w: string;
+      s: Srcs;
+      tc: string[];
+      tb: string[][];
+    }[];
+    rules: {
+      id: string;
+      lv: "error" | "warn" | "info";
+      t: string;
+      s: Srcs;
+      always?: boolean;
+    }[];
+  };
+  /**
+   * End-to-end process twins: one set of inputs through a cross-module chain of stages.
+   */
+  twins?: {
+    id: string;
+    title: string;
+    cur: string;
+    intro: string;
+    inputs: {
+      [k: string]: unknown;
+    }[];
+    vars?: unknown[];
+    entries: {
+      [k: string]: unknown;
+    }[];
+    stages: {
+      t: string;
+      node: string;
+      tc: string;
+      ref: unknown[];
+      e: number[];
+      note?: string;
+      s: Srcs;
+    }[];
+    s: Srcs;
+  }[];
+  /**
+   * Architect case lab: design decisions with options, rubric drivers and a sourced model answer.
+   */
+  cases?: {
+    id: string;
+    ref: string;
+    node: string;
+    level?: string;
+    title: string;
+    context: string;
+    ask: string;
+    /**
+     * @minItems 2
+     */
+    options: [
+      {
+        t: string;
+        fit: 0 | 1 | 2;
+        out: string;
+      },
+      {
+        t: string;
+        fit: 0 | 1 | 2;
+        out: string;
+      },
+      ...{
+        t: string;
+        fit: 0 | 1 | 2;
+        out: string;
+      }[]
+    ];
+    /**
+     * @minItems 1
+     */
+    drivers: [string, ...string[]];
+    model: string;
+    risks?: [string, string][];
+    s: string[];
+    v?: string[];
+  }[];
+  /**
+   * Role paths: ordered topics plus fitting cases and process twins (a reading order; items keep their own sources).
+   */
+  roles?: {
+    id: string;
+    title: string;
+    intro: string;
+    /**
+     * @minItems 1
+     */
+    nodes: [string, ...string[]];
+    cases?: string[];
+    twins?: string[];
+  }[];
+  /**
+   * Project simulation: SAP Activate phases with tasks that point to existing topics, cases, scenarios, twins and cards; gate = a case id.
+   */
+  project?: {
+    intro: string;
+    /**
+     * @minItems 1
+     */
+    paths: [
+      {
+        id: string;
+        t: string;
+        node: string;
+      },
+      ...{
+        id: string;
+        t: string;
+        node: string;
+      }[]
+    ];
+    modules: string[];
+    /**
+     * @minItems 1
+     */
+    phases: [
+      {
+        id: string;
+        t: string;
+        what: string;
+        tasks: {
+          k: "topic" | "case" | "org" | "modtopics" | "backlog" | "config" | "unit" | "twin" | "scn" | "exam" | "card";
+          v: string;
+          t: string;
+          path?: string[];
+          opt?: boolean;
+        }[];
+        gate: string;
+      },
+      ...{
+        id: string;
+        t: string;
+        what: string;
+        tasks: {
+          k: "topic" | "case" | "org" | "modtopics" | "backlog" | "config" | "unit" | "twin" | "scn" | "exam" | "card";
+          v: string;
+          t: string;
+          path?: string[];
+          opt?: boolean;
+        }[];
+        gate: string;
+      }[]
+    ];
+    /**
+     * @minItems 1
+     */
+    s: [string, ...string[]];
+  };
+  /**
+   * Close simulation: phases (restating the close topic's how steps) with tasks pointing to cards/apps and scenario simulators (only the named entries post).
+   */
+  close?: {
+    intro: string;
+    note?: string;
+    s: string[];
+    phases: {
+      id: string;
+      t: string;
+      what: string;
+      s: string[];
+      year?: boolean;
+      tasks: {
+        id: string;
+        t: string;
+        kind: "post" | "status" | "check";
+        tc?: string;
+        app?: string;
+        sc?: string;
+        when?: string[];
+        year?: boolean;
+        s?: string[];
+      }[];
+      [k: string]: unknown;
+    }[];
+    [k: string]: unknown;
   };
   [k: string]: unknown;
 }

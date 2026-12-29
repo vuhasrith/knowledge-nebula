@@ -2,6 +2,11 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 10.48.0 (2026-12-29)
+
+- Month-end close simulation: run a month-end or year-end close like a closing cockpit. Phases follow the guide's close sequence (lock periods, subledger closing, valuation, allocations, reporting, year end); each phase opens when the one before is done.
+- Posting tasks (depreciation run, GR/IR reposting, PO accruals, foreign currency valuation, overhead, assessment, order settlement and more) run the guide's sourced scenario simulators and post into your practice ledger, so the trial balance and process map fill up. Some runs fail with one of that scenario's common problems, which you fix before running again. Status tasks (OB52, MMPV, OKP1, FAA_CLOSE_FISC_YEARS, FAGLGVTR) show what they change. At the end: a close summary and a runbook export (Markdown).
+
 ## 10.47.0 (2026-12-29)
 
 - Study plan: a daily plan for a role path (FI consultant, MM/SD consultant or Solution architect) over 14 to 60 days. Each day has one topic to read, its interview questions and, where the guide has one, a journal entry to build. Every seventh day is a review day (questions of everything so far, a design case or process twin, a mock exam), and the last two days lead to a final mock exam for the role.

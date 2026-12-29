@@ -1358,6 +1358,113 @@
      }
     }
    }
+  },
+  "close": {
+   "type": "object",
+   "description": "Close simulation: phases (restating the close topic's how steps) with tasks pointing to cards/apps and scenario simulators (only the named entries post).",
+   "required": [
+    "intro",
+    "s",
+    "phases"
+   ],
+   "properties": {
+    "intro": {
+     "type": "string"
+    },
+    "note": {
+     "type": "string"
+    },
+    "s": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "phases": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "t",
+       "what",
+       "s",
+       "tasks"
+      ],
+      "properties": {
+       "id": {
+        "type": "string"
+       },
+       "t": {
+        "type": "string"
+       },
+       "what": {
+        "type": "string"
+       },
+       "s": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "year": {
+        "type": "boolean"
+       },
+       "tasks": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "required": [
+          "id",
+          "t",
+          "kind"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "t": {
+           "type": "string"
+          },
+          "kind": {
+           "enum": [
+            "post",
+            "status",
+            "check"
+           ]
+          },
+          "tc": {
+           "type": "string"
+          },
+          "app": {
+           "type": "string"
+          },
+          "sc": {
+           "type": "string"
+          },
+          "when": {
+           "type": "array",
+           "items": {
+            "type": "string"
+           }
+          },
+          "year": {
+           "type": "boolean"
+          },
+          "s": {
+           "type": "array",
+           "items": {
+            "type": "string"
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
   }
  },
  "$defs": {
