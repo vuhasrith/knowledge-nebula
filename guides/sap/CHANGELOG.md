@@ -2,6 +2,11 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 10.47.0 (2026-12-29)
+
+- Study plan: a daily plan for a role path (FI consultant, MM/SD consultant or Solution architect) over 14 to 60 days. Each day has one topic to read, its interview questions and, where the guide has one, a journal entry to build. Every seventh day is a review day (questions of everything so far, a design case or process twin, a mock exam), and the last two days lead to a final mock exam for the role.
+- The plan shows a calendar of days with done, missed and review days, catch-up links for missed days, a streak, and ticks that come from your progress elsewhere in the guide (design cases, process twins, ledger challenges, passed exams). Add the whole plan to your own calendar as an .ics file. No new SAP facts: the plan only arranges content the guide already has.
+
 ## 10.46.0 (2026-12-28)
 
 - Project simulation: run a practice S/4HANA project from Prepare to Run. Pick the transition path (new implementation, system conversion or selective data transition) and the modules in scope; each SAP Activate phase lists tasks that open the guide's topics, design cases, scenarios, ledger challenges, process twins, mock exams and monitoring T-codes, and ends with a quality gate decision.

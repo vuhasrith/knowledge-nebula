@@ -1,8 +1,16 @@
 {
  "meta": {
-  "guideVersion": "10.46.0",
-  "lastUpdated": "2026-12-28",
+  "guideVersion": "10.47.0",
+  "lastUpdated": "2026-12-29",
   "changelog": [
+   {
+    "version": "10.47.0",
+    "date": "2026-12-29",
+    "changes": [
+     "Study plan: a daily plan for a role path (FI consultant, MM/SD consultant or Solution architect) over 14 to 60 days. Each day has one topic to read, its interview questions and, where the guide has one, a journal entry to build. Every seventh day is a review day (questions of everything so far, a design case or process twin, a mock exam), and the last two days lead to a final mock exam for the role.",
+     "The plan shows a calendar of days with done, missed and review days, catch-up links for missed days, a streak, and ticks that come from your progress elsewhere in the guide (design cases, process twins, ledger challenges, passed exams). Add the whole plan to your own calendar as an .ics file. No new SAP facts: the plan only arranges content the guide already has."
+    ]
+   },
    {
     "version": "10.46.0",
     "date": "2026-12-28",
@@ -1279,7 +1287,7 @@
    "SAP changes quickly. Always check against SAP Help and the SAP Notes for your release before configuring a real system. Tax rates and legal rules (for example India GST) change by notification, so check the official government source too.",
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
-  "contentVersion": "8.46.0",
+  "contentVersion": "8.47.0",
   "appVersion": "10.0.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
