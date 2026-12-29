@@ -2,6 +2,10 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 10.48.1 (2026-12-29)
+
+- Correction: the balance carryforward (FAGLGVTR) card and the year-end scenario said to run the carryforward again after late postings to the old year. SAP Learning says such postings correct the carried-forward balances automatically and a repeat is generally not needed; the card, the scenario's common problem and its interview answer now say so, with that lesson as a source.
+
 ## 10.48.0 (2026-12-29)
 
 - Month-end close simulation: run a month-end or year-end close like a closing cockpit. Phases follow the guide's close sequence (lock periods, subledger closing, valuation, allocations, reporting, year end); each phase opens when the one before is done.

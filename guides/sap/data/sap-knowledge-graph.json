@@ -1,8 +1,15 @@
 {
  "meta": {
-  "guideVersion": "10.48.0",
+  "guideVersion": "10.48.1",
   "lastUpdated": "2026-12-29",
   "changelog": [
+   {
+    "version": "10.48.1",
+    "date": "2026-12-29",
+    "changes": [
+     "Correction: the balance carryforward (FAGLGVTR) card and the year-end scenario said to run the carryforward again after late postings to the old year. SAP Learning says such postings correct the carried-forward balances automatically and a repeat is generally not needed; the card, the scenario's common problem and its interview answer now say so, with that lesson as a source."
+    ]
+   },
    {
     "version": "10.48.0",
     "date": "2026-12-29",
@@ -1295,7 +1302,7 @@
    "SAP changes quickly. Always check against SAP Help and the SAP Notes for your release before configuring a real system. Tax rates and legal rules (for example India GST) change by notification, so check the official government source too.",
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
-  "contentVersion": "8.48.0",
+  "contentVersion": "8.48.1",
   "appVersion": "10.0.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
@@ -6504,6 +6511,12 @@
    "url": "https://www.sapdatasheet.org/abap/tabl/marc.html",
    "tier": 4,
    "checked": "2026-12-28"
+  },
+  "L_BCF": {
+   "label": "SAP Learning: Running the balance carryforward program",
+   "url": "https://learning.sap.com/courses/local-close-for-the-general-ledger/running-the-balance-carryforward-program_ad1c14b2-04df-4377-babf-8984d0e21eeb",
+   "tier": 2,
+   "checked": "2026-12-29"
   }
  },
  "nodes": [
@@ -53900,7 +53913,7 @@
    "how": [
     "Enter ledger and target fiscal year.",
     "Run in test mode.",
-    "Run for real; run again if postings to the old year follow."
+    "Run for real. It can be run as often as needed, but later postings to the old year correct the carried-forward balances automatically, so a repeat is generally not needed."
    ],
    "why": "The new year starts with the right opening balances.",
    "changes": [
@@ -53920,7 +53933,8 @@
    "s": [
     "LTECH",
     "NPA",
-    "LAACL"
+    "LAACL",
+    "L_BCF"
    ],
    "v": [
     "S/4HANA (all)"
@@ -121610,13 +121624,13 @@
    "errors": [
     [
      "Late posting to the old year",
-     "Run the carryforward again afterwards."
+     "No new run is needed: postings to the old year after the carryforward correct the carried-forward balances automatically."
     ]
    ],
    "interview": [
     [
      "Does the balance carryforward create a journal entry?",
-     "No: it carries balance sheet balances and moves the P&L result to retained earnings without a journal entry document; run it again if old-year postings follow."
+     "No: it carries balance sheet balances and moves the P&L result to retained earnings without a journal entry document. Later postings to the old year update the carried-forward balances automatically, so it generally does not need to be run again."
     ]
    ],
    "s": [
@@ -121624,7 +121638,8 @@
     "NPA",
     "LAACL",
     "BNAA",
-    "LPP"
+    "LPP",
+    "L_BCF"
    ],
    "v": [
     "S/4HANA (all)"
