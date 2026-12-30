@@ -1,8 +1,15 @@
 {
  "meta": {
-  "guideVersion": "10.48.1",
-  "lastUpdated": "2026-12-29",
+  "guideVersion": "10.48.2",
+  "lastUpdated": "2026-12-30",
   "changelog": [
+   {
+    "version": "10.48.2",
+    "date": "2026-12-30",
+    "changes": [
+     "Source fix: \"SAP Learning: Account determination in billing\" linked to a lesson about goods-movement account determination. It now opens the billing course lesson on account determination, which covers revenue account determination and says VAT accounts are set in Financial Accounting, not in Sales. The facts citing it (revenue account determination VKOA, tax accounts OB40) are unchanged."
+    ]
+   },
    {
     "version": "10.48.1",
     "date": "2026-12-29",
@@ -1302,7 +1309,7 @@
    "SAP changes quickly. Always check against SAP Help and the SAP Notes for your release before configuring a real system. Tax rates and legal rules (for example India GST) change by notification, so check the official government source too.",
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
-  "contentVersion": "8.48.1",
+  "contentVersion": "8.48.2",
   "appVersion": "10.0.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
@@ -2246,10 +2253,9 @@
   },
   "LBILLAD": {
    "label": "SAP Learning: Account determination in billing",
-   "url": "https://learning.sap.com/courses/configuring-supply-chain-business-scenarios-in-sap-s4hana-cloud-public-edition/setting-up-account-determination_c2813e02-88a0-422f-af4a-28bc70b3179b",
+   "url": "https://learning.sap.com/courses/configuring-billing-in-sap-s-4hana-sales/setting-up-account-determination_c14cb9c0-c4a9-402e-a02b-9617f02acb9b",
    "tier": 2,
-   "checked": "2026-12-12",
-   "moved": "2026-12-19"
+   "checked": "2026-12-30"
   },
   "LFCV": {
    "label": "SAP Learning: Foreign currency valuation",

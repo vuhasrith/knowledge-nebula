@@ -2,6 +2,10 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 10.48.2 (2026-12-30)
+
+- Source fix: "SAP Learning: Account determination in billing" linked to a lesson about goods-movement account determination. It now opens the billing course lesson on account determination, which covers revenue account determination and says VAT accounts are set in Financial Accounting, not in Sales. The facts citing it (revenue account determination VKOA, tax accounts OB40) are unchanged.
+
 ## 10.48.1 (2026-12-29)
 
 - Correction: the balance carryforward (FAGLGVTR) card and the year-end scenario said to run the carryforward again after late postings to the old year. SAP Learning says such postings correct the carried-forward balances automatically and a repeat is generally not needed; the card, the scenario's common problem and its interview answer now say so, with that lesson as a source.
